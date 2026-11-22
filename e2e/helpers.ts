@@ -1,4 +1,43 @@
+import fs from "node:fs";
 import type { Page } from "@playwright/test";
+import { createClient } from "@supabase/supabase-js";
+
+function readEnvLocal(): Record<string, string> {
+  if (!fs.existsSync(".env.local")) return {};
+  return Object.fromEntries(
+    fs
+      .readFileSync(".env.local", "utf8")
+      .split(/\r?\n/)
+      .filter((l) => l.includes("=") && !l.trimStart().startsWith("#"))
+      .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]),
+  );
+}
+
+/**
+ * Deletes a test account (and its CV files) if it still exists, the same way the app's
+ * "Delete my account" button does. Safe to call when the account is already gone.
+ */
+export async function deleteTestAccount(email: string, password: string) {
+  const env = readEnvLocal();
+  const url = env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return;
+  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error || !data.user) {
+    // "Invalid login credentials" means the account is already gone; anything else is worth a warning.
+    if (error && !/invalid login credentials/i.test(error.message)) {
+      console.warn(`Could not clean up test account ${email}: ${error.message}`);
+    }
+    return;
+  }
+  const uid = data.user.id;
+  const { data: files } = await sb.storage.from("cvs").list(uid);
+  const paths = (files ?? []).map((f) => `${uid}/${f.name}`);
+  if (paths.length) await sb.storage.from("cvs").remove(paths);
+  const { error: delError } = await sb.rpc("delete_my_account");
+  if (delError) console.warn(`Could not delete test account ${email}: ${delError.message}`);
+}
 
 export const VALID_JD =
   "We are hiring a Product Analyst to join our growth team. You will write SQL every day, design and read A/B tests, " +

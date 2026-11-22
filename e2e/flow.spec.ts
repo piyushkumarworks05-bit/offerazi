@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { fillStart, logIn, sidewaysOverflow, watchConsole } from "./helpers";
+import { deleteTestAccount, fillStart, logIn, sidewaysOverflow, watchConsole } from "./helpers";
 
 watchConsole(test);
 
@@ -9,6 +9,11 @@ const password = "Rehearse-2026!";
 let jobUrl = "";
 
 test.describe.configure({ mode: "serial" });
+
+// If a test fails before the last one runs, remove the account anyway so none pile up.
+test.afterAll(async () => {
+  await deleteTestAccount(email, password);
+});
 
 async function finishOnboarding(page: Page) {
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
