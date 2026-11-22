@@ -1,4 +1,4 @@
-// Generated from the Supabase schema (supabase/migrations/0001_init.sql).
+// Generated from the Supabase schema (supabase/migrations/0001_init.sql + 0002_resume_tailoring.sql).
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 type Table<Row, Required extends keyof Row = never> = {
@@ -28,6 +28,8 @@ export type JobRow = {
   cv_text: string | null;
   interview_date: string | null;
   status: string;
+  cv_status: "pending" | "done" | "failed";
+  cv_error: string | null;
   created_at: string;
 };
 
@@ -42,6 +44,16 @@ export type ResumeResultRow = {
   missing_skills: Json;
   changes: Json;
   accepted: Json;
+  status: "pending" | "running" | "done" | "failed";
+  error: string | null;
+  impact_score: number | null;
+  seniority_fit: number | null;
+  parsed_resume: Json | null;
+  jd_keywords: Json;
+  skill_choices: Json;
+  answers: Json;
+  rejected: Json;
+  updated_at: string;
   created_at: string;
 };
 

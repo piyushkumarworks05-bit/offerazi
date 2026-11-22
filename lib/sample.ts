@@ -9,58 +9,6 @@ import { overallScore } from "@/lib/scores";
 export const SAMPLE_COMPANY = "Paisa Labs";
 export const SAMPLE_ROLE = "Product Analyst";
 
-export const sampleResume = {
-  stats: [
-    { label: "ATS match", before: 54, after: 81, unit: "/100", tone: "lime" as const, note: "Clears the shortlist bar" },
-    { label: "Keyword coverage", before: 48, after: 86, unit: "%", tone: "sky" as const, note: "24 of 28 JD skills covered" },
-    { label: "Impact", before: 4, after: 7, unit: "/10", tone: "gold" as const, note: "Numbers you gave us, sharpened" },
-    { label: "Seniority fit", before: 6, after: 8, unit: "/10", tone: "violet" as const, note: "Pitched for Product Analyst" },
-  ],
-  missing: [
-    { skill: "SQL & complex joins", level: "Must-have", why: "Mentioned 7× in the JD: segmentation, warehouse queries, schema design." },
-    { skill: "A/B testing", level: "Must-have", why: "Significance, sample sizing and experiment set-up." },
-    { skill: "Stakeholder alignment", level: "Nice-to-have", why: "Presenting roadmaps and trade-offs to engineering leads." },
-  ],
-  changes: [
-    {
-      id: "c1",
-      kind: "Impact",
-      where: "Product Analyst Intern @ Tiffin Co",
-      before: "Assisted the product team with weekly reporting dashboards and tracking KPIs across multiple user segments.",
-      after: "Built weekly SQL reporting dashboards tracking 12 product KPIs across 4 user segments, used in every Monday leadership review.",
-      reason: "Swaps “assisted” for ownership and uses the numbers already in your CV.",
-      keywords: ["SQL", "KPIs", "dashboards"],
-    },
-    {
-      id: "c2",
-      kind: "Keywords + STAR",
-      where: "Growth Analyst @ Dhanda Pay",
-      before: "Worked closely with design and engineering to ship checkout improvements that reduced drop-off.",
-      after: "Partnered with 6 engineers and designers to redesign checkout, reducing drop-off by 3.2% across 180k monthly transactions.",
-      reason: "States team size and the result you listed in your projects section.",
-      keywords: ["cross-functional", "conversion", "funnel"],
-    },
-    {
-      id: "c3",
-      kind: "JD keywords",
-      where: "Growth Analyst @ Dhanda Pay",
-      before: "Handled user interviews and competitive benchmarking for new feature launches.",
-      after: "Ran 35 user interviews and a cohort churn analysis that shaped the requirements doc for the v2 launch.",
-      reason: "Adds the JD's terms “cohort analysis” and “requirements” to work you described.",
-      keywords: ["cohort analysis", "user research", "PRD"],
-    },
-  ],
-  question: {
-    title: "You say you “improved retention”. By how much?",
-    body: "Add the rough percentage or time period. We'll polish the wording, but we won't invent a number.",
-  },
-  audit: [
-    ["JD keywords found", "28"],
-    ["CV bullets checked", "14"],
-    ["Invented claims", "0"],
-  ],
-};
-
 export const sampleCompany = {
   asOf: "Sample · Nov 2026",
   sections: [

@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import type { Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
+import { Document, Packer, Paragraph, TextRun } from "docx";
+import { PDFDocument, StandardFonts } from "pdf-lib";
 
 function readEnvLocal(): Record<string, string> {
   if (!fs.existsSync(".env.local")) return {};
@@ -44,14 +46,70 @@ export const VALID_JD =
   "build dashboards for leadership, and work closely with product managers and engineers to decide what we ship next. " +
   "Two years of analytics experience preferred.";
 
+/** A PDF with no readable text (like a scanned CV). */
 export function pdfFile(name = "my-cv.pdf", bytes = 2048) {
   const head = Buffer.from("%PDF-1.4\n");
   return { name, mimeType: "application/pdf", buffer: Buffer.concat([head, Buffer.alloc(Math.max(0, bytes - head.length), 32)]) };
 }
 
-export async function fillStart(page: Page, opts: { url?: string; jd?: string } = {}) {
+/** A fictional CV. Note: it never mentions SQL, so the test AI's "using SQL" line must wait for a skill check. */
+export const CV_LINES: { text: string; bullet?: boolean; heading?: boolean }[] = [
+  { text: "Asha Test" },
+  { text: "asha@example.com · Bengaluru" },
+  { text: "EXPERIENCE", heading: true },
+  { text: "Intern, Tiffin Co, 2024" },
+  { text: "Built weekly dashboards tracking 12 KPIs for the leadership team.", bullet: true },
+  { text: "Assisted the product team with reporting across 4 user segments.", bullet: true },
+  { text: "Worked with engineers to ship checkout improvements that reduced drop-off.", bullet: true },
+  { text: "Ran user interviews with shop owners in two cities.", bullet: true },
+  { text: "EDUCATION", heading: true },
+  { text: "B.Com, Fictional University, 2024" },
+  { text: "SKILLS", heading: true },
+  { text: "Excel, Python, dashboards, user research" },
+];
+
+/** A real, text-based PDF CV. */
+export async function cvPdf(name = "asha-cv.pdf") {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([595, 842]);
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  CV_LINES.forEach((l, i) =>
+    page.drawText(l.bullet ? `• ${l.text}` : l.text, { x: 50, y: 790 - i * 20, size: 11, font: l.heading || i === 0 ? bold : font }),
+  );
+  return { name, mimeType: "application/pdf", buffer: Buffer.from(await doc.save()) };
+}
+
+/** A valid PDF page with no text on it, like a scanned photo of a CV. */
+export async function blankPdf(name = "scanned.pdf") {
+  const doc = await PDFDocument.create();
+  doc.addPage([595, 842]).drawRectangle({ x: 50, y: 50, width: 200, height: 100 });
+  return { name, mimeType: "application/pdf", buffer: Buffer.from(await doc.save()) };
+}
+
+/** The same CV as a DOCX. */
+export async function cvDocx(name = "asha-cv.docx") {
+  const doc = new Document({
+    sections: [
+      {
+        children: CV_LINES.map(
+          (l) => new Paragraph({ bullet: l.bullet ? { level: 0 } : undefined, children: [new TextRun({ text: l.text, bold: l.heading })] }),
+        ),
+      },
+    ],
+  });
+  return {
+    name,
+    mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    buffer: await Packer.toBuffer(doc),
+  };
+}
+
+type UploadFile = { name: string; mimeType: string; buffer: Buffer };
+
+export async function fillStart(page: Page, opts: { url?: string; jd?: string; file?: UploadFile } = {}) {
   await page.goto("/start");
-  await page.getByLabel("Upload your CV (PDF or DOCX, up to 5 MB)").setInputFiles(pdfFile());
+  await page.getByLabel("Upload your CV (PDF or DOCX, up to 5 MB)").setInputFiles(opts.file ?? (await cvPdf()));
   await page.getByLabel("Raw role specs").fill(opts.jd ?? VALID_JD);
   await page.getByLabel("Target URL").fill(opts.url ?? "careers.paisalabs.in/jobs/analyst");
 }

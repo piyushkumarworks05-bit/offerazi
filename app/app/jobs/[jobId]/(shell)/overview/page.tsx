@@ -9,7 +9,9 @@ import { Sticker } from "@/components/ui/Sticker";
 import { TicketCard } from "@/components/ui/TicketCard";
 import { loadStep, stepTitle } from "@/lib/data";
 import { STEP_META, nextUnfinished, premiereLabel, stepHref } from "@/lib/steps";
-import { sampleQuestions, sampleResume } from "@/lib/sample";
+import { readChoices, type MissingSkill } from "@/lib/resume-core";
+import { sampleQuestions } from "@/lib/sample";
+import { createClient } from "@/lib/supabase/server";
 
 type Props = { params: Promise<{ jobId: string }> };
 
@@ -34,28 +36,40 @@ export default async function OverviewPage({ params }: Props) {
   const premiere = premiereLabel(job.interview_date);
   const roundsDone = Number(ctx.round1Done) + Number(ctx.round2Done);
   const practised = sampleQuestions.filter((q) => q.practised).length;
-  const ats = sampleResume.stats[0];
+  const supabase = await createClient();
+  const { data: resume } = await supabase
+    .from("resume_results")
+    .select("status, ats_before, ats_after, missing_skills, accepted, rejected, answers, skill_choices")
+    .eq("job_id", jobId)
+    .maybeSingle();
+  const tailored = resume?.status === "done";
+  const skillChoices = resume ? readChoices(resume).skills : {};
+  const weakSpots = tailored ? ((resume.missing_skills ?? []) as unknown as MissingSkill[]).filter((m) => skillChoices[m.skill] !== "have").length : null;
 
   const cards = [
     {
       tone: "bg-pink",
       icon: "warning",
       kicker: "Weak spots",
-      value: String(sampleResume.missing.length),
-      text: "JD skills your CV doesn't show yet.",
+      value: weakSpots === null ? "–" : String(weakSpots),
+      text: weakSpots === null ? "Tailor your résumé to find the JD skills your CV doesn't show." : "JD skills your CV doesn't show yet.",
       href: stepHref(jobId, "resume"),
-      cta: "Fix on Résumé",
-      sample: true,
+      cta: weakSpots === null ? "Tailor my résumé" : "Fix on Résumé",
+      sample: false,
     },
     {
       tone: "bg-sky",
       icon: "fact_check",
       kicker: "ATS match",
-      value: `${ats.after}`,
-      text: `Up from ${ats.before} after tailoring.`,
+      value: tailored ? `${resume.ats_after ?? 0}` : "–",
+      text: !tailored
+        ? "Not tailored yet. Your score appears once the edit is done."
+        : (resume.ats_after ?? 0) > (resume.ats_before ?? 0)
+          ? `Up from ${resume.ats_before} after your accepted changes.`
+          : `Starts at ${resume.ats_before}. Accept changes to lift it.`,
       href: stepHref(jobId, "resume"),
-      cta: "See the changes",
-      sample: true,
+      cta: tailored ? "See the changes" : "Tailor my résumé",
+      sample: false,
     },
     {
       tone: "bg-gold",
@@ -139,7 +153,7 @@ export default async function OverviewPage({ params }: Props) {
         </p>
       </section>
 
-      <SampleBanner what="sample prep numbers" when="in the next update, when Offerazi reads your CV and the job" />
+      <SampleBanner what="sample question numbers" when="in the next update, when Offerazi researches the company and finds likely questions" />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c) => (
@@ -154,7 +168,9 @@ export default async function OverviewPage({ params }: Props) {
               </span>
               {c.sample && <Chip tone="paper">Sample</Chip>}
             </div>
-            <p className="mt-3 font-display text-5xl leading-none">{c.value}</p>
+            <p className="mt-3 font-display text-5xl leading-none" data-testid={`overview-card-${c.icon}`}>
+              {c.value}
+            </p>
             <p className="mt-2 flex-1 text-sm">{c.text}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold underline-offset-4 group-hover:underline">
               {c.cta} <Icon name="arrow_forward" />

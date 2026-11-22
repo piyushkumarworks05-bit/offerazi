@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { finishOnboarding, saveJobDetails } from "@/app/actions/jobs";
+import { readCv, tailorResume } from "@/app/actions/resume";
+import { ReplaceCv } from "@/components/app/ReplaceCv";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Icon } from "@/components/ui/Icon";
@@ -12,12 +14,19 @@ import { flashToast, useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { premiereLabel } from "@/lib/steps";
 
-const TASKS = [
-  { key: "cv", label: "CV read", ms: 1400 },
-  { key: "resume", label: "Résumé tailored", ms: 2200 },
-  { key: "company", label: "Company researched", ms: 2000 },
-  { key: "questions", label: "Questions found", ms: 1800 },
+type TaskKey = "cv" | "resume" | "company" | "questions";
+type TaskState = "waiting" | "running" | "done" | "failed" | "skipped";
+
+// "cv" and "resume" run for real. Company research and questions arrive in Milestone 3, so they're previews.
+const TASKS: { key: TaskKey; label: string; preview?: boolean }[] = [
+  { key: "cv", label: "CV read" },
+  { key: "resume", label: "Résumé tailored" },
+  { key: "company", label: "Company researched", preview: true },
+  { key: "questions", label: "Questions found", preview: true },
 ];
+const ORDER: TaskKey[] = ["cv", "resume", "company", "questions"];
+const WAITING: Record<TaskKey, TaskState> = { cv: "waiting", resume: "waiting", company: "waiting", questions: "waiting" };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function todayIso() {
   const d = new Date();
@@ -30,36 +39,78 @@ export function Onboarding({
   initialCompany,
   initialDate,
   cvLabel,
+  resumeAtBuild = false,
 }: {
   jobId: string;
   initialRole: string;
   initialCompany: string;
   initialDate: string | null;
   cvLabel: string;
+  resumeAtBuild?: boolean;
 }) {
   const router = useRouter();
   const toast = useToast();
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(resumeAtBuild ? 3 : 1);
   const [role, setRole] = useState(initialRole);
   const [company, setCompany] = useState(initialCompany);
   const [date, setDate] = useState(initialDate ?? "");
   const [notScheduled, setNotScheduled] = useState(false);
   const [errors, setErrors] = useState<{ role?: string | null; company?: string | null; date?: string | null }>({});
   const [saving, setSaving] = useState(false);
-  const [done, setDone] = useState(0);
+  const [tasks, setTasks] = useState<Record<TaskKey, TaskState>>(WAITING);
+  const [failure, setFailure] = useState<{ key: TaskKey; message: string } | null>(null);
   const [finishing, setFinishing] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const running = useRef(false);
+  const started = useRef(false);
 
   useEffect(() => {
     heading.current?.focus();
   }, [step]);
 
-  // Step 3: Milestone 1 simulates each prep job. Each tick appears when its (simulated) job finishes.
+  /** Runs the build from one task onwards: the real CV and résumé steps, then the two previews. */
+  const build = useCallback(
+    async (from: TaskKey) => {
+      if (running.current) return;
+      running.current = true;
+      setFailure(null);
+      const mark = (key: TaskKey, state: TaskState) => setTasks((t) => ({ ...t, [key]: state }));
+      for (const key of ORDER.slice(ORDER.indexOf(from))) {
+        mark(key, "running");
+        if (key === "cv" || key === "resume") {
+          const res = key === "cv" ? await readCv(jobId) : await tailorResume(jobId);
+          if (!res.ok) {
+            // A résumé run can discover the CV is unreadable; show that on the CV row.
+            const failedKey: TaskKey = res.reason === "cv" ? "cv" : key;
+            mark(key, "waiting");
+            mark(failedKey, "failed");
+            setFailure({ key: failedKey, message: res.message });
+            running.current = false;
+            return;
+          }
+        } else {
+          await wait(key === "company" ? 1400 : 1100);
+        }
+        mark(key, "done");
+      }
+      running.current = false;
+    },
+    [jobId],
+  );
+
+  /** Skip a failed real step; the user can finish it any time on the Résumé page. */
+  function skip(key: TaskKey) {
+    setTasks((t) => ({ ...t, [key]: "skipped", ...(key === "cv" ? { resume: "skipped" as const } : {}) }));
+    setFailure(null);
+    void build("company");
+  }
+
+  // Arriving at step 3 (or coming back to it after a refresh) starts or resumes the build.
   useEffect(() => {
-    if (step !== 3 || done >= TASKS.length) return;
-    const t = window.setTimeout(() => setDone((d) => d + 1), TASKS[done].ms);
-    return () => window.clearTimeout(t);
-  }, [step, done]);
+    if (step !== 3 || started.current) return;
+    started.current = true;
+    void build("cv");
+  }, [step, build]);
 
   const roleErr = (v: string) => (v.trim().length < 2 ? "Add the role you're interviewing for." : null);
   const companyErr = (v: string) => (v.trim().length < 2 ? "Add the company name." : null);
@@ -88,7 +139,6 @@ export function Onboarding({
       toast(res.message, "error");
       return;
     }
-    setDone(0);
     setStep(3);
   }
 
@@ -105,8 +155,10 @@ export function Onboarding({
     router.replace(`/app/jobs/${jobId}/overview`);
   }
 
-  const allDone = done >= TASKS.length;
-  const pct = Math.round((done / TASKS.length) * 100);
+  const finished = TASKS.filter((t) => tasks[t.key] === "done" || tasks[t.key] === "skipped").length;
+  const allDone = finished === TASKS.length;
+  const pct = Math.round((finished / TASKS.length) * 100);
+  const skippedAny = tasks.cv === "skipped" || tasks.resume === "skipped";
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:py-16">
@@ -250,33 +302,79 @@ export function Onboarding({
               <div className="h-full bg-lime transition-[width] duration-500" style={{ width: `${pct}%` }} />
             </div>
             <ul className="mt-6 space-y-3" aria-live="polite">
-              {TASKS.map((t, i) => {
-                const state = i < done ? "done" : i === done ? "running" : "waiting";
+              {TASKS.map((t) => {
+                const state = tasks[t.key];
+                const status = {
+                  done: "Done ✓",
+                  running: t.key === "resume" ? "Editing… up to a minute" : "Working…",
+                  failed: "Needs you",
+                  skipped: "Later",
+                  waiting: "Queued",
+                }[state];
                 return (
                   <li
                     key={t.key}
+                    data-testid={`task-${t.key}`}
+                    data-state={state}
                     className={cn(
-                      "flex items-center gap-3 rounded-field border-2 p-4 transition-colors",
-                      state === "done" ? "border-lime bg-lime/10" : state === "running" ? "border-line bg-card-2" : "border-line/50 opacity-60",
+                      "rounded-field border-2 p-4 transition-colors",
+                      {
+                        done: "border-lime bg-lime/10",
+                        failed: "border-pink bg-pink/10",
+                        running: "border-line bg-card-2",
+                        skipped: "border-line",
+                        waiting: "border-line/50 opacity-60",
+                      }[state],
                     )}
                   >
-                    {state === "done" ? (
-                      <Icon name="check_circle" fill className="text-2xl text-lime" />
-                    ) : state === "running" ? (
-                      <Icon name="progress_activity" className="animate-spin text-2xl text-gold" />
-                    ) : (
-                      <Icon name="radio_button_unchecked" className="text-2xl text-muted" />
+                    <div className="flex items-center gap-3">
+                      {state === "done" ? (
+                        <Icon name="check_circle" fill className="text-2xl text-lime" />
+                      ) : state === "running" ? (
+                        <Icon name="progress_activity" className="animate-spin text-2xl text-gold" />
+                      ) : state === "failed" ? (
+                        <Icon name="error" fill className="text-2xl text-pink" />
+                      ) : state === "skipped" ? (
+                        <Icon name="schedule" className="text-2xl text-muted" />
+                      ) : (
+                        <Icon name="radio_button_unchecked" className="text-2xl text-muted" />
+                      )}
+                      <span className="flex-1 font-semibold">
+                        {t.label}
+                        {t.preview && (
+                          <Chip tone="dark" className="ml-2 align-middle">
+                            Preview
+                          </Chip>
+                        )}
+                      </span>
+                      <span className="text-right font-mono text-[11px] font-bold text-muted uppercase">{status}</span>
+                    </div>
+                    {state === "failed" && failure?.key === t.key && (
+                      <div className="mt-3 border-t border-pink/40 pt-3">
+                        <p className="text-sm" role="alert">
+                          {failure.message}
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-start gap-3">
+                          {t.key === "cv" ? (
+                            <ReplaceCv jobId={jobId} onReplaced={() => void build("cv")} />
+                          ) : (
+                            <Button icon="refresh" onClick={() => void build("resume")}>
+                              Try again
+                            </Button>
+                          )}
+                          <Button variant="ghost" onClick={() => skip(t.key)}>
+                            Continue anyway
+                          </Button>
+                        </div>
+                      </div>
                     )}
-                    <span className="flex-1 font-semibold">{t.label}</span>
-                    <span className="font-mono text-[11px] font-bold text-muted uppercase">
-                      {state === "done" ? "Done ✓" : state === "running" ? "Working…" : "Queued"}
-                    </span>
                   </li>
                 );
               })}
             </ul>
             <p className="mt-4 text-xs text-muted">
-              Preview build: these steps are simulated for now. Real résumé tailoring, research and questions arrive in the next releases.
+              Your CV and résumé edit are real. Company research and likely questions are previews for now: the real ones arrive in the next update.
+              {skippedAny && " You can finish your résumé any time on the Résumé page."}
             </p>
             <div className="mt-8 flex justify-end">
               <Button onClick={goToOverview} disabled={!allDone} loading={finishing} iconRight="arrow_forward" size="lg">
