@@ -1,0 +1,761 @@
+<!DOCTYPE html><html class="dark" lang="en"><head></head><body class="bg-ink font-body-md text-on-surface antialiased"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-low": "#191c1a",
+          "secondary": "#ffb1c1",
+          "pink": "#FF3E7F",
+          "violet": "#8A6BFF",
+          "surface-container-highest": "#323533",
+          "surface-container": "#1d201e",
+          "surface-bright": "#373a37",
+          "secondary-fixed-dim": "#ffb1c1",
+          "on-error": "#690005",
+          "on-secondary-fixed": "#3f0017",
+          "orange": "#FF6B2C",
+          "primary": "#ffffff",
+          "surface-container-lowest": "#0c0f0d",
+          "error-container": "#93000a",
+          "surface-tint": "#a2d801",
+          "on-primary": "#263500",
+          "on-secondary": "#66002a",
+          "on-tertiary": "#432c00",
+          "on-secondary-container": "#ffdbe1",
+          "on-primary-fixed": "#141f00",
+          "ink": "#0F1210",
+          "tertiary-fixed-dim": "#ffba3b",
+          "inverse-surface": "#e1e3df",
+          "on-surface": "#e1e3df",
+          "on-background": "#e1e3df",
+          "primary-fixed": "#bdf532",
+          "on-primary-fixed-variant": "#384e00",
+          "secondary-fixed": "#ffd9df",
+          "on-primary-container": "#516e00",
+          "border-dark": "#242C27",
+          "surface-container-high": "#282b28",
+          "sky": "#3DB8FF",
+          "on-tertiary-fixed-variant": "#604100",
+          "outline": "#8d937b",
+          "on-tertiary-container": "#865c00",
+          "lime": "#C6FF3D",
+          "primary-fixed-dim": "#a2d801",
+          "paper": "#F6EFE2",
+          "background": "#111412",
+          "on-error-container": "#ffdad6",
+          "surface": "#111412",
+          "secondary-container": "#c9015a",
+          "on-secondary-fixed-variant": "#90003e",
+          "outline-variant": "#434934",
+          "gold": "#FFB627",
+          "inverse-on-surface": "#2e312f",
+          "tertiary-fixed": "#ffdead",
+          "error": "#ffb4ab",
+          "tertiary": "#ffffff",
+          "on-tertiary-fixed": "#281900",
+          "card-dark": "#161B18",
+          "primary-container": "#bdf532",
+          "surface-dim": "#111412",
+          "on-surface-variant": "#c3c9ae",
+          "tertiary-container": "#ffdead",
+          "surface-variant": "#323533",
+          "inverse-primary": "#4c6700"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin": "1.5rem",
+          "space-xl": "3rem",
+          "gutter": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "label-caps": ["Sora"],
+          "headline-lg": ["Anton"],
+          "body-sm": ["Sora"],
+          "title-md": ["Sora"],
+          "display-hero": ["Anton"],
+          "sticker-label": ["Anton"],
+          "display-hero-mobile": ["Anton"],
+          "title-lg": ["Sora"],
+          "body-md": ["Sora"],
+          "headline-md": ["Anton"],
+          "display-number": ["Sora"],
+          "headline-lg-mobile": ["Anton"],
+          "body-lg": ["Sora"]
+        },
+        "fontSize": {
+          "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}],
+          "display-hero": ["84px", {"lineHeight": "88px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "sticker-label": ["16px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+          "display-hero-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "title-lg": ["20px", {"lineHeight": "26px", "fontWeight": "700"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "display-number": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script><aside class="fixed left-0 top-0 h-full w-[260px] bg-ink border-r border-border-dark z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col p-space-md"><div class="flex items-center justify-between pb-space-md mb-space-md border-b border-border-dark"><a class="flex items-center gap-space-xs" data-path="overview" href="#"><span class="material-symbols-outlined text-lime text-[22px]">auto_awesome</span><span class="font-headline-md text-headline-md tracking-wider text-primary uppercase">OFFERAZI</span></a></div><div class="mb-space-lg"><button class="w-full flex items-center justify-center gap-space-xs bg-lime text-ink font-body-md text-body-md font-bold py-space-sm px-space-md rounded-full shadow-[0_3px_0_0_#000000] hover:bg-lime/90 active:scale-[0.98] transition-all"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Add a job</span></button></div><div class="mb-space-lg"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-caps text-label-caps uppercase text-outline tracking-wider">MY JOBS</span><span class="font-label-caps text-label-caps text-lime bg-lime/10 px-2 py-0.5 rounded font-bold">3 ACTIVE</span></div><div class="flex flex-col gap-space-xs"><div class="p-space-xs rounded-lg bg-card-dark border-l-4 border-lime cursor-pointer transition-all"><div class="flex items-center justify-between mb-1"><div class="flex items-center gap-space-xs"><span class="w-6 h-6 rounded bg-lime/15 text-lime font-label-caps text-label-caps flex items-center justify-center font-bold">PL</span><span class="font-body-sm text-body-sm font-bold text-lime truncate max-w-[120px]">Paisa Labs</span></div><span class="w-2 h-2 rounded-full bg-lime"></span></div><p class="font-body-sm text-[11px] text-on-surface-variant pl-8">Product Analyst</p></div><div class="p-space-xs rounded-lg hover:bg-card-dark/60 cursor-pointer transition-colors"><div class="flex items-center justify-between mb-1"><div class="flex items-center gap-space-xs"><span class="w-6 h-6 rounded bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps flex items-center justify-center font-bold">DP</span><span class="font-body-sm text-body-sm font-bold text-on-surface truncate max-w-[120px]">Dhanda Pay</span></div><span class="font-label-caps text-[9px] bg-surface-container-high text-outline px-1.5 py-0.5 rounded font-bold uppercase">DRAFT</span></div><p class="font-body-sm text-[11px] text-outline pl-8">Associate PM</p></div><div class="p-space-xs rounded-lg hover:bg-card-dark/60 cursor-pointer transition-colors"><div class="flex items-center justify-between mb-1"><div class="flex items-center gap-space-xs"><span class="w-6 h-6 rounded bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps flex items-center justify-center font-bold">TC</span><span class="font-body-sm text-body-sm font-bold text-on-surface truncate max-w-[120px]">Tiffin Co</span></div><span class="font-label-caps text-[9px] bg-surface-container-high text-outline px-1.5 py-0.5 rounded font-bold uppercase">SAVED</span></div><p class="font-body-sm text-[11px] text-outline pl-8">Growth Strategist</p></div></div></div><div><div class="mb-space-xs"><span class="font-label-caps text-label-caps uppercase text-outline tracking-wider">PREP STEPS</span></div><nav class="flex flex-col gap-1" data-active-classes="bg-lime/15 text-lime font-bold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="overview" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-sm text-body-sm">1. Overview</span></div><span class="material-symbols-outlined text-lime text-[16px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="resume" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">description</span><span class="font-body-sm text-body-sm">2. Résumé</span></div><span class="material-symbols-outlined text-lime text-[16px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs text-lime bg-lime/10 font-bold rounded-lg transition-all" data-path="company" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">domain</span><span class="font-body-sm text-body-sm">3. Company</span></div><span class="material-symbols-outlined text-lime text-[16px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="questions" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">quiz</span><span class="font-body-sm text-body-sm">4. Questions</span></div><span class="w-2 h-2 rounded-full bg-lime"></span></a><a class="flex items-center justify-between px-space-sm py-space-xs text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="mock-interview" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">videocam</span><span class="font-body-sm text-body-sm">5. Mock interview</span></div><span class="material-symbols-outlined text-outline text-[16px]">lock</span></a><a class="flex items-center justify-between px-space-sm py-space-xs text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="scorecard" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">analytics</span><span class="font-body-sm text-body-sm">6. Scorecard</span></div><span class="material-symbols-outlined text-outline text-[16px]">lock</span></a></nav></div></div><div class="p-space-md border-t border-border-dark bg-ink"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex-1 min-w-0"><div class="font-body-sm text-body-sm font-bold text-primary truncate">Piyush Sharma</div><div class="font-label-caps text-[10px] text-outline truncate flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span>Candidate • Ready</div></div><span class="material-symbols-outlined text-outline hover:text-primary cursor-pointer text-[18px]">more_vert</span></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-[72px] bg-ink border-b border-border-dark z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="font-title-lg text-title-lg text-primary font-bold">Overview</span><span class="font-sticker-label text-[12px] bg-gold text-ink px-2 py-0.5 rounded -rotate-2 font-bold">MAIN CHARACTER</span></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-lime text-ink font-body-md text-body-md font-bold px-space-md py-space-sm rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-lime/90 transition-all"><span class="material-symbols-outlined text-[18px]">play_arrow</span><span>Start mock interview</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-[72px] min-h-screen bg-ink max-w-[1440px] px-space-xl py-space-xl"><div class="flex flex-col w-full">
+<!-- BREADCRUMB / STEP INDICATOR -->
+<div class="flex items-center justify-between pb-space-lg">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-container-high text-lime font-label-caps text-label-caps uppercase">
+<span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
+        STEP 2 OF 5
+      </span>
+<span class="text-outline text-body-sm font-body-sm font-bold">•</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">
+        COMPANY BRIEF / PAISA LABS (PRODUCT ANALYST)
+      </span>
+<span class="text-outline text-body-sm font-body-sm font-bold">•</span>
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps text-sky bg-sky/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+        DOSSIER VERIFIED
+      </span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs text-outline font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>EST. READ TIME: 7 MIN</span>
+</div>
+</div>
+<!-- MASTHEAD HERO CARD (FILMI POSTER SUNBURST) -->
+<div class="relative w-full rounded-2xl overflow-hidden mb-space-xl p-space-lg sm:p-space-xl bg-pink shadow-[0_4px_0_0_#000000]" style="background: linear-gradient(90deg, rgb(255, 62, 127) 0%, rgb(224, 38, 103) 45%, rgb(155, 19, 72) 80%, rgb(91, 12, 43) 100%);">
+<!-- Radiating Sunburst Lines Overlay -->
+
+<!-- Clapperboard Watermark Graphic -->
+<div class="absolute -right-6 -bottom-8 pointer-events-none opacity-15 select-none text-ink">
+<span class="material-symbols-outlined text-[200px] leading-none">movie</span>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="max-w-2xl">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="inline-block bg-ink text-gold font-sticker-label text-sticker-label px-3 py-1 rounded -rotate-3 shadow-[0_2px_0_0_#000000]">
+            ⚡ GOSSIP, BUT CITED
+          </span>
+<span class="font-label-caps text-label-caps text-ink/80 tracking-widest uppercase">
+            FILM ROLL #PL-8920
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-ink uppercase tracking-wide leading-none drop-shadow-sm mb-space-xs">
+          EXCLUSIVE: PAISA LABS EXPOSED
+        </h1>
+<p class="font-body-lg text-body-lg text-ink/90 font-medium max-w-xl">
+          Ten minutes of reading. Zero "so, what does your company do?" moments. Ever again.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
+<div class="bg-ink/90 backdrop-blur-sm p-3 rounded-xl text-paper">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lime text-[18px]">bolt</span>
+<span class="font-label-caps text-label-caps text-lime uppercase">Intel Confidence</span>
+</div>
+<div class="font-title-lg text-title-lg text-primary font-bold mt-0.5">94.8% Direct Switch</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cross-matched MCA filings + 12 PM debriefs</span>
+</div>
+</div>
+</div>
+</div>
+<!-- MAIN TWO-COLUMN CONTENT GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start mb-space-xl">
+<!-- LEFT COLUMN: SIX STACKED PAPER DOSSIER CARDS (approx 2/3) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- 1. THE PLOT -->
+<article class="bg-paper text-ink rounded-2xl p-6 sm:p-7 relative border-2 border-ink shadow-[4px_4px_0_#000000] overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] paper-grain-overlay dossier-card-tilt" style="background-image: radial-gradient(circle at 0px 50%, rgb(17, 20, 18) 14px, transparent 15px), radial-gradient(circle at 100% 50%, rgb(17, 20, 18) 14px, transparent 15px);">
+  <!-- Filmic Header & Ticket Details -->
+  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b-2 border-dashed border-ink/20 pb-4 mb-4">
+    <div>
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <span class="font-headline-md text-headline-md bg-pink text-primary px-2.5 py-0.5 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center font-bold">01</span>
+        <span class="font-sticker-label text-sticker-label bg-pink text-paper px-2.5 py-0.5 rounded -rotate-2 uppercase shadow-[0_2px_0_0_#000000]">THE PLOT</span>
+        <span class="font-title-md text-title-md font-bold text-ink">SCENE 01 // CORE THESIS</span>
+      </div>
+      <div class="font-label-caps text-[11px] text-ink/70 flex items-center gap-2 flex-wrap">
+        <span>ADMISSION PASS #PL-01</span>
+        <span>•</span>
+        <span>GENRE: MULTI-RAIL FINTECH THRILLER</span>
+        <span>•</span>
+        <span>PRODUCER: PAISA LABS</span>
+      </div>
+    </div>
+    <!-- Tilted Rubber Stamp -->
+    <div class="self-start sm:self-auto shrink-0">
+      <div class="inline-flex items-center gap-1 border-2 border-pink text-pink font-sticker-label text-[13px] tracking-wider uppercase px-2.5 py-1 rounded rotate-[4deg] bg-pink/10 shadow-[0_1px_0_0_#FF3E7F]">
+        <span class="material-symbols-outlined text-[16px]">verified</span>
+        <span>BOX-OFFICE CERTIFIED</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Item Lines / Points -->
+  <div class="flex flex-col gap-3.5 my-2">
+    <!-- Line 1: Hook -->
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-label-caps text-[10px] uppercase font-bold text-ink/60">ITEM 01 // HOOK &amp; INFRASTRUCTURE</span>
+        <span class="font-label-caps text-[10px] text-pink font-bold">TIER-2 COVERAGE</span>
+      </div>
+      <div class="flex items-start gap-2.5 font-body-md text-body-md text-ink leading-relaxed">
+        <span class="material-symbols-outlined text-pink text-[18px] shrink-0 mt-0.5">receipt_long</span>
+        <span>Multi-rail payment settlement engine powering Tier-2 merchant UPI autodebit and QR collections across Bharat.</span>
+      </div>
+    </div>
+
+    <!-- Line 2: Metric Box -->
+    <div class="p-4 bg-ink text-paper rounded-xl shadow-[0_2px_0_0_#000000] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-lime text-[22px] shrink-0 mt-0.5">speed</span>
+        <div>
+          <div class="font-label-caps text-[10px] uppercase text-lime font-bold tracking-wider">ANNUALIZED RUN-RATE GMV</div>
+          <div class="font-body-md text-body-md text-paper/90 mt-0.5 leading-relaxed">Direct-to-bank switch routing engine with carrier-grade reliability.</div>
+        </div>
+      </div>
+      <div class="sm:text-right shrink-0 bg-card-dark px-3.5 py-2 rounded-lg border border-border-dark">
+        <div class="font-headline-md text-headline-md text-lime leading-none">₹4,200 Cr</div>
+        <div class="font-label-caps text-[10px] text-primary font-bold mt-1 tracking-wider">99.82% SWITCH UPTIME</div>
+      </div>
+    </div>
+
+    <!-- Line 3: The Climax / Twist -->
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-label-caps text-[10px] uppercase font-bold text-ink/60">ITEM 03 // THE PLOT TWIST</span>
+        <span class="font-label-caps text-[10px] text-orange font-bold">HIGH-IMPACT SOLVE</span>
+      </div>
+      <div class="flex items-start gap-2.5 font-body-md text-body-md text-ink leading-relaxed">
+        <span class="material-symbols-outlined text-orange text-[18px] shrink-0 mt-0.5">bolt</span>
+        <span>Solving the notorious high-failure rate in recurring mandate authentications for regional subscription and NBFC businesses.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Perforated Tear Line Divider -->
+  <div class="relative my-5">
+    <div class="border-t-2 border-dashed border-ink/30 w-full"></div>
+    <span class="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-paper px-3 font-label-caps text-[9px] uppercase tracking-widest text-ink/60 select-none">
+      ✂ TEAR ALONG DOTTED LINE ✂
+    </span>
+  </div>
+
+  <!-- Receipt Footer & Barcode Section -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+    <!-- Simulated Crisp Barcode -->
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-[2px] h-7 text-ink overflow-hidden">
+        <span class="w-[3px] h-full bg-ink inline-block"></span>
+        <span class="w-[1px] h-full bg-ink inline-block"></span>
+        <span class="w-[4px] h-full bg-ink inline-block"></span>
+        <span class="w-[2px] h-full bg-ink inline-block"></span>
+        <span class="w-[1px] h-full bg-ink inline-block"></span>
+        <span class="w-[3px] h-full bg-ink inline-block"></span>
+        <span class="w-[5px] h-full bg-ink inline-block"></span>
+        <span class="w-[2px] h-full bg-ink inline-block"></span>
+        <span class="w-[1px] h-full bg-ink inline-block"></span>
+        <span class="w-[3px] h-full bg-ink inline-block"></span>
+        <span class="w-[2px] h-full bg-ink inline-block"></span>
+        <span class="w-[4px] h-full bg-ink inline-block"></span>
+        <span class="w-[1px] h-full bg-ink inline-block"></span>
+        <span class="w-[3px] h-full bg-ink inline-block"></span>
+        <span class="w-[2px] h-full bg-ink inline-block"></span>
+        <span class="w-[4px] h-full bg-ink inline-block"></span>
+        <span class="w-[1px] h-full bg-ink inline-block"></span>
+        <span class="w-[3px] h-full bg-ink inline-block"></span>
+        <span class="w-[2px] h-full bg-ink inline-block"></span>
+        <span class="w-[5px] h-full bg-ink inline-block"></span>
+        <span class="w-[1px] h-full bg-ink inline-block"></span>
+        <span class="w-[3px] h-full bg-ink inline-block"></span>
+        <span class="w-[2px] h-full bg-ink inline-block"></span>
+        <span class="w-[4px] h-full bg-ink inline-block"></span>
+      </div>
+      <span class="font-label-caps text-[9px] tracking-wider text-ink/60 uppercase">
+        OFFR-PL-PLOT-9920 // SYNOPSIS AUDITED
+      </span>
+    </div>
+    <div class="text-right sm:text-right">
+      <a class="flex items-center gap-1 font-body-sm text-[12px] text-ink/70 hover:text-ink cursor-pointer" href="https://paisalabs.tech/about" target="_blank">
+        <span class="material-symbols-outlined text-[14px]">link</span>
+        <span>paisalabs.tech/about · Nov 2026</span>
+      </a>
+      <span class="font-label-caps text-[10px] text-ink/50 uppercase block mt-0.5">
+        SECTION VERIFIED · ZERO CORPORATE FLUFF
+      </span>
+    </div>
+  </div>
+</article>
+<!-- 2. THE CAST -->
+<article class="text-ink rounded-2xl p-6 sm:p-7 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] bg-primary paper-grain-overlay dossier-card-tilt-alt">
+  <div class="flex items-center justify-between mb-4 border-b border-ink/10 pb-3">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="font-headline-md text-headline-md bg-violet text-primary px-2.5 py-0.5 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center">02</span>
+      <span class="font-sticker-label text-sticker-label bg-violet text-paper px-2.5 py-0.5 rounded rotate-1 uppercase shadow-[0_2px_0_0_#000000]">THE CAST</span>
+      <span class="font-title-md text-title-md font-bold text-ink ml-1">Founders &amp; Leadership</span>
+    </div>
+    <span class="font-label-caps text-label-caps text-ink/70 uppercase font-bold tracking-wider">PEDIGREE INTEL</span>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-full bg-violet text-paper font-headline-md text-[18px] flex items-center justify-center shrink-0 shadow-[0_2px_0_0_#000000]">
+        TV
+      </div>
+      <div class="min-w-0">
+        <div class="font-body-md text-body-md font-bold text-ink leading-tight">Tanmay Vora</div>
+        <div class="font-body-sm text-body-sm text-ink/80 truncate mt-0.5">Co-Founder • Ex-Razorpay VP Engg</div>
+        <span class="inline-block font-label-caps text-[9px] uppercase tracking-wider text-violet font-bold mt-1 bg-violet/10 px-1.5 py-0.5 rounded">Core Switch Arch</span>
+      </div>
+    </div>
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-full bg-pink text-paper font-headline-md text-[18px] flex items-center justify-center shrink-0 shadow-[0_2px_0_0_#000000]">
+        RS
+      </div>
+      <div class="min-w-0">
+        <div class="font-body-md text-body-md font-bold text-ink leading-tight">Radhika Sen</div>
+        <div class="font-body-sm text-body-sm text-ink/80 truncate mt-0.5">Co-Founder • Ex-NPCI Head Mandates</div>
+        <span class="inline-block font-label-caps text-[9px] uppercase tracking-wider text-pink font-bold mt-1 bg-pink/10 px-1.5 py-0.5 rounded">Regulatory &amp; UPI Rails</span>
+      </div>
+    </div>
+  </div>
+  <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 mb-4">
+    <div class="flex items-start gap-2.5 font-body-md text-body-md text-ink leading-relaxed">
+      <span class="material-symbols-outlined text-violet text-[20px] shrink-0 mt-0.5">groups</span>
+      <span>Engineered by an <strong class="font-bold text-ink">85-person lean squad</strong> across Bengaluru and Pune (70% dedicated to core switch latency &amp; infrastructure).</span>
+    </div>
+  </div>
+  <!-- Unverified Notice Callout -->
+  <div class="p-3 bg-orange/15 rounded-xl border border-orange/30 flex items-center gap-2.5 text-ink font-body-sm text-body-sm leading-relaxed mb-4">
+    <span class="material-symbols-outlined text-orange text-[20px] shrink-0">warning</span>
+    <span class="font-medium">⚠️ Couldn't verify exact ops headcount. We're not guessing.</span>
+  </div>
+  <div class="pt-2 border-t border-ink/10 flex items-center justify-between text-ink/70 font-body-sm text-body-sm">
+    <span class="flex items-center gap-1 hover:text-ink cursor-pointer">
+      <span class="material-symbols-outlined text-[14px]">link</span>
+      MCA filing &amp; verified alumni graph · as of Nov 2026
+    </span>
+    <span class="font-label-caps text-label-caps text-ink/60 uppercase font-bold">BENGALURU / PUNE</span>
+  </div>
+</article>
+<!-- 3. BOX OFFICE -->
+<article class="text-ink rounded-2xl p-6 sm:p-7 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] bg-primary paper-grain-overlay dossier-card-tilt">
+  <div class="flex items-center justify-between mb-4 border-b border-ink/10 pb-3">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="font-headline-md text-headline-md bg-gold text-ink px-2.5 py-0.5 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center">03</span>
+      <span class="font-sticker-label text-sticker-label bg-gold text-ink px-2.5 py-0.5 rounded -rotate-2 uppercase shadow-[0_2px_0_0_#000000]">BOX OFFICE</span>
+      <span class="font-title-md text-title-md font-bold text-ink ml-1">Funding &amp; Runway Balance</span>
+    </div>
+    <span class="font-label-caps text-label-caps text-ink/70 uppercase font-bold tracking-wider">FINANCIAL HEALTH</span>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+    <div class="p-4 bg-ink text-paper rounded-xl shadow-[0_2px_0_0_#000000] flex flex-col justify-between">
+      <div class="font-label-caps text-[10px] text-gold uppercase tracking-wider font-bold mb-1">TOTAL FUNDING SECURED</div>
+      <div class="font-headline-md text-headline-md text-primary leading-none my-1">$34M Series B</div>
+      <div class="font-body-sm text-body-sm text-paper/80 mt-1 leading-snug">Led by Matrix India &amp; Peak XV with angel backing from top fintech founders.</div>
+    </div>
+    <div class="p-4 bg-ink/5 rounded-xl border border-ink/10 flex flex-col justify-between">
+      <div class="font-label-caps text-[10px] text-ink/60 uppercase tracking-wider font-bold mb-1">PROJECTED RUNWAY EXTENSION</div>
+      <div class="flex items-center gap-2 my-1">
+        <span class="font-headline-md text-headline-md bg-gold text-ink px-2.5 py-0.5 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center">03</span>
+        <span class="font-label-caps text-[10px] bg-lime text-ink px-2 py-0.5 rounded-full font-bold uppercase shadow-[0_1px_0_0_#000000]">24+ MONTHS</span>
+      </div>
+      <div class="font-body-sm text-body-sm text-ink/80 mt-1 leading-snug">Gross margin positive on developer API transaction fees.</div>
+    </div>
+  </div>
+  <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 mb-4">
+    <div class="flex items-start gap-2.5 font-body-md text-body-md text-ink leading-relaxed">
+      <span class="material-symbols-outlined text-gold text-[20px] shrink-0 mt-0.5">account_balance</span>
+      <span>Currently allocating fresh Series B capital toward scaling auto-retry infrastructure to capture rural NBFC recurring repayment surges.</span>
+    </div>
+  </div>
+  <div class="pt-2 border-t border-ink/10 flex items-center justify-between text-ink/70 font-body-sm text-body-sm">
+    <span class="flex items-center gap-1 hover:text-ink cursor-pointer">
+      <span class="material-symbols-outlined text-[14px]">link</span>
+      Tracxn &amp; Entrackr verified filings · as of Nov 2026
+    </span>
+    <span class="font-label-caps text-label-caps text-ink/60 uppercase font-bold">RUNWAY: 24+ MO</span>
+  </div>
+</article>
+<!-- 4. BREAKING NEWS -->
+<article class="text-ink rounded-2xl p-6 sm:p-7 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] bg-primary paper-grain-overlay dossier-card-tilt-alt">
+  <div class="flex items-center justify-between mb-4 border-b border-ink/10 pb-3">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="font-headline-md text-headline-md bg-pink text-primary px-2.5 py-0.5 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center font-bold">04</span>
+      <span class="font-sticker-label text-sticker-label bg-pink text-paper px-2.5 py-0.5 rounded rotate-2 uppercase shadow-[0_2px_0_0_#000000]">BREAKING</span>
+      <span class="font-title-md text-title-md font-bold text-ink ml-1">Dated News Dispatch</span>
+    </div>
+    <span class="font-label-caps text-label-caps text-ink/70 uppercase font-bold tracking-wider">TABLOID RADAR</span>
+  </div>
+  <div class="flex flex-col gap-3 mb-4">
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-start gap-3.5">
+      <span class="font-label-caps text-[10px] bg-ink text-paper px-2.5 py-1 rounded shrink-0 uppercase font-bold shadow-[0_1px_0_0_#000000] mt-0.5">14 OCT 2026</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        Launched <strong class="font-bold text-ink">'Sankalp Switch'</strong>, zero-hop UPI 123Pay integration for feature phones and voice authentication.
+      </div>
+    </div>
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-start gap-3.5">
+      <span class="font-label-caps text-[10px] bg-ink text-paper px-2.5 py-1 rounded shrink-0 uppercase font-bold shadow-[0_1px_0_0_#000000] mt-0.5">28 AUG 2026</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        Partnered with <strong class="font-bold text-ink">4 public sector banks</strong> for automated loan EMI recurring debits on multi-rail fallbacks.
+      </div>
+    </div>
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-start gap-3.5">
+      <span class="font-label-caps text-[10px] bg-ink text-paper px-2.5 py-1 rounded shrink-0 uppercase font-bold shadow-[0_1px_0_0_#000000] mt-0.5">12 JUN 2026</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        Awarded <strong class="font-bold text-ink">NPCI Best Technical Switch Provider</strong> with confirmed audit uptime surpassing 99.82%.
+      </div>
+    </div>
+  </div>
+  <div class="pt-2 border-t border-ink/10 flex items-center justify-between text-ink/70 font-body-sm text-body-sm">
+    <span class="flex items-center gap-1 hover:text-ink cursor-pointer">
+      <span class="material-symbols-outlined text-[14px]">link</span>
+      The Morning Context &amp; PR wire · as of Nov 2026
+    </span>
+    <span class="font-label-caps text-label-caps text-ink/60 uppercase font-bold">3 DISPATCHES</span>
+  </div>
+</article>
+<!-- 5. THE RIVALS -->
+<article class="text-ink rounded-2xl p-6 sm:p-7 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] bg-primary paper-grain-overlay dossier-card-tilt">
+  <div class="flex items-center justify-between mb-4 border-b border-ink/10 pb-3">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="font-headline-md text-headline-md bg-sky text-ink px-2.5 py-0.5 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center font-bold">05</span>
+      <span class="font-sticker-label text-sticker-label bg-sky text-ink px-2.5 py-0.5 rounded -rotate-1 uppercase shadow-[0_2px_0_0_#000000]">THE RIVALS</span>
+      <span class="font-title-md text-title-md font-bold text-ink ml-1">Competitors &amp; Moats</span>
+    </div>
+    <span class="font-label-caps text-label-caps text-ink/70 uppercase font-bold tracking-wider">MARKET MAP</span>
+  </div>
+  <div class="flex flex-wrap gap-2.5 mb-4">
+    <span class="bg-ink text-paper font-label-caps text-label-caps px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-[0_1px_0_0_#000000]">
+      <span class="w-2 h-2 rounded-full bg-pink"></span>
+      Cashfree (Enterprise API)
+    </span>
+    <span class="bg-ink text-paper font-label-caps text-label-caps px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-[0_1px_0_0_#000000]">
+      <span class="w-2 h-2 rounded-full bg-sky"></span>
+      Razorpay (Broad Platform)
+    </span>
+    <span class="bg-ink text-paper font-label-caps text-label-caps px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-[0_1px_0_0_#000000]">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      Pine Labs (Offline POS Dominance)
+    </span>
+  </div>
+  <div class="flex flex-col gap-3 mb-4">
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-sky text-[20px] shrink-0 mt-0.5">verified</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        <strong class="font-bold text-ink">Paisa Labs Edge:</strong> Sub-90ms mandate verification latency and 40% lower switch drop-off in Tier-2/3 pincodes.
+      </div>
+    </div>
+    <div class="p-3.5 bg-orange/15 rounded-xl border border-orange/30 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-orange text-[20px] shrink-0 mt-0.5">crisis_alert</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        <strong class="font-bold text-ink">Vulnerability:</strong> Limited international card orchestration compared to global aggregators (Stripe, Adyen).
+      </div>
+    </div>
+  </div>
+  <div class="pt-2 border-t border-ink/10 flex items-center justify-between text-ink/70 font-body-sm text-body-sm">
+    <span class="flex items-center gap-1 hover:text-ink cursor-pointer">
+      <span class="material-symbols-outlined text-[14px]">link</span>
+      RBI Payment Aggregator license registry · as of Nov 2026
+    </span>
+    <span class="font-label-caps text-label-caps text-ink/60 uppercase font-bold">PA LICENSE READY</span>
+  </div>
+</article>
+<!-- 6. OFF-CAMERA -->
+<article class="text-ink rounded-2xl p-6 sm:p-7 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] bg-primary paper-grain-overlay dossier-card-tilt-alt">
+  <div class="flex items-center justify-between mb-4 border-b border-ink/10 pb-3">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="font-headline-md text-headline-md bg-orange text-primary px-2.5 py-0.5 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center font-bold">06</span>
+      <span class="font-sticker-label text-sticker-label bg-orange text-paper px-2.5 py-0.5 rounded rotate-2 uppercase shadow-[0_2px_0_0_#000000]">OFF-CAMERA</span>
+      <span class="font-title-md text-title-md font-bold text-ink ml-1">Culture &amp; Interview Vibe</span>
+    </div>
+    <span class="font-label-caps text-label-caps text-ink/70 uppercase font-bold tracking-wider">BEHIND THE SCENES</span>
+  </div>
+  <div class="flex flex-col gap-3 mb-4">
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-orange text-[20px] shrink-0 mt-0.5">forum</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        Asynchronous Slack culture, PRDs are treated as courtroom evidence — every metric must have a telemetry source.
+      </div>
+    </div>
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-orange text-[20px] shrink-0 mt-0.5">speed</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        <strong class="font-bold text-ink">Speed over consensus:</strong> PMs run bi-weekly squad sprints with direct engineering sign-off.
+      </div>
+    </div>
+    <div class="p-3.5 bg-ink/5 rounded-xl border border-ink/10 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-orange text-[20px] shrink-0 mt-0.5">psychology</span>
+      <div class="font-body-md text-body-md text-ink leading-relaxed">
+        The interviewers respect candidates who push back with real data rather than textbook frameworks.
+      </div>
+    </div>
+  </div>
+  <div class="pt-2 border-t border-ink/10 flex items-center justify-between text-ink/70 font-body-sm text-body-sm">
+    <span class="flex items-center gap-1 hover:text-ink cursor-pointer">
+      <span class="material-symbols-outlined text-[14px]">link</span>
+      Glassdoor intel &amp; alumni off-record debriefs · as of Nov 2026
+    </span>
+    <span class="font-label-caps text-label-caps text-ink/60 uppercase font-bold">CULTURE FIT: HARD DATA</span>
+  </div>
+</article>
+</div>
+<!-- RIGHT COLUMN: INTERACTIVE CHEAT SHEET CARDS (approx 1/3) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-[96px]">
+<!-- 1. GOLD CARD: SAY THIS, LOOK SMART -->
+<section class="bg-gold text-ink rounded-2xl p-6 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] paper-grain-overlay dossier-card-tilt">
+  <div class="flex items-center justify-between mb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-ink text-[24px]">smart_toy</span>
+      <h2 class="font-headline-md text-headline-md uppercase tracking-wide leading-none text-ink">SAY THIS, LOOK SMART</h2>
+    </div>
+    <span class="font-sticker-label text-[11px] bg-ink text-gold px-2.5 py-1 rounded -rotate-3 font-bold uppercase shadow-[0_2px_0_0_#000000] shrink-0">GOLD AMMO</span>
+  </div>
+  <p class="font-body-sm text-body-sm font-bold text-ink/85 mb-4">
+    3 talking points linking Piyush's CV to Paisa Labs:
+  </p>
+  <div class="flex flex-col gap-3">
+    <!-- Point 1 -->
+    <div class="p-3.5 bg-paper rounded-xl border-2 border-ink shadow-[0_2px_0_0_#000000] transition-all hover:bg-primary">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-label-caps text-[10px] bg-ink text-gold px-2 py-0.5 rounded font-bold uppercase tracking-wider">POINT 01 • CHURN TO AUTOPAY</span>
+        <span class="material-symbols-outlined text-[16px] text-ink/60">trending_down</span>
+      </div>
+      <p class="font-body-sm text-body-sm text-ink leading-relaxed font-medium">
+        Tie your Tiffin Co churn reduction <strong class="font-bold text-ink">(18%)</strong> to their current pain point on UPI Autopay mandate drop-offs.
+      </p>
+    </div>
+    <!-- Point 2 -->
+    <div class="p-3.5 bg-paper rounded-xl border-2 border-ink shadow-[0_2px_0_0_#000000] transition-all hover:bg-primary">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-label-caps text-[10px] bg-ink text-lime px-2 py-0.5 rounded font-bold uppercase tracking-wider">POINT 02 • NPCI ROUTING</span>
+        <span class="material-symbols-outlined text-[16px] text-ink/60">hub</span>
+      </div>
+      <p class="font-body-sm text-body-sm text-ink leading-relaxed font-medium">
+        Mention NPCI's circular on multi-rail settlement routing — it's exactly what their VP Product spoke about on LinkedIn last week.
+      </p>
+    </div>
+    <!-- Point 3 -->
+    <div class="p-3.5 bg-paper rounded-xl border-2 border-ink shadow-[0_2px_0_0_#000000] transition-all hover:bg-primary">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-label-caps text-[10px] bg-ink text-sky px-2 py-0.5 rounded font-bold uppercase tracking-wider">POINT 03 • SNOWFLAKE / SQL DIRECT</span>
+        <span class="material-symbols-outlined text-[16px] text-ink/60">database</span>
+      </div>
+      <p class="font-body-sm text-body-sm text-ink leading-relaxed font-medium">
+        Highlight your SQL &amp; cohort analysis experience — Paisa Labs PMs query Snowflake directly without analyst buffer.
+      </p>
+    </div>
+  </div>
+  <button class="mt-4 w-full flex items-center justify-center gap-2 bg-ink text-lime font-body-md text-body-md font-bold py-3 px-4 rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-card-dark active:scale-[0.98] transition-all cursor-pointer border-2 border-ink" id="copy-ammo-btn">
+    <span class="material-symbols-outlined text-[18px] text-lime">content_copy</span>
+    <span class="text-paper">Copy Ammo</span>
+  </button>
+</section>
+<!-- 2. VIOLET CARD: ASK THE INTERVIEWER -->
+<section class="bg-violet text-primary rounded-2xl p-6 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] paper-grain-overlay dossier-card-tilt-alt">
+  <div class="flex items-center justify-between mb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-lime text-[24px]">contact_support</span>
+      <h2 class="font-headline-md text-headline-md uppercase tracking-wide leading-none text-paper">ASK THE INTERVIEWER</h2>
+    </div>
+    <span class="font-sticker-label text-[11px] bg-lime text-ink px-2.5 py-1 rounded rotate-2 font-bold uppercase shadow-[0_2px_0_0_#000000] shrink-0">5 INSIDER Qs</span>
+  </div>
+  <p class="font-body-sm text-body-sm text-paper/90 mb-4 font-bold">
+    5 questions that make you sound like an insider:
+  </p>
+  <div class="flex flex-col gap-2.5">
+    <!-- Q1 -->
+    <div class="p-3 bg-paper rounded-xl flex items-center justify-between gap-2.5 border-2 border-ink shadow-[0_2px_0_0_#000000] group transition-all hover:bg-primary">
+      <span class="font-body-sm text-body-sm text-ink leading-snug flex-1 font-medium">
+        1. "How has NPCI's recent change in mandate execution timing affected your first-cycle debit success rates?"
+      </span>
+      <button class="copy-q-btn p-1.5 text-ink/70 hover:text-ink rounded-lg hover:bg-ink/10 transition-colors shrink-0 bg-ink/5 border border-ink/20 cursor-pointer" data-text="How has NPCI's recent change in mandate execution timing affected your first-cycle debit success rates?" title="Copy Question">
+        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+      </button>
+    </div>
+    <!-- Q2 -->
+    <div class="p-3 bg-paper rounded-xl flex items-center justify-between gap-2.5 border-2 border-ink shadow-[0_2px_0_0_#000000] group transition-all hover:bg-primary">
+      <span class="font-body-sm text-body-sm text-ink leading-snug flex-1 font-medium">
+        2. "Given the shift toward RuPay credit on UPI, how is the team balancing settlement speed with issuer fraud checks?"
+      </span>
+      <button class="copy-q-btn p-1.5 text-ink/70 hover:text-ink rounded-lg hover:bg-ink/10 transition-colors shrink-0 bg-ink/5 border border-ink/20 cursor-pointer" data-text="Given the shift toward RuPay credit on UPI, how is the team balancing settlement speed with issuer fraud checks?" title="Copy Question">
+        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+      </button>
+    </div>
+    <!-- Q3 -->
+    <div class="p-3 bg-paper rounded-xl flex items-center justify-between gap-2.5 border-2 border-ink shadow-[0_2px_0_0_#000000] group transition-all hover:bg-primary">
+      <span class="font-body-sm text-body-sm text-ink leading-snug flex-1 font-medium">
+        3. "What telemetry instrumentation is currently missing in your merchant checkout SDK?"
+      </span>
+      <button class="copy-q-btn p-1.5 text-ink/70 hover:text-ink rounded-lg hover:bg-ink/10 transition-colors shrink-0 bg-ink/5 border border-ink/20 cursor-pointer" data-text="What telemetry instrumentation is currently missing in your merchant checkout SDK?" title="Copy Question">
+        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+      </button>
+    </div>
+    <!-- Q4 -->
+    <div class="p-3 bg-paper rounded-xl flex items-center justify-between gap-2.5 border-2 border-ink shadow-[0_2px_0_0_#000000] group transition-all hover:bg-primary">
+      <span class="font-body-sm text-body-sm text-ink leading-snug flex-1 font-medium">
+        4. "How does the product squad resolve disputes between switch latency optimizations vs. compliance audits?"
+      </span>
+      <button class="copy-q-btn p-1.5 text-ink/70 hover:text-ink rounded-lg hover:bg-ink/10 transition-colors shrink-0 bg-ink/5 border border-ink/20 cursor-pointer" data-text="How does the product squad resolve disputes between switch latency optimizations vs. compliance audits?" title="Copy Question">
+        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+      </button>
+    </div>
+    <!-- Q5 -->
+    <div class="p-3 bg-paper rounded-xl flex items-center justify-between gap-2.5 border-2 border-ink shadow-[0_2px_0_0_#000000] group transition-all hover:bg-primary">
+      <span class="font-body-sm text-body-sm text-ink leading-snug flex-1 font-medium">
+        5. "Where does this role drive the most leverage in the upcoming Q1 2027 enterprise rollout?"
+      </span>
+      <button class="copy-q-btn p-1.5 text-ink/70 hover:text-ink rounded-lg hover:bg-ink/10 transition-colors shrink-0 bg-ink/5 border border-ink/20 cursor-pointer" data-text="Where does this role drive the most leverage in the upcoming Q1 2027 enterprise rollout?" title="Copy Question">
+        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- 3. LIME ACTION CTA: QUIZ ME ON THIS INTEL -->
+<section class="bg-lime text-ink rounded-2xl p-6 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] paper-grain-overlay dossier-card-tilt">
+  <div class="flex items-center justify-between mb-3">
+    <div class="flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-ink text-[26px]">electric_bolt</span>
+      <h2 class="font-headline-md text-headline-md uppercase tracking-wide leading-none text-ink">QUIZ ME ON THIS INTEL</h2>
+    </div>
+    <span class="font-sticker-label text-[11px] bg-ink text-lime px-2.5 py-1 rounded -rotate-2 font-bold uppercase shadow-[0_2px_0_0_#000000] shrink-0">SPEED DRILL</span>
+  </div>
+  <p class="font-body-sm text-body-sm font-bold text-ink/85 mb-4 leading-relaxed text-left">
+    5 rapid-fire questions to check if you remember their numbers, partners &amp; moats before interview day.
+  </p>
+  <button class="w-full flex items-center justify-center gap-2 bg-ink text-lime font-body-md text-body-md font-bold py-3 px-4 rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-card-dark active:scale-[0.98] transition-all cursor-pointer border-2 border-ink group" id="quiz-intel-btn">
+    <span class="material-symbols-outlined text-[20px] text-lime group-hover:animate-pulse">play_circle</span>
+    <span class="text-primary font-bold">Take The Pop Quiz →</span>
+  </button>
+</section>
+</div>
+</div>
+<!-- PERSISTENT BOTTOM FOOTER BAR -->
+<div class="sticky bottom-4 z-30 w-full mt-auto">
+<div class="bg-card-dark/95 backdrop-blur-md rounded-2xl p-4 shadow-[0_6px_0_0_#000000] flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<!-- Left: Back to Resume -->
+<a class="flex items-center gap-space-xs text-on-surface hover:text-primary font-body-md text-body-md font-bold px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors" data-path="resume" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back: Résumé</span>
+</a>
+<!-- Center Metadata -->
+<div class="flex items-center gap-2 text-center">
+<span class="w-2 h-2 rounded-full bg-lime"></span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">
+          Step 2 of 5 Complete • Paisa Labs Dossier Loaded
+        </span>
+</div>
+<!-- Right: Next to Questions -->
+<a class="flex items-center gap-space-xs bg-lime text-ink font-body-md text-body-md font-bold px-5 py-2.5 rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-lime/90 active:scale-[0.98] transition-all" data-path="questions" href="#">
+<span>Next: Questions</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<script>
+  // Copy All Ammo Button Toast Interaction
+  const copyAmmoBtn = document.getElementById('copy-ammo-btn');
+  if (copyAmmoBtn) {
+    copyAmmoBtn.addEventListener('click', () => {
+      const ammoText = `1. Tie your Tiffin Co churn reduction (18%) to their current pain point on UPI Autopay mandate drop-offs.\n2. Mention NPCI's circular on multi-rail settlement routing — it's exactly what their VP Product spoke about on LinkedIn last week.\n3. Highlight your SQL & cohort analysis experience — Paisa Labs PMs query Snowflake directly without analyst buffer.`;
+      navigator.clipboard.writeText(ammoText).then(() => {
+        const originalContent = copyAmmoBtn.innerHTML;
+        copyAmmoBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span><span>Ammo Copied to Clipboard!</span>';
+        copyAmmoBtn.classList.add('bg-primary', 'text-ink');
+        setTimeout(() => {
+          copyAmmoBtn.innerHTML = originalContent;
+          copyAmmoBtn.classList.remove('bg-primary', 'text-ink');
+        }, 2200);
+      });
+    });
+  }
+
+  // Copy Individual Questions Interaction
+  document.querySelectorAll('.copy-q-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const qText = btn.getAttribute('data-text');
+      if (qText) {
+        navigator.clipboard.writeText(qText).then(() => {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = 'check';
+            btn.classList.add('text-lime');
+            setTimeout(() => {
+              icon.textContent = 'content_copy';
+              btn.classList.remove('text-lime');
+            }, 1800);
+          }
+        });
+      }
+    });
+  });
+
+  // Flash interactive Quiz CTA
+  const quizBtn = document.getElementById('quiz-intel-btn');
+  if (quizBtn) {
+    quizBtn.addEventListener('click', () => {
+      quizBtn.classList.add('animate-bounce');
+      setTimeout(() => {
+        quizBtn.classList.remove('animate-bounce');
+        alert("Preparing Paisa Labs 5-question speed quiz... Focus on GMV (₹4,200 Cr) and Switch Uptime (99.82%)!");
+      }, 400);
+    });
+  }
+</script><style id="dossier-card-fx">
+.paper-grain-overlay {
+  position: relative;
+}
+.paper-grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+.dossier-card-tilt {
+  transform-origin: center center;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease !important;
+}
+.dossier-card-tilt:hover {
+  transform: translateY(-5px) rotate(-0.6deg) !important;
+  box-shadow: 6px 9px 0px #000000 !important;
+}
+
+.dossier-card-tilt-alt {
+  transform-origin: center center;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease !important;
+}
+.dossier-card-tilt-alt:hover {
+  transform: translateY(-5px) rotate(0.6deg) !important;
+  box-shadow: -6px 9px 0px #000000 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dossier-card-tilt:hover, .dossier-card-tilt-alt:hover {
+    transform: none !important;
+  }
+}
+</style></main></div>
+
+
+
+
+
+</body></html>

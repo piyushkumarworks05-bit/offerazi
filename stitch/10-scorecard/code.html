@@ -1,0 +1,389 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sora:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface": "#111412",
+          "surface-container-lowest": "#0c0f0d",
+          "surface-container-high": "#282b28",
+          "outline": "#8d937b",
+          "on-error": "#690005",
+          "on-primary-fixed": "#141f00",
+          "on-secondary": "#66002a",
+          "violet": "#8A6BFF",
+          "on-tertiary-fixed-variant": "#604100",
+          "tertiary-fixed-dim": "#ffba3b",
+          "on-secondary-fixed": "#3f0017",
+          "error-container": "#93000a",
+          "inverse-surface": "#e1e3df",
+          "secondary": "#ffb1c1",
+          "surface-tint": "#a2d801",
+          "on-surface": "#e1e3df",
+          "surface-dim": "#111412",
+          "on-secondary-container": "#ffdbe1",
+          "on-surface-variant": "#c3c9ae",
+          "pink": "#FF3E7F",
+          "primary-fixed": "#bdf532",
+          "tertiary-container": "#ffdead",
+          "primary-container": "#bdf532",
+          "orange": "#FF6B2C",
+          "sky": "#3DB8FF",
+          "on-secondary-fixed-variant": "#90003e",
+          "paper": "#F6EFE2",
+          "tertiary-fixed": "#ffdead",
+          "on-tertiary-fixed": "#281900",
+          "surface-variant": "#323533",
+          "surface-bright": "#373a37",
+          "inverse-on-surface": "#2e312f",
+          "on-tertiary-container": "#865c00",
+          "tertiary": "#ffffff",
+          "on-primary-fixed-variant": "#384e00",
+          "on-primary-container": "#516e00",
+          "surface-container": "#1d201e",
+          "inverse-primary": "#4c6700",
+          "on-primary": "#263500",
+          "primary": "#ffffff",
+          "primary-fixed-dim": "#a2d801",
+          "surface-container-highest": "#323533",
+          "ink": "#0F1210",
+          "error": "#ffb4ab",
+          "background": "#111412",
+          "border-dark": "#242C27",
+          "lime": "#C6FF3D",
+          "outline-variant": "#434934",
+          "secondary-fixed": "#ffd9df",
+          "gold": "#FFB627",
+          "on-tertiary": "#432c00",
+          "secondary-container": "#c9015a",
+          "on-error-container": "#ffdad6",
+          "secondary-fixed-dim": "#ffb1c1",
+          "surface-container-low": "#191c1a",
+          "on-background": "#e1e3df",
+          "card-dark": "#161B18"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xl": "3rem",
+          "gutter": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin": "1.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem"
+        },
+        "fontFamily": {
+          "title-lg": ["Sora"],
+          "headline-md": ["Anton"],
+          "title-md": ["Sora"],
+          "display-hero": ["Anton"],
+          "sticker-label": ["Anton"],
+          "body-md": ["Sora"],
+          "body-lg": ["Sora"],
+          "headline-lg-mobile": ["Anton"],
+          "headline-lg": ["Anton"],
+          "display-number": ["Sora"],
+          "display-hero-mobile": ["Anton"],
+          "label-caps": ["Sora"],
+          "body-sm": ["Sora"]
+        },
+        "fontSize": {
+          "title-lg": ["20px", {"lineHeight": "26px", "fontWeight": "700"}],
+          "headline-md": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}],
+          "display-hero": ["84px", {"lineHeight": "88px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "sticker-label": ["16px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "display-number": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "display-hero-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+        }
+      }
+    }
+  };</script><style id="__stitch-highlight-css">@keyframes stitch-highlight-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(113,105,237,0.8), 0 0 12px 4px rgba(113,105,237,0.3); }
+  50%      { box-shadow: 0 0 0 3px rgba(113,105,237,0.4), 0 0 6px 2px rgba(113,105,237,0.15); }
+}
+.stitch-highlight-element {
+  outline: 3px solid rgba(113,105,237,0.8) !important;
+  outline-offset: 2px !important;
+  animation: stitch-highlight-pulse 1.5s ease-in-out infinite !important;
+  border-radius: inherit;
+}</style></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-lime selection:text-ink"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-ink z-50 flex flex-col justify-between border-r border-border-dark overflow-y-auto"><div class="flex flex-col p-space-md"><div class="flex items-center gap-space-xs px-space-xs pt-space-xs pb-space-md"><span class="material-symbols-outlined text-lime text-[22px]">auto_awesome</span><span class="font-headline-md text-headline-md tracking-wider text-primary">OFFERAZI</span></div><button class="w-full flex items-center justify-center gap-space-xs py-space-sm px-space-md bg-lime text-ink font-title-md text-title-md rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98] mb-space-lg" type="button"><span class="material-symbols-outlined text-[20px] font-bold">add</span><span>Add a job</span></button><div class="mb-space-lg"><div class="flex items-center justify-between px-space-xs mb-space-sm"><span class="font-label-caps text-label-caps text-outline uppercase">MY JOBS</span><span class="font-label-caps text-label-caps bg-surface-variant text-on-surface-variant px-space-xs py-[2px] rounded">3 ACTIVE</span></div><div class="flex flex-col gap-space-xs"><div class="p-space-sm bg-card-dark rounded-lg border-l-4 border-lime cursor-pointer transition-all hover:bg-surface-container"><div class="flex items-center justify-between"><span class="font-title-md text-title-md text-lime truncate">PL Paisa Labs</span><span class="material-symbols-outlined text-lime text-[16px]">radio_button_checked</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mt-[2px]">Product Analyst</p></div><div class="p-space-sm bg-surface-container-lowest rounded-lg opacity-75 hover:opacity-100 transition-opacity cursor-pointer"><div class="flex items-center justify-between"><span class="font-title-md text-title-md text-on-surface truncate">DP Dhanda Pay</span><span class="font-label-caps text-label-caps text-outline bg-surface-container-high px-space-xs py-[1px] rounded">DRAFT</span></div><p class="font-body-sm text-body-sm text-outline mt-[2px]">Associate PM</p></div><div class="p-space-sm bg-surface-container-lowest rounded-lg opacity-75 hover:opacity-100 transition-opacity cursor-pointer"><div class="flex items-center justify-between"><span class="font-title-md text-title-md text-on-surface truncate">TC Tiffin Co</span><span class="font-label-caps text-label-caps text-outline bg-surface-container-high px-space-xs py-[1px] rounded">SAVED</span></div><p class="font-body-sm text-body-sm text-outline mt-[2px]">Growth Strategist</p></div></div></div><div><div class="px-space-xs mb-space-sm"><span class="font-label-caps text-label-caps text-outline uppercase">PREP STEPS</span></div><nav class="flex flex-col gap-1" data-active-classes="bg-card-dark text-lime font-bold border-r-2 border-lime"><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-card-dark transition-colors" data-path="overview" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-body-md">1. Overview</span></div><span class="material-symbols-outlined text-lime text-[18px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-card-dark transition-colors" data-path="resume" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">description</span><span class="font-body-md text-body-md">2. Résumé</span></div><span class="material-symbols-outlined text-lime text-[18px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-card-dark transition-colors" data-path="company" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">apartment</span><span class="font-body-md text-body-md">3. Company</span></div><span class="material-symbols-outlined text-lime text-[18px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-card-dark transition-colors" data-path="questions" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">forum</span><span class="font-body-md text-body-md">4. Questions</span></div><span class="material-symbols-outlined text-lime text-[18px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-card-dark transition-colors" data-path="mock-interview" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">mic</span><span class="font-body-md text-body-md">5. Mock interview</span></div><span class="material-symbols-outlined text-lime text-[18px]">check_circle</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded bg-card-dark text-lime font-bold border-r-2 border-lime transition-colors" data-path="scorecard" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-lime">analytics</span><span class="font-body-md text-body-md text-lime font-bold">6. Scorecard</span></div><div class="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></div></a></nav></div></div><div class="p-space-md border-t border-border-dark bg-surface-container-lowest"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-title-md text-title-md text-on-surface truncate">Piyush Sharma</span><div class="flex items-center gap-1.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></span><span class="font-body-sm text-body-sm text-lime truncate font-medium">Candidate • Ready</span></div></div></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-[72px] bg-ink z-40 border-b border-border-dark flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><span class="font-title-lg text-title-lg text-on-surface font-bold">Questions</span><span class="inline-block px-space-sm py-[2px] bg-gold text-ink font-sticker-label text-sticker-label rotate-[-2deg] rounded-sm uppercase tracking-wider shadow-[2px_2px_0px_#000000]">MAIN CHARACTER</span></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-lime text-ink font-title-md text-title-md px-space-md py-space-sm rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]" type="button"><span class="material-symbols-outlined text-[20px] fill-current">play_arrow</span><span>Start mock interview</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer hover:ring-2 hover:ring-lime transition-all"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-[72px] min-h-screen bg-background w-full px-space-lg"><div class="flex flex-col w-full">
+<!-- Top Tracker Strip -->
+<div class="w-full bg-surface-container-lowest py-space-sm px-space-md rounded-lg mb-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></span>
+<span class="font-label-caps text-label-caps text-lime uppercase tracking-wider">STEP 5 OF 5</span>
+<span class="text-outline text-[12px]">•</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">SCORECARD / PAISA LABS (PRODUCT ANALYST)</span>
+<span class="text-outline text-[12px]">•</span>
+<span class="font-label-caps text-label-caps text-gold uppercase tracking-wider">ROUND 1 TELEMETRY READY</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant text-[12px] font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-lime">verified</span>
+<span>19 mins evaluated by Naisha AI</span>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="gap-space-lg mb-space-xl flex flex-col">
+<!-- LEFT COLUMN: Box-Office Receipt Poster -->
+
+<!-- RIGHT COLUMN: Detailed Analytics, Cards & Director's Cut -->
+<div class="flex flex-col gap-space-lg w-full">
+<!-- Section Header with Verdict & Retake Button -->
+<div class="relative bg-card-dark p-space-lg rounded-2xl border-2 border-white flex flex-col gap-space-md shadow-[4px_4px_0px_#000000] hover:shadow-[6px_6px_0px_#000000] hover:border-lime hover:-translate-y-0.5 transition-all duration-300 select-none overflow-hidden"><div class="absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-background rounded-full border-2 border-white z-10"></div><div class="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-background rounded-full border-2 border-white z-10"></div><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md"><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs mb-2"><span class="font-mono text-[10px] text-lime font-bold uppercase tracking-wider bg-lime/10 px-2 py-0.5 rounded border border-lime/30">ROUND 1 TELEMETRY</span></div><h1 class="font-headline-md text-headline-md text-primary tracking-wide uppercase leading-tight mt-0.5 mb-1.5">PROMISING, BUT TIGHTEN THE SCRIPT.</h1><p class="font-body-md text-body-md text-on-surface-variant m-0 leading-relaxed max-w-3xl">19 minutes parsed. Here is the unvarnished telemetry from Naisha's mock interrogation.</p></div><div class="shrink-0 flex items-center gap-3 self-stretch sm:self-auto justify-end"><button class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:text-lime hover:bg-surface-container hover:border-lime/40 border border-ink/40 transition-all shadow-[2px_2px_0px_#000000] active:scale-[0.98]" type="button"><span class="material-symbols-outlined text-[18px]">replay</span><span class="font-title-md text-[13px] font-bold">Retake Round 1</span></button></div></div><div class="pt-space-sm border-t border-ink/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-md bg-surface-container-lowest/60 p-3 rounded-xl border border-ink/20"><div class="flex items-center gap-space-md"><div class="flex items-baseline gap-1.5"><span class="font-label-caps text-[10px] text-outline uppercase tracking-wider font-bold">OVERALL SCORE:</span><span class="font-display-number text-[28px] leading-none text-lime font-black tracking-tight">6.3</span><span class="font-mono text-[13px] text-outline">/10</span></div><div class="h-6 w-px bg-border-dark hidden sm:block"></div><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-label-caps text-[10px] font-bold uppercase tracking-wider bg-gold/10 text-gold border border-gold/30">Conditional Pass</span></div><div class="flex-1 flex flex-col gap-1 max-w-md"><div class="flex items-center justify-between font-label-caps text-[10px] uppercase font-bold tracking-wider"><span class="text-on-surface-variant">Candidate Score: 63%</span><span class="text-lime flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">flag</span>Benchmark Safe Pass: 70%</span></div><div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden relative border border-ink/40"><div class="absolute left-[70%] top-0 bottom-0 w-0.5 bg-white z-10 opacity-75"></div><div class="bg-lime h-full w-[63%] rounded-full shadow-[0_0_8px_#C6FF3D] transition-all duration-300"></div></div></div></div></div>
+<!-- 7 Core Dimensions Score Grid -->
+<div class="flex flex-col bg-primary p-4 sm:p-space-lg sm:px-8 rounded-2xl border-2 border-ink shadow-[6px_6px_0px_#000000]"><div class="flex items-center justify-between mb-space-sm"><div class="flex flex-wrap items-center justify-between gap-2 w-full"><div class="flex items-center gap-2"><span class="font-label-caps text-label-caps uppercase tracking-wider text-ink font-bold">7 CORE DIMENSIONS</span><span class="hidden sm:inline font-mono text-[10px] text-ink/70 bg-ink/10 px-2 py-0.5 rounded font-bold uppercase tracking-wider">Target: ≥7.0 Safe Pass</span></div><div id="dimension-filter-pills" class="inline-flex items-center bg-ink p-1 rounded-full border border-ink shadow-[2px_2px_0px_#000000] gap-1 select-none"><button type="button" onclick="window.filterDimensions('all', this)" class="filter-btn active-filter px-3 py-1 rounded-full font-label-caps text-[10px] uppercase font-bold tracking-wider transition-all bg-lime text-ink shadow-[1px_1px_0px_#000000]">All Dimensions (7)</button><button type="button" onclick="window.filterDimensions('passing', this)" class="filter-btn px-3 py-1 rounded-full font-label-caps text-[10px] uppercase font-bold tracking-wider transition-all text-paper/80 hover:text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-lime"></span><span>Passing (3)</span></button><button type="button" onclick="window.filterDimensions('review', this)" class="filter-btn px-3 py-1 rounded-full font-label-caps text-[10px] uppercase font-bold tracking-wider transition-all text-paper/80 hover:text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-pink"></span><span>Review Needed (4)</span></button></div></div></div><div id="dimension-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-space-sm"><div data-status="passing" class="dimension-card group bg-card-dark p-space-md rounded-xl flex flex-col justify-between border-2 border-border-dark hover:border-lime/50 transition-all duration-300 shadow-[3px_3px_0px_#000000] hover:shadow-[5px_5px_0px_#000000] hover:-translate-y-0.5 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></span><span class="font-title-md text-[15px] text-on-surface font-bold group-hover:text-primary transition-colors">1. Content</span></div><div class="flex items-baseline gap-1"><span class="font-display-number text-[22px] leading-none text-lime font-black group-hover:scale-105 transition-transform duration-200">7.0</span><span class="font-mono text-[12px] text-outline font-semibold">/10</span></div></div><div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden"><div class="bg-lime h-full w-[70%] rounded-full shadow-[0_0_8px_#C6FF3D]"></div></div><div class="flex items-start gap-1.5 text-on-surface-variant font-body-sm text-[12px] bg-surface-container-lowest/80 p-2.5 rounded-lg border border-border-dark"><span class="material-symbols-outlined text-[15px] text-lime shrink-0 mt-0.5">format_quote</span><p class="italic truncate m-0 text-paper/90 font-medium">"Clear problem framing on the drop-off funnel" <span class="font-mono not-italic text-lime font-bold text-[11px] ml-1">(04:12)</span></p></div></div></div><div data-status="review" class="dimension-card group bg-card-dark p-space-md rounded-xl flex flex-col justify-between border-2 border-border-dark hover:border-pink/50 transition-all duration-300 shadow-[3px_3px_0px_#000000] hover:shadow-[5px_5px_0px_#000000] hover:-translate-y-0.5 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-pink shadow-[0_0_8px_#FF3E7F]"></span><span class="font-title-md text-[15px] text-on-surface font-bold group-hover:text-primary transition-colors">2. Structure</span></div><div class="flex items-baseline gap-1"><span class="font-display-number text-[22px] leading-none text-pink font-black group-hover:scale-105 transition-transform duration-200">5.0</span><span class="font-mono text-[12px] text-outline font-semibold">/10</span></div></div><div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden"><div class="bg-pink h-full w-[50%] rounded-full shadow-[0_0_8px_#FF3E7F]"></div></div><div class="flex items-start gap-1.5 text-on-surface-variant font-body-sm text-[12px] bg-surface-container-lowest/80 p-2.5 rounded-lg border border-border-dark"><span class="material-symbols-outlined text-[15px] text-pink shrink-0 mt-0.5">format_quote</span><p class="italic truncate m-0 text-paper/90 font-medium">"…and then basically it worked out" <span class="font-mono not-italic text-pink font-bold text-[11px] ml-1">(08:14)</span></p></div></div></div><div data-status="passing" class="dimension-card group bg-card-dark p-space-md rounded-xl flex flex-col justify-between border-2 border-border-dark hover:border-lime/50 transition-all duration-300 shadow-[3px_3px_0px_#000000] hover:shadow-[5px_5px_0px_#000000] hover:-translate-y-0.5 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></span><span class="font-title-md text-[15px] text-on-surface font-bold group-hover:text-primary transition-colors">3. Clarity</span></div><div class="flex items-baseline gap-1"><span class="font-display-number text-[22px] leading-none text-lime font-black group-hover:scale-105 transition-transform duration-200">7.0</span><span class="font-mono text-[12px] text-outline font-semibold">/10</span></div></div><div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden"><div class="bg-lime h-full w-[70%] rounded-full shadow-[0_0_8px_#C6FF3D]"></div></div><div class="flex items-start gap-1.5 text-on-surface-variant font-body-sm text-[12px] bg-surface-container-lowest/80 p-2.5 rounded-lg border border-border-dark"><span class="material-symbols-outlined text-[15px] text-lime shrink-0 mt-0.5">format_quote</span><p class="italic truncate m-0 text-paper/90 font-medium">"Crisp definition of mandate velocity" <span class="font-mono not-italic text-lime font-bold text-[11px] ml-1">(11:30)</span></p></div></div></div><div data-status="review" class="dimension-card group bg-card-dark p-space-md rounded-xl flex flex-col justify-between border-2 border-border-dark hover:border-gold/50 transition-all duration-300 shadow-[3px_3px_0px_#000000] hover:shadow-[5px_5px_0px_#000000] hover:-translate-y-0.5 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_8px_#FFB627]"></span><span class="font-title-md text-[15px] text-on-surface font-bold group-hover:text-primary transition-colors">4. Delivery</span></div><div class="flex items-baseline gap-1"><span class="font-display-number text-[22px] leading-none text-gold font-black group-hover:scale-105 transition-transform duration-200">6.0</span><span class="font-mono text-[12px] text-outline font-semibold">/10</span></div></div><div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden"><div class="bg-gold h-full w-[60%] rounded-full shadow-[0_0_8px_#FFB627]"></div></div><div class="flex items-start gap-1.5 text-on-surface-variant font-body-sm text-[12px] bg-surface-container-lowest/80 p-2.5 rounded-lg border border-border-dark"><span class="material-symbols-outlined text-[15px] text-gold shrink-0 mt-0.5">format_quote</span><p class="italic truncate m-0 text-paper/90 font-medium">"Rushed opening statement, found rhythm by Q3" <span class="font-mono not-italic text-gold font-bold text-[11px] ml-1">(02:45)</span></p></div></div></div><div data-status="review" class="dimension-card group bg-card-dark p-space-md rounded-xl flex flex-col justify-between border-2 border-border-dark hover:border-gold/50 transition-all duration-300 shadow-[3px_3px_0px_#000000] hover:shadow-[5px_5px_0px_#000000] hover:-translate-y-0.5 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_8px_#FFB627]"></span><span class="font-title-md text-[15px] text-on-surface font-bold group-hover:text-primary transition-colors">5. Confidence</span></div><div class="flex items-baseline gap-1"><span class="font-display-number text-[22px] leading-none text-gold font-black group-hover:scale-105 transition-transform duration-200">6.0</span><span class="font-mono text-[12px] text-outline font-semibold">/10</span></div></div><div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden"><div class="bg-gold h-full w-[60%] rounded-full shadow-[0_0_8px_#FFB627]"></div></div><div class="flex items-start gap-1.5 text-on-surface-variant font-body-sm text-[12px] bg-surface-container-lowest/80 p-2.5 rounded-lg border border-border-dark"><span class="material-symbols-outlined text-[15px] text-gold shrink-0 mt-0.5">format_quote</span><p class="italic truncate m-0 text-paper/90 font-medium">"Slight hesitation when pushed on edge cases" <span class="font-mono not-italic text-gold font-bold text-[11px] ml-1">(14:22)</span></p></div></div></div><div data-status="passing" class="dimension-card group bg-card-dark p-space-md rounded-xl flex flex-col justify-between border-2 border-border-dark hover:border-lime/50 transition-all duration-300 shadow-[3px_3px_0px_#000000] hover:shadow-[5px_5px_0px_#000000] hover:-translate-y-0.5 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></span><span class="font-title-md text-[15px] text-on-surface font-bold group-hover:text-primary transition-colors">6. Résumé Ownership</span></div><div class="flex items-baseline gap-1"><span class="font-display-number text-[22px] leading-none text-lime font-black group-hover:scale-105 transition-transform duration-200">8.0</span><span class="font-mono text-[12px] text-outline font-semibold">/10</span></div></div><div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden"><div class="bg-lime h-full w-[80%] rounded-full shadow-[0_0_8px_#C6FF3D]"></div></div><div class="flex items-start gap-1.5 text-on-surface-variant font-body-sm text-[12px] bg-surface-container-lowest/80 p-2.5 rounded-lg border border-border-dark"><span class="material-symbols-outlined text-[15px] text-lime shrink-0 mt-0.5">format_quote</span><p class="italic truncate m-0 text-paper/90 font-medium">"Defended the 18% churn reduction convincingly" <span class="font-mono not-italic text-lime font-bold text-[11px] ml-1">(06:50)</span></p></div></div></div><div data-status="review" class="dimension-card md:col-span-2 group bg-card-dark p-space-md rounded-xl flex flex-col justify-between border-2 border-border-dark hover:border-pink/50 transition-all duration-300 shadow-[3px_3px_0px_#000000] hover:shadow-[5px_5px_0px_#000000] hover:-translate-y-0.5 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-pink shadow-[0_0_8px_#FF3E7F]"></span><span class="font-title-md text-[15px] text-on-surface font-bold group-hover:text-primary transition-colors">7. Company Knowledge</span></div><div class="flex items-baseline gap-1"><span class="font-display-number text-[22px] leading-none text-pink font-black group-hover:scale-105 transition-transform duration-200">5.0</span><span class="font-mono text-[12px] text-outline font-semibold">/10</span></div></div><div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden"><div class="bg-pink h-full w-[50%] rounded-full shadow-[0_0_8px_#FF3E7F]"></div></div><div class="flex items-start gap-1.5 text-on-surface-variant font-body-sm text-[12px] bg-surface-container-lowest/80 p-2.5 rounded-lg border border-border-dark"><span class="material-symbols-outlined text-[15px] text-pink shrink-0 mt-0.5">format_quote</span><p class="italic truncate m-0 text-paper/90 font-medium">"Vague on Paisa Labs' multi-rail settlement flow and NPCI direct connectivity" <span class="font-mono not-italic text-pink font-bold text-[11px] ml-1">(16:05)</span></p></div></div></div></div></div><div style="display: none;" id="filter-dimensions-runtime" onload="" data-initialized="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="window.filterDimensions = function(filter, btn) { document.querySelectorAll('#dimension-filter-pills .filter-btn').forEach(function(b) { b.classList.remove('bg-lime', 'text-ink', 'shadow-[1px_1px_0px_#000000]'); b.classList.add('text-paper/80'); }); btn.classList.add('bg-lime', 'text-ink', 'shadow-[1px_1px_0px_#000000]'); btn.classList.remove('text-paper/80'); document.querySelectorAll('#dimension-cards-grid .dimension-card').forEach(function(card) { var status = card.getAttribute('data-status'); if (filter === 'all' || status === filter) { card.style.display = 'flex'; } else { card.style.display = 'none'; } }); };"></div>
+<!-- DELIVERY TELEMETRY STATS ROW -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm"><!-- Stat 1: Pacing Speed -->
+<div class="bg-paper text-ink p-4 rounded-xl border-2 border-ink shadow-[4px_4px_0px_#000000] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-200 select-none">
+  <div>
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-ink/10">
+      <span class="font-label-caps text-[11px] font-bold uppercase tracking-wider text-ink/75">PACING SPEED</span>
+      <div class="w-6 h-6 rounded-full bg-lime/20 border border-lime/40 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[15px] text-ink font-bold">speed</span>
+      </div>
+    </div>
+    <div class="my-2">
+      <div class="flex items-baseline gap-1.5">
+        <span class="font-headline-md text-[32px] leading-none text-ink font-black tracking-tight">148</span>
+        <span class="font-mono text-[13px] font-bold text-ink/70 uppercase">WPM</span>
+      </div>
+      <p class="font-body-sm text-[12px] text-ink/80 mt-1.5 mb-0 font-medium leading-snug">
+        Optimal: 130–150 wpm
+      </p>
+    </div>
+  </div>
+  <div class="mt-3 pt-2.5 border-t border-ink/10 flex items-center justify-between gap-1.5 flex-wrap">
+    <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-lime text-ink rounded font-label-caps text-[10px] font-bold uppercase tracking-wider border border-ink shadow-[1px_1px_0px_#000000]">
+      <span class="w-1.5 h-1.5 rounded-full bg-ink"></span> SPOT ON
+    </span>
+    <span class="font-mono text-[10px] text-ink/80 bg-ink/10 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+      TOP 15%
+    </span>
+  </div>
+</div>
+
+<!-- Stat 2: Filler Crutch -->
+<div class="bg-paper text-ink p-4 rounded-xl border-2 border-ink shadow-[4px_4px_0px_#000000] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-200 select-none">
+  <div>
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-ink/10">
+      <span class="font-label-caps text-[11px] font-bold uppercase tracking-wider text-ink/75">FILLER CRUTCH</span>
+      <div class="w-6 h-6 rounded-full bg-pink/20 border border-pink/40 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[15px] text-pink font-bold">chat_bubble</span>
+      </div>
+    </div>
+    <div class="my-2">
+      <div class="flex items-baseline gap-1">
+        <span class="font-headline-md text-[32px] leading-none text-pink font-black tracking-tight">14×</span>
+      </div>
+      <p class="font-body-sm text-[12px] text-ink/80 mt-1.5 mb-0 font-medium leading-snug">
+        <span class="font-bold text-ink">'Basically'</span> repeated
+      </p>
+    </div>
+  </div>
+  <div class="mt-3 pt-2.5 border-t border-ink/10 flex items-center justify-between gap-1.5 flex-wrap">
+    <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-pink text-white rounded font-label-caps text-[10px] font-bold uppercase tracking-wider border border-ink shadow-[1px_1px_0px_#000000]">
+      <span class="w-1.5 h-1.5 rounded-full bg-white"></span> CRUTCH ALERT
+    </span>
+    <span class="font-mono text-[10px] text-pink bg-pink/10 border border-pink/30 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+      0.7 / MIN
+    </span>
+  </div>
+</div>
+
+<!-- Stat 3: Dead Air / Pauses -->
+<div class="bg-paper text-ink p-4 rounded-xl border-2 border-ink shadow-[4px_4px_0px_#000000] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-200 select-none">
+  <div>
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-ink/10">
+      <span class="font-label-caps text-[11px] font-bold uppercase tracking-wider text-ink/75">DEAD AIR</span>
+      <div class="w-6 h-6 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[15px] text-gold font-bold">hourglass_empty</span>
+      </div>
+    </div>
+    <div class="my-2">
+      <div class="flex items-baseline gap-1.5">
+        <span class="font-headline-md text-[32px] leading-none text-ink font-black tracking-tight">3</span>
+        <span class="font-mono text-[13px] font-bold text-ink/70 uppercase">GAPS</span>
+      </div>
+      <p class="font-body-sm text-[12px] text-ink/80 mt-1.5 mb-0 font-medium leading-snug">
+        &gt; 4.5s freeze on UPI
+      </p>
+    </div>
+  </div>
+  <div class="mt-3 pt-2.5 border-t border-ink/10 flex items-center justify-between gap-1.5 flex-wrap">
+    <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-gold text-ink rounded font-label-caps text-[10px] font-bold uppercase tracking-wider border border-ink shadow-[1px_1px_0px_#000000]">
+      <span class="w-1.5 h-1.5 rounded-full bg-ink"></span> REHEARSE
+    </span>
+    <span class="font-mono text-[10px] text-ink/80 bg-ink/10 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+      MAX: 5.8s
+    </span>
+  </div>
+</div>
+
+<!-- Stat 4: Avg Duration -->
+<div class="bg-paper text-ink p-4 rounded-xl border-2 border-ink shadow-[4px_4px_0px_#000000] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-200 select-none">
+  <div>
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-ink/10">
+      <span class="font-label-caps text-[11px] font-bold uppercase tracking-wider text-ink/75">AVG DURATION</span>
+      <div class="w-6 h-6 rounded-full bg-ink/10 border border-ink/20 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[15px] text-ink font-bold">timer</span>
+      </div>
+    </div>
+    <div class="my-2">
+      <div class="flex items-baseline gap-1">
+        <span class="font-headline-md text-[32px] leading-none text-ink font-black tracking-tight">2m 40s</span>
+      </div>
+      <p class="font-body-sm text-[12px] text-ink/80 mt-1.5 mb-0 font-medium leading-snug">
+        Benchmark target: 90s
+      </p>
+    </div>
+  </div>
+  <div class="mt-3 pt-2.5 border-t border-ink/10 flex items-center justify-between gap-1.5 flex-wrap">
+    <span class="inline-flex items-center px-2 py-0.5 bg-ink text-paper rounded font-label-caps text-[10px] font-bold uppercase tracking-wider shadow-[1px_1px_0px_#000000]">
+      -40% NEEDED
+    </span>
+    <span class="font-mono text-[10px] text-pink bg-pink/10 border border-pink/30 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+      OVERLONG
+    </span>
+  </div>
+</div></div>
+<!-- EDITORIAL INSIGHT CARDS -->
+<div class="flex flex-col gap-space-md">
+<!-- Pink Card: Plot Holes in Script -->
+<!-- DISCREPANCY AUDIT CARD -->
+<div class="relative bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0px_#000000] overflow-hidden select-none"><div class="absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-background rounded-full border-2 border-ink z-10"></div><div class="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-background rounded-full border-2 border-ink z-10"></div><div class="bg-pink text-ink px-space-md py-2.5 border-b-2 border-ink flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-ink font-bold">theaters</span><span class="font-label-caps text-[10px] font-bold tracking-[0.2em] uppercase text-ink">OFFERAZI CINEMA ARCHIVES • CENSOR AUDIT</span></div><div class="flex items-center gap-2"><span class="font-mono text-[10px] bg-ink text-paper px-2 py-0.5 rounded font-bold uppercase tracking-wider">STUB NO. PH-0742</span><span class="bg-ink text-pink font-label-caps text-[9px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">INTEGRITY RED-FLAG</span></div></div><div class="p-space-lg flex flex-col gap-space-md"><div class="flex flex-wrap items-start justify-between gap-space-sm"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-pink border-2 border-ink flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000000]"><span class="material-symbols-outlined text-[24px] text-ink font-black">warning</span></div><div><span class="font-mono text-[11px] text-ink/70 font-bold uppercase block tracking-wider">TIMECODE 07:42 // SCRIPT CONTINUITY</span><h3 class="font-headline-md text-[28px] leading-tight text-ink uppercase tracking-tight m-0">PLOT HOLE SPOTTED IN SCRIPT</h3></div></div><div class="flex items-center gap-2"><div class="rotate-[2deg] bg-pink/20 border-2 border-pink px-3 py-1 rounded shadow-[2px_2px_0px_#000000] flex flex-col items-center"><span class="font-headline-md text-[14px] leading-none text-pink font-black tracking-widest uppercase">RE-TAKE REQUIRED</span><span class="font-label-caps text-[8px] text-pink font-bold tracking-wider mt-0.5">FACT-CHECK AUDIT</span></div></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-space-md items-stretch"><!-- Block 1: What You Said On Mic --><div class="bg-ink text-on-surface p-space-md rounded-xl border-2 border-ink shadow-[3px_3px_0px_#000000] flex flex-col justify-between relative overflow-hidden"><!-- Header Strip --><div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-border-dark"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-pink/20 text-pink flex items-center justify-center shrink-0 border border-pink/40"><span class="material-symbols-outlined text-[14px]">mic</span></div><span class="font-label-caps text-[11px] font-bold text-pink uppercase tracking-wider">WHAT YOU SAID ON MIC</span></div><span class="font-mono text-[10px] bg-pink text-ink px-2 py-0.5 rounded font-bold uppercase tracking-wider shadow-[1px_1px_0px_#000000]">@ 07:42 MIC 1</span></div><!-- Transcript Speech Bubble --><div class="flex flex-col gap-2"><div class="bg-surface-container-high/60 border border-pink/30 p-space-md rounded-lg relative"><div class="flex items-center gap-1.5 mb-2"><span class="material-symbols-outlined text-pink text-[16px]">graphic_eq</span><span class="font-label-caps text-[9px] text-pink uppercase tracking-wider font-bold">VERBATIM AUDIO SNIPPET</span></div><p class="font-body-md text-[14px] leading-relaxed text-paper m-0 font-medium">"...leading a <span class="inline-flex items-center gap-1 bg-pink text-ink px-2 py-0.5 rounded font-black tracking-wide border border-ink shadow-[1px_1px_0px_#000000] mx-0.5">team of 5</span> during the sprint."</p></div></div><!-- Footer Tag & Delta Note --><div class="mt-3 pt-2.5 border-t border-border-dark flex flex-wrap items-center justify-between gap-2 text-[11px]"><span class="inline-flex items-center gap-1 text-pink font-semibold"><span class="material-symbols-outlined text-[15px]">error</span> Under-reported count</span><span class="font-mono text-[10px] text-pink bg-pink/10 border border-pink/30 px-2 py-0.5 rounded font-bold uppercase">Delta: -3 vs CV</span></div></div><!-- Block 2: What Your CV Script States --><div class="bg-ink text-on-surface p-space-md rounded-xl border-2 border-ink shadow-[3px_3px_0px_#000000] flex flex-col justify-between relative overflow-hidden"><!-- Header Strip --><div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-border-dark"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-lime/20 text-lime flex items-center justify-center shrink-0 border border-lime/40"><span class="material-symbols-outlined text-[14px]">description</span></div><span class="font-label-caps text-[11px] font-bold text-lime uppercase tracking-wider">WHAT YOUR CV SCRIPT STATES</span></div><span class="font-mono text-[10px] bg-lime text-ink px-2 py-0.5 rounded font-bold uppercase tracking-wider shadow-[1px_1px_0px_#000000]">EXP · P. 1</span></div><!-- CV Record Bubble --><div class="flex flex-col gap-2"><div class="bg-surface-container-high/60 border border-lime/30 p-space-md rounded-lg relative"><div class="flex items-center gap-1.5 mb-2"><span class="material-symbols-outlined text-lime text-[16px]">verified_user</span><span class="font-label-caps text-[9px] text-lime uppercase tracking-wider font-bold">VERIFIED RESUME RECORD</span></div><p class="font-body-md text-[14px] leading-relaxed text-paper m-0 font-medium">"Led cross-functional squad of <span class="inline-flex items-center gap-1 bg-lime text-ink px-2 py-0.5 rounded font-black tracking-wide border border-ink shadow-[1px_1px_0px_#000000] mx-0.5">8 engineers &amp; designers</span>."</p></div></div><!-- Footer Tag & Delta Note --><div class="mt-3 pt-2.5 border-t border-border-dark flex flex-wrap items-center justify-between gap-2 text-[11px]"><span class="inline-flex items-center gap-1 text-lime font-semibold"><span class="material-symbols-outlined text-[15px]">check_circle</span> Verified in uploaded CV</span><span class="font-mono text-[10px] text-lime bg-lime/10 border border-lime/30 px-2 py-0.5 rounded font-bold uppercase">+3 unmentioned</span></div></div></div></div><div class="relative w-full border-t-2 border-dashed border-ink/40 bg-paper py-1 px-4 flex items-center justify-between text-ink/60 font-mono text-[9px] uppercase tracking-widest"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] rotate-90">content_cut</span> TEAR ALONG LINE • ADMIT ONE DISCREPANCY</span><span class="hidden sm:inline">SERIES B SCRIPT SUPERVISOR DESK</span></div><div class="p-space-lg pt-space-sm bg-paper/95 flex flex-col gap-space-md"><div class="relative p-space-md sm:p-5 rounded-xl bg-white border-2 border-ink shadow-[4px_4px_0px_#000000] hover:shadow-[6px_6px_0px_#000000] hover:-translate-y-1 transition-all duration-300 select-none"><div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b-2 border-dashed border-ink/20"><div class="flex items-center gap-2"><div class="px-3 py-1 bg-ink text-white font-label-caps text-[11px] font-black uppercase tracking-[0.15em] rounded shadow-[2px_2px_0px_#000000] flex items-center gap-1.5 rotate-[-1.5deg]"><span class="material-symbols-outlined text-[16px] font-bold text-lime">approval</span><span class="text-white">DIRECTOR'S RED-PEN AUDIT // VERDICT</span></div><span class="font-mono text-[10px] text-ink font-black uppercase tracking-wider bg-ink/10 px-2.5 py-0.5 rounded border border-ink/30">TIMECODE 07:42</span></div><div class="flex items-center gap-2"><span class="font-mono text-[11px] text-ink/80 font-bold uppercase tracking-wider">EVALUATOR: <span class="text-ink font-black">NAISHA AI</span></span><span class="material-symbols-outlined text-ink text-[18px]">verified</span></div></div><div class="flex items-start gap-3.5"><div class="w-11 h-11 rounded-full bg-ink text-lime flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000000] border-2 border-ink mt-0.5"><span class="material-symbols-outlined text-[24px] font-bold">visibility</span></div><div class="flex flex-col gap-2.5 flex-1"><div class="flex items-center gap-2"><h4 class="font-title-lg text-[18px] sm:text-[20px] text-ink font-black leading-snug tracking-tight m-0">"Eyebrow visibly raised at 07:42."</h4></div><p class="font-body-md text-[13px] sm:text-[14px] text-ink leading-relaxed m-0 font-medium">In a Paisa Labs panel, a 3-person delta gets treated as an <strong class="text-ink font-bold underline decoration-ink decoration-2 underline-offset-2">integrity question</strong> rather than a casual rounding error.</p><div class="mt-1 p-3 rounded-lg bg-paper border-2 border-ink shadow-[2px_2px_0px_#000000] flex items-start gap-2.5"><div class="w-6 h-6 rounded-full bg-ink text-lime flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[15px]">gavel</span></div><div class="flex flex-col"><span class="font-label-caps text-[11px] font-black uppercase tracking-wider text-ink mb-0.5">DIRECTOR'S RULING</span><p class="font-body-sm text-[12px] sm:text-[13px] text-ink leading-snug m-0 font-bold">Never downplay your own scale on mic. You led 8 people—own the 8 with zero apologies.</p></div></div></div></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-1"><div class="flex items-center gap-2 shrink-0"><svg class="h-8 w-36 text-ink" fill="currentColor" viewBox="0 0 160 40"><rect height="36" width="3" x="0" y="0"></rect><rect height="36" width="2" x="5" y="0"></rect><rect height="36" width="5" x="9" y="0"></rect><rect height="36" width="2" x="17" y="0"></rect><rect height="36" width="4" x="22" y="0"></rect><rect height="36" width="7" x="28" y="0"></rect><rect height="36" width="2" x="38" y="0"></rect><rect height="36" width="4" x="43" y="0"></rect><rect height="36" width="3" x="50" y="0"></rect><rect height="36" width="6" x="56" y="0"></rect><rect height="36" width="2" x="65" y="0"></rect><rect height="36" width="4" x="70" y="0"></rect><rect height="36" width="8" x="76" y="0"></rect><rect height="36" width="2" x="87" y="0"></rect><rect height="36" width="5" x="92" y="0"></rect><rect height="36" width="3" x="100" y="0"></rect><rect height="36" width="4" x="105" y="0"></rect><rect height="36" width="2" x="112" y="0"></rect><rect height="36" width="6" x="116" y="0"></rect><rect height="36" width="3" x="125" y="0"></rect><rect height="36" width="4" x="130" y="0"></rect><rect height="36" width="5" x="137" y="0"></rect><rect height="36" width="2" x="145" y="0"></rect><rect height="36" width="4" x="150" y="0"></rect></svg><span class="font-mono text-[9px] text-ink/70 tracking-widest font-bold uppercase hidden md:inline">OFFR-PH-0742</span></div><button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-space-lg py-2.5 bg-lime text-ink font-title-md text-[13px] rounded-full shadow-[3px_3px_0px_#000000] hover:bg-primary-fixed-dim hover:-translate-y-0.5 transition-all active:scale-[0.98] border-2 border-ink font-bold" type="button"><span>Fix script alignment in Prep Step 2</span><span class="material-symbols-outlined text-[16px] font-bold">arrow_forward</span></button></div></div></div>
+<!-- Lime Card: Top 3 Fixes Before Premiere -->
+<!-- TOP 3 REHEARSAL DRILL BOARD -->
+<div class="bg-lime text-ink p-space-lg rounded-2xl shadow-[6px_6px_0px_#000000] border-2 border-ink flex flex-col gap-space-md">
+  <!-- Section Header Strip -->
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-full bg-ink text-lime flex items-center justify-center font-bold text-[18px] shadow-[2px_2px_0px_#000000]">
+        <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+      </div>
+      <div>
+        <span class="font-label-caps text-[10px] text-ink/80 font-bold uppercase tracking-wider block">DIRECTOR'S IMMEDIATE CURE</span>
+        <h3 class="font-headline-md text-[24px] leading-tight text-ink uppercase tracking-tight m-0">TOP 3 FIXES BEFORE THE PREMIERE</h3>
+      </div>
+    </div>
+    <span class="bg-ink text-lime font-sticker-label text-[12px] px-3 py-1 rounded rotate-[-2deg] uppercase shadow-[2px_2px_0px_#000000] font-bold tracking-wider">
+      HIGH PRIORITY REHEARSALS
+    </span>
+  </div>
+
+  <!-- 3 Distinct Horizontal Rehearsal Drill Cards -->
+  <div class="flex flex-col gap-2.5">
+    <!-- Fix Item 1 -->
+    <div class="bg-paper text-ink p-space-md rounded-xl border-2 border-ink shadow-[3px_3px_0px_#000000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md transition-all hover:-translate-y-0.5">
+      <div class="flex items-start gap-space-sm">
+        <div class="w-8 h-8 rounded-full bg-ink text-lime font-display-number text-[16px] font-black flex items-center justify-center shrink-0 shadow-[1px_1px_0px_#000000] mt-0.5 sm:mt-0">
+          1
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h4 class="font-title-md text-[14px] font-bold text-ink leading-snug m-0">Kill "Basically" with a 1-Second Silent Breath</h4>
+            <span class="bg-pink/20 text-pink text-[10px] font-label-caps px-1.5 py-0.2 rounded font-bold uppercase border border-pink/40">14× USED</span>
+          </div>
+          <p class="font-body-sm text-[12px] text-ink/75 mt-0.5 m-0 leading-normal">
+            Swap filler words for purposeful pacing. Silent pauses register as executive confidence.
+          </p>
+        </div>
+      </div>
+      <button class="shrink-0 inline-flex items-center gap-1.5 bg-ink text-lime font-title-md text-[12px] font-bold px-4 py-2 rounded-full shadow-[2px_2px_0px_#000000] hover:bg-surface-container active:scale-95 transition-all self-end sm:self-center" type="button">
+        <span>Drill this</span>
+        <span class="material-symbols-outlined text-[15px] font-bold">arrow_forward</span>
+      </button>
+    </div>
+
+    <!-- Fix Item 2 -->
+    <div class="bg-paper text-ink p-space-md rounded-xl border-2 border-ink shadow-[3px_3px_0px_#000000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md transition-all hover:-translate-y-0.5">
+      <div class="flex items-start gap-space-sm">
+        <div class="w-8 h-8 rounded-full bg-ink text-lime font-display-number text-[16px] font-black flex items-center justify-center shrink-0 shadow-[1px_1px_0px_#000000] mt-0.5 sm:mt-0">
+          2
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h4 class="font-title-md text-[14px] font-bold text-ink leading-snug m-0">Trim UPI Answer from 3m 10s to 90s using STAR</h4>
+            <span class="bg-gold text-ink text-[10px] font-label-caps px-1.5 py-0.2 rounded font-bold uppercase shadow-[1px_1px_0px_#000000]">-40% TIME</span>
+          </div>
+          <p class="font-body-sm text-[12px] text-ink/75 mt-0.5 m-0 leading-normal">
+            Cut setup backstory. Jump directly into metric impact (30-day cohort retention lift).
+          </p>
+        </div>
+      </div>
+      <button class="shrink-0 inline-flex items-center gap-1.5 bg-ink text-lime font-title-md text-[12px] font-bold px-4 py-2 rounded-full shadow-[2px_2px_0px_#000000] hover:bg-surface-container active:scale-95 transition-all self-end sm:self-center" type="button">
+        <span>Drill this</span>
+        <span class="material-symbols-outlined text-[15px] font-bold">arrow_forward</span>
+      </button>
+    </div>
+
+    <!-- Fix Item 3 -->
+    <div class="bg-paper text-ink p-space-md rounded-xl border-2 border-ink shadow-[3px_3px_0px_#000000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md transition-all hover:-translate-y-0.5">
+      <div class="flex items-start gap-space-sm">
+        <div class="w-8 h-8 rounded-full bg-ink text-lime font-display-number text-[16px] font-black flex items-center justify-center shrink-0 shadow-[1px_1px_0px_#000000] mt-0.5 sm:mt-0">
+          3
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h4 class="font-title-md text-[14px] font-bold text-ink leading-snug m-0">Memorize Competitors: Cashfree, Razorpay &amp; Pine Labs</h4>
+            <span class="bg-lime text-ink text-[10px] font-label-caps px-1.5 py-0.2 rounded font-bold uppercase shadow-[1px_1px_0px_#000000]">NPCI RAILS</span>
+          </div>
+          <p class="font-body-sm text-[12px] text-ink/75 mt-0.5 m-0 leading-normal">
+            Prepare punchy contrast statements on settlement rails and direct UPI auto-mandate fees.
+          </p>
+        </div>
+      </div>
+      <button class="shrink-0 inline-flex items-center gap-1.5 bg-ink text-lime font-title-md text-[12px] font-bold px-4 py-2 rounded-full shadow-[2px_2px_0px_#000000] hover:bg-surface-container active:scale-95 transition-all self-end sm:self-center" type="button">
+        <span>Drill this</span>
+        <span class="material-symbols-outlined text-[15px] font-bold">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Violet Card: Director's Cut Re-Graded Answer -->
+<div class="bg-violet text-ink w-full p-6 rounded-2xl shadow-[6px_6px_0px_#000000] border-2 border-ink relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#000000] select-none"><div class="flex flex-col gap-2 mb-5"><div class="flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000000] border border-ink"><span class="material-symbols-outlined text-[20px] text-white">movie</span></div><h3 class="font-headline-md text-[20px] sm:text-[22px] leading-tight uppercase tracking-wider text-white font-bold">DIRECTOR'S CUT: SCENE-BY-SCENE STORYBOARD</h3></div><div class="flex items-center gap-2 shrink-0"><span class="bg-gold text-ink font-sticker-label text-[11px] px-2.5 py-0.5 rounded rotate-[-2deg] uppercase shadow-[2px_2px_0px_#000000] cursor-pointer transition-all hover:rotate-[4deg] hover:scale-105 select-none font-bold border border-ink">FILM STRIP</span><span class="bg-lime text-ink font-sticker-label text-[11px] px-2.5 py-0.5 rounded rotate-[2deg] uppercase shadow-[2px_2px_0px_#000000] cursor-pointer transition-all hover:rotate-[-4deg] hover:scale-105 select-none font-bold border border-ink">SCENE REEL 01–04</span></div></div><p class="font-body-md text-[13px] text-white/90 leading-snug font-medium m-0">Key audio snippets &amp; director's cut takes from Naisha's camera reel.</p></div><div class="w-full bg-white text-ink rounded-xl border-2 border-ink shadow-[4px_4px_0px_#000000] overflow-hidden flex flex-col"><div class="bg-white px-3 sm:px-5 py-2.5 flex items-center justify-between border-b-2 border-ink overflow-hidden select-none"><div class="flex items-center gap-2 sm:gap-2.5 shrink-0"><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden sm:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden md:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span></div><div class="flex items-center justify-center gap-2 px-2 overflow-hidden"><span class="material-symbols-outlined text-ink text-[13px] font-bold shrink-0 hidden sm:inline">camera_roll</span><span class="font-mono text-[9px] sm:text-[10px] text-ink uppercase tracking-widest font-black truncate text-center">EASTMAN 35MM SAFETY FILM • NAISHA DIRECTS • SOUND: SYNC 48KHZ</span></div><div class="flex items-center gap-2 sm:gap-2.5 shrink-0"><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden md:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden sm:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span></div></div><div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 w-full"><div class="bg-ink text-white rounded-xl border-2 border-ink p-4 flex flex-col justify-between hover:border-gold shadow-[3px_3px_0px_#000000] hover:-translate-y-0.5 transition-all duration-200 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-1.5"><span class="font-label-caps text-[9px] bg-gold text-ink px-1.5 py-0.5 rounded font-black uppercase tracking-wider border border-ink shadow-[1px_1px_0px_#000000]">FRAME #01</span><span class="font-mono text-[10px] text-on-surface-variant font-bold">REC 00:02:45:12</span></div><span class="font-mono text-[9px] bg-pink/20 text-pink border border-pink/40 px-1.5 py-0.5 rounded font-bold uppercase">FLOP PACING</span></div><div class="flex items-center gap-1.5 mt-0.5"><span class="material-symbols-outlined text-[16px] text-white font-bold">speed</span><h4 class="font-title-md text-[13px] font-bold text-white m-0">Scene: The Opening Hook (Delivery Pacing)</h4></div><div class="bg-card-dark p-2.5 rounded-lg border border-border-dark text-[12px] text-white"><p class="italic m-0 font-medium text-white">"Rushed through opening thesis at 148 WPM before panel settled."</p></div><div class="bg-card-dark p-2.5 rounded-lg border-2 border-gold/40 flex items-start gap-2 text-[12px]"><span class="material-symbols-outlined text-[15px] text-gold font-bold shrink-0 mt-0.5">edit_note</span><div class="flex flex-col"><span class="font-label-caps text-[9px] uppercase tracking-wider text-gold font-bold">DIRECTOR'S NOTE</span><p class="text-white m-0 font-medium text-[11px] leading-snug">Take a beat. Let silence do the heavy lifting—command the room first.</p></div></div></div><div class="mt-2.5 pt-2 border-t border-border-dark flex items-center justify-between text-[11px]"><span class="font-mono text-on-surface-variant text-[10px] font-semibold">Scene 01 · Take 01</span><button type="button" class="inline-flex items-center gap-1 text-white hover:text-gold font-bold transition-colors"><span class="material-symbols-outlined text-[14px]">play_circle</span><span>Replay Clip</span></button></div></div><div class="bg-ink text-white rounded-xl border-2 border-ink p-4 flex flex-col justify-between hover:border-pink shadow-[3px_3px_0px_#000000] hover:-translate-y-0.5 transition-all duration-200 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-1.5"><span class="font-label-caps text-[9px] bg-pink text-ink px-1.5 py-0.5 rounded font-black uppercase tracking-wider border border-ink shadow-[1px_1px_0px_#000000]">FRAME #02</span><span class="font-mono text-[10px] text-on-surface-variant font-bold">REC 00:07:42:04</span></div><span class="font-mono text-[9px] bg-pink/20 text-pink border border-pink/40 px-1.5 py-0.5 rounded font-bold uppercase">PLOT HOLE</span></div><div class="flex items-center gap-1.5 mt-0.5"><span class="material-symbols-outlined text-[16px] text-pink font-bold">warning</span><h4 class="font-title-md text-[13px] font-bold text-white m-0">Scene: Team Ownership (The Discrepancy)</h4></div><div class="bg-card-dark p-2.5 rounded-lg border border-border-dark text-[12px] text-white"><p class="italic m-0 font-medium text-white">Stated <span class="text-pink font-bold">"team of 5"</span> on mic vs <span class="text-lime font-bold underline decoration-lime decoration-2">"8 engineers"</span> on uploaded CV.</p></div><div class="bg-card-dark p-2.5 rounded-lg border-2 border-pink/40 flex items-start gap-2 text-[12px]"><span class="material-symbols-outlined text-[15px] text-pink font-bold shrink-0 mt-0.5">gavel</span><div class="flex flex-col"><span class="font-label-caps text-[9px] uppercase tracking-wider text-pink font-bold">DIRECTOR'S RULING</span><p class="text-white m-0 font-medium text-[11px] leading-snug">Own your 8 without hesitation. Leaders never downplay their army on tape.</p></div></div></div><div class="mt-2.5 pt-2 border-t border-border-dark flex items-center justify-between text-[11px]"><span class="font-mono text-on-surface-variant text-[10px] font-semibold">Scene 02 · Take 03</span><button type="button" class="inline-flex items-center gap-1 text-white hover:text-pink font-bold transition-colors"><span class="material-symbols-outlined text-[14px]">play_circle</span><span>Replay Clip</span></button></div></div><div class="bg-ink text-white rounded-xl border-2 border-ink p-4 flex flex-col justify-between shadow-[3px_3px_0px_#000000] hover:border-lime hover:-translate-y-0.5 transition-all duration-200 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-1.5"><span class="font-label-caps text-[9px] bg-lime text-ink px-1.5 py-0.5 rounded font-black uppercase tracking-wider border border-ink shadow-[1px_1px_0px_#000000]">FRAME #03</span><span class="font-mono text-[10px] text-on-surface-variant font-bold">REC 00:08:14:20</span></div><span class="font-mono text-[9px] bg-lime/20 text-lime border border-lime/40 px-1.5 py-0.5 rounded font-bold uppercase">POLISHED CUT</span></div><div class="flex items-center gap-1.5 mt-0.5"><span class="material-symbols-outlined text-[16px] text-lime font-bold">auto_fix_high</span><h4 class="font-title-md text-[13px] font-bold text-white m-0">Scene: The Vague Metric (Re-Graded)</h4></div><div class="bg-card-dark p-2.5 rounded-lg border border-border-dark text-[12px] text-white flex flex-col gap-1"><p class="text-[11px] text-pink line-through m-0 font-medium">"Basically ran tests... retention went up by some percent."</p><p class="text-white font-bold m-0 text-[11px]">"Observed 24% checkout drop-off... lifted cohort retention by 3.2%."</p></div><div class="bg-card-dark p-2.5 rounded-lg border-2 border-lime/50 flex items-start gap-2 text-[12px]"><span class="material-symbols-outlined text-[15px] text-lime font-bold shrink-0 mt-0.5">verified</span><div class="flex flex-col"><span class="font-label-caps text-[9px] uppercase tracking-wider text-lime font-bold">DIRECTOR'S VERDICT</span><p class="text-white m-0 font-medium text-[11px] leading-snug">Clarity is charisma. Percentages give Series B committees zero doubt.</p></div></div></div><div class="mt-2.5 pt-2 border-t border-border-dark flex items-center justify-between text-[11px]"><span class="font-mono text-on-surface-variant text-[10px] font-semibold">Scene 03 · Take 02</span><button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-lime text-ink hover:bg-primary-fixed-dim text-[11px] font-bold rounded-lg shadow-[1px_1px_0px_#000000] border border-ink transition-all"><span class="material-symbols-outlined text-[13px] font-bold">movie_filter</span><span>Adopt Script</span></button></div></div><div class="bg-ink text-white rounded-xl border-2 border-ink p-4 flex flex-col justify-between hover:border-gold shadow-[3px_3px_0px_#000000] hover:-translate-y-0.5 transition-all duration-200 select-none"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between pb-2 border-b border-border-dark"><div class="flex items-center gap-1.5"><span class="font-label-caps text-[9px] bg-gold text-ink px-1.5 py-0.5 rounded font-black uppercase tracking-wider border border-ink shadow-[1px_1px_0px_#000000]">FRAME #04</span><span class="font-mono text-[10px] text-on-surface-variant font-bold">REC 00:14:22:18</span></div><span class="font-mono text-[9px] bg-gold/20 text-gold border border-gold/40 px-1.5 py-0.5 rounded font-bold uppercase">CUT &amp; PRINT</span></div><div class="flex items-center gap-1.5 mt-0.5"><span class="material-symbols-outlined text-[16px] text-gold font-bold">military_tech</span><h4 class="font-title-md text-[13px] font-bold text-white m-0">Scene: Competitive Moats (The Final Gauntlet)</h4></div><div class="bg-card-dark p-2.5 rounded-lg border border-border-dark text-[12px] text-white"><p class="italic m-0 font-medium text-white">"Slight hesitation defending multi-rail vs Razorpay, recovered with NPCI data."</p></div><div class="bg-card-dark p-2.5 rounded-lg border-2 border-gold/40 flex items-start gap-2 text-[12px]"><span class="material-symbols-outlined text-[15px] text-gold font-bold shrink-0 mt-0.5">check_circle</span><div class="flex flex-col"><span class="font-label-caps text-[9px] uppercase tracking-wider text-gold font-bold">DIRECTOR'S NOTE</span><p class="text-white m-0 font-medium text-[11px] leading-snug">Strong architecture finish. Next round: punch directly into settlement speed.</p></div></div></div><div class="mt-2.5 pt-2 border-t border-border-dark flex items-center justify-between text-[11px]"><span class="font-mono text-on-surface-variant text-[10px] font-semibold">Scene 04 · Take 01</span><button type="button" class="inline-flex items-center gap-1 text-white hover:text-gold font-bold transition-colors"><span class="material-symbols-outlined text-[14px]">play_circle</span><span>Replay Clip</span></button></div></div></div><div class="bg-white px-3 sm:px-5 py-2.5 flex items-center justify-between border-t-2 border-ink overflow-hidden select-none"><div class="flex items-center gap-2 sm:gap-2.5 shrink-0"><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden sm:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden md:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span></div><div class="flex items-center justify-center gap-2 px-2 overflow-hidden"><span class="font-mono text-[9px] sm:text-[10px] text-ink uppercase tracking-widest font-black truncate text-center">SCENE 04 • 4 FRAMES LOGGED • OFFERAZI ARCHIVES PH-0742</span></div><div class="flex items-center gap-2 sm:gap-2.5 shrink-0"><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden md:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0 hidden sm:inline-block"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span><span class="w-3 h-2 sm:w-3.5 sm:h-2.5 bg-ink rounded-sm shadow-[1px_1px_0px_#000000] border border-ink/40 shrink-0"></span></div></div></div><div class="mt-4 flex items-center gap-2 text-white"><span class="material-symbols-outlined text-white text-[18px] shrink-0 font-bold">campaign</span><p class="font-body-sm text-[11px] text-white leading-snug m-0 font-semibold"><strong class="font-label-caps text-white tracking-wide uppercase font-black">DIRECTOR'S RULE:</strong> "In a Series B panel, clarity is charisma. Never use five words when a percentage does the talking."</p></div></div>
+</div>
+</div>
+</div>
+<!-- BOTTOM WORKSPACE FOOTER -->
+<div class="w-full bg-ink py-space-md px-space-lg rounded-xl mb-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-[4px_4px_0px_#000000]">
+<a class="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors font-title-md text-[14px]" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back: Mock interview</span>
+</a>
+<div class="flex items-center gap-space-xs text-on-surface-variant text-body-sm text-center">
+<span class="inline-block w-2 h-2 rounded-full bg-lime"></span>
+<span class="font-semibold text-on-surface">Round 1 Role Mock Complete</span>
+<span>• 19 mins evaluated • 7 dimensions scored</span>
+</div>
+<button class="flex items-center gap-space-xs bg-lime text-ink font-title-md text-[14px] px-space-md py-space-sm rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]" type="button">
+<span>Next: Round 2 (HR &amp; Culture)</span>
+<span class="material-symbols-outlined text-[18px] font-bold">arrow_forward</span>
+</button>
+</div>
+</div></main></div>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

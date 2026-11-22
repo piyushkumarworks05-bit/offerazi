@@ -1,0 +1,858 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-low": "#191c1a",
+          "secondary": "#ffb1c1",
+          "pink": "#FF3E7F",
+          "violet": "#8A6BFF",
+          "surface-container-highest": "#323533",
+          "surface-container": "#1d201e",
+          "surface-bright": "#373a37",
+          "secondary-fixed-dim": "#ffb1c1",
+          "on-error": "#690005",
+          "on-secondary-fixed": "#3f0017",
+          "orange": "#FF6B2C",
+          "primary": "#ffffff",
+          "surface-container-lowest": "#0c0f0d",
+          "error-container": "#93000a",
+          "surface-tint": "#a2d801",
+          "on-primary": "#263500",
+          "on-secondary": "#66002a",
+          "on-tertiary": "#432c00",
+          "on-secondary-container": "#ffdbe1",
+          "on-primary-fixed": "#141f00",
+          "ink": "#0F1210",
+          "tertiary-fixed-dim": "#ffba3b",
+          "inverse-surface": "#e1e3df",
+          "on-surface": "#e1e3df",
+          "on-background": "#e1e3df",
+          "primary-fixed": "#bdf532",
+          "on-primary-fixed-variant": "#384e00",
+          "secondary-fixed": "#ffd9df",
+          "on-primary-container": "#516e00",
+          "border-dark": "#242C27",
+          "surface-container-high": "#282b28",
+          "sky": "#3DB8FF",
+          "on-tertiary-fixed-variant": "#604100",
+          "outline": "#8d937b",
+          "on-tertiary-container": "#865c00",
+          "lime": "#C6FF3D",
+          "primary-fixed-dim": "#a2d801",
+          "paper": "#F6EFE2",
+          "background": "#111412",
+          "on-error-container": "#ffdad6",
+          "surface": "#111412",
+          "secondary-container": "#c9015a",
+          "on-secondary-fixed-variant": "#90003e",
+          "outline-variant": "#434934",
+          "gold": "#FFB627",
+          "inverse-on-surface": "#2e312f",
+          "tertiary-fixed": "#ffdead",
+          "error": "#ffb4ab",
+          "tertiary": "#ffffff",
+          "on-tertiary-fixed": "#281900",
+          "card-dark": "#161B18",
+          "primary-container": "#bdf532",
+          "surface-dim": "#111412",
+          "on-surface-variant": "#c3c9ae",
+          "tertiary-container": "#ffdead",
+          "surface-variant": "#323533",
+          "inverse-primary": "#4c6700"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin": "1.5rem",
+          "space-xl": "3rem",
+          "gutter": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "label-caps": ["Sora"],
+          "headline-lg": ["Anton"],
+          "body-sm": ["Sora"],
+          "title-md": ["Sora"],
+          "display-hero": ["Anton"],
+          "sticker-label": ["Anton"],
+          "display-hero-mobile": ["Anton"],
+          "title-lg": ["Sora"],
+          "body-md": ["Sora"],
+          "headline-md": ["Anton"],
+          "display-number": ["Sora"],
+          "headline-lg-mobile": ["Anton"],
+          "body-lg": ["Sora"]
+        },
+        "fontSize": {
+          "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}],
+          "display-hero": ["84px", {"lineHeight": "88px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "sticker-label": ["16px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+          "display-hero-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "title-lg": ["20px", {"lineHeight": "26px", "fontWeight": "700"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "display-number": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script><style>
+@keyframes admit-wobble {
+  0% { transform: rotate(-1deg) scale(1.04); }
+  25% { transform: rotate(3deg) scale(1.08); }
+  50% { transform: rotate(-3deg) scale(1.08); }
+  75% { transform: rotate(2deg) scale(1.06); }
+  100% { transform: rotate(-1deg) scale(1.04); }
+}
+.admit-badge {
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  will-change: transform;
+}
+.admit-badge:hover {
+  animation: admit-wobble 0.5s ease-in-out infinite alternate;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.admit-badge:active {
+  transform: scale(0.96) rotate(0deg) !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admit-badge, .admit-badge:hover {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+</style><style>
+.glossy-white-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px 0 rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glossy-white-glass::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+.glossy-white-glass:hover::after {
+  left: 140%;
+}
+.glossy-white-glass:hover {
+  border-color: rgba(198, 255, 61, 0.4);
+  transform: translateY(-1.5px);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px 0 rgba(0, 0, 0, 0.5);
+}
+.glossy-white-glass-active {
+  background: linear-gradient(135deg, rgba(198, 255, 61, 0.16) 0%, rgba(198, 255, 61, 0.04) 100%);
+  border: 1.5px solid #C6FF3D;
+  box-shadow: inset 0 1px 2px 0 rgba(198, 255, 61, 0.3), 0 4px 14px 0 rgba(198, 255, 61, 0.25);
+}
+.receipt-serrated-edge {
+  background-image: radial-gradient(circle at 10px 0, transparent 0, transparent 6px, #0F1210 7px);
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+}
+</style></head><body class="bg-ink font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-border-dark z-50 flex flex-col overflow-y-auto justify-between"><div class="flex flex-col gap-5 p-4 flex-1"><div class="flex items-center gap-2 pt-1 pb-1"><span class="material-symbols-outlined text-lime text-2xl font-bold select-none">auto_awesome</span><span class="font-headline-md text-2xl tracking-wider text-primary uppercase">OFFERAZI</span></div><button class="w-full flex items-center justify-center gap-2 bg-lime hover:bg-lime/90 text-ink font-body-md text-sm font-bold py-2.5 px-4 rounded-full shadow-[0_2px_0_0_#000000] active:translate-y-0.5 transition-all cursor-pointer"><span class="material-symbols-outlined text-xl font-bold">add</span><span>Add a job</span></button><div class="flex flex-col gap-2 mt-1"><div class="flex items-center justify-between px-1"><span class="font-label-caps text-[11px] uppercase text-outline tracking-wider font-bold">MY JOBS</span><span class="font-label-caps text-[10px] bg-surface-container-high text-outline px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">3 ACTIVE</span></div><div class="flex flex-col gap-2"><div class="p-3 rounded-xl bg-card-dark border border-lime/60 cursor-pointer transition-colors"><div class="flex items-center justify-between"><div class="min-w-0"><div class="font-title-md text-sm font-bold text-lime truncate leading-tight">PL Paisa Labs</div><div class="font-body-sm text-xs text-outline font-medium truncate mt-0.5">Product Analyst</div></div><span class="material-symbols-outlined text-lime text-xl flex-shrink-0">adjust</span></div></div><div class="px-3 py-2 rounded-xl hover:bg-surface-container-high/40 cursor-pointer transition-colors"><div class="flex items-center justify-between"><div class="min-w-0"><div class="font-title-md text-sm font-bold text-primary truncate leading-tight">DP Dhanda Pay</div><div class="font-body-sm text-xs text-outline font-medium truncate mt-0.5">Associate PM</div></div><span class="font-label-caps text-[9px] bg-surface-container-high text-outline px-2 py-0.5 rounded font-bold uppercase tracking-wider">DRAFT</span></div></div><div class="px-3 py-2 rounded-xl hover:bg-surface-container-high/40 cursor-pointer transition-colors"><div class="flex items-center justify-between"><div class="min-w-0"><div class="font-title-md text-sm font-bold text-primary truncate leading-tight">TC Tiffin Co</div><div class="font-body-sm text-xs text-outline font-medium truncate mt-0.5">Growth Strategist</div></div><span class="font-label-caps text-[9px] bg-surface-container-high text-outline px-2 py-0.5 rounded font-bold uppercase tracking-wider">SAVED</span></div></div></div></div><div class="flex flex-col gap-2 mt-2"><div class="px-1"><span class="font-label-caps text-[11px] uppercase text-outline tracking-wider font-bold">PREP STEPS</span></div><nav class="flex flex-col gap-1"><a class="flex items-center justify-between px-3 py-2 rounded-xl text-primary hover:bg-surface-container-high/40 transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">grid_view</span><span class="font-body-md text-sm font-medium text-primary">1. Overview</span></div><span class="material-symbols-outlined text-lime text-xl font-bold">check_circle</span></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-primary hover:bg-surface-container-high/40 transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">description</span><span class="font-body-md text-sm font-medium text-primary">2. Résumé</span></div><span class="material-symbols-outlined text-lime text-xl font-bold">check_circle</span></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-primary hover:bg-surface-container-high/40 transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">domain</span><span class="font-body-md text-sm font-medium text-primary">3. Company</span></div><span class="material-symbols-outlined text-lime text-xl font-bold">check_circle</span></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-primary hover:bg-surface-container-high/40 transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-primary">chat</span><span class="font-body-md text-sm font-medium text-primary">4. Questions</span></div><span class="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D] mr-1"></span></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-outline/60 hover:text-outline transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-outline/60">mic</span><span class="font-body-md text-sm font-medium text-outline/60">5. Mock interview</span></div><span class="material-symbols-outlined text-outline/60 text-lg">lock</span></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-outline/60 hover:text-outline transition-colors" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-xl text-outline/60">bar_chart</span><span class="font-body-md text-sm font-medium text-outline/60">6. Scorecard</span></div><span class="material-symbols-outlined text-outline/60 text-lg">lock</span></a></nav></div></div><div class="p-4 border-t border-border-dark bg-surface-container-lowest"><div class="flex items-center gap-3 min-w-0"><div class="w-8 h-8 rounded-full bg-paper flex items-center justify-center font-bold text-xs flex-shrink-0 text-ink"><span class="material-symbols-outlined text-base">person</span></div><div class="min-w-0 flex-1"><div class="font-title-md text-sm font-bold text-primary truncate leading-tight">Piyush Sharma</div><div class="font-body-sm text-[11px] text-lime truncate leading-tight mt-0.5">Candidate • Ready</div></div></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-[72px] bg-ink border-b border-border-dark z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="font-title-lg text-title-lg text-primary font-bold">Overview</span><span class="font-sticker-label text-[12px] bg-gold text-ink px-2 py-0.5 rounded -rotate-2 font-bold">MAIN CHARACTER</span></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-lime text-ink font-body-md text-body-md font-bold px-space-md py-space-sm rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-lime/90 transition-all"><span class="material-symbols-outlined text-[18px]">play_arrow</span><span>Start mock interview</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-[72px] min-h-screen bg-ink max-w-[1440px] px-space-xl py-space-xl"><div class="flex flex-col w-full">
+<!-- Top Progress & Hero Banner -->
+<div class="flex flex-col gap-space-lg mb-space-xl">
+<!-- Breadcrumb / Stage Tracker Pill -->
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="inline-flex items-center gap-2 bg-surface-container-high px-space-md py-1.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase text-lime tracking-widest">STEP 1 OF 5 • RÉSUMÉ OPTIMIZER</span>
+<span class="text-outline text-xs">/</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-semibold">PAISA LABS (PRODUCT ANALYST)</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">VERSION:</span>
+<span class="bg-card-dark text-on-surface px-space-sm py-1 rounded font-body-sm text-xs font-bold">V2.4_TAILORED.PDF</span>
+</div>
+</div>
+<!-- Hero Title Block with Kitsch Bollywood Energy -->
+<div class="relative bg-surface-container-low border-2 border-primary/30 hover:border-primary p-6 rounded-2xl shadow-[0_6px_0_0_#000000] hover:shadow-[0_8px_24px_rgba(0,0,0,0.8)] transition-all duration-200 hover:-translate-y-1.5 flex flex-col gap-4 overflow-hidden group"><div class="flex flex-wrap items-center gap-3"><span class="font-sticker-label text-[12px] bg-pink text-ink px-3 py-1 rounded shadow-[0_2px_0_0_#000000] uppercase font-bold tracking-wider -rotate-1 inline-block">UNFILTERED TRUTH ENGINE</span><span class="font-label-caps text-[11px] text-outline uppercase tracking-widest font-mono">• CINEMA-GRADE RÉSUMÉ OPTIMIZER</span></div><div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6"><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center justify-between gap-6 w-full"><h1 class="font-headline-lg text-[28px] md:text-[34px] lg:text-[40px] leading-tight uppercase tracking-tight text-primary font-bold">MAKEOVER, <span class="bg-lime text-ink px-2.5 py-0.5 rounded border-2 border-ink shadow-[0_3px_0_0_#000000] inline-block -rotate-1 align-middle ml-1 mr-1.5 text-[26px] md:text-[32px] lg:text-[38px]">NOT A FAKE-OVER.</span></h1><div class="border-2 border-dashed border-primary text-primary px-5 py-2.5 rounded-xl -rotate-3 transition-transform hover:rotate-0 hover:scale-105 cursor-default inline-flex flex-col items-center bg-primary/10 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)] flex-shrink-0 ml-auto"><div class="flex items-center gap-1 mb-0.5"><span class="text-[9px] tracking-widest uppercase font-bold font-mono text-primary">★ OFFICIAL VERIFIED ★</span></div><span class="font-headline-md text-[22px] leading-none text-primary tracking-tight font-extrabold uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">ZERO FAKE FACTS.</span><div class="flex items-center justify-between w-full border-t border-primary/40 mt-1.5 pt-1 gap-3"><span class="text-[8px] font-mono tracking-widest font-bold uppercase text-primary">PANEL-PROOF</span><span class="text-[8px] font-mono tracking-widest font-bold uppercase text-primary">100% FACTUAL</span></div></div></div><p class="font-body-lg text-[16px] text-on-surface-variant leading-relaxed font-normal max-w-3xl mt-4">We rewrite. We don’t invent. Every single bullet stays 100% faithful to your raw career footage—just re-graded for box-office impact.</p></div></div></div>
+</div>
+<!-- Score Cards: 4 Equal Columns Grid with Unbounded Display Numbers -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8"><!-- TICKET CARD 1: ATS MATCH RATING -->
+<div class="bg-surface-container-lowest text-primary rounded-2xl p-5 border-2 border-primary/30 hover:border-lime shadow-[0_6px_0_0_#000000] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-200 cursor-default">
+<!-- Scalloped Notches -->
+<div class="absolute -left-3 top-[52px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary/30 z-20"></div>
+<div class="absolute -right-3 top-[52px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary/30 z-20"></div>
+<!-- Receipt Header -->
+<div class="pb-3 border-b-2 border-dashed border-primary/20">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-caps text-[9px] uppercase tracking-widest text-outline group-hover:text-primary transition-colors font-mono">STUB #01 // ADMIT ONE</span>
+<span class="font-label-caps text-[10px] bg-lime text-ink px-2 py-0.5 rounded font-extrabold uppercase tracking-wider shadow-[0_1px_0_0_#000000]">+27 PTS</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:text-lime transition-colors">verified</span>
+<h3 class="font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary group-hover:text-lime transition-colors">ATS MATCH RATING</h3>
+</div>
+</div>
+<!-- Ticket Score Body -->
+<div class="py-4 my-1 flex flex-col items-center justify-center text-center">
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="font-display-number text-2xl text-outline/60 line-through">54</span>
+<span class="material-symbols-outlined text-lime text-xl font-bold">arrow_forward</span>
+<span class="font-display-hero text-headline-lg lg:text-[44px] text-primary tracking-tight leading-none group-hover:scale-105 transition-transform drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">81</span>
+<span class="font-body-sm text-sm text-outline self-end pb-1">/100</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden my-1 max-w-[180px]">
+<div class="h-full bg-lime rounded-full transition-all duration-1000" style="width: 81%"></div>
+</div>
+</div>
+<!-- Receipt Footer -->
+<div class="pt-3 border-t-2 border-dashed border-primary/20 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 text-[11px] font-body-sm font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>
+      Clears Paisa Labs cutoff
+    </span>
+<span class="font-label-caps text-[9px] text-outline font-mono uppercase">OFFR-ATS</span>
+</div>
+</div>
+<!-- TICKET CARD 2: KEYWORD HIT-RATE -->
+<div class="bg-surface-container-lowest text-primary rounded-2xl p-5 border-2 border-primary/30 hover:border-gold shadow-[0_6px_0_0_#000000] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-200 cursor-default">
+<!-- Scalloped Notches -->
+<div class="absolute -left-3 top-[52px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary/30 z-20"></div>
+<div class="absolute -right-3 top-[52px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary/30 z-20"></div>
+<!-- Receipt Header -->
+<div class="pb-3 border-b-2 border-dashed border-primary/20">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-caps text-[9px] uppercase tracking-widest text-outline group-hover:text-primary transition-colors font-mono">STUB #02 // CINEMA-KEY</span>
+<span class="font-label-caps text-[10px] bg-gold text-ink px-2 py-0.5 rounded font-extrabold uppercase tracking-wider shadow-[0_1px_0_0_#000000]">+38% BOOST</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:text-gold transition-colors">key</span>
+<h3 class="font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary group-hover:text-gold transition-colors">KEYWORD HIT-RATE</h3>
+</div>
+</div>
+<!-- Ticket Score Body -->
+<div class="py-4 my-1 flex flex-col items-center justify-center text-center">
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="font-display-number text-2xl text-outline/60 line-through">48%</span>
+<span class="material-symbols-outlined text-gold text-xl font-bold">arrow_forward</span>
+<span class="font-display-hero text-headline-lg lg:text-[44px] text-primary tracking-tight leading-none group-hover:scale-105 transition-transform drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">86%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden my-1 max-w-[180px]">
+<div class="h-full bg-gold rounded-full transition-all duration-1000" style="width: 86%"></div>
+</div>
+</div>
+<!-- Receipt Footer -->
+<div class="pt-3 border-t-2 border-dashed border-primary/20 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 text-[11px] font-body-sm font-semibold text-primary">
+<span class="material-symbols-outlined text-gold text-[13px]">check_circle</span>
+      24 of 28 core skills mapped
+    </span>
+<span class="font-label-caps text-[9px] text-outline font-mono uppercase">OFFR-KEY</span>
+</div>
+</div>
+<!-- TICKET CARD 3: QUANTIFIED IMPACT -->
+<div class="bg-surface-container-lowest text-primary rounded-2xl p-5 border-2 border-primary/30 hover:border-violet shadow-[0_6px_0_0_#000000] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-200 cursor-default">
+<!-- Scalloped Notches -->
+<div class="absolute -left-3 top-[52px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary/30 z-20"></div>
+<div class="absolute -right-3 top-[52px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary/30 z-20"></div>
+<!-- Receipt Header -->
+<div class="pb-3 border-b-2 border-dashed border-primary/20">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-caps text-[9px] uppercase tracking-widest text-outline group-hover:text-primary transition-colors font-mono">STUB #03 // HARD-METRIC</span>
+<span class="font-label-caps text-[10px] bg-violet/20 text-violet border border-violet/40 px-2 py-0.5 rounded font-extrabold uppercase tracking-wider">+3 PTS</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:text-violet transition-colors">trending_up</span>
+<h3 class="font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary group-hover:text-violet transition-colors">QUANTIFIED IMPACT</h3>
+</div>
+</div>
+<!-- Ticket Score Body -->
+<div class="py-4 my-1 flex flex-col items-center justify-center text-center">
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="font-display-number text-2xl text-outline/60 line-through">4</span>
+<span class="material-symbols-outlined text-violet text-xl font-bold">arrow_forward</span>
+<span class="font-display-hero text-headline-lg lg:text-[44px] text-primary tracking-tight leading-none group-hover:scale-105 transition-transform drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">7</span>
+<span class="font-body-sm text-sm text-outline self-end pb-1">/10</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden my-1 max-w-[180px]">
+<div class="h-full bg-violet rounded-full transition-all duration-1000" style="width: 70%"></div>
+</div>
+</div>
+<!-- Receipt Footer -->
+<div class="pt-3 border-t-2 border-dashed border-primary/20 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 text-[11px] font-body-sm font-semibold text-primary">
+<span class="material-symbols-outlined text-violet text-[13px]">bolt</span>
+      9 metrics injected from draft
+    </span>
+<span class="font-label-caps text-[9px] text-outline font-mono uppercase">OFFR-IMP</span>
+</div>
+</div>
+<!-- TICKET CARD 4: SENIORITY CALIBRE -->
+<div class="bg-surface-container-lowest text-primary rounded-2xl p-5 border-2 border-primary/30 hover:border-lime shadow-[0_6px_0_0_#000000] flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-200 cursor-default">
+<!-- Scalloped Notches -->
+<div class="absolute -left-3 top-[52px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary/30 z-20"></div>
+<div class="absolute -right-3 top-[52px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary/30 z-20"></div>
+<!-- Receipt Header -->
+<div class="pb-3 border-b-2 border-dashed border-primary/20">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-caps text-[9px] uppercase tracking-widest text-outline group-hover:text-primary transition-colors font-mono">STUB #04 // REEL-TIER</span>
+<span class="font-label-caps text-[10px] bg-lime text-ink px-2 py-0.5 rounded font-extrabold uppercase tracking-wider shadow-[0_1px_0_0_#000000]">READY</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:text-lime transition-colors">workspace_premium</span>
+<h3 class="font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary group-hover:text-lime transition-colors">SENIORITY CALIBRE</h3>
+</div>
+</div>
+<!-- Ticket Score Body -->
+<div class="py-4 my-1 flex flex-col items-center justify-center text-center">
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="font-display-number text-2xl text-outline/60 line-through">6</span>
+<span class="material-symbols-outlined text-lime text-xl font-bold">arrow_forward</span>
+<span class="font-display-hero text-headline-lg lg:text-[44px] text-primary tracking-tight leading-none group-hover:scale-105 transition-transform drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">8</span>
+<span class="font-body-sm text-sm text-outline self-end pb-1">/10</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden my-1 max-w-[180px]">
+<div class="h-full bg-lime rounded-full transition-all duration-1000" style="width: 80%"></div>
+</div>
+</div>
+<!-- Receipt Footer -->
+<div class="pt-3 border-t-2 border-dashed border-primary/20 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 text-[11px] font-body-sm font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
+      Anchored for Product Analyst
+    </span>
+<span class="font-label-caps text-[9px] text-outline font-mono uppercase">OFFR-SNR</span>
+</div>
+</div></div>
+<!-- Main Workstation Layout: 2 Columns (1/3 Left, 2/3 Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start mb-space-xl">
+<!-- LEFT COLUMN: Missing From Your CV (Pink Themed Filmi Poster Card) -->
+<div class="lg:col-span-4 flex flex-col gap-5 sticky top-24">
+<!-- Ghost Check Card (Pink Themed Filmi Poster Card) -->
+<div class="bg-pink text-ink p-6 rounded-2xl border-2 border-border-dark shadow-[0_6px_0_0_#000000] relative overflow-hidden flex flex-col gap-4">
+<div class="flex items-center justify-between pb-3 border-b-2 border-dashed border-ink/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-ink text-2xl font-bold">theater_comedy</span>
+<span class="font-headline-md text-headline-md tracking-tight uppercase leading-none text-ink">GHOST CHECK</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-sticker-label text-[11px] bg-lime text-ink px-2.5 py-0.5 rounded -rotate-2 font-bold uppercase shadow-[0_2px_0_0_#000000] admit-badge">3 GAPS</span>
+<span class="font-label-caps text-[9px] bg-ink text-paper px-2 py-0.5 rounded font-bold uppercase tracking-wider">CENSOR CUT</span>
+</div>
+</div>
+<div class="pt-1">
+<div class="inline-block mb-1.5">
+<span class="font-sticker-label text-[11px] bg-ink text-paper px-2.5 py-0.5 rounded uppercase font-bold tracking-wider -rotate-1 inline-block">UNCREDITED SKILLS</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-ink uppercase leading-none mb-1.5">MISSING FROM YOUR CV</h3>
+<p class="font-body-sm text-body-sm text-ink/90 font-medium leading-relaxed">Paisa Labs JD calls for these repeatedly across 3 rounds. Did you actually execute them? Tap to inject into your tailored narrative.</p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-card-dark text-on-surface p-4 rounded-xl border border-border-dark shadow-[0_3px_0_0_#000000] relative overflow-hidden group hover:border-pink/40 transition-all">
+<div class="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-pink border-r border-border-dark"></div>
+<div class="flex items-center justify-between mb-1 pl-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-pink animate-pulse"></span>
+<span class="font-title-md text-title-md font-bold text-primary">SQL &amp; Complex Joins</span>
+</div>
+<span class="font-label-caps text-[10px] bg-pink/20 text-pink border border-pink/40 px-2 py-0.5 rounded font-bold uppercase tracking-wider">MUST-HAVE</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-3 pl-2 leading-relaxed">Cited 7x in JD across customer segmentation, warehouse querying &amp; schema design.</p>
+<button class="w-full flex items-center justify-between gap-2 bg-surface-container-high hover:bg-surface-bright text-lime border border-lime/40 hover:border-lime font-body-sm text-body-sm font-bold py-2.5 px-4 rounded-lg shadow-[0_2px_0_0_#000000] transition-all cursor-pointer group">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-pink">add_task</span>
+<span>I have this experience</span>
+</span>
+<span class="font-label-caps text-[10px] bg-lime text-ink px-2 py-0.5 rounded font-bold uppercase tracking-wider group-hover:scale-105 transition-transform">+ ADD STUB</span>
+</button>
+</div>
+<div class="bg-card-dark text-on-surface p-4 rounded-xl border border-border-dark shadow-[0_3px_0_0_#000000] relative overflow-hidden group hover:border-gold/40 transition-all">
+<div class="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-pink border-r border-border-dark"></div>
+<div class="flex items-center justify-between mb-1 pl-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+<span class="font-title-md text-title-md font-bold text-primary">A/B Testing Experiments</span>
+</div>
+<span class="font-label-caps text-[10px] bg-gold/20 text-gold border border-gold/40 px-2 py-0.5 rounded font-bold uppercase tracking-wider">CORE METRIC</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-3 pl-2 leading-relaxed">Statistical significance, sample sizing, power analysis &amp; multi-arm bandit test setups.</p>
+<button class="w-full flex items-center justify-between gap-2 bg-surface-container-high hover:bg-surface-bright text-gold border border-gold/40 hover:border-gold font-body-sm text-body-sm font-bold py-2.5 px-4 rounded-lg shadow-[0_2px_0_0_#000000] transition-all cursor-pointer group">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-gold">tune</span>
+<span>I have this experience</span>
+</span>
+<span class="font-label-caps text-[10px] bg-gold text-ink px-2 py-0.5 rounded font-bold uppercase tracking-wider group-hover:scale-105 transition-transform">+ ADD STUB</span>
+</button>
+</div>
+<div class="bg-card-dark text-on-surface p-4 rounded-xl border border-border-dark shadow-[0_3px_0_0_#000000] relative overflow-hidden group hover:border-sky/40 transition-all">
+<div class="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-pink border-r border-border-dark"></div>
+<div class="flex items-center justify-between mb-1 pl-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-sky animate-pulse"></span>
+<span class="font-title-md text-title-md font-bold text-primary">Stakeholder Alignment</span>
+</div>
+<span class="font-label-caps text-[10px] bg-sky/20 text-sky border border-sky/40 px-2 py-0.5 rounded font-bold uppercase tracking-wider">LEADERSHIP</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-3 pl-2 leading-relaxed">Presenting product roadmaps, cross-functional sprints &amp; trade-offs to VP Engineering.</p>
+<button class="w-full flex items-center justify-between gap-2 bg-surface-container-high hover:bg-surface-bright text-sky border border-sky/40 hover:border-sky font-body-sm text-body-sm font-bold py-2.5 px-4 rounded-lg shadow-[0_2px_0_0_#000000] transition-all cursor-pointer group">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-sky">handshake</span>
+<span>I have this experience</span>
+</span>
+<span class="font-label-caps text-[10px] bg-sky text-ink px-2 py-0.5 rounded font-bold uppercase tracking-wider group-hover:scale-105 transition-transform">+ ADD STUB</span>
+</button>
+</div>
+</div>
+<div class="pt-3 border-t-2 border-dashed border-ink/30 bg-ink/10 -mx-6 -mb-6 p-4 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-ink text-xl flex-shrink-0 mt-0.5 font-bold">campaign</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-[10px] text-ink uppercase font-extrabold tracking-wider">DIRECTOR CUT ADVISORY</span>
+<p class="font-body-sm text-[11px] leading-tight text-ink/90 font-semibold">Done it? Tell us. Not done it? We won't pretend. Interviewers smell fabricated syntax in 10 seconds flat.</p>
+</div>
+</div>
+</div>
+<!-- Ticket Receipt Callout Card -->
+<div class="bg-paper text-ink rounded-2xl shadow-[0_6px_0_0_#000000] border-2 border-border-dark flex flex-col relative overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_0_0_#000000] cursor-default">
+<!-- Scalloped Notches on Left & Right Sides -->
+<div class="absolute -left-3 top-[72px] w-6 h-6 rounded-full bg-ink border-r border-border-dark z-20"></div>
+<div class="absolute -right-3 top-[72px] w-6 h-6 rounded-full bg-ink border-l border-border-dark z-20"></div>
+<div class="absolute -left-3 bottom-[96px] w-6 h-6 rounded-full bg-ink border-r border-border-dark z-20"></div>
+<div class="absolute -right-3 bottom-[96px] w-6 h-6 rounded-full bg-ink border-l border-border-dark z-20"></div>
+<!-- Receipt Header -->
+<div class="p-5 pb-3 bg-paper flex flex-col gap-1.5 border-b-2 border-dashed border-ink/30">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-ink text-base font-bold">receipt_long</span>
+<span class="font-label-caps text-[10px] uppercase text-ink tracking-wider font-extrabold">CENSOR &amp; AUDIT BUREAU</span>
+</div>
+<span class="font-label-caps text-[9px] bg-ink text-paper px-2 py-0.5 rounded font-bold uppercase tracking-wider">STRICT MODE</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<h3 class="font-headline-md text-headline-md uppercase text-ink tracking-tight leading-none">BOX-OFFICE AUDIT SLIP</h3>
+<!-- Tilted Rubber Stamp -->
+<div class="font-sticker-label text-[10px] border-2 border-pink text-pink px-2.5 py-0.5 rounded font-bold uppercase tracking-wider -rotate-6 admit-badge shadow-[0_1px_0_0_#000000]">
+          PANEL READY
+        </div>
+</div>
+<div class="flex items-center justify-between text-ink/70 font-label-caps text-[9px] tracking-widest pt-1">
+<span>SLIP #OFFR-AUD-8821</span>
+<span>ROLE: PRODUCT ANALYST</span>
+</div>
+</div>
+<!-- Receipt Body: Telemetry Breakdown -->
+<div class="p-5 flex flex-col gap-3 bg-paper">
+<p class="font-body-sm text-[12px] text-ink/80 font-medium leading-relaxed">
+        Tailored explicitly against <span class="font-bold text-ink">Paisa Labs</span> Product Analyst hiring bar. 3 roles parsed, 14 bullets audited.
+      </p>
+<!-- Tabular Breakdown with Dotted Leaders -->
+<div class="flex flex-col gap-2 font-label-caps text-[11px] pt-1 text-ink/90">
+<div class="flex items-center justify-between py-1.5">
+<span class="tracking-wider">RAW JD KEYWORDS</span>
+<span class="flex-1 border-b border-dotted border-ink/40 mx-2"></span>
+<span class="font-bold text-ink">28 FOUND</span>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="tracking-wider">CV BULLETS AUDITED</span>
+<span class="flex-1 border-b border-dotted border-ink/40 mx-2"></span>
+<span class="font-bold text-ink">14 ITEMS</span>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="tracking-wider">RESTRUCTURED RATIO</span>
+<span class="flex-1 border-b border-dotted border-ink/40 mx-2"></span>
+<span class="font-bold text-pink">100% PURE</span>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="tracking-wider">HALLUCINATED CLAIMS</span>
+<span class="flex-1 border-b border-dotted border-ink/40 mx-2"></span>
+<span class="font-bold text-ink">0.00 (ZERO)</span>
+</div>
+</div>
+<!-- Metric Callout Block -->
+<div class="bg-ink text-paper p-3 rounded-xl flex items-center justify-between mt-1 shadow-[0_2px_0_0_#000000]">
+<div class="flex flex-col">
+<span class="font-label-caps text-[9px] text-lime uppercase tracking-widest font-bold">VERDICT RATING</span>
+<span class="font-headline-md text-headline-md text-paper tracking-tight leading-none">100% RESTRUCTURED</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-sticker-label text-[11px] bg-lime text-ink px-2.5 py-0.5 rounded font-bold uppercase -rotate-2 admit-badge">ZERO FICTION</span>
+</div>
+</div>
+</div>
+<!-- Perforation Separator -->
+<div class="relative mx-4 flex items-center justify-center">
+<div class="w-full border-t-2 border-dashed border-ink/30"></div>
+<span class="absolute bg-paper px-2 font-label-caps text-[8px] text-ink/60 uppercase tracking-widest">
+        TEAR ALONG DOTTED LINE ✂
+      </span>
+</div>
+<!-- Barcode & Tabloid Footer -->
+<div class="p-5 pt-3 bg-paper flex flex-col items-center justify-center gap-1.5">
+<!-- High Contrast Real Barcode -->
+<div class="flex justify-center items-end h-8 gap-0.5 pt-1">
+<span class="w-1 h-7 bg-ink"></span>
+<span class="w-0.5 h-7 bg-ink"></span>
+<span class="w-2 h-7 bg-ink"></span>
+<span class="w-0.5 h-7 bg-ink"></span>
+<span class="w-1 h-7 bg-ink"></span>
+<span class="w-2.5 h-7 bg-ink"></span>
+<span class="w-0.5 h-7 bg-ink"></span>
+<span class="w-1.5 h-7 bg-ink"></span>
+<span class="w-0.5 h-7 bg-ink"></span>
+<span class="w-2 h-7 bg-ink"></span>
+<span class="w-1 h-7 bg-ink"></span>
+<span class="w-0.5 h-7 bg-ink"></span>
+<span class="w-2 h-7 bg-ink"></span>
+<span class="w-0.5 h-7 bg-ink"></span>
+<span class="w-1.5 h-7 bg-ink"></span>
+<span class="w-1 h-7 bg-ink"></span>
+<span class="w-2 h-7 bg-ink"></span>
+<span class="w-0.5 h-7 bg-ink"></span>
+<span class="w-2 h-7 bg-ink"></span>
+</div>
+<span class="font-label-caps text-[9px] text-ink/70 tracking-widest uppercase font-bold">* OFFR-AUD-PAISA-8821 *</span>
+<p class="font-body-sm text-[10px] text-ink/70 italic text-center font-medium mt-0.5">
+        Made with love and zero fabricated metrics.
+      </p>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Suggested Changes Stream (2/3 Width) -->
+<div class="lg:col-span-8 flex flex-col gap-5">
+<!-- Top Action Strip -->
+<div class="flex items-center justify-between pb-4 border-b border-border-dark flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md uppercase text-primary tracking-wide">
+        SUGGESTED CHANGES
+      </h2>
+<span class="font-label-caps text-[11px] bg-lime text-ink px-2.5 py-1 rounded-full font-bold uppercase tracking-wider shadow-[0_2px_0_0_#000000]">
+        15 Proposals
+      </span>
+</div>
+<button class="flex items-center gap-2 bg-surface-container-high hover:bg-surface-bright text-lime font-body-sm text-body-sm font-bold px-4 py-2 rounded-xl transition-all border border-border-dark shadow-[0_2px_0_0_#000000] hover:border-lime/40 cursor-pointer">
+<span class="material-symbols-outlined text-base">done_all</span>
+<span>Accept all remaining (15)</span>
+</button>
+</div>
+<!-- CHANGE CARD 1: Impact Quantification -->
+<div class="bg-paper text-ink rounded-2xl shadow-[0_6px_0_0_#000000] flex flex-col relative overflow-hidden border-2 border-border-dark group transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_12px_0_0_#000000]">
+<div class="absolute -left-3 top-[41px] w-6 h-6 rounded-full bg-ink border-r-2 border-border-dark z-20 shadow-[inset_-2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="absolute -right-3 top-[41px] w-6 h-6 rounded-full bg-ink border-l-2 border-border-dark z-20 shadow-[inset_2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="px-6 py-3 bg-surface-container-high/15 flex items-center justify-between flex-wrap gap-2 border-b-2 border-dashed border-ink/20">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-caps text-[10px] bg-gold/20 text-ink border border-gold/40 px-2 py-0.5 rounded uppercase font-bold tracking-wider">CHANGE 01 • IMPACT QUANTIFICATION</span>
+<span class="text-ink/60 text-xs hidden sm:inline">•</span>
+<span class="font-body-sm text-body-sm text-ink/80 font-bold">Senior APM @ Tiffin Co</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-[10px] text-ink/70 font-bold tracking-widest hidden sm:inline">STUB #01</span>
+<span class="font-label-caps text-[11px] bg-lime text-ink border border-ink/30 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 font-bold shadow-[0_1px_0_0_#000000]">
+<span class="w-1.5 h-1.5 rounded-full bg-ink animate-pulse"></span>
+          +12 ATS PTS
+        </span>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<div class="flex flex-col gap-3">
+<div class="bg-ink/5 p-4 rounded-xl border border-ink/20 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-[10px] text-pink font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">close</span>
+              TAKE 01 • AUDITION CUT (PASSIVE FLUFF)
+            </span>
+<span class="font-label-caps text-[9px] bg-ink/10 text-ink/70 px-1.5 py-0.5 rounded uppercase font-bold">ORIGINAL DRAFT</span>
+</div>
+<p class="font-body-md text-body-md text-ink/60 line-through leading-relaxed pl-1">
+            Assisted the product team with weekly reporting dashboards and tracking KPIs across multiple user segments.
+          </p>
+</div>
+<div class="bg-card-dark text-on-surface p-4 rounded-xl border-2 border-lime shadow-[0_3px_0_0_#000000] relative overflow-hidden flex flex-col gap-2">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-[10px] text-lime font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                TAKE 02 • DIRECTOR'S CUT (BOX-OFFICE IMPACT)
+              </span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-primary font-medium leading-relaxed pl-1">
+            Architected automated <span class="bg-lime/20 text-lime px-1.5 py-0.5 rounded font-bold">Looker &amp; SQL reporting dashboards</span> tracking 12 North-Star KPIs, slashing executive reporting latency by <span class="bg-lime/20 text-lime px-1.5 py-0.5 rounded font-bold">45%</span>.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-ink/10 flex-wrap gap-4">
+<div class="flex items-center gap-2 text-ink max-w-lg">
+<span class="material-symbols-outlined text-ink text-base flex-shrink-0">confirmation_number</span>
+<p class="font-body-sm text-[12px] text-ink/80 italic font-medium leading-normal">
+            Replaces passive verbs ("assisted") with unequivocal ownership and hard pipeline speed metrics.
+          </p>
+</div>
+<div class="flex items-center gap-space-md ml-auto">
+<div class="hidden sm:flex flex-col items-end opacity-70">
+<span class="font-label-caps text-[9px] text-ink/70 tracking-widest uppercase font-mono font-bold">TIF-8821-PM</span>
+</div>
+<div class="flex items-center gap-2.5"><button class="px-4 py-2 rounded-xl font-body-sm text-body-sm font-bold text-ink/70 hover:text-ink hover:bg-ink/10 transition-colors cursor-pointer border border-ink/20">Reject</button><button class="flex items-center gap-1.5 bg-lime text-ink font-body-sm text-body-sm font-bold px-4 py-2 rounded-xl shadow-[0_2px_0_0_#000000] border border-ink hover:bg-lime/90 transition-all cursor-pointer"><span class="material-symbols-outlined text-base font-bold">check</span><span>Accept Stub</span></button></div>
+</div>
+</div>
+</div>
+</div>
+<!-- CHANGE CARD 2: Keyword Density & STAR Format -->
+<div class="bg-paper text-ink rounded-2xl shadow-[0_6px_0_0_#000000] flex flex-col relative overflow-hidden border-2 border-border-dark group transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_12px_0_0_#000000]">
+<div class="absolute -left-3 top-[41px] w-6 h-6 rounded-full bg-ink border-r-2 border-border-dark z-20 shadow-[inset_-2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="absolute -right-3 top-[41px] w-6 h-6 rounded-full bg-ink border-l-2 border-border-dark z-20 shadow-[inset_2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="px-6 py-3 bg-surface-container-high/15 flex items-center justify-between flex-wrap gap-2 border-b-2 border-dashed border-ink/20">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-caps text-[10px] bg-sky/20 text-ink border border-sky/40 px-2 py-0.5 rounded uppercase font-bold tracking-wider">CHANGE 02 • KEYWORD DENSITY &amp; STAR</span>
+<span class="text-ink/60 text-xs hidden sm:inline">•</span>
+<span class="font-body-sm text-body-sm text-ink/80 font-bold">Growth Analyst @ Paisa Labs</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-[10px] text-ink/70 font-bold tracking-widest hidden sm:inline">STUB #02</span>
+<span class="font-label-caps text-[11px] bg-sky/20 text-ink border border-sky/40 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-sky animate-pulse"></span>
+          FUNNEL: HIGH
+        </span>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<div class="flex flex-col gap-3">
+<div class="bg-ink/5 p-4 rounded-xl border border-ink/20 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-[10px] text-pink font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">close</span>
+              TAKE 01 • AUDITION CUT (VAGUE COLLABORATION)
+            </span>
+<span class="font-label-caps text-[9px] bg-ink/10 text-ink/70 px-1.5 py-0.5 rounded uppercase font-bold">FLOP DRAFT</span>
+</div>
+<p class="font-body-md text-body-md text-ink/60 line-through leading-relaxed pl-1">
+            Worked closely with design and engineering to ship checkout improvements that reduced drop-off.
+          </p>
+</div>
+<div class="bg-card-dark text-on-surface p-4 rounded-xl border-2 border-sky/50 shadow-[0_3px_0_0_#000000] relative overflow-hidden flex flex-col gap-2">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-[10px] text-sky font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                TAKE 02 • PRECISION COHORT CONVERSION
+              </span>
+</div>
+<span class="font-label-caps text-[10px] bg-sky/20 text-sky border border-sky/40 px-2 py-0.5 rounded font-bold uppercase tracking-wider">STAR ALIGNED</span>
+</div>
+<p class="font-body-lg text-body-lg text-primary font-medium leading-relaxed pl-1">
+            Spearheaded cross-functional sprint with <span class="bg-sky/20 text-sky px-1.5 py-0.5 rounded font-bold">6 engineers &amp; product designers</span> to overhaul checkout UX, lifting checkout funnel conversion by <span class="bg-sky/20 text-sky px-1.5 py-0.5 rounded font-bold">+3.2%</span> across 180k monthly transactions.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-ink/10 flex-wrap gap-4">
+<div class="flex items-center gap-2 text-ink max-w-lg">
+<span class="material-symbols-outlined text-ink text-base flex-shrink-0">confirmation_number</span>
+<p class="font-body-sm text-[12px] text-ink/80 italic font-medium leading-normal">
+            Quantifies cross-functional squad scale and benchmarks the conversion delta against actual transaction volume.
+          </p>
+</div>
+<div class="flex items-center gap-space-md ml-auto">
+<div class="hidden sm:flex flex-col items-end opacity-70">
+<span class="font-label-caps text-[9px] text-ink/70 tracking-widest uppercase font-mono font-bold">PS-7740-ST</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-4 py-2 rounded-xl font-body-sm text-body-sm font-bold text-ink/70 hover:text-ink hover:bg-ink/10 transition-colors cursor-pointer border border-ink/20">Reject</button>
+<button class="flex items-center gap-1.5 bg-lime text-ink font-body-sm text-body-sm font-bold px-4 py-2 rounded-xl shadow-[0_2px_0_0_#000000] border border-ink hover:bg-lime/90 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-base font-bold">check</span>
+<span>Accept Stub</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CHANGE CARD 3: VIOLET INTERACTIVE CARD - FILMI QUESTION BOX -->
+<div class="bg-paper text-ink rounded-2xl p-6 shadow-[0_6px_0_0_#000000] relative overflow-hidden border-2 border-border-dark flex flex-col group transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_0_0_#000000]">
+<div class="absolute -left-3 top-[41px] w-6 h-6 rounded-full bg-ink border-r-2 border-border-dark z-20 shadow-[inset_-2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="absolute -right-3 top-[41px] w-6 h-6 rounded-full bg-ink border-l-2 border-border-dark z-20 shadow-[inset_2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-dashed border-ink/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-ink text-2xl font-bold">help</span>
+<span class="font-sticker-label text-sticker-label uppercase text-ink tracking-wide font-extrabold">CLARIFYING QUESTION</span>
+</div>
+<span class="font-label-caps text-[10px] bg-ink text-paper px-2.5 py-1 rounded font-bold uppercase -rotate-1 shadow-[0_1px_0_0_#000000]">
+        0 FAKE NUMBERS POLICY
+      </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-ink uppercase leading-tight mb-2">
+      YOU SAY YOU 'IMPROVED RETENTION'. BY HOW MUCH?
+    </h3>
+<p class="font-body-md text-body-md text-ink/80 font-medium mb-4 max-w-2xl leading-relaxed">
+      Drop in the rough percentage or cohort span. We will polish the syntax into bulletproof ammo without inventing a fake stat.
+    </p>
+<div class="flex flex-col sm:flex-row gap-3 items-stretch">
+<div class="flex-1 relative">
+<input class="w-full bg-ink text-primary placeholder-outline font-body-md text-body-md px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-lime transition-all border border-ink/40" placeholder="e.g. Lifted 30-day cohort retention from 22% to 29% via push notification drip" type="text">
+</div>
+<button class="bg-lime text-ink font-body-md text-body-md font-bold px-6 py-3 rounded-xl shadow-[0_3px_0_0_#000000] border-2 border-ink hover:bg-lime/90 transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer">
+<span class="material-symbols-outlined text-lg font-bold">auto_fix_high</span>
+<span>Inject metric</span>
+</button>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-3 border-t border-ink/10">
+<span class="material-symbols-outlined text-ink/80 text-sm font-bold">shield</span>
+<span class="font-label-caps text-[11px] font-bold text-ink/80 uppercase tracking-wider">
+        ZERO FICTION • VERIFIABLE AMMUNITION ONLY
+      </span>
+</div>
+</div>
+<!-- CHANGE CARD 4: ATS Keyword Injection -->
+<div class="bg-paper text-ink rounded-2xl shadow-[0_6px_0_0_#000000] flex flex-col relative overflow-hidden border-2 border-border-dark group transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_12px_0_0_#000000]">
+<div class="absolute -left-3 top-[41px] w-6 h-6 rounded-full bg-ink border-r-2 border-border-dark z-20 shadow-[inset_-2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="absolute -right-3 top-[41px] w-6 h-6 rounded-full bg-ink border-l-2 border-border-dark z-20 shadow-[inset_2px_0_3px_rgba(0,0,0,0.6)]"></div>
+<div class="px-6 py-3 bg-surface-container-high/15 flex items-center justify-between flex-wrap gap-2 border-b-2 border-dashed border-ink/20">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-caps text-[10px] bg-lime/20 text-ink border border-lime/40 px-2 py-0.5 rounded uppercase font-bold tracking-wider">CHANGE 03 • ATS KEYWORD INJECTION</span>
+<span class="text-ink/60 text-xs hidden sm:inline">•</span>
+<span class="font-body-sm text-body-sm text-ink/80 font-bold">Dhanda Pay Role</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-[10px] text-ink/70 font-bold tracking-widest hidden sm:inline">STUB #03</span>
+<span class="font-label-caps text-[11px] bg-lime text-ink border border-ink/30 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 font-bold shadow-[0_1px_0_0_#000000]">
+<span class="w-1.5 h-1.5 rounded-full bg-ink animate-pulse"></span>
+          94% ALIGNMENT
+        </span>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<div class="flex flex-col gap-3">
+<div class="bg-ink/5 p-4 rounded-xl border border-ink/20 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-[10px] text-pink font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">close</span>
+              TAKE 01 • AUDITION CUT (VAGUE DISCOVERY)
+            </span>
+<span class="font-label-caps text-[9px] bg-ink/10 text-ink/70 px-1.5 py-0.5 rounded uppercase font-bold">ROUGH DRAFT</span>
+</div>
+<p class="font-body-md text-body-md text-ink/60 line-through leading-relaxed pl-1">
+            Handled user interviews and competitive benchmarking for new feature launches.
+          </p>
+</div>
+<div class="bg-card-dark text-on-surface p-4 rounded-xl border-2 border-lime shadow-[0_3px_0_0_#000000] relative overflow-hidden flex flex-col gap-2">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-[10px] text-lime font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                TAKE 02 • RESEARCH &amp; PRD OWNERSHIP
+              </span>
+</div>
+<span class="font-label-caps text-[10px] bg-lime/20 text-lime border border-lime/30 px-2 py-0.5 rounded font-bold uppercase tracking-wider">HIGH VALUE MATCH</span>
+</div>
+<p class="font-body-lg text-body-lg text-primary font-medium leading-relaxed pl-1">
+            Conducted <span class="bg-lime/20 text-lime px-1.5 py-0.5 rounded font-bold">35+ qualitative user interviews</span> and executed cohort churn analysis to define <span class="bg-lime/20 text-lime px-1.5 py-0.5 rounded font-bold">Product Requirements Document (PRD)</span> for v2.0 flagship launch.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-ink/10 flex-wrap gap-4">
+<div class="flex items-center gap-2 text-ink max-w-lg">
+<span class="material-symbols-outlined text-ink text-base flex-shrink-0">confirmation_number</span>
+<p class="font-body-sm text-[12px] text-ink/80 italic font-medium leading-normal">
+            Injects Paisa Labs' specific keywords: qualitative research, cohort churn, and PRD ownership.
+          </p>
+</div>
+<div class="flex items-center gap-space-md ml-auto">
+<div class="hidden sm:flex flex-col items-end opacity-70">
+<span class="font-label-caps text-[9px] text-ink/70 tracking-widest uppercase font-mono font-bold">DHD-9932-KW</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-4 py-2 rounded-xl font-body-sm text-body-sm font-bold text-ink/70 hover:text-ink hover:bg-ink/10 transition-colors cursor-pointer border border-ink/20">Reject</button>
+<button class="flex items-center gap-1.5 bg-lime text-ink font-body-sm text-body-sm font-bold px-4 py-2 rounded-xl shadow-[0_2px_0_0_#000000] border border-ink hover:bg-lime/90 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-base font-bold">check</span>
+<span>Accept Stub</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- STICKY FLOATING CONTROL DOCK (Status Bar & Export Triggers) -->
+<div class="sticky bottom-6 z-30 w-full mb-space-lg"><div class="bg-card-dark/95 backdrop-blur-md rounded-2xl border-2 border-border-dark shadow-[0_8px_24px_rgba(0,0,0,0.8)] relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-5 px-6 py-3.5 group">
+<div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-ink border-r border-border-dark z-20 hidden md:block"></div>
+<div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-ink border-l border-border-dark z-20 hidden md:block"></div>
+<div class="flex items-center gap-4 w-full md:w-auto relative z-10">
+<div class="w-12 h-12 rounded-xl bg-lime/10 border border-lime/40 text-lime flex items-center justify-center flex-shrink-0 shadow-[0_2px_0_0_#000000] rotate-1">
+<span class="material-symbols-outlined text-2xl font-bold">movie_edit</span>
+</div>
+<div class="flex flex-col gap-1.5 w-full sm:w-72">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-[18px] text-primary uppercase tracking-wide leading-none">12 OF 15 APPROVED</span>
+<span class="font-label-caps text-[9px] bg-surface-container-high text-outline px-1.5 py-0.5 rounded font-bold uppercase tracking-wider hidden sm:inline">TAKE #04</span>
+</div>
+<span class="font-sticker-label text-[10px] bg-lime text-ink px-2 py-0.5 rounded font-bold uppercase -rotate-1 admit-badge shadow-[0_1px_0_0_#000000]">80% SCRIPT LOCKED</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden border border-border-dark/60 p-[1px]">
+<div class="h-full bg-lime rounded-full shadow-[0_0_8px_#C6FF3D] transition-all duration-1000" style="width: 80%"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] font-label-caps text-outline">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span> ATS SCORE BOOST: +27 PTS
+        </span>
+<span class="text-ink/80 text-on-surface-variant font-semibold">3 pending edits</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end flex-wrap relative z-10">
+<button class="flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface hover:text-primary border border-border-dark font-body-sm text-body-sm font-bold px-4 py-2.5 rounded-xl transition-all shadow-[0_2px_0_0_#000000] cursor-pointer group">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">visibility</span>
+<span>Full Screenplay</span>
+</button>
+<button class="flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface hover:text-primary border border-border-dark font-body-sm text-body-sm font-bold px-4 py-2.5 rounded-xl transition-all shadow-[0_2px_0_0_#000000] cursor-pointer group">
+<span class="material-symbols-outlined text-[18px] text-sky">article</span>
+<span>DOCX</span>
+<span class="font-label-caps text-[9px] bg-sky/20 text-sky px-1.5 py-0.2 rounded font-bold">ATS</span>
+</button>
+<div class="relative">
+<div class="absolute -top-3 -right-2 z-20 pointer-events-none">
+<span class="font-sticker-label text-[9px] bg-pink text-ink px-2 py-0.5 rounded font-bold uppercase tracking-wider rotate-3 shadow-[0_2px_0_0_#000000] inline-block">PANEL READY</span>
+</div>
+<button class="flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink font-body-md text-body-md font-extrabold px-6 py-2.5 rounded-xl shadow-[0_4px_0_0_#000000] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl font-bold">download</span>
+<span class="uppercase tracking-wider font-bold">EXPORT FINAL PDF</span>
+</button>
+</div>
+</div>
+</div></div>
+<!-- PAGE FOOTER NAVIGATION -->
+<div class="flex items-center justify-between pt-space-lg border-t border-border-dark mt-space-md">
+<a class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md font-semibold" href="#">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+<span>← Back: Overview</span>
+</a>
+<div class="flex items-center gap-space-md">
+<span class="font-body-sm text-body-sm text-outline hidden sm:inline">Next step: Company Intel &amp; Cheat-sheet</span>
+<a class="flex items-center gap-space-xs bg-lime text-ink font-body-md text-body-md font-bold px-space-lg py-space-sm rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-lime/90 transition-all" href="#">
+<span>Next: Company →</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+</div>
+</div></main></div>
+
+
+
+
+</body></html>

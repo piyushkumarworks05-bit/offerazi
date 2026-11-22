@@ -1,0 +1,591 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><style id="camera-flash-style">@keyframes cameraFlash { 0% { opacity: 0.95; transform: scale(1); filter: brightness(2.5) contrast(1.2); } 50% { opacity: 0.4; } 100% { opacity: 0; transform: scale(1.1); filter: brightness(1); } } .camera-flash-overlay { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(circle at center, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 40%, rgba(198,255,61,0.3) 70%, transparent 100%); mix-blend-mode: screen; animation: cameraFlash 0.45s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; z-index: 50; }</style><style id="glossy-glass-sidebar-style">@keyframes glassSheenSweep {
+  0% { transform: translateX(-150%) skewX(-22deg); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: translateX(250%) skewX(-22deg); opacity: 0; }
+}
+
+.floating-glassmorphic-sidebar {
+  background: #0F1210 !important;
+  border: 2px solid #242C27 !important;
+  box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.95), 0 14px 30px -6px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Shiny Glass Card Base - Elevated Brightness & Crystal Specular Translucency */
+.glossy-white-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.84) 42%, rgba(246, 250, 255, 0.89) 75%, rgba(255, 255, 255, 0.97) 100%) !important;
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(15, 18, 16, 0.35), inset 0 2px 1px rgba(255, 255, 255, 1), inset 0 -1px 2px rgba(15, 18, 16, 0.08), inset 1.5px 0 0 rgba(255, 255, 255, 0.9) !important;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Polished diagonal specular sheen pseudo-layer */
+.glossy-white-glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 80%, transparent 100%);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animated light sweep reflection strip */
+.glossy-white-glass::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 40%, rgba(255, 255, 255, 0.98) 50%, rgba(255, 255, 255, 0.65) 60%, transparent 100%);
+  pointer-events: none;
+  transform: translateX(-150%) skewX(-22deg);
+  z-index: 3;
+}
+
+.glossy-white-glass:hover {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 45%, #ffffff 100%) !important;
+  transform: translateY(-2px) scale(1.01) !important;
+  border: 1.5px solid #0F1210 !important;
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.35), 0 0 0 1px #0F1210, 0 0 20px rgba(198, 255, 61, 0.6), inset 0 2.5px 1px #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+.glossy-white-glass:hover::after {
+  animation: glassSheenSweep 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.glossy-white-glass:active {
+  transform: translateY(0.5px) scale(0.995) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1.5px 0 #ffffff !important;
+}
+
+/* Active Ultra-Glossy State - Luminous Ambient Glow & Neon Lime Rim */
+.glossy-white-glass-active {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 38%, rgba(240, 255, 205, 0.5) 70%, #ffffff 100%) !important;
+  backdrop-filter: blur(28px) saturate(230%);
+  -webkit-backdrop-filter: blur(28px) saturate(230%);
+  border: 2px solid #0F1210 !important;
+  box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.4), 0 0 0 1.5px rgba(198, 255, 61, 0.95), 0 0 24px rgba(198, 255, 61, 0.55), inset 0 3px 1px #ffffff, inset 0 -1.5px 2px rgba(15, 18, 16, 0.12) !important;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.glossy-white-glass-active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.35) 85%, transparent 100%);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glossy-white-glass-active::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 40%, #ffffff 50%, rgba(255, 255, 255, 0.75) 60%, transparent 100%);
+  pointer-events: none;
+  transform: translateX(-150%) skewX(-22deg);
+  z-index: 3;
+}
+
+.glossy-white-glass-active:hover {
+  transform: translateY(-2px) scale(1.01) !important;
+  border: 2px solid #0F1210 !important;
+  box-shadow: 0 14px 32px -4px rgba(0, 0, 0, 0.38), 0 0 0 2px #0F1210, 0 0 28px rgba(198, 255, 61, 0.85), inset 0 3px 1px #ffffff !important;
+}
+
+.glossy-white-glass-active:hover::after {
+  animation: glassSheenSweep 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.white-glass-content {
+  position: relative;
+  z-index: 2;
+}</style></head><body class="bg-ink font-body-md text-on-surface antialiased"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-low": "#191c1a",
+          "secondary": "#ffb1c1",
+          "pink": "#FF3E7F",
+          "violet": "#8A6BFF",
+          "surface-container-highest": "#323533",
+          "surface-container": "#1d201e",
+          "surface-bright": "#373a37",
+          "secondary-fixed-dim": "#ffb1c1",
+          "on-error": "#690005",
+          "on-secondary-fixed": "#3f0017",
+          "orange": "#FF6B2C",
+          "primary": "#ffffff",
+          "surface-container-lowest": "#0c0f0d",
+          "error-container": "#93000a",
+          "surface-tint": "#a2d801",
+          "on-primary": "#263500",
+          "on-secondary": "#66002a",
+          "on-tertiary": "#432c00",
+          "on-secondary-container": "#ffdbe1",
+          "on-primary-fixed": "#141f00",
+          "ink": "#0F1210",
+          "tertiary-fixed-dim": "#ffba3b",
+          "inverse-surface": "#e1e3df",
+          "on-surface": "#e1e3df",
+          "on-background": "#e1e3df",
+          "primary-fixed": "#bdf532",
+          "on-primary-fixed-variant": "#384e00",
+          "secondary-fixed": "#ffd9df",
+          "on-primary-container": "#516e00",
+          "border-dark": "#242C27",
+          "surface-container-high": "#282b28",
+          "sky": "#3DB8FF",
+          "on-tertiary-fixed-variant": "#604100",
+          "outline": "#8d937b",
+          "on-tertiary-container": "#865c00",
+          "lime": "#C6FF3D",
+          "primary-fixed-dim": "#a2d801",
+          "paper": "#F6EFE2",
+          "background": "#111412",
+          "on-error-container": "#ffdad6",
+          "surface": "#111412",
+          "secondary-container": "#c9015a",
+          "on-secondary-fixed-variant": "#90003e",
+          "outline-variant": "#434934",
+          "gold": "#FFB627",
+          "inverse-on-surface": "#2e312f",
+          "tertiary-fixed": "#ffdead",
+          "error": "#ffb4ab",
+          "tertiary": "#ffffff",
+          "on-tertiary-fixed": "#281900",
+          "card-dark": "#161B18",
+          "primary-container": "#bdf532",
+          "surface-dim": "#111412",
+          "on-surface-variant": "#c3c9ae",
+          "tertiary-container": "#ffdead",
+          "surface-variant": "#323533",
+          "inverse-primary": "#4c6700"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin": "1.5rem",
+          "space-xl": "3rem",
+          "gutter": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "label-caps": ["Sora"],
+          "headline-lg": ["Anton"],
+          "body-sm": ["Sora"],
+          "title-md": ["Sora"],
+          "display-hero": ["Anton"],
+          "sticker-label": ["Anton"],
+          "display-hero-mobile": ["Anton"],
+          "title-lg": ["Sora"],
+          "body-md": ["Sora"],
+          "headline-md": ["Anton"],
+          "display-number": ["Sora"],
+          "headline-lg-mobile": ["Anton"],
+          "body-lg": ["Sora"]
+        },
+        "fontSize": {
+          "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}],
+          "display-hero": ["84px", {"lineHeight": "88px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "sticker-label": ["16px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+          "display-hero-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+          "title-lg": ["20px", {"lineHeight": "26px", "fontWeight": "700"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-md": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "display-number": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script><aside class="fixed left-0 top-0 bottom-0 w-[260px] bg-[#0c0f0d] border-r border-[#242C27] z-50 flex flex-col justify-between overflow-y-auto select-none p-4"><div class="flex flex-col gap-5"><div class="flex items-center gap-2 pt-1 px-1"><span class="material-symbols-outlined text-lime text-[24px]">auto_awesome</span><a href="#" data-path="overview" class="font-headline-md text-[28px] tracking-wide text-primary uppercase leading-none">OFFERAZI</a></div><button class="w-full flex items-center justify-center gap-1.5 bg-lime hover:bg-lime/90 text-ink font-body-md text-[14px] font-bold py-2.5 px-4 rounded-full transition-all cursor-pointer shadow-[0_2px_8px_rgba(198,255,61,0.2)]"><span class="material-symbols-outlined text-[18px] font-bold text-ink">add</span><span>Add a job</span></button><div class="flex flex-col gap-2 pt-1"><div class="flex items-center justify-between px-1"><span class="font-label-caps text-[11px] tracking-widest text-[#8d937b] uppercase font-bold">MY JOBS</span><span class="font-label-caps text-[10px] bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">3 ACTIVE</span></div><div class="flex flex-col gap-1.5"><div class="relative bg-[#161B18] border-l-2 border-lime p-2.5 rounded-lg text-primary cursor-pointer transition-all flex items-center justify-between"><div class="flex flex-col min-w-0"><span class="font-body-md text-[13px] font-bold text-lime truncate">PL Paisa Labs</span><span class="font-body-sm text-[11px] text-[#8d937b]">Product Analyst</span></div><div class="w-3.5 h-3.5 rounded-full border-2 border-lime flex items-center justify-center shrink-0"><div class="w-1.5 h-1.5 rounded-full bg-lime"></div></div></div><div class="p-2.5 rounded-lg text-primary hover:bg-[#161B18]/60 cursor-pointer transition-all flex items-center justify-between"><div class="flex flex-col min-w-0"><span class="font-body-md text-[13px] font-bold text-on-surface truncate">DP Dhanda Pay</span><span class="font-body-sm text-[11px] text-[#8d937b]">Associate PM</span></div><span class="font-label-caps text-[9px] bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider shrink-0">DRAFT</span></div><div class="p-2.5 rounded-lg text-primary hover:bg-[#161B18]/60 cursor-pointer transition-all flex items-center justify-between"><div class="flex flex-col min-w-0"><span class="font-body-md text-[13px] font-bold text-on-surface truncate">TC Tiffin Co</span><span class="font-body-sm text-[11px] text-[#8d937b]">Growth Strategist</span></div><span class="font-label-caps text-[9px] bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider shrink-0">SAVED</span></div></div></div><div class="flex flex-col gap-2 pt-2"><div class="px-1"><span class="font-label-caps text-[11px] tracking-widest text-[#8d937b] uppercase font-bold">PREP STEPS</span></div><nav class="flex flex-col gap-1"><a href="#" data-path="overview" class="flex items-center justify-between px-2 py-2 rounded-lg text-on-surface hover:bg-[#161B18] transition-all group"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[17px] text-[#8d937b] group-hover:text-primary">grid_view</span><span class="font-body-sm text-[13px] font-medium text-on-surface">1. Overview</span></div><span class="material-symbols-outlined text-[17px] text-lime">check_circle</span></a><a href="#" data-path="resume" class="flex items-center justify-between px-2 py-2 rounded-lg text-on-surface hover:bg-[#161B18] transition-all group"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[17px] text-[#8d937b] group-hover:text-primary">description</span><span class="font-body-sm text-[13px] font-medium text-on-surface">2. Résumé</span></div><span class="material-symbols-outlined text-[17px] text-lime">check_circle</span></a><a href="#" data-path="company" class="flex items-center justify-between px-2 py-2 rounded-lg text-on-surface hover:bg-[#161B18] transition-all group"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[17px] text-[#8d937b] group-hover:text-primary">apartment</span><span class="font-body-sm text-[13px] font-medium text-on-surface">3. Company</span></div><span class="material-symbols-outlined text-[17px] text-lime">check_circle</span></a><a href="#" data-path="questions" class="flex items-center justify-between px-2 py-2 rounded-lg text-on-surface hover:bg-[#161B18] transition-all group"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[17px] text-[#8d937b] group-hover:text-primary">forum</span><span class="font-body-sm text-[13px] font-medium text-on-surface">4. Questions</span></div><div class="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></div></a><div class="flex items-center justify-between px-2 py-2 rounded-lg text-[#8d937b]/60 cursor-not-allowed"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[17px]">mic</span><span class="font-body-sm text-[13px]">5. Mock interview</span></div><span class="material-symbols-outlined text-[16px]">lock</span></div><div class="flex items-center justify-between px-2 py-2 rounded-lg text-[#8d937b]/60 cursor-not-allowed"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[17px]">insert_chart</span><span class="font-body-sm text-[13px]">6. Scorecard</span></div><span class="material-symbols-outlined text-[16px]">lock</span></div></nav></div></div><div class="pt-4 pb-2 border-t border-[#242C27] flex items-center gap-3 px-1"><div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[#0F1210] text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-body-sm text-[13px] font-bold text-primary truncate leading-snug">Piyush Sharma</span><div class="flex items-center gap-1.5"><span class="font-body-sm text-[11px] text-lime font-medium leading-none">Candidate • Ready</span></div></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-[72px] bg-ink border-b border-border-dark z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="font-title-lg text-title-lg text-primary font-bold">Overview</span><span class="font-sticker-label text-[12px] bg-gold text-ink px-2 py-0.5 rounded -rotate-2 font-bold">MAIN CHARACTER</span></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-lime text-ink font-body-md text-body-md font-bold px-space-md py-space-sm rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-lime/90 transition-all"><span class="material-symbols-outlined text-[18px]">play_arrow</span><span>Start mock interview</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-24 min-h-screen bg-ink max-w-[1440px] px-space-xl pb-16"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1040px] mx-auto flex flex-col gap-space-lg pb-16">
+<!-- 1. GREETING & HEADER -->
+<div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 mb-2">
+<div class="flex flex-col gap-2 max-w-[680px]">
+<div class="flex items-center gap-2">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase text-outline tracking-widest">Sample data · Tuesday · Live Telemetry</span>
+</div>
+<h1 class="font-display-hero text-headline-lg sm:text-[52px] sm:leading-[56px] text-primary uppercase tracking-wide">
+          Morning, Piyush. Cameras are on you.
+        </h1>
+<div class="flex items-center gap-2 pt-1">
+<span class="font-sticker-label text-sticker-label bg-surface-container-high border border-border-dark text-lime px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Paisa Labs</span>
+<span class="text-outline text-xs">•</span>
+<p class="font-body-md text-body-md text-on-surface-variant font-medium">
+          Product Analyst track · Round 1 Simulation
+        </p>
+</div>
+</div>
+<!-- Hero Filmi Tilted Badge -->
+<div class="relative self-start sm:self-auto">
+<div class="inline-flex items-center gap-2 bg-gold text-ink font-sticker-label text-[15px] px-4 py-2 rounded shadow-[3px_3px_0_0_#000000] rotate-2 hover:rotate-0 transition-transform cursor-pointer select-none border border-black">
+<span class="material-symbols-outlined text-[18px]">stars</span>
+<span class="tracking-wider">PREMIERE IN 4 DAYS</span>
+</div>
+</div>
+</div>
+<!-- 2. HERO CARD WITH ROAST RECEIPT TICKET STUB INTEGRATION -->
+<!-- HERO CINEMA TICKET / BOX-OFFICE REPORT CARD -->
+<div class="relative bg-paper text-ink rounded-xl border-2 border-black shadow-[0_8px_24px_rgba(0,0,0,0.45)] overflow-hidden mb-6"><!-- Authentic punched hole cutouts along borders and perforation line -->
+
+<!-- Left edge punch-out notch -->
+<div class="pointer-events-none absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-ink border-2 border-black z-20 shadow-inner" aria-hidden="true"></div>
+<!-- Right edge punch-out notch -->
+<div class="pointer-events-none absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-ink border-2 border-black z-20 shadow-inner" aria-hidden="true"></div>
+  <!-- Cutout notches on top and bottom border for authentic ticket aesthetic -->
+  <div class="hidden md:block pointer-events-none absolute left-[68%] -top-3 -translate-x-1/2 w-6 h-6 rounded-full bg-ink border-2 border-black z-20 shadow-inner" aria-hidden="true"></div>
+  <div class="hidden md:block pointer-events-none absolute left-[68%] -bottom-3 -translate-x-1/2 w-6 h-6 rounded-full bg-ink border-2 border-black z-20 shadow-inner" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 opacity-15" style="background-image: radial-gradient(#0F1210 0.75px, transparent 0.75px); background-size: 10px 10px;"></div>
+
+  <div class="relative flex flex-col md:flex-row w-full z-10">
+    <!-- Left Main Ticket Body (approx 68% width on desktop) -->
+    <div class="flex-1 flex flex-col justify-between p-5 sm:p-6 md:border-r border-dashed border-ink/25 gap-5">
+      <!-- Ticket Header Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-ink/20 pb-3 font-mono text-[11px] text-ink/75">
+        <div class="flex items-center gap-2">
+          <span class="font-sticker-label text-[11px] bg-ink text-gold px-2.5 py-0.5 rounded font-bold uppercase tracking-wider border border-black shadow-[1px_1px_0_0_#000000]">ADMIT ONE</span>
+          <span class="font-label-caps text-label-caps font-bold tracking-widest text-ink uppercase">OFFERAZI CINEMA PASS // BOX OFFICE</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-gold text-[16px]">star</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider font-semibold">DATE: TUE · 11:42 IST</span>
+        </div>
+      </div>
+
+      <!-- Score & Readiness Section -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-baseline gap-4">
+          <span class="font-display-hero text-[64px] sm:text-[76px] leading-none text-ink font-normal tracking-tight" style="text-shadow: rgba(0, 0, 0, 0.15) 2px 2px 0px;">62%</span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="font-sticker-label text-[13px] bg-pink text-primary px-2 py-0.5 rounded uppercase font-bold tracking-wide border border-black shadow-[1px_1px_0_0_#000000] -rotate-1">OVERALL READINESS</span>
+            </div>
+            <span class="font-body-sm text-[12px] text-ink/70 font-semibold pt-1">Round 1 Role Mock Telemetry</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 self-start sm:self-auto">
+          <span class="inline-flex items-center gap-1 bg-ink text-lime text-[11px] font-mono font-bold px-2.5 py-1 rounded border border-black shadow-[1px_1px_0_0_#000000]">
+            <span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>LIVE CALC
+          </span>
+        </div>
+      </div>
+
+      <!-- Critic Review Box -->
+      <div class="bg-ink text-paper rounded-xl p-3.5 sm:p-4 border border-black shadow-[2px_2px_0_0_#000000]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="font-sticker-label text-[12px] text-gold tracking-wider uppercase font-bold">ARCHETYPE: MAIN CHARACTER, SIDE-QUEST WALLET</span>
+          <span class="font-label-caps text-[9px] bg-white/10 text-primary px-1.5 py-0.5 rounded uppercase font-mono">CRITIC TAKE</span>
+        </div>
+        <p class="font-body-md text-[13px] text-paper/90 leading-snug">
+          Strong product instincts and storytelling. Telemetry flagged 3 weak spots in SQL joins &amp; cohort retention.
+        </p>
+      </div>
+
+      <!-- 5 Dimension Telemetry Bars -->
+      <div class="flex flex-col gap-2 pt-1">
+        <span class="font-label-caps text-[10px] text-ink/70 font-bold uppercase tracking-wider">Telemetry Dimensions</span>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <!-- Bar 1: Content -->
+          <div class="flex flex-col gap-1 bg-ink/5 p-2 rounded border border-ink/10">
+            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-ink">
+              <span>CONTENT</span>
+              <span class="text-lime bg-ink px-1 rounded text-[9px]">7/10</span>
+            </div>
+            <div class="w-full bg-ink/15 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-lime h-full rounded-full" style="width: 70%;"></div>
+            </div>
+          </div>
+          <!-- Bar 2: Structure -->
+          <div class="flex flex-col gap-1 bg-ink/5 p-2 rounded border border-ink/10">
+            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-ink">
+              <span>STRUCTURE</span>
+              <span class="text-pink bg-ink px-1 rounded text-[9px]">5/10</span>
+            </div>
+            <div class="w-full bg-ink/15 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-pink h-full rounded-full" style="width: 50%;"></div>
+            </div>
+          </div>
+          <!-- Bar 3: Clarity -->
+          <div class="flex flex-col gap-1 bg-ink/5 p-2 rounded border border-ink/10">
+            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-ink">
+              <span>CLARITY</span>
+              <span class="text-lime bg-ink px-1 rounded text-[9px]">7/10</span>
+            </div>
+            <div class="w-full bg-ink/15 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-lime h-full rounded-full" style="width: 70%;"></div>
+            </div>
+          </div>
+          <!-- Bar 4: Delivery -->
+          <div class="flex flex-col gap-1 bg-ink/5 p-2 rounded border border-ink/10">
+            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-ink">
+              <span>DELIVERY</span>
+              <span class="text-gold bg-ink px-1 rounded text-[9px]">6/10</span>
+            </div>
+            <div class="w-full bg-ink/15 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-gold h-full rounded-full" style="width: 60%;"></div>
+            </div>
+          </div>
+          <!-- Bar 5: Company Intel -->
+          <div class="flex flex-col gap-1 bg-ink/5 p-2 rounded border border-ink/10 col-span-2 sm:col-span-1">
+            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-ink">
+              <span>INTEL</span>
+              <span class="text-pink bg-ink px-1 rounded text-[9px]">5/10</span>
+            </div>
+            <div class="w-full bg-ink/15 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-pink h-full rounded-full" style="width: 50%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Tear-off Stub (approx 32% width on desktop) -->
+    <div class="md:w-[32%] flex flex-col justify-between p-5 sm:p-6 bg-paper/60 gap-4">
+      <!-- Perforation header & barcode graphic -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-sticker-label text-[11px] bg-gold text-ink px-2 py-0.5 rounded font-bold uppercase border border-black shadow-[1px_1px_0_0_#000000]">PREMIERE PASS</span>
+          <span class="font-mono text-[9px] uppercase tracking-wider text-ink/60 font-semibold">SEC: A · SEAT: 01</span>
+        </div>
+        <div class="flex items-center gap-2 pt-1 text-ink/75">
+          <span class="tracking-widest font-mono text-[12px] font-bold opacity-80 leading-none select-none">|| | |||| | ||||| |||</span>
+        </div>
+        <span class="font-mono text-[9px] text-ink/60 uppercase tracking-widest font-semibold">OFFR-RD1-9924 // BOXOFFICE-RECORD</span>
+      </div>
+
+      <!-- Stamp Banner -->
+      <div class="flex flex-col items-center justify-center py-2">
+        <div class="border-2 border-dashed border-pink px-4 py-2 rounded-lg -rotate-3 hover:rotate-0 transition-transform cursor-pointer shadow-[2px_2px_0_0_rgba(0,0,0,0.1)]">
+          <span class="font-display-hero text-headline-md text-pink leading-none tracking-wider uppercase block text-center">SEMI-HIT</span>
+          <span class="font-mono text-[9px] text-pink tracking-widest block text-center uppercase font-bold">CRITICALLY MIXED</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-2">
+        <button class="w-full flex items-center justify-center gap-1.5 bg-lime hover:bg-lime/90 text-ink font-body-sm text-[13px] font-bold py-2.5 px-3 rounded-lg shadow-[2px_2px_0_0_#000000] hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer border border-black">
+          <span>Continue: Questions</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </button>
+        <button class="w-full flex items-center justify-center gap-1.5 bg-ink hover:bg-black text-paper font-body-sm text-[12px] font-bold py-2 px-3 rounded-lg shadow-[1px_1px_0_0_#000000] hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer border border-black">
+          <span class="material-symbols-outlined text-gold text-[15px]">replay</span>
+          <span>Rehearse Scene</span>
+        </button>
+        <span class="font-mono text-[9px] text-ink/60 uppercase tracking-wider text-center font-semibold pt-1">
+          Next: Step 4 of 5 · Questions Bank
+        </span>
+      </div>
+    </div>
+  </div>
+</div><div class="relative flex flex-col md:flex-row items-center justify-between gap-3 bg-surface-container-high border border-border-dark px-4 py-2.5 rounded-xl shadow-[2px_2px_0_0_#000000] overflow-hidden">
+  <div class="flex items-center gap-3 min-w-0 flex-1">
+    <div class="flex items-center gap-1.5 shrink-0">
+      <span class="w-2 h-2 rounded-full bg-pink animate-pulse"></span>
+      <span class="font-sticker-label text-[11px] bg-gold text-ink px-2 py-0.5 rounded font-bold uppercase tracking-wider border border-black shadow-[1px_1px_0_0_#000000] -rotate-1 leading-none">DIRECTOR ROAST</span>
+    </div>
+    <div class="flex items-center gap-2 truncate font-body-sm text-[13px] text-on-surface leading-none">
+      <span class="material-symbols-outlined text-gold text-[16px] shrink-0">campaign</span>
+      <span class="truncate">
+        “You've rehearsed <span class="text-lime font-bold">3 questions</span>. Paisa Labs asks <span class="text-pink font-bold">40</span> — that’s a <strong class="text-pink">37-scene deficit</strong>, star.”
+      </span>
+    </div>
+  </div>
+  <div class="flex items-center gap-2 shrink-0">
+    <span class="font-mono text-[10px] bg-ink/60 text-outline border border-border-dark px-2 py-1 rounded uppercase tracking-wider hidden sm:inline-block">
+      DEFICIT: -37
+    </span>
+    <button class="inline-flex items-center gap-1.5 bg-lime hover:bg-lime/90 text-ink font-body-sm text-[12px] font-bold px-3 py-1 rounded-lg shadow-[1px_1px_0_0_#000000] hover:-translate-y-0.5 transition-all cursor-pointer border border-black">
+      <span>View 40 Questions</span>
+      <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+    </button>
+  </div>
+</div>
+<!-- 3. NAISHA SPEECH BUBBLE -->
+
+<!-- 4. 2x2 GRID OF FLAT COLOUR CARDS -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md w-full"><!-- Card 1: Pink (#FF3E7F) -->
+<div class="group relative flex flex-col justify-between bg-pink text-ink rounded-xl p-5 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_#000000] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] hover:-rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_#000000] transition-all cursor-pointer border border-black overflow-hidden" onclick="(function(el){const f=document.createElement('div');f.className='camera-flash-overlay';el.appendChild(f);setTimeout(()=&gt;f.remove(),480);})(this)">
+  <div class="flex items-center justify-between border-b border-dashed border-ink/20 pb-2">
+    <span class="font-label-caps text-label-caps uppercase tracking-wider text-ink font-bold">
+      PLOT HOLES SPOTTED
+    </span>
+    <div class="w-6 h-6 rounded-full bg-ink/10 flex items-center justify-center text-ink transition-transform group-hover:rotate-12">
+      <span class="material-symbols-outlined text-[18px]">warning</span>
+    </div>
+  </div>
+  <div class="my-2 flex flex-col gap-1">
+    <div class="font-headline-md text-headline-md sm:text-[32px] leading-tight uppercase tracking-tight font-normal text-primary" style="text-shadow: rgba(15, 18, 16, 0.6) 0px 2px 4px, rgba(15, 18, 16, 0.8) 0px 1px 2px; -webkit-text-stroke: 0.5px rgba(15, 18, 16, 0.4);">
+      3 WEAK SPOTS. STILL IGNORING?
+    </div>
+    <p class="font-body-md text-body-md text-ink/90 font-medium leading-snug">
+      Metrics articulation &amp; SQL joins flagged as shaky.
+    </p>
+  </div>
+  <div class="flex items-center justify-between pt-1">
+    <button class="inline-flex items-center gap-1.5 bg-ink text-primary group-hover:bg-black/90 px-3.5 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+      <span>Drill them</span>
+      <span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+    </button>
+    <span class="font-mono text-[10px] text-ink/70 font-semibold uppercase tracking-wider">CRITICALITY: HIGH</span>
+  </div>
+</div>
+
+<!-- Card 2: Gold (#FFB627) -->
+<div class="group relative flex flex-col justify-between bg-gold text-ink rounded-xl p-5 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_#000000] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] hover:rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_#000000] transition-all cursor-pointer border border-black overflow-hidden" onclick="(function(el){const f=document.createElement('div');f.className='camera-flash-overlay';el.appendChild(f);setTimeout(()=&gt;f.remove(),480);})(this)">
+  <div class="flex items-center justify-between border-b border-dashed border-ink/20 pb-2">
+    <span class="font-label-caps text-label-caps uppercase tracking-wider text-ink font-bold">
+      RÉSUMÉ GLOW-UP
+    </span>
+    <span class="font-sticker-label text-sticker-label bg-ink text-gold px-2 py-0.5 rounded -rotate-2 group-hover:rotate-0 uppercase tracking-wider font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.3)] transition-transform">
+      VERIFIED
+    </span>
+  </div>
+  <div class="my-2 flex flex-col gap-1">
+    <div class="flex items-center gap-3">
+      <span class="font-display-hero text-display-number sm:text-[40px] leading-none tracking-tight font-extrabold text-primary" style="text-shadow: rgba(15, 18, 16, 0.6) 0px 2px 4px, rgba(15, 18, 16, 0.8) 0px 1px 2px; -webkit-text-stroke: 0.5px rgba(15, 18, 16, 0.4);">
+        54 → 81
+      </span>
+      <span class="font-sticker-label text-sticker-label bg-ink text-lime px-2 py-0.5 rounded font-bold uppercase tracking-wide shadow-[0_2px_0_0_rgba(0,0,0,0.2)] transition-transform group-hover:scale-105">
+        +27 PTS
+      </span>
+    </div>
+    <p class="font-body-md text-body-md text-ink/90 font-semibold leading-snug">
+      ATS score, after edits for Paisa Labs keywords
+    </p>
+  </div>
+  <div class="flex items-center justify-between pt-1">
+    <button class="inline-flex items-center gap-1.5 bg-ink text-primary group-hover:bg-black/90 px-3.5 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+      <span>Open résumé</span>
+      <span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+    </button>
+    <span class="font-mono text-[10px] text-ink/70 font-semibold uppercase tracking-wider">PASS RATE: 89%</span>
+  </div>
+</div>
+
+<!-- Card 3: Violet (#8A6BFF) -->
+<div class="group relative flex flex-col justify-between bg-violet text-primary rounded-xl p-5 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_#000000] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] hover:-rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_#000000] transition-all cursor-pointer border border-black overflow-hidden" onclick="(function(el){const f=document.createElement('div');f.className='camera-flash-overlay';el.appendChild(f);setTimeout(()=&gt;f.remove(),480);})(this)">
+  <div class="flex items-center justify-between border-b border-dashed border-white/20 pb-2">
+    <span class="font-label-caps text-label-caps uppercase tracking-wider text-primary font-bold">
+      INTERVAL CHECK
+    </span>
+    <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-primary transition-transform group-hover:rotate-12">
+      <span class="material-symbols-outlined text-[18px]">videocam</span>
+    </div>
+  </div>
+  <div class="my-2 flex flex-col gap-1">
+    <div class="font-headline-md text-headline-md sm:text-[32px] leading-tight text-primary uppercase tracking-tight font-normal" style="text-shadow: rgba(15, 18, 16, 0.6) 0px 2px 4px, rgba(15, 18, 16, 0.8) 0px 1px 2px; -webkit-text-stroke: 0.5px rgba(15, 18, 16, 0.4);">
+      0 OF 2 MOCK ROUNDS DONE
+    </div>
+    <p class="font-body-md text-body-md text-primary/90 font-medium leading-snug">
+      AI interviewer Naisha is waiting. Cold feet don’t clear rounds.
+    </p>
+  </div>
+  <div class="flex items-center justify-between pt-1">
+    <button class="inline-flex items-center gap-1.5 bg-ink text-lime group-hover:bg-black/90 px-3.5 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+      <span>Face Naisha</span>
+      <span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+    </button>
+    <span class="font-mono text-[10px] text-primary/70 font-semibold uppercase tracking-wider">REQUIRED SIM</span>
+  </div>
+</div>
+
+<!-- Card 4: Lime (#C6FF3D) -->
+<div class="group relative flex flex-col justify-between bg-lime text-ink rounded-xl p-5 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_#000000] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] hover:rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_#000000] transition-all cursor-pointer border border-black overflow-hidden" onclick="(function(el){const f=document.createElement('div');f.className='camera-flash-overlay';el.appendChild(f);setTimeout(()=&gt;f.remove(),480);})(this)">
+  <div class="flex items-center justify-between border-b border-dashed border-ink/20 pb-2">
+    <span class="font-label-caps text-label-caps uppercase tracking-wider text-ink font-bold">
+      LEAKED SCRIPT
+    </span>
+    <div class="w-6 h-6 rounded-full bg-ink/10 flex items-center justify-center text-ink transition-transform group-hover:rotate-12">
+      <span class="material-symbols-outlined text-[18px]">quickreply</span>
+    </div>
+  </div>
+  <div class="my-2 flex flex-col gap-1">
+    <div class="font-headline-md text-headline-md sm:text-[32px] leading-tight uppercase tracking-tight font-normal text-primary" style="text-shadow: rgba(15, 18, 16, 0.6) 0px 2px 4px, rgba(15, 18, 16, 0.8) 0px 1px 2px; -webkit-text-stroke: 0.5px rgba(15, 18, 16, 0.4);">
+      18 QUESTIONS ASKED HERE BEFORE
+    </div>
+    <p class="font-body-md text-body-md text-ink/90 font-medium leading-snug">
+      Fresh telemetry aggregated from Paisa Labs alumni interviews.
+    </p>
+  </div>
+  <div class="flex items-center justify-between pt-1">
+    <button class="inline-flex items-center gap-1.5 bg-ink text-primary group-hover:bg-black/90 px-3.5 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+      <span>See them</span>
+      <span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+    </button>
+    <span class="font-mono text-[10px] text-ink/70 font-semibold uppercase tracking-wider">ALUMNI LEAKS</span>
+  </div>
+</div></div>
+</div>
+</div></main></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

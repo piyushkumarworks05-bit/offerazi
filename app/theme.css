@@ -1,0 +1,97 @@
+/*
+ * OFFERAZI THEME — the ONE place for colours, fonts, radii and shadows.
+ * Look: "Filmi Kitsch Pop" (from Stitch).
+ *
+ * Components only use the token names below (bg-card, text-lime, rounded-card...).
+ * The "Pro" look (Milestone 5) will be a second block, e.g.
+ *   [data-look="pro"] { --c-lime: #ffffff; ... }
+ * so switching looks is a theme swap, not a rewrite.
+ */
+
+:root {
+  /* Surfaces */
+  --c-bg: #0f1210;          /* page background ("ink") */
+  --c-sidebar: #0c0f0d;
+  --c-surface: #111412;
+  --c-card: #161b18;
+  --c-card-2: #1d201e;
+  --c-card-3: #282b28;
+  --c-line: #242c27;        /* borders on dark */
+  --c-fg: #e1e3df;          /* main text on dark */
+  --c-fg-strong: #ffffff;
+  --c-muted: #8d937b;       /* secondary text on dark */
+
+  /* Paper (ticket / receipt cards) */
+  --c-paper: #f6efe2;
+  --c-paper-2: #ede4d3;
+  --c-on-paper: #0f1210;
+  --c-on-paper-muted: #5c5a52;
+  --c-paper-line: #d9cfbd;
+
+  /* Pop accents */
+  --c-lime: #c6ff3d;
+  --c-pink: #ff3e7f;
+  --c-gold: #ffb627;
+  --c-violet: #8a6bff;
+  --c-sky: #3db8ff;
+  --c-orange: #ff6b2c;
+  --c-on-accent: #0f1210;   /* text on any accent colour */
+
+  /* Status */
+  --c-danger: #ff6b6b;
+  --c-danger-bg: #3a1414;
+  --c-success: #c6ff3d;
+
+  /* Focus ring */
+  --c-focus: #3db8ff;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-sidebar: var(--c-sidebar);
+  --color-surface: var(--c-surface);
+  --color-card: var(--c-card);
+  --color-card-2: var(--c-card-2);
+  --color-card-3: var(--c-card-3);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-fg-strong: var(--c-fg-strong);
+  --color-muted: var(--c-muted);
+
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-on-paper: var(--c-on-paper);
+  --color-on-paper-muted: var(--c-on-paper-muted);
+  --color-paper-line: var(--c-paper-line);
+
+  --color-lime: var(--c-lime);
+  --color-pink: var(--c-pink);
+  --color-gold: var(--c-gold);
+  --color-violet: var(--c-violet);
+  --color-sky: var(--c-sky);
+  --color-orange: var(--c-orange);
+  --color-on-accent: var(--c-on-accent);
+
+  --color-danger: var(--c-danger);
+  --color-danger-bg: var(--c-danger-bg);
+  --color-success: var(--c-success);
+  --color-focus: var(--c-focus);
+
+  /* Fonts (loaded in app/layout.tsx with next/font) */
+  --font-display: var(--font-anton), "Impact", sans-serif;   /* big poster headlines */
+  --font-sans: var(--font-sora), system-ui, sans-serif;       /* body */
+  --font-pop: var(--font-unbounded), var(--font-sora), sans-serif; /* chunky accents */
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;    /* receipts, tickets */
+
+  /* Radii */
+  --radius-chip: 0.375rem;
+  --radius-field: 0.75rem;
+  --radius-card: 1rem;
+  --radius-ticket: 1.25rem;
+
+  /* Shadows */
+  --shadow-pop: 0 3px 0 0 #000000;
+  --shadow-pop-lg: 0 6px 0 0 #000000;
+  --shadow-glow: 0 0 24px rgba(198, 255, 61, 0.25);
+  --shadow-ticket: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+}

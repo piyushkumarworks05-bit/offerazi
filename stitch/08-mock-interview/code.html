@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offerazi - Mock Interview Room</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0F1210',
+            'ink-deep': '#080A09',
+            'ink-card': '#161A17',
+            'ink-border': '#222824',
+            paper: '#F6EFE2',
+            lime: '#C6FF3D',
+            pink: '#FF3E7F',
+            gold: '#FFB627',
+            violet: '#8A6BFF',
+            orange: '#FF6B2C',
+            sky: '#3DB8FF',
+          },
+          fontFamily: {
+            anton: ['Anton', 'sans-serif'],
+            sora: ['Sora', 'sans-serif'],
+            unbounded: ['Unbounded', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0F1210;
+      color: #F6EFE2;
+      font-family: 'Sora', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    .retro-border {
+      border: 1px solid #272E29;
+    }
+    .active-glow {
+      box-shadow: 0 0 20px rgba(198, 255, 61, 0.12);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #111512;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #252D28;
+      border-radius: 4px;
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.98); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 3s infinite ease-in-out;
+    }
+    @keyframes waveform {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .wave-bar-1 { animation: waveform 1.2s infinite ease-in-out 0.1s; }
+    .wave-bar-2 { animation: waveform 1.2s infinite ease-in-out 0.3s; }
+    .wave-bar-3 { animation: waveform 1.2s infinite ease-in-out 0.2s; }
+    .wave-bar-4 { animation: waveform 1.2s infinite ease-in-out 0.4s; }
+  </style>
+</head>
+<body class="w-full h-screen flex flex-col bg-ink text-paper antialiased relative">
+
+  <!-- TOP ROOM BAR (one line, evenly spaced, calm and focused) -->
+  <header class="h-16 border-b border-ink-border bg-ink-deep/90 px-6 flex items-center justify-between z-30 select-none backdrop-blur-sm">
+    <!-- Left: Round Tag & Session Details -->
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-2.5 bg-ink-card px-3 py-1.5 rounded-lg border border-ink-border">
+        <span class="w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
+        <span class="font-sora font-semibold text-xs tracking-wider uppercase text-paper">ROUND 1 · ROLE INTERVIEW</span>
+      </div>
+      <div class="h-4 w-px bg-ink-border"></div>
+      <div class="flex items-center space-x-2">
+        <span class="text-sm font-medium text-paper">Naisha</span>
+        <span class="text-xs text-paper/50">· Hiring Manager (Simulated)</span>
+      </div>
+    </div>
+
+    <!-- Center: Timer & Mode -->
+    <div class="flex items-center space-x-6">
+      <div class="flex items-center space-x-2 bg-ink-card/80 border border-ink-border px-4 py-1.5 rounded-lg">
+        <svg class="w-3.5 h-3.5 text-paper/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/>
+        </svg>
+        <span class="font-unbounded text-xs tracking-wider font-semibold text-paper">12:48 <span class="text-paper/40 font-normal">/ 20:00</span></span>
+      </div>
+
+      <div class="flex items-center space-x-2 text-xs text-paper/70">
+        <span class="w-2 h-2 rounded-full bg-sky"></span>
+        <span>Transcript only</span>
+        <span class="text-paper/40 text-[10px] bg-ink-card px-1.5 py-0.5 rounded border border-ink-border">Zero Video Recording</span>
+      </div>
+    </div>
+
+    <!-- Right: Controls & End Round -->
+    <div class="flex items-center space-x-3">
+      <!-- Toggle Pre-call modal trigger -->
+      <button onclick="togglePreCallModal()" class="px-3 py-1.5 rounded-lg bg-ink-card border border-ink-border text-xs text-paper/80 hover:text-lime hover:border-lime/40 transition flex items-center space-x-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span>Tech Check</span>
+      </button>
+
+      <button onclick="togglePlanPanel()" class="px-3 py-1.5 rounded-lg bg-ink-card border border-ink-border text-xs text-paper/80 hover:text-paper hover:border-paper/40 transition flex items-center space-x-1.5">
+        <svg class="w-3.5 h-3.5 text-paper/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        <span>Plan</span>
+      </button>
+
+      <button class="bg-pink text-white font-sora font-semibold text-xs px-4 py-2 rounded-lg hover:bg-pink/90 active:scale-95 transition shadow-sm flex items-center space-x-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M5 3a2 2 0 00-2 2v1c0 8.284 6.716 15 15 15h1a2 2 0 002-2v-3.28a1 1 0 00-.684-.948l-4.493-1.498a1 1 0 00-1.21.502l-1.13 2.257a11.042 11.042 0 01-5.516-5.517l2.257-1.128a1 1 0 00.502-1.21L9.228 3.683A1 1 0 008.279 3H5z"/>
+        </svg>
+        <span>End round</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="flex-1 flex relative overflow-hidden bg-ink">
+    
+    <!-- LEFT / CENTER: INTERVIEW STAGE -->
+    <div class="flex-1 flex flex-col justify-between p-6 relative">
+      
+      <!-- TOP STATUS INDICATOR -->
+      <div class="flex justify-between items-center z-10">
+        <div class="inline-flex items-center space-x-2 bg-ink-card/90 border border-ink-border px-3.5 py-1.5 rounded-full backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-lime animate-ping"></span>
+          <span class="w-2 h-2 rounded-full bg-lime -ml-4"></span>
+          <span class="text-xs font-medium text-paper tracking-wide">Naisha is listening…</span>
+          <span class="text-xs text-paper/40 ml-1">· Real-time evaluation active</span>
+        </div>
+
+        <!-- Role Context Badge (Discreet) -->
+        <div class="text-xs text-paper/50 bg-ink-card/80 border border-ink-border px-3 py-1.5 rounded-lg flex items-center space-x-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          <span>Target: <strong>Paisa Labs</strong></span>
+          <span class="text-paper/30">/</span>
+          <span>Product Analyst</span>
+        </div>
+      </div>
+
+      <!-- CENTRE: 16:9 VIDEO TILE OF NAISHA -->
+      <div class="w-full max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center my-2 relative z-10">
+        
+        <!-- Video Box -->
+        <div class="w-full aspect-video rounded-2xl overflow-hidden border border-ink-border bg-ink-card relative shadow-2xl flex items-center justify-center group">
+          <!-- Real generated asset for Naisha -->
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3aB2K89OVuYJ-kpBMPK8zsFBDQXdhSahlRfHppC3ruBg74X_bvnpLyPpzUx4ZgTiVZahx1ZpAEjkPZUnYw6azd6t-VO4S8qoz-FH7WzKzA-_rp0KswP0V6g97nyzmialmXmGvmnpYVezXs8KyMFUu2u0wHJ_JwWLWttxXtTUZfgDZbGF3lAwl5kd3z9Q1xOqlNXVvgE0U2yO2kVQuFM1mzwm-MWxXLH6vMlrytQQ" alt="Naisha - Hiring Manager" class="w-full h-full object-cover">
+
+          <!-- Subtle video call status overlays -->
+          <div class="absolute top-4 left-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-[11px] font-medium tracking-wide text-white">Naisha (VP Product Clone)</span>
+          </div>
+
+          <div class="absolute top-4 right-4 flex items-center space-x-1.5 bg-ink/75 backdrop-blur-md px-2 py-1 rounded-md border border-white/10 text-[11px] text-white/70">
+            <svg class="w-3 h-3 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+            </svg>
+            <span>HD 1080p</span>
+          </div>
+
+          <!-- Subtle audio visualizer aura around Naisha's feed -->
+          <div class="absolute inset-0 pointer-events-none rounded-2xl border-2 border-lime/20 opacity-40"></div>
+        </div>
+
+        <!-- LIVE CAPTIONS UNDER HER (Clear, readable, high contrast) -->
+        <div class="w-full max-w-3xl mt-4 px-6 py-3.5 bg-ink-card/95 border border-ink-border rounded-xl shadow-lg backdrop-blur-md flex items-start space-x-3">
+          <div class="mt-0.5 p-1 rounded bg-ink-border text-paper/60">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <div class="text-[11px] font-semibold tracking-wider text-lime uppercase mb-0.5">Live Closed Captions</div>
+            <p class="text-base text-paper font-medium tracking-tight leading-relaxed">
+              &ldquo;You mentioned the dashboard cut reporting time. By how much?&rdquo;
+            </p>
+          </div>
+          <div class="text-[10px] text-paper/40 self-center font-mono">
+            STAR METRIC PROMPT
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CONTROL BAR & SELF-VIEW -->
+      <div class="w-full max-w-4xl mx-auto flex items-end justify-between z-20">
+        
+        <!-- Contextual Left Info: STAR reminder -->
+        <div class="w-56 text-xs text-paper/50 flex flex-col justify-end pb-1">
+          <div class="flex items-center space-x-1.5 text-paper/70 mb-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky"></span>
+            <span class="font-medium">Active Evaluation</span>
+          </div>
+          <span>Pacing: 142 wpm · STAR adherence: High</span>
+        </div>
+
+        <!-- CENTRE: ROUND CONTROL BUTTONS WITH LABELS -->
+        <div class="flex items-center space-x-5 bg-ink-card/90 border border-ink-border px-6 py-3 rounded-2xl shadow-xl backdrop-blur-md">
+          
+          <!-- Mic Control -->
+          <div class="flex flex-col items-center">
+            <button id="micBtn" onclick="toggleMic()" class="w-12 h-12 rounded-full bg-ink border border-ink-border hover:border-lime/60 hover:text-lime text-paper flex items-center justify-center transition active:scale-95 shadow-sm">
+              <svg class="w-5 h-5 text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+              </svg>
+            </button>
+            <span class="text-[11px] text-paper/70 font-medium mt-1.5">Mic</span>
+          </div>
+
+          <!-- Camera Control -->
+          <div class="flex flex-col items-center">
+            <button id="cameraBtn" onclick="toggleCamera()" class="w-12 h-12 rounded-full bg-ink border border-ink-border hover:border-paper/60 text-paper flex items-center justify-center transition active:scale-95 shadow-sm">
+              <svg class="w-5 h-5 text-paper/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+            <span class="text-[11px] text-paper/70 font-medium mt-1.5">Camera</span>
+          </div>
+
+          <div class="h-8 w-px bg-ink-border my-auto"></div>
+
+          <!-- Repeat Question -->
+          <div class="flex flex-col items-center">
+            <button onclick="repeatQuestion()" class="w-12 h-12 rounded-full bg-ink border border-ink-border hover:border-sky/60 hover:text-sky text-paper flex items-center justify-center transition active:scale-95 shadow-sm group">
+              <svg class="w-5 h-5 text-paper/80 group-hover:text-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+            <span class="text-[11px] text-paper/70 font-medium mt-1.5">Repeat</span>
+          </div>
+
+          <!-- Hint (1 left) -->
+          <div class="flex flex-col items-center relative">
+            <button onclick="requestHint()" class="w-12 h-12 rounded-full bg-ink border border-gold/40 hover:border-gold hover:text-gold text-gold flex items-center justify-center transition active:scale-95 shadow-sm group">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+              <!-- 1 left badge -->
+              <span class="absolute -top-1 -right-1 bg-gold text-ink font-unbounded text-[9px] font-bold px-1.5 py-0.2 rounded-full border border-ink">1</span>
+            </button>
+            <span class="text-[11px] text-gold font-medium mt-1.5">Hint (1 left)</span>
+          </div>
+
+        </div>
+
+        <!-- BOTTOM-RIGHT: SMALL SELF-VIEW WITH MIC LEVEL BAR -->
+        <div class="w-56 h-36 rounded-xl bg-ink-card border border-ink-border relative overflow-hidden shadow-2xl flex flex-col justify-between p-2.5 group">
+          <!-- Placeholder Candidate Video Stream -->
+          <div class="absolute inset-0 bg-gradient-to-tr from-ink to-[#1C231F] flex items-center justify-center">
+            <!-- Simulated Webcam User Silhouette/Avatar -->
+            <div class="w-16 h-16 rounded-full bg-ink-border/80 border border-white/10 flex items-center justify-center text-paper font-sora font-semibold text-lg shadow-inner">
+              PS
+            </div>
+          </div>
+
+          <!-- Candidate Name Tag -->
+          <div class="z-10 flex items-center justify-between">
+            <span class="text-[10px] bg-ink/80 backdrop-blur-md px-2 py-0.5 rounded text-paper/80 font-medium border border-white/5">Piyush (You)</span>
+            <span class="text-[10px] text-lime font-mono">1080p</span>
+          </div>
+
+          <!-- MIC LEVEL BAR -->
+          <div class="z-10 bg-ink/85 backdrop-blur-md px-2.5 py-1.5 rounded-lg border border-white/5 flex items-center space-x-2">
+            <svg class="w-3 h-3 text-lime" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"/>
+            </svg>
+            <div class="flex-1 flex items-center space-x-0.5 h-2">
+              <div class="w-1 bg-lime rounded-full wave-bar-1"></div>
+              <div class="w-1 bg-lime rounded-full wave-bar-2"></div>
+              <div class="w-1 bg-lime rounded-full wave-bar-3"></div>
+              <div class="w-1 bg-lime rounded-full wave-bar-4"></div>
+              <div class="w-1 bg-lime rounded-full h-2"></div>
+              <div class="w-1 bg-lime/60 rounded-full h-1.5"></div>
+              <div class="w-1 bg-lime/30 rounded-full h-1"></div>
+              <div class="w-1 bg-ink-border rounded-full h-1"></div>
+              <div class="w-1 bg-ink-border rounded-full h-1"></div>
+            </div>
+            <span class="text-[9px] text-paper/50 font-mono">-14dB</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT PANEL: INTERVIEW PLAN (Collapsible) -->
+    <aside id="planPanel" class="w-72 border-l border-ink-border bg-ink-deep flex flex-col transition-all duration-300 z-20">
+      
+      <!-- Panel Header -->
+      <div class="p-4 border-b border-ink-border flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-2 h-2 rounded-full bg-lime"></span>
+          <h3 class="font-sora font-semibold text-xs tracking-wider uppercase text-paper">INTERVIEW PLAN</h3>
+        </div>
+        <button onclick="togglePlanPanel()" class="text-paper/40 hover:text-paper p-1 rounded transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Plan Steps List -->
+      <div class="p-4 flex-1 overflow-y-auto custom-scrollbar space-y-3">
+        
+        <!-- Step 1: Intro (Done) -->
+        <div class="p-3 rounded-xl bg-ink-card/60 border border-ink-border/70 flex items-start space-x-3 opacity-60">
+          <div class="w-5 h-5 rounded-full bg-lime/20 text-lime flex items-center justify-center text-xs font-bold mt-0.5">
+            ✓
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-paper">1. Intro</span>
+              <span class="text-[10px] text-paper/40">2 mins</span>
+            </div>
+            <p class="text-[11px] text-paper/50 mt-0.5">Warmup & background elevator pitch</p>
+          </div>
+        </div>
+
+        <!-- Step 2: Résumé deep-dive (Done) -->
+        <div class="p-3 rounded-xl bg-ink-card/60 border border-ink-border/70 flex items-start space-x-3 opacity-60">
+          <div class="w-5 h-5 rounded-full bg-lime/20 text-lime flex items-center justify-center text-xs font-bold mt-0.5">
+            ✓
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-paper">2. Résumé deep-dive</span>
+              <span class="text-[10px] text-paper/40">6 mins</span>
+            </div>
+            <p class="text-[11px] text-paper/50 mt-0.5">Tiffin Co & SQL cohort churn analysis</p>
+          </div>
+        </div>
+
+        <!-- Step 3: Projects (NOW - ACTIVE) -->
+        <div class="p-3.5 rounded-xl bg-ink-card border-2 border-lime/80 shadow-lg relative flex items-start space-x-3">
+          <div class="w-5 h-5 rounded-full bg-lime text-ink flex items-center justify-center text-xs font-bold mt-0.5 shadow-sm">
+            ▶
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-lime">3. Projects (now)</span>
+              <span class="text-[10px] font-mono bg-lime/10 text-lime px-1.5 py-0.5 rounded border border-lime/30">In Progress</span>
+            </div>
+            <p class="text-[11px] text-paper/90 mt-1 leading-snug">
+              UPI Autodebit retry switch architecture & metrics.
+            </p>
+            <div class="mt-2 pt-2 border-t border-ink-border flex items-center justify-between text-[10px] text-paper/60">
+              <span>Target answer: ~90s</span>
+              <span class="text-lime">STAR method</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Role questions -->
+        <div class="p-3 rounded-xl bg-ink-card/40 border border-ink-border/50 flex items-start space-x-3">
+          <div class="w-5 h-5 rounded-full bg-ink-border text-paper/40 flex items-center justify-center text-xs font-medium mt-0.5">
+            4
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-paper/70">Role questions</span>
+              <span class="text-[10px] text-paper/40">5 mins</span>
+            </div>
+            <p class="text-[11px] text-paper/40 mt-0.5">Product execution, trade-offs, edge cases</p>
+          </div>
+        </div>
+
+        <!-- Step 5: Wrap-up -->
+        <div class="p-3 rounded-xl bg-ink-card/40 border border-ink-border/50 flex items-start space-x-3">
+          <div class="w-5 h-5 rounded-full bg-ink-border text-paper/40 flex items-center justify-center text-xs font-medium mt-0.5">
+            5
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-paper/70">Wrap-up</span>
+              <span class="text-[10px] text-paper/40">2 mins</span>
+            </div>
+            <p class="text-[11px] text-paper/40 mt-0.5">Reverse questions for Naisha & debrief</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel Footer Telemetry -->
+      <div class="p-4 border-t border-ink-border bg-ink-deep/50 text-[11px] text-paper/60 space-y-2">
+        <div class="flex justify-between items-center">
+          <span>Overall Pacing</span>
+          <span class="text-lime font-medium">Optimal</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span>Filler Words Detected</span>
+          <span class="text-paper/80 font-mono">1 ("basically")</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span>Metrics cited</span>
+          <span class="text-paper/80 font-mono">2 metrics</span>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VARIANT: PRE-CALL CARD MODAL (LIGHTS. CAMERA. HIRED?)                     -->
+  <!-- ========================================================================= -->
+  <div id="preCallModal" class="fixed inset-0 bg-ink-deep/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    
+    <div class="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-7 relative overflow-hidden">
+      
+      <!-- Subtle background glow -->
+      <div class="absolute -top-24 -right-24 w-48 h-48 bg-lime/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Top Header Tag -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center space-x-2">
+          <span class="w-2 h-2 rounded-full bg-lime"></span>
+          <span class="font-sora text-xs font-semibold tracking-wider text-lime uppercase">PRE-CALL TECH CHECK</span>
+        </div>
+        <button onclick="togglePreCallModal()" class="text-paper/40 hover:text-paper p-1 rounded transition text-xs">
+          ✕ Esc
+        </button>
+      </div>
+
+      <!-- Hero Title: LIGHTS. CAMERA. HIRED? -->
+      <h2 class="font-anton text-4xl tracking-wide uppercase text-paper mb-2">
+        LIGHTS. CAMERA. <span class="text-lime">HIRED?</span>
+      </h2>
+      <p class="text-xs text-paper/70 mb-6">
+        Let’s make sure Naisha can hear your metrics loud and clear before the cameras roll.
+      </p>
+
+      <!-- Round Tabs: Round 1: Role / Round 2: HR -->
+      <div class="flex bg-ink p-1 rounded-xl border border-ink-border mb-6">
+        <button class="flex-1 py-2 rounded-lg text-xs font-semibold font-sora bg-lime text-ink shadow-sm transition">
+          Round 1: Role
+        </button>
+        <button class="flex-1 py-2 rounded-lg text-xs font-semibold font-sora text-paper/60 hover:text-paper transition">
+          Round 2: HR
+        </button>
+      </div>
+
+      <!-- Hardware & Network Checks Grid -->
+      <div class="space-y-3 mb-6">
+        
+        <!-- Camera Check -->
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper/80">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-medium text-paper">FaceTime HD Camera</div>
+              <div class="text-[10px] text-paper/40">1080p · Good lighting detected</div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-1.5 text-xs text-lime font-medium font-sora">
+            <span>Camera</span>
+            <span class="w-4 h-4 rounded-full bg-lime/20 text-lime flex items-center justify-center text-[10px] font-bold">✓</span>
+          </div>
+        </div>
+
+        <!-- Mic Check -->
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper/80">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-medium text-paper">MacBook Pro Microphone</div>
+              <div class="text-[10px] text-paper/40">Input level clear · Noise filter active</div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-1.5 text-xs text-lime font-medium font-sora">
+            <span>Mic</span>
+            <span class="w-4 h-4 rounded-full bg-lime/20 text-lime flex items-center justify-center text-[10px] font-bold">✓</span>
+          </div>
+        </div>
+
+        <!-- Network Good Check -->
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper/80">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-medium text-paper">Connection Health</div>
+              <div class="text-[10px] text-paper/40">Latency: 28ms · Jitter: 2ms</div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-1.5 text-xs text-lime font-medium font-sora">
+            <span>Network good</span>
+            <span class="w-4 h-4 rounded-full bg-lime/20 text-lime flex items-center justify-center text-[10px] font-bold">✓</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fallback Note (Verbatim requirement) -->
+      <div class="p-3 rounded-lg bg-ink border border-ink-border text-xs text-paper/60 mb-6 flex items-start space-x-2.5">
+        <svg class="w-4 h-4 text-sky mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="leading-relaxed">
+          Slow internet? Naisha switches to voice-only automatically.
+        </span>
+      </div>
+
+      <!-- Primary Action: Enter the room -->
+      <button onclick="togglePreCallModal()" class="w-full py-3.5 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2">
+        <span>Enter the room</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </button>
+
+      <div class="text-center mt-3 text-[11px] text-paper/40">
+        Takes you straight into the live simulation room.
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function togglePreCallModal() {
+      const modal = document.getElementById('preCallModal');
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function togglePlanPanel() {
+      const panel = document.getElementById('planPanel');
+      if (panel.style.display === 'none') {
+        panel.style.display = 'flex';
+      } else {
+        panel.style.display = 'none';
+      }
+    }
+
+    function toggleMic() {
+      const btn = document.getElementById('micBtn');
+      btn.classList.toggle('border-pink');
+    }
+
+    function toggleCamera() {
+      const btn = document.getElementById('cameraBtn');
+      btn.classList.toggle('border-pink');
+    }
+
+    function repeatQuestion() {
+      alert("Naisha: 'Let me repeat that — You mentioned the dashboard cut reporting time. By how much?'");
+    }
+
+    function requestHint() {
+      alert("Director's Hint (1 left): Anchor on exact metrics — '45% executive turnaround speed across 12 North-Star KPIs'.");
+    }
+  </script>
+</body>
+</html>
