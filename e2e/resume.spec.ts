@@ -30,7 +30,7 @@ async function signUp(page: Page, email: string) {
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
   await page.getByLabel("Role title").fill("Product Analyst");
   await page.getByLabel("Company name").fill("Paisa Labs");
-  await page.getByRole("button", { name: /the cast/i }).click();
+  await page.getByRole("button", { name: /wrap on casting/i }).click();
   await page.getByRole("checkbox", { name: /Not scheduled yet/i }).check();
   await page.getByRole("button", { name: /Build my prep/i }).click();
 }

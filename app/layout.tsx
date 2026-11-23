@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Sora, Unbounded, Space_Mono } from "next/font/google";
+import { Anton, Sora, Unbounded, Space_Mono, JetBrains_Mono } from "next/font/google";
 import { ToastProvider } from "@/components/ui/Toast";
 import { RememberGuard } from "@/components/app/RememberGuard";
 import "./globals.css";
@@ -8,6 +8,7 @@ const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora-face", display: "swap" });
 const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded-face", display: "swap" });
 const spaceMono = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-space-mono", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Offerazi · Lights. Camera. Hired.", template: "%s · Offerazi" },
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-look="filmi"
-      className={`${anton.variable} ${sora.variable} ${unbounded.variable} ${spaceMono.variable}`}
+      className={`${anton.variable} ${sora.variable} ${unbounded.variable} ${spaceMono.variable} ${jetbrains.variable}`}
     >
       <body className="antialiased">
         <ToastProvider>

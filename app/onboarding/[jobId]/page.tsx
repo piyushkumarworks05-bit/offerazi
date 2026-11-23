@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { PublicHeader } from "@/components/marketing/PublicHeader";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { Onboarding } from "./Onboarding";
 
@@ -22,25 +21,27 @@ export default async function OnboardingPage({ params }: { params: Promise<{ job
     .maybeSingle();
   if (!job) notFound();
   if (job.status !== "onboarding") redirect(`/app/jobs/${jobId}/overview`);
-  const { data: resume } = await supabase.from("resume_results").select("status").eq("job_id", jobId).maybeSingle();
+  const [{ data: resume }, { data: profile }] = await Promise.all([
+    supabase.from("resume_results").select("status").eq("job_id", jobId).maybeSingle(),
+    supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
+  ]);
   // Came back after a refresh mid-build: go straight to step 3 and carry on.
   const buildStarted = job.cv_status !== "pending" || (resume?.status ?? "pending") !== "pending";
 
+  const fullName: string =
+    profile?.full_name?.trim() || (user.user_metadata?.full_name as string | undefined)?.trim() || user.email?.split("@")[0] || "Star";
   const cvName = job.cv_path ? (job.cv_path.endsWith(".docx") ? "Your CV (DOCX)" : "Your CV (PDF)") : "Your CV";
   return (
-    <div className="relative flex min-h-dvh flex-col bg-bg">
-      <div className="sunburst pointer-events-none fixed inset-0 opacity-30" aria-hidden />
-      <PublicHeader right={<span className="font-mono text-xs font-bold text-muted">PRE-PRODUCTION</span>} />
-      <main id="main" className="relative flex-1">
-        <Onboarding
-          jobId={job.id}
-          initialRole={job.role_title}
-          initialCompany={job.company_name}
-          initialDate={job.interview_date}
-          cvLabel={cvName}
-          resumeAtBuild={buildStarted}
-        />
-      </main>
+    <div className="s11">
+      <Onboarding
+        jobId={job.id}
+        name={fullName}
+        initialRole={job.role_title}
+        initialCompany={job.company_name}
+        initialDate={job.interview_date}
+        cvLabel={cvName}
+        resumeAtBuild={buildStarted}
+      />
     </div>
   );
 }

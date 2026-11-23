@@ -48,3 +48,4 @@ next-env.d.ts
 
 # screenshots for comparing with Stitch
 /design-compare/
+/screenshots/

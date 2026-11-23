@@ -447,3 +447,34 @@ html:has(.s10)::-webkit-scrollbar, .s10 ::-webkit-scrollbar {display:none;}
 /* Dimension filter pills (native radios). */
 .s10 .dim-block:has(input[value="passing"]:checked) .dimension-card[data-status="review"],
 .s10 .dim-block:has(input[value="review"]:checked) .dimension-card[data-status="passing"] {display:none;}
+
+/* 11–13 · Onboarding scenes (cast slate, premiere marquee, edit room) */
+.s11 .animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+.s11 .film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+.s11 .halftone {
+  background-image: radial-gradient(#f6efe2 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Stitch 17 · onboarding scene 3 (ticket dispenser): JetBrains Mono + retro extruded titles */
+.s17 .font-mono,
+.s17 .font-label-caps {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+.s17 .title-shadow-retro {
+  text-shadow: 3px 3px 0 #c6ff3d, 6px 6px 0 #090c0a, 8px 8px 0 rgba(198, 255, 61, 0.4);
+}
+.s17 .title-shadow-lime {
+  text-shadow: 3px 3px 0 #ff3e7f, 6px 6px 0 #090c0a;
+}
+
+/* Hide scrollbars on sideways-scrolling strips (Stitch hides all scrollbars) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
