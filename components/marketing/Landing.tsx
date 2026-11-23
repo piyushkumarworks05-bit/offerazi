@@ -1,590 +1,949 @@
+/* eslint-disable react/no-unescaped-entities -- copy is pasted verbatim from Stitch; quotes render identically. */
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { Chip } from "@/components/ui/Chip";
-import { Icon } from "@/components/ui/Icon";
-import { Logo } from "@/components/ui/Logo";
-import { Sticker } from "@/components/ui/Sticker";
-import { cn } from "@/lib/cn";
-import { SiteFooter } from "./SiteFooter";
 
-const NAV = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#what-you-get", label: "What you get" },
-  { href: "#meet-naisha", label: "Meet Naisha" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-];
-
-const TICKER = [
-  "TELL ME ABOUT YOURSELF",
-  "WHY SHOULD WE HIRE YOU?",
-  "WHERE DO YOU SEE YOURSELF IN 5 YEARS?",
-  "WE'LL GET BACK TO YOU",
-  "UNDER PROCESS",
-  "GHOSTED",
-  "WHAT ARE YOUR SALARY EXPECTATIONS?",
-];
-
-const TAKES = [
-  {
-    take: "TAKE 01",
-    tag: "ADMIT ONE",
-    title: "DROP THE EVIDENCE",
-    body: "Your current CV, the job description and the company website. Nothing else. No 40-question personality quizzes.",
-    foot: "INPUT: CV + JD + URL (under 60 sec)",
-    tone: "bg-paper text-on-paper",
-  },
-  {
-    take: "TAKE 02",
-    tag: "VIP PASS",
-    title: "WE GO FULL PAPARAZZI",
-    body: "Your résumé tailored to this exact JD, a cited brief on the company, and the questions this role is likely to throw at you.",
-    foot: "OUTPUT: YOUR PREP KIT",
-    tone: "bg-lime text-on-accent",
-  },
-  {
-    take: "TAKE 03",
-    tag: "FINAL CUT",
-    title: "FACE NAISHA",
-    body: "Two voice mock rounds with our relentless AI interviewer. Role round + HR round, followed by a box-office receipt and verdict.",
-    foot: "FORMAT: 15–20 MIN VOICE ROUNDS",
-    tone: "bg-pink text-on-accent",
-  },
-];
-
-const ARSENAL = [
-  {
-    kicker: "01 • RÉSUMÉ REWRITE",
-    title: "MAKEOVER, NOT A FAKE-OVER",
-    body: "Your real experience rewritten with sharp, measurable bullets for this exact role. If a number is missing, we ask you for it.",
-    foot: "Zero fake facts.",
-    tone: "bg-pink",
-  },
-  {
-    kicker: "02 • COMPANY BRIEF",
-    title: "THE COMPANY EXCLUSIVE",
-    body: "What they do, who leads them, funding when it's public, rivals and recent news. Every fact with its source and date.",
-    foot: "Gossip, but cited.",
-    tone: "bg-gold",
-  },
-  {
-    kicker: "03 • QUESTION BANK",
-    title: "THE LIKELY SCRIPT",
-    body: "40 questions built from the JD, your CV and the company: role, résumé, behavioural and company-specific, each with why they ask it.",
-    foot: "Honest labels only.",
-    tone: "bg-violet",
-  },
-  {
-    kicker: "04 • DRILL STUDIO",
-    title: "REHEARSAL ROOM",
-    body: "Type or speak your answer. Get scored on content, structure and specifics, with a STAR check and a stronger version using only your facts.",
-    foot: "Unlimited retakes.",
-    tone: "bg-lime",
-  },
-  {
-    kicker: "05 • MOCK INTERVIEW",
-    title: "FACE NAISHA",
-    body: "A timed voice interview that follows a real plan: intro, résumé deep-dive, projects, role questions, wrap-up. Follow-ups when you're vague.",
-    foot: "She notices everything.",
-    tone: "bg-sky",
-  },
-  {
-    kicker: "06 • THE VERDICT",
-    title: "BOX OFFICE REPORT",
-    body: "Pace, filler words and pauses counted from your transcript, 7 scored dimensions with quotes, and the exact 3 fixes to drill next.",
-    foot: '"Basically" × 14. We counted.',
-    tone: "bg-orange",
-  },
-];
-
-const TIERS = [
-  {
-    t: "S",
-    name: "Offerazi",
-    badge: "God tier",
-    body: "Tailored résumé, cited company brief, an honest question bank, voice mock rounds with Naisha, and an instant verdict.",
-    tone: "bg-lime",
-  },
-  {
-    t: "A",
-    name: "A friend who actually has time",
-    body: "Great morale boost, supportive vibes, but doesn't know product metrics and cancels 10 minutes before the call.",
-    tone: "bg-gold",
-  },
-  {
-    t: "C",
-    name: "YouTube at 2 a.m.",
-    body: '"Top 10 killer answers that will shock the interviewer". You wake up with 4 tabs open and remember exactly none of them.',
-    tone: "bg-sky",
-  },
-  {
-    t: "F",
-    name: '"I\'ll just wing it"',
-    badge: "Disaster",
-    body: '"Sir, could you repeat the question? Also, what does your company actually do?"',
-    tone: "bg-pink",
-  },
-];
-
-const PRICING = [
-  {
-    pass: "PASS 01",
-    name: "FREE",
-    price: "₹0",
-    sub: "Try it on one job",
-    yes: ["Résumé match check", "10 likely questions", "1 short practice drill"],
-    no: ["Company brief", "Full mock rounds with Naisha"],
-    cta: "Start free",
-  },
-  {
-    pass: "PASS 02",
-    name: "JOB PACK",
-    price: "₹999",
-    sub: "One job • 30 days",
-    yes: ["Résumé tailored to 1 role", "Cited company brief", "Full 40-question bank + practice", "2 mock rounds with Naisha", "Scorecard and verdict"],
-    no: [],
-    cta: "Get Job Pack",
-    featured: true,
-  },
-  {
-    pass: "PASS 03",
-    name: "JOB HUNT",
-    price: "₹2,499",
-    sub: "Three jobs • 90 days",
-    yes: ["Everything in Job Pack, for 3 roles", "6 mock rounds with Naisha", "Résumé versions per role"],
-    no: [],
-    cta: "Get Job Hunt",
-  },
-  {
-    pass: "PASS 04",
-    name: "PLACEMENT SEASON",
-    price: "₹3,999",
-    sub: "Six jobs • 180 days",
-    yes: ["Everything in Job Pack, for 6 roles", "12 mock rounds with Naisha", "Built for campus placement season"],
-    no: [],
-    cta: "Get Placement Season",
-  },
-];
-
-const FAQ = [
-  {
-    q: "Is this a cheating tool?",
-    a: "No. Nothing runs during your actual interview. No hidden teleprompters, no earpiece whispers. We prep you so thoroughly beforehand that you simply don't need crutches.",
-  },
-  {
-    q: "Will you add fake stuff to my résumé?",
-    a: "Never. We only rephrase what's already true in your CV. If a bullet needs a number, we ask you for it instead of making one up, and missing skills are only added when you confirm you have them.",
-  },
-  {
-    q: "Where do the questions come from?",
-    a: "They're generated from the job description, your CV and the company's own website, and labelled honestly: role-specific, from your CV, behavioural or company-specific. We don't claim any question was 'asked here before'.",
-  },
-  {
-    q: "Which roles and industries do you support?",
-    a: "Product, engineering, data, growth, consulting, sales and operations roles all work well. If the interview involves thinking on your feet, Offerazi can prep you for it.",
-  },
-  {
-    q: "What happens to my uploaded CV and private data?",
-    a: "Your CV is stored in a private bucket only your account can read, and it's only used for your prep. It's never sold or published. You can delete your account and all your data from Settings at any time.",
-  },
-];
-
+/**
+ * Landing page, copied exactly from Stitch 01-landing-page (code.html).
+ * Only changes: links point to real pages, and the controls drawn inside the
+ * "live call" preview picture are decorative (not clickable).
+ */
 export function Landing() {
   return (
-    <div className="min-h-dvh bg-bg">
-      {/* Top nav */}
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-        <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Logo />
-          <ul className="hidden items-center gap-6 lg:flex">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} className="text-sm font-semibold text-fg hover:text-lime">
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="flex items-center gap-2">
-            <Link href="/login" className="rounded-md px-3 py-2 text-sm font-semibold text-fg hover:text-lime">
-              Log in
+    <div className="s01 bg-ink text-paper font-sora antialiased selection:bg-limeAccent selection:text-ink overflow-x-hidden filmi-grain">
+
+{/* BEGIN: TopNav */}
+<header className="sticky top-0 z-50 w-full bg-ink/95 backdrop-blur-md border-b border-paper/10" data-purpose="header-navigation">
+<div className="max-w-[1440px] mx-auto h-[72px] px-6 lg:px-12 flex items-center justify-between">
+{/* Brand Logo */}
+<Link aria-label="Offerazi Home" className="flex items-center gap-2 group" href="/">
+<span className="font-anton text-3xl tracking-wider text-paper uppercase transition group-hover:text-limeAccent">
+          OFFERAZI
+        </span>
+{/* Neon Camera Flash Indicator Dot */}
+<span className="relative flex h-3 w-3">
+<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-limeAccent opacity-75"></span>
+<span className="relative inline-flex rounded-full h-3 w-3 bg-limeAccent"></span>
+</span>
+</Link>
+{/* Center Navigation Links */}
+<nav aria-label="Main Navigation" className="hidden md:flex items-center space-x-8">
+<a className="text-[15px] font-medium text-paper/80 hover:text-limeAccent transition duration-150" href="#how-it-works">How it works</a>
+<a className="text-[15px] font-medium text-paper/80 hover:text-limeAccent transition duration-150" href="#arsenal">What you get</a>
+<a className="text-[15px] font-medium text-paper/80 hover:text-limeAccent transition duration-150" href="#meet-naisha">Meet Naisha</a>
+<a className="text-[15px] font-medium text-paper/80 hover:text-limeAccent transition duration-150" href="#pricing">Pricing</a>
+<a className="text-[15px] font-medium text-paper/80 hover:text-limeAccent transition duration-150" href="#faq">FAQ</a>
+</nav>
+{/* Right Action CTA Buttons */}
+<div className="flex items-center gap-5">
+<Link className="hidden sm:inline-block text-[15px] font-medium text-paper hover:text-white transition" href="/login">Log in</Link>
+<Link className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-limeAccent text-ink font-sora font-bold text-sm hover:bg-white hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(198,255,61,0.3)]" href="/start">
+          Upload your CV
+        </Link>
+</div>
+</div>
+</header>
+{/* END: TopNav */}
+<main>
+{/* BEGIN: HeroSection */}
+<section className="relative min-h-[calc(100vh-72px)] flex items-center justify-center overflow-hidden py-16 lg:py-24" data-purpose="hero-banner">
+{/* Filmi Retro Dynamic Sunburst Background (Pink/Magenta Rays) */}
+<div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div className="w-[1200px] h-[1200px] rounded-full hero-sunburst sunburst-mask filter blur-[1px] transform scale-125 opacity-30 md:opacity-40 animate-pulse duration-1000"></div>
+<div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/80 to-ink"></div>
+</div>
+{/* Floating Camera Flash Stars & Filmi Accents */}
+<div className="absolute top-16 left-12 text-limeAccent font-anton text-2xl select-none animate-bounce duration-700">✦</div>
+<div className="absolute top-36 right-16 text-pinkAccent font-anton text-4xl select-none animate-pulse">★</div>
+<div className="absolute bottom-24 left-24 text-goldAccent font-anton text-3xl select-none">✦</div>
+<div className="relative max-w-[1440px] mx-auto px-6 lg:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+{/* Left Column: Poster Headlines & CTA */}
+<div className="lg:col-span-7 flex flex-col items-start z-10">
+{/* Filmi Kicker Pill Badge */}
+<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldAccent text-ink font-anton tracking-wider text-xs md:text-sm uppercase mb-6 shadow-md border-2 border-black rotate-[-1.5deg] hover:rotate-0 transition">
+<span>★</span> NOW SHOWING: YOUR NEXT JOB <span>★</span>
+</div>
+{/* Giant Staggered Anton Display Headline */}
+<h1 className="font-anton uppercase tracking-tight text-white leading-[0.88] text-6xl sm:text-7xl md:text-8xl xl:text-[108px] mb-6 drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
+<span className="block text-paper">LIGHTS.</span>
+<span className="block text-limeAccent hover:text-pinkAccent transition-colors">CAMERA.</span>
+<span className="block text-paper">HIRED.</span>
+</h1>
+{/* Sora Subtitle */}
+<p className="font-sora text-paper/90 text-lg sm:text-xl lg:text-2xl font-light max-w-xl leading-relaxed mb-8">
+            Your interview is a premiere. We’re the rehearsal, the gossip column and the critic. Paste one job and walk in with the script.
+          </p>
+{/* CTA Button Group */}
+<div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-6">
+<Link className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-limeAccent text-ink font-anton text-xl tracking-wider uppercase hover:bg-white hover:scale-105 active:scale-95 transition-all shadow-[0_15px_30px_rgba(198,255,61,0.25)] border-2 border-limeAccent" href="/start">
+              Upload your CV — it's free
             </Link>
-            <span className="hidden sm:contents">
-              <ButtonLink href="/start" size="sm">
-                Upload your CV
-              </ButtonLink>
-            </span>
+<a className="inline-flex items-center justify-center px-8 py-4 rounded-xl border-2 border-paper/30 text-paper font-sora font-semibold text-base hover:bg-paper/10 hover:border-paper transition-all" href="#how-it-works">
+              See how it works
+            </a>
+</div>
+{/* Assurance Hook */}
+<div className="flex items-center gap-2 text-paper/60 text-sm font-medium">
+<span className="inline-block w-2 h-2 rounded-full bg-limeAccent"></span>
+            No card. No cheating. Just suspiciously well-prepared you.
           </div>
-        </nav>
-      </header>
-
-      <main id="main">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="sunburst pointer-events-none absolute inset-0 opacity-70" aria-hidden />
-          <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
-            <div className="flex min-w-0 flex-col items-start gap-6">
-              <Chip tone="pink">★ Now showing: your next job ★</Chip>
-              <h1 className="font-display text-7xl leading-[0.9] text-fg-strong uppercase sm:text-8xl lg:text-9xl">
-                Lights.
-                <br />
-                <span className="text-lime">Camera.</span>
-                <br />
-                <span className="text-pink">Hired.</span>
-              </h1>
-              <p className="max-w-lg text-lg text-fg">
-                Your interview is a premiere. We&apos;re the rehearsal, the gossip column and the critic. Paste one job and walk in
-                with the script.
-              </p>
-              <div className="flex w-full flex-wrap gap-3">
-                <ButtonLink href="/start" size="lg" icon="upload_file" className="h-auto min-h-14 w-full py-3 text-center whitespace-normal! sm:w-auto">
-                  Upload your CV — it&apos;s free
-                </ButtonLink>
-                <ButtonLink href="#how-it-works" size="lg" variant="dark" className="w-full sm:w-auto">
-                  See how it works
-                </ButtonLink>
+</div>
+{/* Right Column: Layered Cinematic Graphic Collage */}
+<div className="lg:col-span-5 relative flex justify-center items-center z-10 mt-6 lg:mt-0">
+<div className="relative w-full max-w-[420px] sm:max-w-[480px]">
+{/* Background Scalloped Ticket Stub Behind Main Card */}
+<div className="absolute -top-10 -right-4 w-72 h-44 bg-violetAccent text-ink p-4 rounded-2xl rotate-6 shadow-xl border-2 border-ink ticket-edge flex flex-col justify-between hidden sm:flex">
+<div className="flex justify-between items-center text-xs font-anton tracking-widest text-ink/70">
+<span>ROW A • SEAT 01</span>
+<span>BOX OFFICE PASS</span>
+</div>
+<div className="font-anton text-2xl uppercase tracking-wide leading-tight">
+                ADMIT ONE • OFFERAZI
               </div>
-              <p className="flex items-center gap-2 text-sm text-muted">
-                <Icon name="verified" className="text-lime" /> No card. No cheating. Just suspiciously well-prepared you.
-              </p>
-            </div>
-
-            {/* Collage */}
-            <div className="relative mx-auto w-full max-w-md lg:mt-8" aria-hidden>
-              <div className="absolute -top-6 -left-4 rotate-[-8deg] rounded-ticket border-2 border-black bg-violet px-5 py-3 font-mono text-xs font-bold text-on-accent">
-                ROW A • SEAT 01 · BOX OFFICE PASS
+<div className="h-6 w-full barcode-strip rounded-sm opacity-80"></div>
+</div>
+{/* Main Overview Candidate Card */}
+<div className="relative bg-paper text-ink p-6 sm:p-7 rounded-3xl shadow-2xl border-4 border-ink rotate-[-2.5deg] hover:rotate-0 transition-transform duration-300">
+{/* Card Header */}
+<div className="flex items-center justify-between border-b-2 border-ink pb-4 mb-4">
+<div>
+<span className="text-xs uppercase font-anton tracking-wider text-ink/60 block">Target Role</span>
+<span className="text-lg font-bold font-sora text-ink">Paisa Labs • Product Analyst</span>
+</div>
+{/* Readiness Score Badge */}
+<div className="flex flex-col items-end">
+<span className="text-[10px] uppercase font-bold tracking-wider text-pinkAccent">Readiness</span>
+<span className="font-unbounded font-black text-3xl sm:text-4xl text-ink leading-none">92<span className="text-sm font-bold text-ink/60">/100</span></span>
+</div>
+</div>
+{/* Mini Mock Box-Office Roast Receipt Inside Card */}
+<div className="bg-ink/5 p-4 rounded-xl border border-dashed border-ink/30 mb-4 space-y-2.5 font-sora text-xs">
+<div className="flex justify-between items-center font-bold">
+<span className="uppercase font-anton text-sm tracking-wider text-ink">ROAST RECEIPT: LIVE DRILL</span>
+<span className="text-[10px] bg-pinkAccent text-white px-2 py-0.5 rounded font-mono">STRICT MODE</span>
+</div>
+<div className="flex justify-between text-ink/80 pt-1 border-t border-ink/10">
+<span>Leading Role:</span>
+<span className="font-semibold text-ink">The Delivery Guy</span>
+</div>
+<div className="flex justify-between text-ink/80">
+<span>STAR Framework Adherence:</span>
+<span className="font-semibold text-green-700">94% Solid</span>
+</div>
+<div className="flex justify-between text-ink/80">
+<span>Filler words ("Basically"):</span>
+<span className="font-semibold text-pinkAccent">Count: 14</span>
+</div>
+<div className="flex justify-between text-ink/80">
+<span>Company Revenue Model cited:</span>
+<span className="font-semibold text-ink">Accurate (Series B)</span>
+</div>
+</div>
+{/* Barcode & Stamp Footer */}
+<div className="flex items-center justify-between pt-2">
+<div className="w-36 h-8 barcode-strip rounded opacity-90"></div>
+<div className="font-anton text-xs uppercase px-2.5 py-1 bg-ink text-limeAccent rounded tracking-wider">
+                  VERIFIED CANDIDATE
+                </div>
+</div>
+{/* Tilted Vibrant Pop-Culture Sticker Badges Overlaid */}
+<div className="absolute -top-5 -left-4 px-3.5 py-1.5 bg-pinkAccent text-white font-anton text-xs sm:text-sm tracking-wider uppercase rounded-lg shadow-lg rotate-[-7deg] border-2 border-ink">
+                ★ PREMIERE IN 4 DAYS
               </div>
-              <div className="relative rotate-2 rounded-ticket bg-paper p-6 text-on-paper shadow-[var(--shadow-ticket)]">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-[10px] font-bold tracking-widest text-on-paper-muted">TARGET ROLE</p>
-                    <p className="font-display text-2xl uppercase">Paisa Labs • Product Analyst</p>
-                  </div>
-                  <div className="rounded-field border-2 border-black bg-lime px-3 py-2 text-center">
-                    <p className="font-mono text-[9px] font-bold">READINESS</p>
-                    <p className="font-display text-2xl leading-none">75%</p>
-                  </div>
-                </div>
-                <div className="mt-5 rounded-field border-2 border-dashed border-paper-line p-4 font-mono text-xs">
-                  <p className="mb-2 font-bold tracking-widest">ROAST RECEIPT: MOCK ROUND 1</p>
-                  {[
-                    ["Archetype", "The Delivery Guy"],
-                    ["STAR structure", "Solid"],
-                    ['Filler ("basically")', "× 14"],
-                    ["Company facts cited", "Accurate"],
-                  ].map(([k, v]) => (
-                    <p key={k} className="flex justify-between border-b border-paper-line py-1 last:border-0">
-                      <span className="text-on-paper-muted">{k}</span>
-                      <span className="font-bold">{v}</span>
-                    </p>
-                  ))}
-                </div>
-                <div className="mt-4 flex items-center justify-between">
-                  <div className="barcode h-8 w-32" />
-                  <span className="rotate-[-8deg] rounded border-2 border-[#1f7a1f] px-2 font-display text-lg text-[#1f7a1f]">SAMPLE</span>
-                </div>
+<div className="absolute -bottom-4 right-6 px-4 py-1.5 bg-limeAccent text-ink font-anton text-xs sm:text-sm tracking-wider uppercase rounded-lg shadow-lg rotate-[6deg] border-2 border-ink">
+                0 FAKE FACTS
               </div>
-              <Sticker tone="gold" rotate={-6} className="absolute -bottom-4 -left-2">
-                ★ Premiere in 4 days
-              </Sticker>
-              <Sticker tone="lime" rotate={5} className="absolute -right-2 top-1/3">
-                0 fake facts
-              </Sticker>
-              <Sticker tone="pink" rotate={-3} className="absolute -bottom-6 right-6">
-                She notices 👀
-              </Sticker>
-            </div>
-          </div>
-        </section>
-
-        {/* Ticker */}
-        <section aria-label="Lines you've dreaded" className="border-y-2 border-black bg-pink py-3 text-on-accent">
-          <div className="overflow-hidden">
-            <div className="animate-marquee flex w-max gap-8 font-display text-2xl whitespace-nowrap">
-              {[...TICKER, ...TICKER].map((line, i) => (
-                <span key={i} className="flex items-center gap-8">
-                  {line} <span aria-hidden>✦</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-        <p className="py-4 text-center text-sm text-muted">
-          Every line you&apos;ve ever dreaded. <span className="font-bold text-lime">Rehearsed until it&apos;s boring.</span>
+<div className="absolute top-1/2 -right-6 px-3 py-1 bg-goldAccent text-ink font-anton text-xs tracking-wider uppercase rounded-md shadow-md rotate-[-4deg] border-2 border-ink hidden sm:block">
+                SHE NOTICES 👀
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+{/* END: HeroSection */}
+{/* BEGIN: DreadTicker */}
+<section className="relative bg-pinkAccent text-ink overflow-hidden py-3.5 border-y-4 border-ink z-20" data-purpose="dread-ticker">
+{/* Animated Marquee Strip */}
+<div className="flex whitespace-nowrap overflow-hidden select-none">
+<div className="animate-marquee font-anton uppercase text-2xl sm:text-3xl tracking-widest flex items-center gap-6">
+<span>TELL ME ABOUT YOURSELF</span>
+<span className="text-white text-xl">✦</span>
+<span>WHY SHOULD WE HIRE YOU?</span>
+<span className="text-white text-xl">✦</span>
+<span>WHERE DO YOU SEE YOURSELF IN 5 YEARS?</span>
+<span className="text-white text-xl">✦</span>
+<span>WE'LL GET BACK TO YOU</span>
+<span className="text-white text-xl">✦</span>
+<span>UNDER PROCESS</span>
+<span className="text-white text-xl">✦</span>
+<span>GHOSTED</span>
+<span className="text-white text-xl">✦</span>
+<span>TELL ME ABOUT YOURSELF</span>
+<span className="text-white text-xl">✦</span>
+<span>WHY SHOULD WE HIRE YOU?</span>
+<span className="text-white text-xl">✦</span>
+<span>WHAT ARE YOUR SALARY EXPECTATIONS?</span>
+<span className="text-white text-xl">✦</span>
+</div>
+</div>
+</section>
+{/* Sub-Ticker Witty Punchline */}
+<div className="bg-ink py-4 text-center border-b border-paper/10" data-purpose="dread-ticker-caption">
+<p className="font-sora text-paper/70 text-sm sm:text-base font-normal tracking-wide">
+        Every line you've ever dreaded. <span className="text-limeAccent font-semibold">Rehearsed until it’s boring.</span>
+</p>
+</div>
+{/* END: DreadTicker */}
+{/* BEGIN: TheOneLiner */}
+<section className="py-24 sm:py-32 bg-ink text-center px-6 relative" data-purpose="manifesto-statement">
+<div className="max-w-5xl mx-auto flex flex-col items-center">
+{/* Giant High-Contrast Two-Liner Headline */}
+<h2 className="font-anton uppercase text-5xl sm:text-7xl md:text-8xl lg:text-[92px] leading-[0.92] tracking-normal text-paper mb-6">
+          YOU DON'T NEED LUCK.<br />
+<span className="text-limeAccent hover:text-white transition duration-300">YOU NEED A REHEARSAL.</span>
+</h2>
+{/* Sora Subline */}
+<p className="font-sora text-paper/80 text-xl sm:text-2xl font-light max-w-2xl">
+          Offerazi preps you for <span className="text-white font-semibold underline decoration-goldAccent decoration-2">one specific job</span>, end to end.
         </p>
-
-        {/* One-liner */}
-        <section className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6">
-          <h2 className="font-display text-5xl leading-none text-fg-strong uppercase sm:text-7xl">
-            You don&apos;t need luck.
-            <br />
-            <span className="text-lime">You need a rehearsal.</span>
+</div>
+</section>
+{/* END: TheOneLiner */}
+{/* BEGIN: HowItWorks */}
+<section className="py-20 lg:py-28 px-6 lg:px-12 max-w-[1440px] mx-auto" data-purpose="shoot-schedule" id="how-it-works">
+{/* Section Title with Clapboard Badge */}
+<div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 border-b-2 border-paper/10 pb-6 gap-4">
+<div>
+<div className="flex items-center gap-3 text-goldAccent font-anton tracking-wider text-sm uppercase mb-2">
+<span className="text-xl">🎬</span> THE PRODUCTION BLUEPRINT
+          </div>
+<h2 className="font-anton uppercase text-4xl sm:text-6xl text-white tracking-wide">
+            THE SHOOT SCHEDULE
           </h2>
-          <p className="mt-6 text-lg">
-            Offerazi preps you for <span className="font-bold text-lime underline decoration-2 underline-offset-4">one specific job</span>,
-            end to end.
-          </p>
-        </section>
-
-        {/* How it works */}
-        <section id="how-it-works" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Chip tone="gold">🎬 The production blueprint</Chip>
-              <h2 className="mt-3 font-display text-5xl text-fg-strong uppercase">The shoot schedule</h2>
-            </div>
-            <p className="max-w-sm text-muted">Three crisp takes before release day. From blind spots to standing ovation.</p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {TAKES.map((t) => (
-              <article key={t.take} className={cn("ticket-notch-x flex flex-col rounded-ticket p-6", t.tone)}>
-                <div className="flex items-center justify-between font-mono text-xs font-bold">
-                  <span className="rounded border-2 border-current px-2 py-0.5">{t.take}</span>
-                  <span>{t.tag}</span>
-                </div>
-                <h3 className="mt-5 font-display text-3xl uppercase">{t.title}</h3>
-                <p className="mt-3 flex-1 text-sm">{t.body}</p>
-                <p className="mt-5 border-t-2 border-dashed border-current/30 pt-3 font-mono text-[11px] font-bold">{t.foot}</p>
-                <div className="barcode mt-3 h-6 w-28" aria-hidden />
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Arsenal */}
-        <section id="what-you-get" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <Chip tone="lime">★ Feature showcase ★</Chip>
-          <h2 className="mt-3 font-display text-5xl text-fg-strong uppercase">Now showing: the arsenal</h2>
-          <p className="mt-3 max-w-2xl text-muted">
-            Six tools built so you walk in knowing more about their business than the junior interviewer across the screen.
-          </p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ARSENAL.map((a, i) => (
-              <article key={a.title} className={cn("relative overflow-hidden rounded-card border-2 border-black p-6 text-on-accent shadow-[var(--shadow-pop-lg)]", a.tone)}>
-                <p className="font-mono text-[11px] font-bold">{a.kicker}</p>
-                <h3 className="mt-3 font-display text-3xl leading-none uppercase">{a.title}</h3>
-                <p className="mt-3 text-sm">{a.body}</p>
-                <p className="mt-4 font-bold">{a.foot}</p>
-                <span className="pointer-events-none absolute -right-2 -bottom-4 font-display text-7xl opacity-15" aria-hidden>
-                  #{String(i + 1).padStart(2, "0")}
-                </span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Tabloid */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-label="The Daily Offerazi">
-          <div className="rotate-[-0.5deg] bg-paper p-6 text-on-paper shadow-[var(--shadow-ticket)] sm:p-10">
-            <div className="flex flex-wrap justify-between gap-2 border-b-2 border-on-paper pb-2 font-mono text-[10px] font-bold">
-              <span>VOL. 1 • NO. 42</span>
-              <span>LATE CITY EXTRA EDITION</span>
-              <span>WEATHER: HIGH CHANCE OF OFFERS</span>
-            </div>
-            <p className="mt-4 text-center font-display text-5xl uppercase sm:text-7xl">The Daily Offerazi</p>
-            <p className="border-b-4 border-double border-on-paper pb-3 text-center font-mono text-[10px]">
-              &ldquo;ALL THE GOSSIP, NONE OF THE SWEATING.&rdquo; • PUBLISHED DAILY FROM THE INTERVIEW TRENCHES
+</div>
+<p className="font-sora text-paper/60 text-sm sm:text-base max-w-md">
+          Three crisp takes before release day. From blind spots to standing ovation.
+        </p>
+</div>
+{/* 3 Giant Scalloped Ticket Cards */}
+<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+{/* Ticket 01: Drop the evidence */}
+<div className="relative bg-paper text-ink rounded-3xl p-8 shadow-2xl border-4 border-ink flex flex-col justify-between ticket-edge hover:-translate-y-2 transition-transform duration-300">
+<div>
+{/* Ticket Top Notch Details */}
+<div className="flex justify-between items-start border-b-2 border-dashed border-ink/30 pb-4 mb-6">
+<span className="font-anton text-3xl text-goldAccent bg-ink px-3 py-0.5 rounded-lg tracking-wider">TAKE 01</span>
+<span className="font-unbounded text-xs font-bold text-ink/50 uppercase tracking-widest">ADMIT ONE</span>
+</div>
+<h3 className="font-anton uppercase text-3xl text-ink leading-tight mb-3">
+              DROP THE EVIDENCE
+            </h3>
+<p className="font-sora text-ink/80 text-base leading-relaxed mb-6">
+              Your current CV, the LinkedIn job link, and the company URL. Nothing else. No 40-question personality quizzes.
             </p>
-            <div className="mt-6">
-              <Chip tone="pink">Front page exclusive</Chip>
-              <h3 className="mt-3 font-display text-4xl leading-none uppercase sm:text-5xl">Local candidate stuns panel with actual numbers</h3>
-              <p className="mt-3 max-w-3xl text-sm">
-                MUMBAI — An engineering graduate walked into a fintech interview yesterday and spoke in measured CAC, retention
-                cohorts and LTV multiples instead of nervous chuckles. Panellists were seen reaching for water bottles.
-              </p>
+</div>
+<div>
+<div className="bg-goldAccent/20 p-3.5 rounded-xl border border-goldAccent/40 mb-6 font-mono text-xs text-ink/90 flex items-center gap-2">
+<span className="font-bold text-ink">INPUT:</span> PDF + Job URL (under 30 sec)
             </div>
-            <div className="mt-8 grid gap-6 border-t-2 border-on-paper pt-6 md:grid-cols-3">
-              {[
-                ["Psychology corner", '"Tell me about yourself" answered in 90 seconds', "Experts baffled as applicant stops speaking at 88 seconds without mentioning school marks, birthplace, or a hobby of \"listening to music\"."],
-                ["Miracle on 4th floor", "Recruiter calls back within 24 hours", "Shocking scenes as HR didn't need seven follow-up nudges. Offer letter sighted before weekend plans collapsed."],
-                ["Police blotter", "Generic résumé clichés confiscated at border", 'Over 400 instances of "hard-working team player who thrives under pressure" replaced by verifiable contributions.'],
-              ].map(([k, h, b]) => (
-                <article key={h}>
-                  <p className="font-mono text-[10px] font-bold text-pink">{k.toUpperCase()}</p>
-                  <h4 className="mt-1 font-display text-xl leading-tight uppercase">{h}</h4>
-                  <p className="mt-2 text-xs">{b}</p>
-                </article>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap justify-between gap-2 border-t-2 border-on-paper pt-3 font-mono text-[10px] font-bold">
-              <span>PRINTED ON 100% RECYCLED REJECTION LETTERS</span>
-              <span>APPROVED BY BOX OFFICE CENSORS</span>
-            </div>
-          </div>
-          <p className="mt-4 text-center text-sm text-muted">The headlines we&apos;re working towards. Every single day.</p>
-        </section>
-
-        {/* Meet Naisha */}
-        <section id="meet-naisha" className="scroll-mt-20 mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-card border-2 border-black bg-card shadow-[var(--shadow-pop-lg)]" aria-hidden>
-            <div className="flex items-center justify-between border-b border-line px-4 py-2 font-mono text-[11px]">
-              <span className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-pink" /> REC · Mock Round 1 · Role
-              </span>
-              <span>08:42</span>
-            </div>
-            <div className="relative grid aspect-video place-items-center bg-gradient-to-br from-violet/30 via-card to-pink/20">
-              <div className="flex h-24 items-end gap-1.5">
-                {[0.5, 0.8, 0.4, 1, 0.6, 0.9, 0.3, 0.7, 0.5].map((h, i) => (
-                  <span
-                    key={i}
-                    className="animate-eq w-3 rounded-full bg-lime"
-                    style={{ height: `${h * 100}%`, animationDelay: `${i * 0.12}s` }}
-                  />
-                ))}
-              </div>
-              <span className="absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-xs font-semibold">Naisha · AI interviewer</span>
-              <div className="absolute inset-x-3 bottom-3 rounded-field bg-black/75 p-3 text-sm">
-                <span className="font-bold text-gold">Naisha: </span>
-                &ldquo;You said you &lsquo;led&rsquo; the checkout redesign. What trade-off did you make when engineering pushed back on
-                latency?&rdquo;
-              </div>
-            </div>
-            <div className="flex items-center justify-between px-4 py-3 text-xs">
-              <span className="flex items-center gap-2 text-muted">
-                <Icon name="mic" className="text-lime" /> Microphone active
-              </span>
-              <span className="rounded-md bg-lime px-3 py-1 font-bold text-on-accent">Done answering ↵</span>
-            </div>
-          </div>
-          <div className="relative">
-            <Chip tone="violet">Your AI mock interviewer</Chip>
-            <h2 className="mt-3 font-display text-5xl leading-none text-fg-strong uppercase sm:text-6xl">
-              She&apos;s polite.
-              <br />
-              <span className="text-pink">She&apos;s also relentless.</span>
+{/* Barcode Footer */}
+<div className="h-8 barcode-strip w-full rounded opacity-80"></div>
+</div>
+</div>
+{/* Ticket 02: We go full paparazzi */}
+<div className="relative bg-limeAccent text-ink rounded-3xl p-8 shadow-2xl border-4 border-ink flex flex-col justify-between ticket-edge hover:-translate-y-2 transition-transform duration-300 md:-translate-y-4">
+<div>
+{/* Ticket Top Notch Details */}
+<div className="flex justify-between items-start border-b-2 border-dashed border-ink/30 pb-4 mb-6">
+<span className="font-anton text-3xl text-limeAccent bg-ink px-3 py-0.5 rounded-lg tracking-wider">TAKE 02</span>
+<span className="font-unbounded text-xs font-bold text-ink/70 uppercase tracking-widest">VIP PASS</span>
+</div>
+<h3 className="font-anton uppercase text-3xl text-ink leading-tight mb-3">
+              WE GO FULL PAPARAZZI
+            </h3>
+<p className="font-sora text-ink/90 text-base leading-relaxed mb-6">
+              Résumé rewrite mapped 1:1 to hiring manager KPIs. Dossier on the founders, tech stack, leaked questions, and dirty laundry.
+            </p>
+</div>
+<div>
+<div className="bg-ink text-limeAccent p-3.5 rounded-xl mb-6 font-mono text-xs flex items-center justify-between font-bold">
+<span>OUTPUT: 8-PAGE INTEL BIBLE</span>
+<span>⚡ 120s</span>
+</div>
+{/* Barcode Footer */}
+<div className="h-8 barcode-strip w-full rounded opacity-80"></div>
+</div>
+</div>
+{/* Ticket 03: Face Naisha */}
+<div className="relative bg-pinkAccent text-white rounded-3xl p-8 shadow-2xl border-4 border-ink flex flex-col justify-between ticket-edge hover:-translate-y-2 transition-transform duration-300">
+<div>
+{/* Ticket Top Notch Details */}
+<div className="flex justify-between items-start border-b-2 border-dashed border-white/30 pb-4 mb-6">
+<span className="font-anton text-3xl text-pinkAccent bg-white px-3 py-0.5 rounded-lg tracking-wider">TAKE 03</span>
+<span className="font-unbounded text-xs font-bold text-white/70 uppercase tracking-widest">FINAL CUT</span>
+</div>
+<h3 className="font-anton uppercase text-3xl text-white leading-tight mb-3">
+              FACE NAISHA
+            </h3>
+<p className="font-sora text-white/90 text-base leading-relaxed mb-6">
+              Two live mock rounds with our relentless AI interviewer. Role round + culture check, followed by an unapologetic box-office roast receipt.
+            </p>
+</div>
+<div>
+<div className="bg-black/30 p-3.5 rounded-xl border border-white/20 mb-6 font-mono text-xs text-white/90 flex items-center justify-between">
+<span>FORMAT: 15-MIN WEBCAM DRILL</span>
+<span>🎙️ REC</span>
+</div>
+{/* Barcode Footer */}
+<div className="h-8 barcode-strip-light w-full rounded opacity-80"></div>
+</div>
+</div>
+</div>
+</section>
+{/* END: HowItWorks */}
+{/* BEGIN: WhatYouGetArsenal */}
+<section className="py-20 lg:py-28 px-6 lg:px-12 max-w-[1440px] mx-auto" data-purpose="product-arsenal" id="arsenal">
+{/* Section Header */}
+<div className="mb-14">
+<span className="text-limeAccent font-anton tracking-wider text-sm uppercase block mb-2">★ FEATURE SHOWCASE ★</span>
+<h2 className="font-anton uppercase text-4xl sm:text-6xl text-white tracking-wide">
+          NOW SHOWING: THE ARSENAL
+        </h2>
+<p className="font-sora text-paper/70 text-base max-w-2xl mt-3">
+          Six weapons engineered specifically so you walk in knowing more about their business than the junior interviewer across the screen.
+        </p>
+</div>
+{/* 6 Bold Flat Color Posters Grid */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+{/* Poster 1: Pink */}
+<div className="bg-pinkAccent text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div>
+<span className="inline-block px-3 py-1 bg-ink text-white font-anton text-xs uppercase rounded-md tracking-wider mb-4 border border-white/20">
+              01 • RESUME REWRITE
+            </span>
+<h3 className="font-anton uppercase text-3xl leading-tight text-white mb-3">
+              MAKEOVER, NOT A FAKE-OVER
+            </h3>
+<p className="font-sora text-white/90 text-sm leading-relaxed">
+              Your real experience rewritten with punchy STAR metrics for this exact role. Every single bullet point backed by facts.
+            </p>
+</div>
+<div className="pt-6 flex justify-between items-center">
+<span className="inline-block bg-limeAccent text-ink font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[-2deg]">
+              Zero fake facts.
+            </span>
+<span className="font-unbounded font-black text-4xl text-black/20">#01</span>
+</div>
+</div>
+{/* Poster 2: Gold */}
+<div className="bg-goldAccent text-ink p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div>
+<span className="inline-block px-3 py-1 bg-ink text-goldAccent font-anton text-xs uppercase rounded-md tracking-wider mb-4">
+              02 • COMPANY DOSSIER
+            </span>
+<h3 className="font-anton uppercase text-3xl leading-tight text-ink mb-3">
+              THE COMPANY EXCLUSIVE
+            </h3>
+<p className="font-sora text-ink/80 text-sm leading-relaxed">
+              Founders, cap table, competitor threats, revenue drivers, and what they just announced last Tuesday. All cited with sources.
+            </p>
+</div>
+<div className="pt-6 flex justify-between items-center">
+<span className="inline-block bg-ink text-white font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[2deg]">
+              Gossip, but cited.
+            </span>
+<span className="font-unbounded font-black text-4xl text-black/20">#02</span>
+</div>
+</div>
+{/* Poster 3: Violet */}
+<div className="bg-violetAccent text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div>
+<span className="inline-block px-3 py-1 bg-white text-violetAccent font-anton text-xs uppercase rounded-md tracking-wider mb-4">
+              03 • QUESTION VAULT
+            </span>
+<h3 className="font-anton uppercase text-3xl leading-tight text-white mb-3">
+              THE SCRIPT LEAKED
+            </h3>
+<p className="font-sora text-white/90 text-sm leading-relaxed">
+              Questions this firm actually grilled people on over the last 90 days, cross-referenced with your CV’s exact vulnerabilities.
+            </p>
+</div>
+<div className="pt-6 flex justify-between items-center">
+<span className="inline-block bg-pinkAccent text-white font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[-3deg]">
+              Legally leaked.
+            </span>
+<span className="font-unbounded font-black text-4xl text-black/20">#03</span>
+</div>
+</div>
+{/* Poster 4: Lime */}
+<div className="bg-limeAccent text-ink p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div>
+<span className="inline-block px-3 py-1 bg-ink text-limeAccent font-anton text-xs uppercase rounded-md tracking-wider mb-4">
+              04 • DRILL STUDIO
+            </span>
+<h3 className="font-anton uppercase text-3xl leading-tight text-ink mb-3">
+              REHEARSAL ROOM
+            </h3>
+<p className="font-sora text-ink/85 text-sm leading-relaxed">
+              Voice and text practice for tough situational prompts. Immediate STAR framework score and suggested script upgrades.
+            </p>
+</div>
+<div className="pt-6 flex justify-between items-center">
+<span className="inline-block bg-white text-ink font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[3deg] border border-ink">
+              Unlimited retakes.
+            </span>
+<span className="font-unbounded font-black text-4xl text-black/20">#04</span>
+</div>
+</div>
+{/* Poster 5: Sky */}
+<div className="bg-skyAccent text-ink p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div>
+<span className="inline-block px-3 py-1 bg-ink text-skyAccent font-anton text-xs uppercase rounded-md tracking-wider mb-4">
+              05 • INTERVIEW SIMULATION
+            </span>
+<h3 className="font-anton uppercase text-3xl leading-tight text-ink mb-3">
+              FACE NAISHA
+            </h3>
+<p className="font-sora text-ink/85 text-sm leading-relaxed">
+              A 15-minute simulated video interview with our sharp corporate interviewer. Real facial micro-reactions, real follow-up probes.
+            </p>
+</div>
+<div className="pt-6 flex justify-between items-center">
+<span className="inline-block bg-ink text-limeAccent font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[-2deg]">
+              She notices everything.
+            </span>
+<span className="font-unbounded font-black text-4xl text-black/20">#05</span>
+</div>
+</div>
+{/* Poster 6: Orange */}
+<div className="bg-orangeAccent text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div>
+<span className="inline-block px-3 py-1 bg-ink text-white font-anton text-xs uppercase rounded-md tracking-wider mb-4">
+              06 • THE VERDICT
+            </span>
+<h3 className="font-anton uppercase text-3xl leading-tight text-white mb-3">
+              BOX OFFICE REPORT
+            </h3>
+<p className="font-sora text-white/90 text-sm leading-relaxed">
+              A cinema roast receipt: pacing breakdown, filler words counted, clarity score, and the exact 3 fixes to make before 9 a.m.
+            </p>
+</div>
+<div className="pt-6 flex justify-between items-center">
+<span className="inline-block bg-paper text-ink font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[2deg] border border-ink">
+              "Basically" × 14. We counted.
+            </span>
+<span className="font-unbounded font-black text-4xl text-black/20">#06</span>
+</div>
+</div>
+</div>
+</section>
+{/* END: WhatYouGetArsenal */}
+{/* BEGIN: TabloidFrontPage */}
+<section className="py-20 bg-ink border-y-4 border-ink/40" data-purpose="tabloid-newspaper-spread">
+<div className="max-w-[1280px] mx-auto px-6">
+{/* Authentic Desi Newspaper Broadsheet Container */}
+<div className="newspaper-texture text-ink p-8 sm:p-12 md:p-16 rounded-3xl border-8 border-ink shadow-[0_25px_60px_rgba(0,0,0,0.7)] relative">
+{/* Newspaper Masthead Header */}
+<div className="text-center border-b-4 border-ink pb-6 mb-6">
+<div className="flex justify-between items-center text-xs font-bold uppercase tracking-widest border-b border-ink pb-1 mb-2 font-sora">
+<span>VOL. 1 • NO. 42</span>
+<span>LATE CITY EXTRA EDITION</span>
+<span>WEATHER: HIGH CHANCE OF OFFERS</span>
+</div>
+<h2 className="font-anton uppercase text-5xl sm:text-7xl md:text-8xl tracking-tight text-ink">
+              THE DAILY OFFERAZI
             </h2>
-            <p className="mt-4 text-fg">
-              Naisha doesn&apos;t nod politely while you ramble about &ldquo;synergies&rdquo;. She behaves like the senior interviewer
-              who has three more calls and zero patience for buzzwords.
+<p className="font-sora text-xs sm:text-sm font-semibold italic text-ink/70 tracking-widest mt-1">
+              "ALL THE GOSSIP, NONE OF THE SWEATING." • PUBLISHED DAILY FROM THE INTERVIEW TRENCHES
             </p>
-            <ol className="mt-6 space-y-3">
-              {[
-                ["Asks follow-ups when you're vague", '"We improved performance." Naisha: "By how much? Compared to what?"'],
-                ["Asks for numbers. Every. Single. Time.", "Pushes you to quantify impact, scope and results."],
-                ["Never shows up in your real interview", "Once you survive Naisha, real interviewers feel delightfully gentle."],
-              ].map(([h, b], i) => (
-                <li key={h} className="flex gap-4 rounded-card border border-line bg-card p-4">
-                  <span className="font-display text-2xl text-lime">0{i + 1}</span>
-                  <div>
-                    <p className="font-bold text-fg-strong">{h}</p>
-                    <p className="text-sm text-muted">{b}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <Sticker tone="gold" rotate={-4} className="mt-6">
-              ★ Plot twist: she liked your answer
-            </Sticker>
-          </div>
-        </section>
-
-        {/* Tier list */}
-        <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-          <p className="text-center">
-            <Chip tone="pink">Meme format no. 02</Chip>
-          </p>
-          <h2 className="mt-3 text-center font-display text-5xl text-fg-strong uppercase">Interview prep, ranked</h2>
-          <p className="mt-2 text-center text-muted">An objective tier list of everything you&apos;ve tried since updating your profile.</p>
-          <div className="mt-8 space-y-3">
-            {TIERS.map((t) => (
-              <div key={t.t} className="flex overflow-hidden rounded-card border-2 border-black bg-card">
-                <span className={cn("grid w-16 shrink-0 place-items-center font-display text-4xl text-on-accent sm:w-20", t.tone)}>{t.t}</span>
-                <div className="p-4">
-                  <p className="flex flex-wrap items-center gap-2 font-bold text-fg-strong">
-                    {t.name} {t.badge && <Chip tone="dark">{t.badge}</Chip>}
-                  </p>
-                  <p className="mt-1 text-sm text-muted">{t.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Pricing */}
-        <section id="pricing" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <p className="text-center">
-            <Chip tone="gold">No subscriptions • one-time pass</Chip>
-          </p>
-          <h2 className="mt-3 text-center font-display text-5xl text-fg-strong uppercase">Box office: get your pass</h2>
-          <p className="mt-2 text-center text-muted">Pick your rehearsal pack. No dark patterns, no accidental auto-renewals.</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PRICING.map((p) => (
-              <article
-                key={p.name}
-                className={cn(
-                  "ticket-notch-x relative flex flex-col rounded-ticket p-6",
-                  p.featured ? "bg-lime text-on-accent lg:-translate-y-3" : "bg-paper text-on-paper",
-                )}
-              >
-                {p.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full border-2 border-black bg-pink px-3 py-0.5 font-mono text-[10px] font-bold whitespace-nowrap">
-                    ★ MOST POPULAR ★
-                  </span>
-                )}
-                <p className="font-mono text-[10px] font-bold opacity-70">{p.pass}</p>
-                <h3 className="font-display text-2xl uppercase">{p.name}</h3>
-                <p className="mt-3 font-display text-5xl">{p.price}</p>
-                <p className="text-xs opacity-80">{p.sub}</p>
-                <ul className="mt-5 flex-1 space-y-2 border-t-2 border-dashed border-current/25 pt-4 text-sm">
-                  {p.yes.map((f) => (
-                    <li key={f} className="flex gap-2">
-                      <Icon name="check" className="text-[18px]" /> {f}
-                    </li>
-                  ))}
-                  {p.no.map((f) => (
-                    <li key={f} className="flex gap-2 line-through opacity-50">
-                      <Icon name="close" className="text-[18px]" /> {f}
-                    </li>
-                  ))}
-                </ul>
-                <ButtonLink href="/start" variant={p.featured ? "dark" : "lime"} className="mt-6 w-full">
-                  {p.cta}
-                </ButtonLink>
-              </article>
-            ))}
-          </div>
-          <p className="mt-6 text-center text-sm text-muted">
-            💳 One-time payment when paid plans launch. No subscription. No &ldquo;forgot to cancel&rdquo; trauma.
-          </p>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="scroll-mt-20 mx-auto max-w-3xl px-4 py-16 sm:px-6">
-          <p className="text-center">
-            <Chip tone="sky">Curiosities &amp; scepticism</Chip>
-          </p>
-          <h2 className="mt-3 text-center font-display text-5xl text-fg-strong uppercase">Frequently asked questions</h2>
-          <div className="mt-8 space-y-3">
-            {FAQ.map((f) => (
-              <details key={f.q} className="group rounded-card border border-line bg-card open:border-lime">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 font-bold text-fg-strong [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span className="text-lime transition-transform group-open:rotate-45" aria-hidden>
-                    ✦
-                  </span>
-                </summary>
-                <p className="px-5 pb-5 text-sm text-fg">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="bg-lime px-4 py-20 text-on-accent sm:px-6">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-xs font-bold">★ FINAL TAKE • NO RETAKES ON PREMIERE NIGHT ★</p>
-              <h2 className="mt-3 font-display text-6xl leading-none uppercase sm:text-7xl">The cameras are already rolling.</h2>
-              <p className="mt-3 text-lg">Your next interview has paparazzi. Stop improvising. Walk in ready.</p>
+</div>
+{/* Tabloid Top Main Banner Story */}
+<div className="border-b-4 border-ink pb-8 mb-8">
+<div className="bg-pinkAccent text-white font-anton text-sm uppercase px-3 py-1 inline-block mb-3">
+              FRONT PAGE EXCLUSIVE
             </div>
-            <ButtonLink href="/start" size="lg" variant="dark" icon="upload_file" className="h-auto min-h-14 w-full border-black bg-black py-3 text-center text-lime whitespace-normal! sm:w-auto">
-              Upload your CV — it&apos;s free
-            </ButtonLink>
+<h3 className="font-anton uppercase text-4xl sm:text-6xl md:text-7xl leading-[0.9] text-ink mb-4">
+              LOCAL CANDIDATE STUNS PANEL WITH ACTUAL NUMBERS
+            </h3>
+<p className="font-sora text-base sm:text-lg text-ink/90 font-medium leading-relaxed max-w-4xl">
+              MUMBAI — An engineering graduate walked into a tier-1 fintech interview yesterday and spoke exclusively in measured CAC, retention cohorts, and LTV multiples instead of nervous chuckles. Panellists were seen reaching for water bottles.
+            </p>
+</div>
+{/* Multi-column Tabloid Secondary Stories */}
+<div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b-2 border-ink pb-8 mb-6">
+{/* Col 1 */}
+<div className="md:border-r-2 md:border-ink md:pr-6">
+<span className="text-xs font-bold uppercase tracking-wider text-pinkAccent block mb-1">PSYCHOLOGY CORNER</span>
+<h4 className="font-anton text-2xl uppercase leading-tight text-ink mb-2">
+                "TELL ME ABOUT YOURSELF" ANSWERED IN 90 SECONDS
+              </h4>
+<p className="font-sora text-sm text-ink/80 leading-snug">
+                Experts completely baffled as applicant stops speaking at 88 seconds without mentioning high school marks, birthplace, or hobbies of "listening to music".
+              </p>
+</div>
+{/* Col 2 */}
+<div className="md:border-r-2 md:border-ink md:pr-6">
+<span className="text-xs font-bold uppercase tracking-wider text-green-700 block mb-1">MIRACLE ON 4TH FLOOR</span>
+<h4 className="font-anton text-2xl uppercase leading-tight text-ink mb-2">
+                RECRUITER CALLS BACK WITHIN 24 HOURS
+              </h4>
+<p className="font-sora text-sm text-ink/80 leading-snug">
+                Shocking scenes inside candidate’s living room as HR didn't require seven follow-up nudges. Offer letter sighted before weekend plans collapsed.
+              </p>
+</div>
+{/* Col 3 */}
+<div>
+<span className="text-xs font-bold uppercase tracking-wider text-violetAccent block mb-1">POLICE BLOTTER</span>
+<h4 className="font-anton text-2xl uppercase leading-tight text-ink mb-2">
+                GENERIC RESUME CLICHÉS CONFISCATED AT BORDER
+              </h4>
+<p className="font-sora text-sm text-ink/80 leading-snug">
+                Over 400 instances of "Hard-working team player who thrives under pressure" incinerated on spot. Replaced by verifiable revenue contributions.
+              </p>
+</div>
+</div>
+{/* Authenticity Stamp & Bottom Label */}
+<div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-sora text-ink/60 font-semibold uppercase">
+<div>PRINTED ON 100% RECYCLED REJECTION LETTERS</div>
+<div className="px-4 py-1.5 border-2 border-dashed border-ink/40 text-ink font-anton tracking-wider text-sm rotate-1">
+              APPROVED BY BOX OFFICE CENSORS
+            </div>
+</div>
+</div>
+<div className="text-center mt-6">
+<p className="font-sora text-paper/50 text-sm tracking-wide">
+            The headlines we're working towards. Every single day.
+          </p>
+</div>
+</div>
+</section>
+{/* END: TabloidFrontPage */}
+{/* BEGIN: MeetNaisha */}
+<section className="py-20 lg:py-28 px-6 lg:px-12 max-w-[1440px] mx-auto" data-purpose="ai-interviewer-showcase" id="meet-naisha">
+<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+{/* Left Column: Realistic Video Call Interface with Naisha */}
+<div className="lg:col-span-7">
+<div className="relative rounded-3xl bg-neutral-900 border-4 border-ink shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden">
+{/* Video Window Top Bar */}
+<div className="bg-neutral-950 px-5 py-3.5 flex items-center justify-between border-b border-white/10">
+<div className="flex items-center gap-3">
+<span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600 text-white font-mono text-[11px] font-bold tracking-wider animate-pulse">
+<span className="w-2 h-2 rounded-full bg-white"></span> REC
+                </span>
+<span className="text-xs font-sora text-white/80 font-medium hidden sm:inline">Mock Round 1 • Product Strategy</span>
+</div>
+<div className="flex items-center gap-3 text-xs font-mono text-white/60">
+<span className="text-limeAccent font-bold">1080p 60fps</span>
+<span>08:42</span>
+</div>
+</div>
+{/* Webcam Feed Container */}
+<div className="relative aspect-square sm:aspect-[4/3] w-full overflow-hidden bg-black flex items-center justify-center">
+{/* eslint-disable-next-line @next/next/no-img-element */}
+<img alt="Naisha AI Interviewer" className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDITll1qmbxHUhM7avQUTk5lOqqzO41wwlBntvIaWHO-3GEm_nvTKciA5VQMW2OzcMasr5wcPb5EDJ4lQt9pRBn8cCVm_z5XAb39hMIUqMDtocXDNqGTQYLyYvPc44ZiVrGLfawRT6tRdYd8PyPFFrbef43mZgsIYZ8rdieiEE2mse4eNh0q6SDJTwxcmOrNKut-DeZ8tjl2uxMdR0IWM0aywzGy4m0zz75Ns_nRZo" />
+{/* Active Speaker HUD Overlay */}
+<div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 flex items-center gap-2">
+<span className="w-2.5 h-2.5 rounded-full bg-limeAccent"></span>
+<span className="text-xs font-sora font-semibold text-white">Naisha (VP of Product)</span>
+</div>
+{/* Audio Waveform Live Indicator */}
+<div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 flex items-center gap-1">
+<span className="w-1 h-3 bg-limeAccent rounded-full animate-bounce"></span>
+<span className="w-1 h-5 bg-limeAccent rounded-full animate-bounce" style={{animationDelay: "0.1s"}}></span>
+<span className="w-1 h-2 bg-limeAccent rounded-full animate-bounce" style={{animationDelay: "0.2s"}}></span>
+<span className="w-1 h-4 bg-limeAccent rounded-full animate-bounce" style={{animationDelay: "0.3s"}}></span>
+</div>
+{/* Dynamic Subtitle Bar (Naisha's Tough Follow-up) */}
+<div className="absolute bottom-5 inset-x-5 bg-black/85 backdrop-blur-md text-white px-5 py-3 rounded-xl border border-white/20 shadow-xl">
+<span className="text-pinkAccent font-anton text-xs uppercase tracking-wider block mb-0.5">Naisha's Probe:</span>
+<p className="font-sora text-sm sm:text-base font-medium">
+                  "You said you ‘led’ the checkout redesign. What exact trade-off did you make when engineering pushed back on latency?"
+                </p>
+</div>
+</div>
+{/* Video Call Bottom Controls Tray */}
+<div className="bg-neutral-950 px-6 py-4 flex items-center justify-between border-t border-white/10">
+<div className="flex items-center gap-4 text-paper/80">
+<span aria-hidden="true" className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+                  🎤
+                </span>
+<span aria-hidden="true" className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+                  📹
+                </span>
+<span className="text-xs font-sora text-white/50 hidden sm:inline">Microphone active</span>
+</div>
+{/* End Call / Next Question CTA */}
+<div className="flex items-center gap-3">
+<span aria-hidden="true" className="px-4 py-2 rounded-lg bg-red-600/90 hover:bg-red-600 text-white font-sora text-xs font-bold transition">
+                  Leave Drill
+                </span>
+<span aria-hidden="true" className="px-5 py-2 rounded-lg bg-limeAccent text-ink font-sora text-xs font-bold hover:bg-white transition">
+                  Submit Answer ↵
+                </span>
+</div>
+</div>
+</div>
+</div>
+{/* Right Column: Naisha Persona & Highlights */}
+<div className="lg:col-span-5 flex flex-col items-start">
+<div className="inline-block px-3 py-1 bg-limeAccent text-ink font-anton text-xs uppercase tracking-wider rounded mb-3">
+            YOUR AI MOCK INTERVIEWER
           </div>
-        </section>
-      </main>
-      <SiteFooter credits />
+<h2 className="font-anton uppercase text-4xl sm:text-6xl text-white leading-[0.95] mb-6">
+            SHE'S POLITE.<br />
+<span className="text-pinkAccent">SHE'S ALSO RELENTLESS.</span>
+</h2>
+<p className="font-sora text-paper/80 text-base sm:text-lg mb-8 leading-relaxed">
+            Naisha doesn't nod politely while you ramble about "synergies". She behaves like the senior partner who has three more calls and zero patience for buzzwords.
+          </p>
+{/* 3 Crisp Sora Bullet Cards */}
+<div className="w-full space-y-4 mb-8">
+<div className="bg-paper/5 border border-paper/10 p-4 rounded-2xl flex items-start gap-3">
+<span className="text-pinkAccent font-anton text-lg">01</span>
+<div>
+<h4 className="font-sora font-bold text-white text-base">Asks follow-ups when you're vague</h4>
+<p className="text-paper/70 text-sm">"We improved performance." Naisha: "By what percent? Over what sample size?"</p>
+</div>
+</div>
+<div className="bg-paper/5 border border-paper/10 p-4 rounded-2xl flex items-start gap-3">
+<span className="text-goldAccent font-anton text-lg">02</span>
+<div>
+<h4 className="font-sora font-bold text-white text-base">Asks for numbers. Every. Single. Time.</h4>
+<p className="text-paper/70 text-sm">Forces you to quantify revenue impact, churn saved, or team velocity gained.</p>
+</div>
+</div>
+<div className="bg-paper/5 border border-paper/10 p-4 rounded-2xl flex items-start gap-3">
+<span className="text-limeAccent font-anton text-lg">03</span>
+<div>
+<h4 className="font-sora font-bold text-white text-base">Never shows up in your real interview</h4>
+<p className="text-paper/70 text-sm">Because once you survive Naisha, real human interviewers feel delightfully gentle.</p>
+</div>
+</div>
+</div>
+{/* Tilted Pop Sticker */}
+<div className="px-4 py-2 bg-goldAccent text-ink font-anton text-sm tracking-wider uppercase rounded-xl shadow-lg rotate-[-3deg] border-2 border-ink">
+            ★ PLOT TWIST: SHE LIKED YOUR ANSWER
+          </div>
+</div>
+</div>
+</section>
+{/* END: MeetNaisha */}
+{/* BEGIN: TierList */}
+<section className="py-20 lg:py-28 px-6 lg:px-12 max-w-[1440px] mx-auto" data-purpose="tier-list-comparison">
+{/* Tier List Header */}
+<div className="text-center max-w-2xl mx-auto mb-16">
+<span className="text-pinkAccent font-anton tracking-wider text-sm uppercase">MEME FORMAT NO. 02</span>
+<h2 className="font-anton uppercase text-4xl sm:text-6xl text-white tracking-wide mt-1">
+          INTERVIEW PREP, RANKED
+        </h2>
+<p className="font-sora text-paper/70 text-base mt-2">
+          An objective tier list of everything you've tried since updating your LinkedIn status.
+        </p>
+</div>
+{/* Meme Tier List Grid */}
+<div className="max-w-4xl mx-auto bg-ink border-4 border-ink rounded-3xl overflow-hidden shadow-2xl space-y-2">
+{/* S-Tier Row: Offerazi */}
+<div className="flex flex-col sm:flex-row items-stretch bg-paper/5 border-2 border-limeAccent/60 rounded-2xl overflow-hidden hover:bg-paper/10 transition">
+<div className="bg-limeAccent text-ink font-anton text-4xl sm:text-5xl px-8 py-6 flex items-center justify-center min-w-[120px] border-b sm:border-b-0 sm:border-r-4 border-ink">
+            S
+          </div>
+<div className="p-6 flex-1 flex flex-col justify-center">
+<div className="flex items-center gap-3">
+<h3 className="font-anton text-2xl uppercase text-limeAccent tracking-wide">Offerazi</h3>
+<span className="text-xs bg-limeAccent/20 text-limeAccent px-2.5 py-0.5 rounded font-bold uppercase">God Tier</span>
+</div>
+<p className="font-sora text-paper/90 text-sm sm:text-base mt-1">
+              Tailored company dossier, legally leaked question bank, webcam mock drill with Naisha, and instant roast receipt.
+            </p>
+</div>
+</div>
+{/* A-Tier Row: A friend who has time */}
+<div className="flex flex-col sm:flex-row items-stretch bg-paper/5 border-2 border-white/10 rounded-2xl overflow-hidden hover:bg-paper/10 transition">
+<div className="bg-goldAccent text-ink font-anton text-4xl sm:text-5xl px-8 py-6 flex items-center justify-center min-w-[120px] border-b sm:border-b-0 sm:border-r-4 border-ink">
+            A
+          </div>
+<div className="p-6 flex-1 flex flex-col justify-center">
+<h3 className="font-anton text-2xl uppercase text-paper tracking-wide">A friend who actually has time</h3>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-1">
+              Great morale boost, supportive vibes, but doesn't know product metrics and cancels 10 minutes before the call.
+            </p>
+</div>
+</div>
+{/* C-Tier Row: YouTube at 2 a.m. */}
+<div className="flex flex-col sm:flex-row items-stretch bg-paper/5 border-2 border-white/10 rounded-2xl overflow-hidden hover:bg-paper/10 transition">
+<div className="bg-skyAccent text-ink font-anton text-4xl sm:text-5xl px-8 py-6 flex items-center justify-center min-w-[120px] border-b sm:border-b-0 sm:border-r-4 border-ink">
+            C
+          </div>
+<div className="p-6 flex-1 flex flex-col justify-center">
+<h3 className="font-anton text-2xl uppercase text-paper tracking-wide">YouTube at 2 a.m.</h3>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-1">
+              "Top 10 killer answers that will shock the interviewer". You wake up with 4 tabs open and remember exactly none of them.
+            </p>
+</div>
+</div>
+{/* F-Tier Row: Winging it */}
+<div className="flex flex-col sm:flex-row items-stretch bg-paper/5 border-2 border-pinkAccent/50 rounded-2xl overflow-hidden hover:bg-paper/10 transition">
+<div className="bg-pinkAccent text-white font-anton text-4xl sm:text-5xl px-8 py-6 flex items-center justify-center min-w-[120px] border-b sm:border-b-0 sm:border-r-4 border-ink">
+            F
+          </div>
+<div className="p-6 flex-1 flex flex-col justify-center">
+<div className="flex items-center gap-3">
+<h3 className="font-anton text-2xl uppercase text-pinkAccent tracking-wide">"I'll just wing it"</h3>
+<span className="text-xs bg-pinkAccent/20 text-pinkAccent px-2.5 py-0.5 rounded font-bold uppercase">Disaster</span>
+</div>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-1">
+              "Sir, could you repeat the question? Also, what does your company actually do?"
+            </p>
+</div>
+</div>
+</div>
+</section>
+{/* END: TierList */}
+{/* BEGIN: PricingTickets */}
+<section className="py-20 lg:py-28 px-6 lg:px-12 max-w-[1440px] mx-auto" data-purpose="box-office-passes" id="pricing">
+{/* Section Header */}
+<div className="text-center max-w-3xl mx-auto mb-16">
+<div className="inline-block px-4 py-1 rounded-full bg-goldAccent text-ink font-anton text-xs tracking-wider uppercase mb-3">
+          NO SUBSCRIPTIONS • ONE-TIME PASS
+        </div>
+<h2 className="font-anton uppercase text-4xl sm:text-6xl text-white tracking-wide">
+          BOX OFFICE: GET YOUR PASS
+        </h2>
+<p className="font-sora text-paper/70 text-base sm:text-lg mt-3">
+          Pick your rehearsal pack. No dark patterns, no accidental auto-renewals.
+        </p>
+</div>
+{/* 4 Ticket Cards Grid */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+{/* Ticket 1: Free Trailer */}
+<div className="bg-paper text-ink rounded-3xl p-6 border-4 border-ink flex flex-col justify-between ticket-edge shadow-xl hover:-translate-y-2 transition duration-200">
+<div>
+<div className="text-xs font-anton tracking-widest text-ink/60 uppercase mb-1">PASS 01</div>
+<h3 className="font-anton text-2xl uppercase text-ink">THE TRAILER</h3>
+<div className="my-5 border-y border-dashed border-ink/20 py-4">
+<div className="font-unbounded font-black text-4xl text-ink">₹0</div>
+<span className="text-xs font-sora text-ink/60">Forever free preview</span>
+</div>
+<ul className="space-y-3 font-sora text-xs text-ink/90">
+<li className="flex items-center gap-2">✓ Résumé STAR alignment audit</li>
+<li className="flex items-center gap-2">✓ 10 curated interview questions</li>
+<li className="flex items-center gap-2">✓ 1 short voice drill trial</li>
+<li className="flex items-center gap-2 text-ink/40 line-through">Company intelligence brief</li>
+<li className="flex items-center gap-2 text-ink/40 line-through">Full webcam Naisha simulation</li>
+</ul>
+</div>
+<div className="pt-8">
+<Link className="w-full inline-block text-center py-3 rounded-xl border-2 border-ink text-ink font-anton uppercase text-sm tracking-wider hover:bg-ink hover:text-white transition" href="/start">
+              Get Free Pass
+            </Link>
+</div>
+</div>
+{/* Ticket 2: The Premiere (Featured) */}
+<div className="bg-limeAccent text-ink rounded-3xl p-7 border-4 border-ink flex flex-col justify-between ticket-edge shadow-2xl relative hover:-translate-y-3 transition duration-200 lg:-translate-y-4">
+{/* Most Popular Badge */}
+<div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-ink text-limeAccent font-anton text-xs tracking-wider uppercase px-4 py-1.5 rounded-full border border-limeAccent">
+            ★ MOST POPULAR ★
+          </div>
+<div>
+<div className="text-xs font-anton tracking-widest text-ink/70 uppercase mb-1">PASS 02</div>
+<h3 className="font-anton text-3xl uppercase text-ink">THE PREMIERE</h3>
+<div className="my-5 border-y border-dashed border-ink/30 py-4">
+<div className="font-unbounded font-black text-4xl text-ink">₹999</div>
+<span className="text-xs font-sora text-ink/80 font-semibold">Single job pass • 30 days access</span>
+</div>
+<ul className="space-y-3 font-sora text-xs font-semibold text-ink">
+<li className="flex items-center gap-2">✓ 1 Specific Role: 100% Tailored</li>
+<li className="flex items-center gap-2">✓ Complete Résumé Overhaul (STAR)</li>
+<li className="flex items-center gap-2">✓ 8-Page Confidential Company Dossier</li>
+<li className="flex items-center gap-2">✓ 2 Full Mock Rounds with Naisha</li>
+<li className="flex items-center gap-2">✓ Box Office Roast Receipt &amp; Verdict</li>
+</ul>
+</div>
+<div className="pt-8">
+<Link className="w-full inline-block text-center py-3.5 rounded-xl bg-ink text-limeAccent font-anton uppercase text-base tracking-wider hover:bg-white hover:text-ink transition shadow-lg" href="/start">
+              Book The Premiere
+            </Link>
+</div>
+</div>
+{/* Ticket 3: The Trilogy */}
+<div className="bg-paper text-ink rounded-3xl p-6 border-4 border-ink flex flex-col justify-between ticket-edge shadow-xl hover:-translate-y-2 transition duration-200">
+<div>
+<div className="text-xs font-anton tracking-widest text-ink/60 uppercase mb-1">PASS 03</div>
+<h3 className="font-anton text-2xl uppercase text-ink">THE TRILOGY</h3>
+<div className="my-5 border-y border-dashed border-ink/20 py-4">
+<div className="font-unbounded font-black text-4xl text-ink">₹2,499</div>
+<span className="text-xs font-sora text-ink/60">3 Complete job packs</span>
+</div>
+<ul className="space-y-3 font-sora text-xs text-ink/90">
+<li className="flex items-center gap-2">✓ Everything in Premiere for 3 roles</li>
+<li className="flex items-center gap-2">✓ 6 Full Mock Rounds with Naisha</li>
+<li className="flex items-center gap-2">✓ Cross-company pitch comparator</li>
+<li className="flex items-center gap-2">✓ 90 days validity</li>
+<li className="flex items-center gap-2">✓ Priority question-bank refresh</li>
+</ul>
+</div>
+<div className="pt-8">
+<Link className="w-full inline-block text-center py-3 rounded-xl border-2 border-ink text-ink font-anton uppercase text-sm tracking-wider hover:bg-ink hover:text-white transition" href="/start">
+              Get Trilogy Pass
+            </Link>
+</div>
+</div>
+{/* Ticket 4: The Franchise */}
+<div className="bg-paper text-ink rounded-3xl p-6 border-4 border-ink flex flex-col justify-between ticket-edge shadow-xl hover:-translate-y-2 transition duration-200">
+<div>
+<div className="text-xs font-anton tracking-widest text-ink/60 uppercase mb-1">PASS 04</div>
+<h3 className="font-anton text-2xl uppercase text-ink">THE FRANCHISE</h3>
+<div className="my-5 border-y border-dashed border-ink/20 py-4">
+<div className="font-unbounded font-black text-4xl text-ink">₹3,999</div>
+<span className="text-xs font-sora text-ink/60">Placement season pass (6 jobs)</span>
+</div>
+<ul className="space-y-3 font-sora text-xs text-ink/90">
+<li className="flex items-center gap-2">✓ 6 Full Company Dossiers</li>
+<li className="flex items-center gap-2">✓ 12 Live Naisha Simulation rounds</li>
+<li className="flex items-center gap-2">✓ Full placement season coverage</li>
+<li className="flex items-center gap-2">✓ Unlimited resume variations</li>
+<li className="flex items-center gap-2">✓ 180 days uninterrupted access</li>
+</ul>
+</div>
+<div className="pt-8">
+<Link className="w-full inline-block text-center py-3 rounded-xl border-2 border-ink text-ink font-anton uppercase text-sm tracking-wider hover:bg-ink hover:text-white transition" href="/start">
+              Get Franchise Pass
+            </Link>
+</div>
+</div>
+</div>
+{/* Bottom Assurance Note */}
+<div className="text-center mt-12">
+<p className="font-sora text-paper/70 text-sm">
+          💳 One-time payment. <strong className="text-paper">No subscription.</strong> No "forgot to cancel" trauma.
+        </p>
+</div>
+</section>
+{/* END: PricingTickets */}
+{/* BEGIN: FAQAccordion */}
+<section className="py-20 lg:py-28 px-6 lg:px-12 max-w-[1000px] mx-auto" data-purpose="faq-section" id="faq">
+{/* FAQ Header */}
+<div className="text-center mb-14">
+<span className="text-limeAccent font-anton tracking-wider text-sm uppercase">CURIOSITIES &amp; SKEPTICISM</span>
+<h2 className="font-anton uppercase text-4xl sm:text-6xl text-white tracking-wide mt-1">
+          FREQUENTLY ASKED QUESTIONS
+        </h2>
+</div>
+{/* FAQ Card List */}
+<div className="space-y-4">
+{/* Question 1 */}
+<div className="bg-paper/5 border border-paper/10 rounded-2xl p-6 transition hover:border-limeAccent/50">
+<h3 className="font-sora font-bold text-white text-lg flex items-center justify-between">
+<span>Is this a cheating tool?</span>
+<span className="text-limeAccent font-anton text-xl">✦</span>
+</h3>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-2 leading-relaxed">
+            No. Nothing runs on your computer during your actual interview. No suspicious teleprompters, no fake real-time audio earbud whispers. We prep you so thoroughly before you step into the room that you simply don’t need crutches.
+          </p>
+</div>
+{/* Question 2 */}
+<div className="bg-paper/5 border border-paper/10 rounded-2xl p-6 transition hover:border-limeAccent/50">
+<h3 className="font-sora font-bold text-white text-lg flex items-center justify-between">
+<span>Will you add fake stuff to my résumé?</span>
+<span className="text-pinkAccent font-anton text-xl">✦</span>
+</h3>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-2 leading-relaxed">
+            Never. Adding fake projects is the fastest way to get blacklisted during reference checks. We extract the strongest genuine truth already present in your background and articulate it in the metric-driven vocabulary hiring managers look for.
+          </p>
+</div>
+{/* Question 3 */}
+<div className="bg-paper/5 border border-paper/10 rounded-2xl p-6 transition hover:border-limeAccent/50">
+<h3 className="font-sora font-bold text-white text-lg flex items-center justify-between">
+<span>Where do the leaked interview questions come from?</span>
+<span className="text-goldAccent font-anton text-xl">✦</span>
+</h3>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-2 leading-relaxed">
+            We synthesise verified recent candidate debriefs, public glassdoor patterns, interview logs from our network, and reverse-engineer the team's engineering blogs and current quarter product roadmaps.
+          </p>
+</div>
+{/* Question 4 */}
+<div className="bg-paper/5 border border-paper/10 rounded-2xl p-6 transition hover:border-limeAccent/50">
+<h3 className="font-sora font-bold text-white text-lg flex items-center justify-between">
+<span>Which roles and industries do you support?</span>
+<span className="text-skyAccent font-anton text-xl">✦</span>
+</h3>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-2 leading-relaxed">
+            Product Managers, Software Engineers, Data Analysts, Founders Office / Growth roles, Management Consultants, and B2B Sales. If an interview involves thinking on your feet, Offerazi has the dossier.
+          </p>
+</div>
+{/* Question 5 */}
+<div className="bg-paper/5 border border-paper/10 rounded-2xl p-6 transition hover:border-limeAccent/50">
+<h3 className="font-sora font-bold text-white text-lg flex items-center justify-between">
+<span>What happens to my uploaded CV and private data?</span>
+<span className="text-limeAccent font-anton text-xl">✦</span>
+</h3>
+<p className="font-sora text-paper/70 text-sm sm:text-base mt-2 leading-relaxed">
+            Your CV is encrypted, private, and strictly processed for your rehearsal sessions. It is never sold, published, or fed into public training corpuses. Your career data remains yours.
+          </p>
+</div>
+</div>
+</section>
+{/* END: FAQAccordion */}
+{/* BEGIN: FinalCTA */}
+<section className="bg-limeAccent text-ink py-20 px-6 sm:px-12 relative overflow-hidden" data-purpose="final-call-to-action">
+<div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+{/* Big Filmi Hook Text */}
+<div className="text-left max-w-2xl">
+<div className="font-anton text-xs uppercase tracking-widest text-ink/70 mb-2">
+            ★ FINAL TAKE • NO RETAKES ON PREMIERE NIGHT ★
+          </div>
+<h2 className="font-anton uppercase text-4xl sm:text-6xl md:text-7xl leading-[0.95] text-ink">
+            THE CAMERAS ARE ALREADY ROLLING.
+          </h2>
+<p className="font-sora text-ink/80 text-lg sm:text-xl font-medium mt-4">
+            Your next interview has paparazzi. Stop improvising. Walk in ready.
+          </p>
+</div>
+{/* Upload CTA Button */}
+<div className="flex-shrink-0">
+<Link className="inline-flex items-center justify-center px-10 py-5 rounded-2xl bg-ink text-limeAccent font-anton text-2xl tracking-wider uppercase hover:bg-white hover:text-ink hover:scale-105 active:scale-95 transition-all shadow-[0_15px_30px_rgba(15,18,16,0.35)]" href="/start">
+            Upload your CV — it's free
+          </Link>
+</div>
+</div>
+</section>
+{/* END: FinalCTA */}
+</main>
+{/* BEGIN: BollywoodCreditsFooter */}
+<footer className="bg-ink text-paper/60 pt-20 pb-12 border-t border-paper/10" data-purpose="filmi-credits-footer">
+<div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+{/* Rolling Movie End Credits Aesthetic */}
+<div className="text-center border-b border-paper/10 pb-12 mb-12">
+<h3 className="font-anton tracking-widest text-lg sm:text-xl text-paper uppercase mb-4">
+          — CAST &amp; CREW —
+        </h3>
+<div className="font-sora text-xs sm:text-sm text-paper/70 space-y-2 max-w-xl mx-auto leading-relaxed">
+<p><span className="text-white font-semibold">Starring:</span> You (In your best form)</p>
+<p><span className="text-white font-semibold">Interviewer:</span> Naisha</p>
+<p><span className="text-white font-semibold">Produced by:</span> Offerazi Productions</p>
+<p className="text-paper/40 italic pt-2">No candidates were harmed in the making of this rehearsal.</p>
+</div>
+</div>
+{/* Navigation & Legal Links */}
+<div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-sora">
+{/* Left: Wordmark & Copyright */}
+<div className="flex items-center gap-3">
+<span className="font-anton text-xl tracking-wider text-paper uppercase">OFFERAZI</span>
+<span>© 2025 Offerazi Inc. All rights reserved.</span>
+</div>
+{/* Right: Legal Links */}
+<div className="flex items-center space-x-6">
+<Link className="hover:text-limeAccent transition" href="/privacy">Privacy Policy</Link>
+<Link className="hover:text-limeAccent transition" href="/terms">Terms of Service</Link>
+<Link className="hover:text-limeAccent transition" href="/terms">Refunds</Link>
+<Link className="hover:text-limeAccent transition" href="/privacy">Contact Box Office</Link>
+</div>
+</div>
+</div>
+</footer>
+{/* END: BollywoodCreditsFooter */}
+
+
+
     </div>
   );
 }

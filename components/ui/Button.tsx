@@ -5,28 +5,30 @@ import { Icon } from "./Icon";
 export type ButtonVariant = "lime" | "pink" | "gold" | "violet" | "sky" | "paper" | "dark" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
+// Stitch buttons: pill shape, Anton sticker-label caps, hard ink drop shadow, no border.
+const POP = "shadow-[0_4px_0_0_#0F1210] hover:brightness-110";
 const VARIANTS: Record<ButtonVariant, string> = {
-  lime: "bg-lime text-on-accent border-black shadow-[var(--shadow-pop)]",
-  pink: "bg-pink text-on-accent border-black shadow-[var(--shadow-pop)]",
-  gold: "bg-gold text-on-accent border-black shadow-[var(--shadow-pop)]",
-  violet: "bg-violet text-on-accent border-black shadow-[var(--shadow-pop)]",
-  sky: "bg-sky text-on-accent border-black shadow-[var(--shadow-pop)]",
-  paper: "bg-paper text-on-paper border-black shadow-[var(--shadow-pop)]",
-  dark: "bg-card-2 text-fg border-line hover:border-muted",
-  ghost: "bg-transparent text-fg border-transparent hover:bg-card-2",
-  danger: "bg-danger text-on-accent border-black shadow-[var(--shadow-pop)]",
+  lime: `bg-lime text-ink ${POP}`,
+  pink: `bg-pink text-paper ${POP}`,
+  gold: `bg-gold text-ink ${POP}`,
+  violet: `bg-violet text-paper ${POP}`,
+  sky: `bg-sky text-ink ${POP}`,
+  paper: `bg-paper text-ink ${POP}`,
+  dark: "bg-surface-container-high text-on-surface hover:bg-surface-bright",
+  ghost: "bg-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container",
+  danger: `bg-error-container text-on-error-container ${POP}`,
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-9 px-3 text-xs gap-1.5",
-  md: "h-11 px-5 text-sm gap-2",
-  lg: "h-14 px-7 text-base gap-2.5",
+  sm: "py-2 px-4 font-label-caps text-label-caps gap-1.5",
+  md: "py-3 px-6 font-sticker-label text-sticker-label gap-2",
+  lg: "py-4 px-8 font-sticker-label text-sticker-label gap-2",
 };
 
 export function buttonClasses(variant: ButtonVariant = "lime", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex select-none items-center justify-center rounded-field border-2 font-pop font-bold uppercase tracking-wide whitespace-nowrap",
-    "transition-transform duration-150 enabled:active:translate-y-[2px] enabled:hover:-translate-y-[1px]",
+    "inline-flex select-none items-center justify-center rounded-full uppercase whitespace-nowrap",
+    "transition-all duration-150 enabled:active:scale-[0.99]",
     "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
@@ -64,9 +66,9 @@ export function Button({
       className={buttonClasses(variant, size, className)}
       {...rest}
     >
-      {loading ? <Icon name="progress_activity" className="animate-spin" /> : icon && <Icon name={icon} />}
+      {loading ? <Icon name="progress_activity" className="animate-spin text-[20px]" /> : icon && <Icon name={icon} className="text-[20px]" />}
       <span>{children}</span>
-      {iconRight && !loading && <Icon name={iconRight} />}
+      {iconRight && !loading && <Icon name={iconRight} className="text-[20px]" />}
     </button>
   );
 }
@@ -83,9 +85,9 @@ export function ButtonLink({
 }: CommonProps & { href: string } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   return (
     <Link href={href} className={buttonClasses(variant, size, className)} {...rest}>
-      {icon && <Icon name={icon} />}
+      {icon && <Icon name={icon} className="text-[20px]" />}
       <span>{children}</span>
-      {iconRight && <Icon name={iconRight} />}
+      {iconRight && <Icon name={iconRight} className="text-[20px]" />}
     </Link>
   );
 }

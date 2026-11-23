@@ -1,40 +1,69 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
+import { Sunburst } from "@/components/ui/Sunburst";
 
+/** Stitch public header: 72px ink bar, wordmark left, "Log in" + avatar circle right. */
 export function PublicHeader({ right }: { right?: React.ReactNode }) {
   return (
-    <header className="relative z-10 border-b border-line bg-bg/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-50 w-full border-b border-border-dark bg-ink">
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-margin">
         <Logo />
         {right ?? (
-          <Link href="/login" className="rounded-md px-3 py-2 text-sm font-semibold hover:text-lime">
-            Log in
-          </Link>
+          <nav aria-label="Account" className="flex items-center gap-space-md">
+            <Link
+              href="/login"
+              className="rounded-md font-body-md text-body-md text-on-surface-variant transition-colors hover:text-on-surface"
+            >
+              Log in
+            </Link>
+            <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-primary">
+              <span className="material-symbols-outlined text-[18px] text-on-primary">person</span>
+            </span>
+          </nav>
         )}
       </div>
     </header>
   );
 }
 
-export function PublicPage({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+/** Stitch public footer (from the upload screen). */
+export function PublicFooter() {
   return (
-    <div className="relative flex min-h-dvh flex-col bg-bg">
-      <div className="sunburst pointer-events-none fixed inset-0 opacity-40" aria-hidden />
-      <PublicHeader right={right} />
-      <main id="main" className="relative flex-1">
-        {children}
-      </main>
-      <footer className="relative border-t border-line px-4 py-6 text-center text-xs text-muted">
-        <p>Offerazi • No candidates were harmed in the making of this prep</p>
-        <p className="mt-2 space-x-4">
-          <Link href="/privacy" className="hover:text-lime">
+    <footer className="relative w-full border-t border-border-dark bg-ink py-space-md">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-space-sm px-margin md:flex-row">
+        <p className="text-center font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant md:text-left">
+          OFFERAZI • NO CANDIDATES WERE HARMED IN THE MAKING OF THIS PREP
+        </p>
+        <div className="flex items-center gap-space-md">
+          <Link href="/privacy" className="font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
             Privacy
           </Link>
-          <Link href="/terms" className="hover:text-lime">
+          <Link href="/terms" className="font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
             Terms
           </Link>
-        </p>
-      </footer>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function PublicPage({
+  children,
+  right,
+  footer = true,
+}: {
+  children: React.ReactNode;
+  right?: React.ReactNode;
+  footer?: boolean;
+}) {
+  return (
+    <div className="flex min-h-dvh flex-col bg-ink font-body-md text-body-md text-on-surface">
+      <PublicHeader right={right} />
+      <main id="main" className="relative flex flex-1 flex-col overflow-hidden">
+        <Sunburst />
+        <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+      </main>
+      {footer && <PublicFooter />}
     </div>
   );
 }

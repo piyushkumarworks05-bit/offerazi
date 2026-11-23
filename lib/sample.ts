@@ -73,6 +73,12 @@ export type SampleQuestion = {
   id: string;
   text: string;
   category: "role" | "resume" | "behavioural" | "company";
+  /** Where the question came from (the coloured tag on each card). */
+  source: "reported" | "cv" | "similar" | "ai";
+  sourceLabel: string;
+  status: "weak" | "unanswered" | "practised";
+  meta: string;
+  result: string;
   why: string;
   practised: boolean;
   weak: boolean;
@@ -85,15 +91,86 @@ export const SOURCE_LABEL: Record<SampleQuestion["category"], string> = {
   company: "Company-specific",
 };
 
+/** The six sample questions shown in the Stitch 09 design (fictional companies only). */
 export const sampleQuestions: SampleQuestion[] = [
-  { id: "q1", category: "role", text: "How would you measure the success of a new credit feature for shop owners?", why: "Tests whether you pick a north-star metric and guardrails.", practised: true, weak: false },
-  { id: "q2", category: "resume", text: "Walk me through the checkout redesign. What exactly did you own?", why: "Your CV says you partnered on it. They want your part, not the team's.", practised: true, weak: true },
-  { id: "q3", category: "behavioural", text: "Tell me about a time your analysis was wrong. What happened next?", why: "Checks ownership and how you handle mistakes.", practised: false, weak: false },
-  { id: "q4", category: "company", text: "Why Paisa Labs over a bigger payments company?", why: "Checks motivation and whether you understand their niche.", practised: false, weak: false },
-  { id: "q5", category: "role", text: "Write a SQL query to find shop owners who paid suppliers 3 weeks in a row.", why: "SQL is a must-have in the JD.", practised: false, weak: false },
-  { id: "q6", category: "resume", text: "Your dashboards tracked 12 KPIs. Which one would you cut, and why?", why: "Tests prioritisation using your own work.", practised: false, weak: false },
-  { id: "q7", category: "behavioural", text: "Describe a time you disagreed with an engineer. How did you resolve it?", why: "Cross-functional work is central to the role.", practised: true, weak: false },
-  { id: "q8", category: "company", text: "Who do you think is our biggest competitor, and why?", why: "Tests whether you researched their market.", practised: false, weak: false },
+  {
+    id: "q1",
+    category: "role",
+    source: "reported",
+    sourceLabel: "REPORTED • MAR 2026",
+    status: "weak",
+    text: "How would you measure the success of UPI Autopay?",
+    meta: "High stakes question",
+    result: "1 Attempt (Score: 4.3/10)",
+    why: "They want to see if you distinguish between adoption (mandate creation) vs retention (successful recurring debit velocity). Amateurs obsess over GMV; senior PMs account for bank-side server drop-offs vs intentional user cancellations. Mention NPCI API latency.",
+    practised: false,
+    weak: true,
+  },
+  {
+    id: "q2",
+    category: "resume",
+    source: "cv",
+    sourceLabel: "FROM YOUR CV",
+    status: "unanswered",
+    text: "Your CV says you cut churn by 18%. How did you isolate causality vs seasonality?",
+    meta: "Paisa Labs Growth • Metrics",
+    result: "Est. 3 mins",
+    why: "A big number on a CV invites a follow-up. They want proof you know the difference between a real effect and a seasonal bump.",
+    practised: false,
+    weak: false,
+  },
+  {
+    id: "q3",
+    category: "behavioural",
+    source: "similar",
+    sourceLabel: "SIMILAR CO.",
+    status: "practised",
+    text: "Tell me about a time you strongly disagreed with your engineering lead.",
+    meta: "Behavioural • Conflict",
+    result: "Passed (Score: 8.8/10)",
+    why: "Checks how you handle conflict with the people who build the product, and whether you can disagree and still ship.",
+    practised: true,
+    weak: false,
+  },
+  {
+    id: "q4",
+    category: "company",
+    source: "reported",
+    sourceLabel: "REPORTED • FEB 2026",
+    status: "unanswered",
+    text: "Design a smart re-try notification cadence for failed recurring mandates on Paisa Labs.",
+    meta: "System Design • Product",
+    result: "Est. 5 mins",
+    why: "Tests whether you can balance recovery rate against user annoyance, and whether you think about bank-side failures separately from user ones.",
+    practised: false,
+    weak: false,
+  },
+  {
+    id: "q5",
+    category: "resume",
+    source: "cv",
+    sourceLabel: "FROM YOUR CV",
+    status: "practised",
+    text: "Why transition from Tiffin Co's APM track to Paisa Labs Fintech Growth?",
+    meta: "Career Narrative",
+    result: "Passed (Score: 7.9/10)",
+    why: "They want a story that connects your past work to this role, not a list of reasons you want to leave.",
+    practised: true,
+    weak: false,
+  },
+  {
+    id: "q6",
+    category: "role",
+    source: "similar",
+    sourceLabel: "SIMILAR CO.",
+    status: "weak",
+    text: "Estimate the daily volume of P2M transactions in Tier-2 Indian cities for 2026.",
+    meta: "Guesstimate • Market Sizing",
+    result: "Needs Revision (5.1/10)",
+    why: "Guesstimates test structure, not the final number. Say your assumptions out loud and sanity-check the answer.",
+    practised: false,
+    weak: true,
+  },
 ];
 
 const sampleDims = [

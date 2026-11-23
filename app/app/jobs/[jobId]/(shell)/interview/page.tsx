@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageFooter } from "@/components/app/PageFooter";
-import { PageHeader } from "@/components/app/PageHeader";
+import Link from "next/link";
 import { loadStep, stepTitle } from "@/lib/data";
+import { stepHref } from "@/lib/steps";
 import { PreCallCheck } from "./PreCallCheck";
 
 type Props = { params: Promise<{ jobId: string }> };
@@ -11,45 +11,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: await stepTitle(jobId, "Mock interview") };
 }
 
-function fmt(sec: number | null) {
-  if (!sec) return "—";
-  return `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, "0")}s`;
-}
-
+/* The Stitch 08 pre-call tech check card, shown as the lobby before the room. */
 export default async function InterviewPage({ params }: Props) {
   const { jobId } = await params;
   const ctx = await loadStep(jobId, "interview");
+  const rounds = ctx.completedInterviews.length;
   return (
-    <div className="mx-auto max-w-6xl">
-      <PageHeader
-        kicker={`Step 5 · Mock interview · ${ctx.job.company_name}`}
-        title="Lights. Camera. Naisha."
-        sub="A voice mock interview with Naisha, your AI interviewer. Check your camera and mic, pick a round, and step in."
-      />
+    <div className="flex flex-col w-full">
       <PreCallCheck jobId={jobId} round1Done={ctx.round1Done} round2Done={ctx.round2Done} />
 
-      <section aria-labelledby="history" className="mt-10">
-        <h2 id="history" className="font-display text-3xl text-fg-strong uppercase">
-          Past rounds
-        </h2>
-        {ctx.completedInterviews.length === 0 ? (
-          <p className="mt-3 rounded-card border border-dashed border-line p-6 text-sm text-muted">No rounds yet. Your first one unlocks the Scorecard.</p>
+      {/* BOTTOM WORKSPACE FOOTER */}
+      <nav aria-label="Step navigation" className="w-full bg-ink py-space-md px-space-lg rounded-xl mb-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-[4px_4px_0px_#000000]">
+        <Link className="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors font-title-md text-[14px]" href={stepHref(jobId, "questions")}>
+          <span aria-hidden className="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Back: Questions</span>
+        </Link>
+        <div className="flex items-center gap-space-xs text-on-surface-variant text-body-sm text-center">
+          <span aria-hidden className={`inline-block w-2 h-2 rounded-full ${rounds ? "bg-lime" : "bg-outline"}`}></span>
+          <span>{rounds ? `${rounds} round${rounds === 1 ? "" : "s"} done` : "No rounds yet"}</span>
+        </div>
+        {ctx.scorecardUnlocked ? (
+          <Link className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-[14px] px-space-md py-space-sm rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]" href={stepHref(jobId, "scorecard")}>
+            <span>Next: Scorecard</span>
+            <span aria-hidden className="material-symbols-outlined text-[18px] font-bold">arrow_forward</span>
+          </Link>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-card border border-line bg-card">
-            {ctx.completedInterviews.map((i) => (
-              <li key={i.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
-                <span className="font-semibold">Round {i.round}</span>
-                <span className="text-muted">{fmt(i.duration_sec)}</span>
-                <span className="text-muted">
-                  {new Date(i.ended_at ?? i.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <span className="text-on-surface-variant text-body-sm">Scorecard unlocks after a round</span>
         )}
-      </section>
-
-      <PageFooter jobId={jobId} step="interview" scorecardUnlocked={ctx.scorecardUnlocked} />
+      </nav>
     </div>
   );
 }

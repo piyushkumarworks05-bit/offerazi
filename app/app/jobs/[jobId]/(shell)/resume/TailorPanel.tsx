@@ -4,8 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { tailorResume } from "@/app/actions/resume";
 import { ReplaceCv } from "@/components/app/ReplaceCv";
-import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
 
 const STAGES = ["Reading your CV", "Pulling the job's keywords", "Rewriting your lines", "Checking nothing is invented"];
 
@@ -65,27 +63,44 @@ export function TailorPanel({
 
   const stage = STAGES[Math.min(STAGES.length - 1, Math.floor(seconds / 8))];
 
+  const lime =
+    "flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink font-body-md text-body-md font-extrabold px-6 py-2.5 rounded-xl shadow-[0_4px_0_0_#000000] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer";
+
+  /* Uses the Stitch 04 dark ticket-card classes (score-stub look) for the three waiting states. */
   return (
-    <section aria-labelledby="tailor" className="mt-8 rounded-ticket border-2 border-black bg-card p-6 shadow-[var(--shadow-ticket)] sm:p-8" data-testid="tailor-panel">
+    <section
+      aria-labelledby="tailor"
+      data-testid="tailor-panel"
+      className="bg-surface-container-lowest text-primary rounded-2xl p-6 border-2 border-primary/30 shadow-[0_6px_0_0_#000000] relative overflow-hidden mb-space-xl"
+    >
+      <div aria-hidden className="absolute -left-3 top-[58px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary/30 z-20"></div>
+      <div aria-hidden className="absolute -right-3 top-[58px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary/30 z-20"></div>
+      <div className="pb-3 mb-4 border-b-2 border-dashed border-primary/20 flex items-center justify-between flex-wrap gap-2">
+        <span className="font-label-caps text-[9px] uppercase tracking-widest text-outline font-mono">STUB #00 // EDIT SUITE</span>
+        <span className="font-label-caps text-[10px] bg-lime text-ink px-2 py-0.5 rounded font-extrabold uppercase tracking-wider shadow-[0_1px_0_0_#000000]">
+          {running ? "ROLLING" : message ? "RETAKE" : "READY"}
+        </span>
+      </div>
       {running ? (
         <div role="status" aria-live="polite">
-          <h2 id="tailor" className="flex items-center gap-3 font-display text-3xl text-fg-strong uppercase">
-            <Icon name="progress_activity" className="animate-spin text-gold" /> Editing your cut
+          <h2 id="tailor" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary">
+            <span aria-hidden className="material-symbols-outlined text-gold animate-spin motion-reduce:animate-none">progress_activity</span> Editing your cut
           </h2>
-          <p className="mt-2 text-muted">
-            {stage}… <span className="font-mono text-xs">{seconds}s</span>
+          <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
+            {stage}… <span className="font-label-caps text-[11px] text-outline">{seconds}s</span>
           </p>
-          <p className="mt-1 text-sm text-muted">This usually takes under a minute. You can stay on this page.</p>
-          <div className="mt-5 h-3 overflow-hidden rounded-full border-2 border-black bg-card-3" aria-hidden>
-            <div className="h-full bg-lime transition-[width] duration-1000" style={{ width: `${Math.min(92, 8 + seconds * 1.6)}%` }} />
+          <p className="mt-1 font-body-sm text-body-sm text-outline">This usually takes under a minute. You can stay on this page.</p>
+          <div aria-hidden className="mt-5 w-full h-2 bg-surface-container-highest rounded-full overflow-hidden border border-border-dark/60 p-[1px]">
+            <div className="h-full bg-lime rounded-full shadow-[0_0_8px_#C6FF3D] transition-all duration-1000" style={{ width: `${Math.min(92, 8 + seconds * 1.6)}%` }}></div>
           </div>
         </div>
       ) : message ? (
         <div>
-          <h2 id="tailor" className="flex items-center gap-3 font-display text-3xl text-fg-strong uppercase">
-            <Icon name={cvProblem ? "description" : "traffic"} className="text-pink" /> {cvProblem ? "We couldn't read your CV" : "Cut! Let's try that again"}
+          <h2 id="tailor" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary">
+            <span aria-hidden className="material-symbols-outlined text-pink">{cvProblem ? "description" : "traffic"}</span>
+            {cvProblem ? "We couldn't read your CV" : "Cut! Let's try that again"}
           </h2>
-          <p className="mt-2 text-fg" role="alert">
+          <p className="mt-3 font-body-md text-body-md text-on-surface-variant" role="alert">
             {message}
           </p>
           <div className="mt-5 flex flex-wrap items-start gap-3">
@@ -98,21 +113,23 @@ export function TailorPanel({
                 }}
               />
             ) : (
-              <Button icon="refresh" onClick={run}>
-                Try again
-              </Button>
+              <button type="button" onClick={run} className={lime}>
+                <span aria-hidden className="material-symbols-outlined text-xl font-bold">refresh</span>
+                <span>Try again</span>
+              </button>
             )}
           </div>
         </div>
       ) : (
         <div>
-          <h2 id="tailor" className="font-display text-3xl text-fg-strong uppercase">
+          <h2 id="tailor" className="font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary">
             Ready for the edit
           </h2>
-          <p className="mt-2 text-muted">We&apos;ll match your CV to this job and suggest 10 to 15 changes. You approve every one.</p>
-          <Button className="mt-5" icon="auto_fix_high" onClick={run}>
-            Tailor my résumé
-          </Button>
+          <p className="mt-3 font-body-md text-body-md text-on-surface-variant">We&apos;ll match your CV to this job and suggest 10 to 15 changes. You approve every one.</p>
+          <button type="button" onClick={run} className={`${lime} mt-5`}>
+            <span aria-hidden className="material-symbols-outlined text-xl font-bold">auto_fix_high</span>
+            <span>Tailor my résumé</span>
+          </button>
         </div>
       )}
     </section>

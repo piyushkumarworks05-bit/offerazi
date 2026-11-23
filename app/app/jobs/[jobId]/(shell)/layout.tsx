@@ -1,4 +1,4 @@
-import { AppChrome } from "@/components/app/AppChrome";
+import { StitchAppFrame } from "@/components/stitch/StitchAppFrame";
 import { requireActiveJob, toChromeJobs } from "@/lib/data";
 
 export default async function JobShellLayout({
@@ -12,7 +12,7 @@ export default async function JobShellLayout({
   const ctx = await requireActiveJob(jobId);
   const [current] = toChromeJobs([ctx.job]);
   return (
-    <AppChrome
+    <StitchAppFrame
       userName={ctx.profile.full_name || "Star"}
       jobs={toChromeJobs(ctx.jobs)}
       current={{
@@ -23,6 +23,6 @@ export default async function JobShellLayout({
       }}
     >
       {children}
-    </AppChrome>
+    </StitchAppFrame>
   );
 }

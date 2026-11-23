@@ -77,11 +77,160 @@
   --color-success: var(--c-success);
   --color-focus: var(--c-focus);
 
+  /*
+   * STITCH DESIGN SYSTEM ("Filmi Kitsch Pop"), copied exactly from the Stitch screens in /stitch.
+   * Names match Stitch's own class names, so screens use the same classes as the design
+   * (bg-surface-container, text-on-surface-variant, font-label-caps text-label-caps...).
+   */
+  --color-ink: #0f1210;
+  --color-background: #111412;
+  --color-surface-dim: #111412;
+  --color-surface-bright: #373a37;
+  --color-surface-container-lowest: #0c0f0d;
+  --color-surface-container-low: #191c1a;
+  --color-surface-container: #1d201e;
+  --color-surface-container-high: #282b28;
+  --color-surface-container-highest: #323533;
+  --color-surface-variant: #323533;
+  --color-surface-tint: #a2d801;
+  --color-on-background: #e1e3df;
+  --color-on-surface: #e1e3df;
+  --color-on-surface-variant: #c3c9ae;
+  --color-outline: #8d937b;
+  --color-outline-variant: #434934;
+  --color-primary: #ffffff;
+  --color-on-primary: #263500;
+  --color-primary-container: #bdf532;
+  --color-on-primary-container: #516e00;
+  --color-primary-fixed: #bdf532;
+  --color-primary-fixed-dim: #a2d801;
+  --color-on-primary-fixed: #141f00;
+  --color-on-primary-fixed-variant: #384e00;
+  --color-inverse-primary: #4c6700;
+  --color-secondary: #ffb1c1;
+  --color-on-secondary: #66002a;
+  --color-secondary-container: #c9015a;
+  --color-on-secondary-container: #ffdbe1;
+  --color-secondary-fixed: #ffd9df;
+  --color-secondary-fixed-dim: #ffb1c1;
+  --color-on-secondary-fixed: #3f0017;
+  --color-on-secondary-fixed-variant: #90003e;
+  --color-tertiary: #ffffff;
+  --color-on-tertiary: #432c00;
+  --color-tertiary-container: #ffdead;
+  --color-on-tertiary-container: #865c00;
+  --color-tertiary-fixed: #ffdead;
+  --color-tertiary-fixed-dim: #ffba3b;
+  --color-on-tertiary-fixed: #281900;
+  --color-on-tertiary-fixed-variant: #604100;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-inverse-surface: #e1e3df;
+  --color-inverse-on-surface: #2e312f;
+  --color-card-dark: #161b18;
+  --color-border-dark: #242c27;
+  /* Landing + mock interview screens name the same colours differently */
+  --color-limeAccent: #c6ff3d;
+  --color-pinkAccent: #ff3e7f;
+  --color-goldAccent: #ffb627;
+  --color-violetAccent: #8a6bff;
+  --color-orangeAccent: #ff6b2c;
+  --color-skyAccent: #3db8ff;
+  --color-ink-deep: #080a09;
+  --color-ink-card: #161a17;
+  --color-ink-border: #222824;
+
+  /* Stitch type scale: font-X sets the family, text-X sets size/line-height/spacing/weight */
+  --font-anton: var(--font-anton-face), "Impact", sans-serif;
+  --font-sora: var(--font-sora-face), sans-serif;
+  --font-unbounded: var(--font-unbounded-face), sans-serif;
+  --font-mono-receipt: var(--font-space-mono), monospace;
+  --font-display-hero: var(--font-anton-face), sans-serif;
+  --font-display-hero-mobile: var(--font-anton-face), sans-serif;
+  --font-headline-lg: var(--font-anton-face), sans-serif;
+  --font-headline-lg-mobile: var(--font-anton-face), sans-serif;
+  --font-headline-md: var(--font-anton-face), sans-serif;
+  --font-sticker-label: var(--font-anton-face), sans-serif;
+  --font-display-number: var(--font-sora-face), sans-serif;
+  --font-title-lg: var(--font-sora-face), sans-serif;
+  --font-title-md: var(--font-sora-face), sans-serif;
+  --font-body-lg: var(--font-sora-face), sans-serif;
+  --font-body-md: var(--font-sora-face), sans-serif;
+  --font-body-sm: var(--font-sora-face), sans-serif;
+  --font-label-caps: var(--font-sora-face), sans-serif;
+
+  --text-display-hero: 84px;
+  --text-display-hero--line-height: 88px;
+  --text-display-hero--letter-spacing: 0.02em;
+  --text-display-hero--font-weight: 400;
+  --text-display-hero-mobile: 48px;
+  --text-display-hero-mobile--line-height: 52px;
+  --text-display-hero-mobile--letter-spacing: 0.02em;
+  --text-display-hero-mobile--font-weight: 400;
+  --text-headline-lg: 48px;
+  --text-headline-lg--line-height: 52px;
+  --text-headline-lg--letter-spacing: 0.01em;
+  --text-headline-lg--font-weight: 400;
+  --text-headline-lg-mobile: 32px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--letter-spacing: 0.01em;
+  --text-headline-lg-mobile--font-weight: 400;
+  --text-headline-md: 32px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: 0.01em;
+  --text-headline-md--font-weight: 400;
+  --text-sticker-label: 16px;
+  --text-sticker-label--line-height: 18px;
+  --text-sticker-label--letter-spacing: 0.05em;
+  --text-sticker-label--font-weight: 400;
+  --text-display-number: 40px;
+  --text-display-number--line-height: 44px;
+  --text-display-number--letter-spacing: -0.03em;
+  --text-display-number--font-weight: 800;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 700;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--font-weight: 400;
+  --text-label-caps: 11px;
+  --text-label-caps--line-height: 14px;
+  --text-label-caps--letter-spacing: 0.08em;
+  --text-label-caps--font-weight: 700;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 3rem;
+  --spacing-margin: 1.5rem;
+  --spacing-gutter: 1.5rem;
+  --tracking-filmi: 0.04em;
+
   /* Fonts (loaded in app/layout.tsx with next/font) */
-  --font-display: var(--font-anton), "Impact", sans-serif;   /* big poster headlines */
-  --font-sans: var(--font-sora), system-ui, sans-serif;       /* body */
-  --font-pop: var(--font-unbounded), var(--font-sora), sans-serif; /* chunky accents */
-  --font-mono: var(--font-space-mono), ui-monospace, monospace;    /* receipts, tickets */
+  --font-display: var(--font-anton-face), "Impact", sans-serif;   /* big poster headlines */
+  --font-sans: var(--font-sora-face), system-ui, sans-serif;       /* body */
+  --font-pop: var(--font-unbounded-face), var(--font-sora-face), sans-serif; /* chunky accents */
+  /* Stitch's font-mono is Tailwind's default mono stack */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Tailwind v3 values used by the Stitch screens (v4 renamed these sizes) */
+  --radius-sm: 0.125rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --blur-sm: 4px;
+  --drop-shadow-sm: 0 1px 1px rgb(0 0 0 / 0.05);
 
   /* Radii */
   --radius-chip: 0.375rem;

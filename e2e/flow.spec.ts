@@ -31,9 +31,9 @@ test("upload → signup → onboarding → overview", async ({ page }) => {
   await page.getByRole("button", { name: /Start the shoot/i }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
 
-  await page.getByLabel("Item 01 · Full name").fill("Asha Test");
-  await page.getByLabel("Item 02 · Email").fill(email);
-  await page.getByLabel("Item 03 · Password").fill(password);
+  await page.getByLabel("ITEM 01 Name").fill("Asha Test");
+  await page.getByLabel("ITEM 02 Email").fill(email);
+  await page.getByLabel("ITEM 03 Password").fill(password);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /Claim ticket/i }).click();
 
@@ -50,7 +50,7 @@ test("prep steps: mark done updates readiness; scorecard is locked", async ({ pa
 
   await page.goto(`${jobUrl}/resume`);
   await expect(page.getByTestId("topbar-title")).toHaveText(/Résumé/i);
-  await page.getByRole("button", { name: /^Accept$/ }).first().click();
+  await page.getByRole("button", { name: /^Accept Stub$/ }).first().click();
   await expect(page.getByTestId("accepted-count")).toHaveText(/1 of 3 accepted/i);
   await page.getByRole("button", { name: /Looks good/i }).click();
   await expect(page.getByText("Résumé done")).toBeVisible();
@@ -72,8 +72,8 @@ test("finishing a mock round unlocks the scorecard", async ({ page }) => {
   await page.getByRole("button", { name: /End round/i }).click();
   await page.getByRole("button", { name: /see scorecard/i }).click();
   await expect(page).toHaveURL(/\/scorecard$/, { timeout: 20_000 });
-  await expect(page.getByRole("heading", { name: /The reviews are in/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Start Round 2: HR/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /tighten the script/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Next: Round 2/i })).toBeVisible();
 
   await page.goto(`${jobUrl}/overview`);
   await expect(page.getByTestId("overview-readiness")).toHaveText("40%");
@@ -88,11 +88,11 @@ test("log out, then log in with ?next= returns to that page", async ({ page }) =
 
   await page.goto(`${jobUrl}/company`);
   await expect(page).toHaveURL(/\/login\?next=/);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password", { exact: true }).fill("wrong-password");
+  await page.getByLabel("REGISTERED WORK EMAIL").fill(email);
+  await page.getByLabel("SECURITY SCRIPT (PASSWORD)", { exact: true }).fill("wrong-password");
   await page.getByRole("button", { name: /Enter prep rehearsal/i }).click();
   await expect(page.getByText(/Email or password doesn.t match/i)).toBeVisible();
-  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByLabel("SECURITY SCRIPT (PASSWORD)", { exact: true }).fill(password);
   await page.getByRole("button", { name: /Enter prep rehearsal/i }).click();
   await expect(page).toHaveURL(/\/company$/);
 });
@@ -101,9 +101,9 @@ test("signing up again with the same email offers to log in", async ({ page }) =
   await fillStart(page);
   await page.getByRole("button", { name: /Start the shoot/i }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
-  await page.getByLabel("Item 01 · Full name").fill("Asha Again");
-  await page.getByLabel("Item 02 · Email").fill(email);
-  await page.getByLabel("Item 03 · Password").fill(password);
+  await page.getByLabel("ITEM 01 Name").fill("Asha Again");
+  await page.getByLabel("ITEM 02 Email").fill(email);
+  await page.getByLabel("ITEM 03 Password").fill(password);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /Claim ticket/i }).click();
   await expect(page.getByText(/That email already has an account/i)).toBeVisible({ timeout: 15_000 });

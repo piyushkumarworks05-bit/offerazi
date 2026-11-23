@@ -1,164 +1,175 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Chip } from "@/components/ui/Chip";
-import { Icon } from "@/components/ui/Icon";
-import { cn } from "@/lib/cn";
 
-type DeviceState = "idle" | "asking" | "ready" | "blocked" | "missing" | "unsupported";
+type Device = "idle" | "asking" | "ready" | "blocked" | "missing" | "unsupported";
 
-const ROUNDS = {
-  1: { name: "Round 1: Technical", mins: 20, about: "Role and CV questions. Naisha digs into what you actually owned." },
-  2: { name: "Round 2: HR", mins: 15, about: "Motivation, culture fit and the classic behavioural questions." },
-} as const;
+const CAM_D = "M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z";
+const MIC_D = "M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z";
 
+function sub(d: Device, ready: string) {
+  if (d === "ready") return ready;
+  if (d === "asking") return "Waiting for your browser to ask…";
+  if (d === "blocked") return "Blocked · Allow it from the address bar";
+  if (d === "missing") return "Not found · Plug one in and check again";
+  if (d === "unsupported") return "This browser can't use it · Try Chrome or Edge";
+  return "Not checked yet · Nothing is recorded";
+}
+
+/* The Stitch 08 pre-call card (LIGHTS. CAMERA. HIRED?) as the interview lobby. */
 export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string; round1Done: boolean; round2Done: boolean }) {
   const [round, setRound] = useState<1 | 2>(round1Done && !round2Done ? 2 : 1);
-  const [state, setState] = useState<DeviceState>("idle");
-  const [level, setLevel] = useState(0);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [cam, setCam] = useState<Device>("idle");
+  const [mic, setMic] = useState<Device>("idle");
+  const [online, setOnline] = useState(true);
   const streamRef = useRef<MediaStream | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const ctxRef = useRef<AudioContext | null>(null);
 
   function stop() {
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
-    void ctxRef.current?.close().catch(() => undefined);
-    ctxRef.current = null;
   }
 
-  useEffect(() => stop, []);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    update();
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    return () => {
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+    };
+  }, []);
 
-  async function check() {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setState("unsupported");
-      return;
-    }
-    setState("asking");
+  async function check(kind: "cam" | "mic") {
+    const set = kind === "cam" ? setCam : setMic;
+    if (!navigator.mediaDevices?.getUserMedia) return set("unsupported");
+    set("asking");
     try {
-      stop();
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      streamRef.current = stream;
-      if (videoRef.current) videoRef.current.srcObject = stream;
-      const AC = window.AudioContext;
-      const ctx = new AC();
-      ctxRef.current = ctx;
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      ctx.createMediaStreamSource(stream).connect(analyser);
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      const tick = () => {
-        analyser.getByteTimeDomainData(data);
-        let peak = 0;
-        for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
-        setLevel(Math.min(1, peak / 64));
-        rafRef.current = requestAnimationFrame(tick);
-      };
-      tick();
-      setState("ready");
+      const s = await navigator.mediaDevices.getUserMedia(kind === "cam" ? { video: true } : { audio: true });
+      s.getTracks().forEach((t) => t.stop());
+      set("ready");
     } catch (err) {
       const name = err instanceof DOMException ? err.name : "";
-      setState(name === "NotFoundError" || name === "OverconstrainedError" ? "missing" : "blocked");
+      set(name === "NotFoundError" || name === "OverconstrainedError" ? "missing" : "blocked");
     }
   }
 
-  const r = ROUNDS[round];
+  const rows = [
+    { key: "cam" as const, name: "Camera", state: cam, ok: "Camera works", d: CAM_D },
+    { key: "mic" as const, name: "Microphone", state: mic, ok: "Mic works", d: MIC_D },
+  ];
 
   return (
-    <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-      <section aria-labelledby="devices" className="rounded-card border border-line bg-card p-5">
-        <h2 id="devices" className="font-pop text-sm font-bold uppercase">
-          Camera & mic check
-        </h2>
-        <div className="relative mt-4 aspect-video overflow-hidden rounded-field border-2 border-black bg-black">
-          <video ref={videoRef} autoPlay muted playsInline className={cn("size-full -scale-x-100 object-cover", state !== "ready" && "hidden")} />
-          {state !== "ready" && (
-            <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted">
-              <div>
-                <Icon name="videocam_off" className="text-4xl" />
-                <p className="mt-2">Camera preview appears here.</p>
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="mt-4 flex items-center gap-3">
-          <Icon name="mic" className={state === "ready" ? "text-lime" : "text-muted"} />
-          <div className="h-3 flex-1 overflow-hidden rounded-full border-2 border-black bg-card-3" role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)}>
-            <div className="h-full bg-lime" style={{ width: `${Math.round(level * 100)}%` }} />
+    <div className="w-full flex items-center justify-center py-space-lg">
+      <section aria-labelledby="tech-title" className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-7 relative overflow-hidden text-paper font-sora">
+        <div aria-hidden className="absolute -top-24 -right-24 w-48 h-48 bg-lime/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center space-x-2">
+            <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
+            <span className="font-sora text-xs font-semibold tracking-wider text-lime uppercase">PRE-CALL TECH CHECK</span>
           </div>
         </div>
-        <div className="mt-4" aria-live="polite">
-          {state === "idle" && <p className="text-sm text-muted">Allow your camera and mic so Naisha can hear you. Nothing is recorded in this check.</p>}
-          {state === "asking" && <p className="text-sm text-muted">Waiting for your browser to ask for permission…</p>}
-          {state === "ready" && (
-            <p className="flex items-center gap-2 text-sm text-lime">
-              <Icon name="check_circle" fill /> All set. Say something and watch the bar move.
-            </p>
-          )}
-          {state === "blocked" && (
-            <p className="text-sm text-pink">
-              Your browser blocked the camera or mic. Click the camera icon in the address bar, choose “Allow”, then press “Check again”.
-            </p>
-          )}
-          {state === "missing" && <p className="text-sm text-pink">We couldn&apos;t find a camera or microphone. Plug one in, then press “Check again”.</p>}
-          {state === "unsupported" && <p className="text-sm text-pink">This browser can&apos;t use the camera here. Try the latest Chrome or Edge.</p>}
-        </div>
-        <Button className="mt-4" variant={state === "ready" ? "ghost" : "sky"} icon="settings_voice" onClick={check} loading={state === "asking"}>
-          {state === "idle" ? "Check camera & mic" : "Check again"}
-        </Button>
-      </section>
 
-      <section aria-labelledby="round" className="flex flex-col rounded-card border-2 border-black bg-paper p-5 text-on-paper">
-        <h2 id="round" className="font-pop text-sm font-bold uppercase">
-          Pick your round
-        </h2>
-        <div className="mt-3 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Round">
-          {([1, 2] as const).map((n) => {
-            const done = n === 1 ? round1Done : round2Done;
+        <h1 id="tech-title" className="font-anton text-4xl tracking-wide uppercase text-paper mb-2">
+          LIGHTS. CAMERA. <span className="text-lime">HIRED?</span>
+        </h1>
+        <p className="text-xs text-paper/70 mb-6">Let&rsquo;s make sure Naisha can hear your metrics loud and clear before the cameras roll.</p>
+
+        {/* Round Tabs */}
+        <div role="radiogroup" aria-label="Round" className="flex bg-ink p-1 rounded-xl border border-ink-border mb-6">
+          {([1, 2] as const).map((r) => {
+            const done = r === 1 ? round1Done : round2Done;
             return (
               <button
-                key={n}
+                key={r}
                 type="button"
                 role="radio"
-                aria-checked={round === n}
-                onClick={() => setRound(n)}
-                className={cn(
-                  "rounded-field border-2 px-3 py-2 text-left text-sm font-bold",
-                  round === n ? "border-black bg-lime text-on-accent" : "border-paper-line bg-paper-2 hover:border-black",
-                )}
+                aria-checked={round === r}
+                onClick={() => setRound(r)}
+                className={`flex-1 py-2 rounded-lg text-xs font-semibold font-sora transition ${round === r ? "bg-lime text-ink shadow-sm" : "text-paper/60 hover:text-paper"}`}
               >
-                Round {n}
-                {done && <span className="block text-[11px] font-normal">Done · retake</span>}
+                {r === 1 ? "Round 1: Role" : "Round 2: HR"}
+                {done && <span className="font-normal"> · Done</span>}
               </button>
             );
           })}
         </div>
-        <p className="mt-5 font-display text-3xl uppercase">{r.name}</p>
-        <p className="mt-1 text-sm">{r.about}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Chip tone="paper" icon="timer">
-            {r.mins} min
-          </Chip>
-          <Chip tone="paper" icon="record_voice_over">
-            Voice
-          </Chip>
+
+        <div className="space-y-3 mb-6" aria-live="polite">
+          {rows.map((row) => {
+            const ok = row.state === "ready";
+            const bad = row.state === "blocked" || row.state === "missing" || row.state === "unsupported";
+            return (
+              <div key={row.key} className="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
+                <div className="flex items-center space-x-3">
+                  <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper/80">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={row.d} />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-xs font-medium text-paper">{row.name}</div>
+                    <div className={`text-[10px] ${bad ? "text-pink" : "text-paper/40"}`}>{sub(row.state, row.ok)}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  disabled={row.state === "asking"}
+                  onClick={() => check(row.key)}
+                  className={`flex items-center space-x-1.5 text-xs font-medium font-sora ${ok ? "text-lime" : bad ? "text-pink hover:text-lime" : "text-paper/70 hover:text-lime"}`}
+                >
+                  <span>{ok ? "Ready" : row.state === "asking" ? "Checking…" : bad ? "Check again" : `Check ${row.key === "cam" ? "camera" : "mic"}`}</span>
+                  <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${ok ? "bg-lime/20 text-lime" : bad ? "bg-pink/20 text-pink" : "bg-ink-border text-paper/50"}`}>
+                    {ok ? "✓" : bad ? "!" : "?"}
+                  </span>
+                </button>
+              </div>
+            );
+          })}
+
+          <div className="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
+            <div className="flex items-center space-x-3">
+              <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper/80">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                </svg>
+              </div>
+              <div>
+                <div className="text-xs font-medium text-paper">Connection Health</div>
+                <div className="text-[10px] text-paper/40">{online ? "You're online" : "You're offline · Check your connection"}</div>
+              </div>
+            </div>
+            <div className={`flex items-center space-x-1.5 text-xs font-medium font-sora ${online ? "text-lime" : "text-pink"}`}>
+              <span>{online ? "Network good" : "Offline"}</span>
+              <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${online ? "bg-lime/20 text-lime" : "bg-pink/20 text-pink"}`}>
+                {online ? "✓" : "!"}
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="mt-auto pt-6">
-          <ButtonLink
-            href={`/app/jobs/${jobId}/room?round=${round}`}
-            variant="lime"
-            size="lg"
-            iconRight="arrow_forward"
-            className="w-full"
-            onClick={stop}
-          >
-            Enter the room
-          </ButtonLink>
-          <p className="mt-2 text-center text-xs text-on-paper-muted">The room asks for your mic again when it opens.</p>
+
+        <div className="p-3 rounded-lg bg-ink border border-ink-border text-xs text-paper/60 mb-6 flex items-start space-x-2.5">
+          <svg aria-hidden="true" className="w-4 h-4 text-sky mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span className="leading-relaxed">Slow internet? Naisha switches to voice-only automatically.</span>
         </div>
+
+        <Link
+          href={`/app/jobs/${jobId}/room?round=${round}`}
+          onClick={stop}
+          className="w-full py-3.5 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2"
+        >
+          <span>Enter the room</span>
+          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </Link>
+
+        <div className="text-center mt-3 text-[11px] text-paper/40">Takes you straight into the live simulation room.</div>
       </section>
     </div>
   );

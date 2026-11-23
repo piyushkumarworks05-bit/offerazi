@@ -2,15 +2,15 @@ import { cn } from "@/lib/cn";
 
 type Tone = "gold" | "lime" | "pink" | "violet" | "sky" | "paper";
 const TONES: Record<Tone, string> = {
-  gold: "bg-gold text-on-accent",
-  lime: "bg-lime text-on-accent",
-  pink: "bg-pink text-on-accent",
-  violet: "bg-violet text-on-accent",
-  sky: "bg-sky text-on-accent",
-  paper: "bg-paper text-on-paper",
+  gold: "bg-gold text-ink",
+  lime: "bg-lime text-ink",
+  pink: "bg-pink text-paper",
+  violet: "bg-violet text-paper",
+  sky: "bg-sky text-ink",
+  paper: "bg-paper text-ink",
 };
 
-/** A small rotated sticker label ("Premiere in 5 days", "Sample"...). Stays inside its box. */
+/** A rotated sticker label, as in Stitch: Anton sticker-label, small radius, hard ink drop shadow. */
 export function Sticker({
   children,
   tone = "gold",
@@ -26,7 +26,7 @@ export function Sticker({
     <span
       style={{ transform: `rotate(${rotate}deg)` }}
       className={cn(
-        "inline-block max-w-full whitespace-nowrap rounded-md border-2 border-black px-2.5 py-1 font-pop text-[11px] font-bold uppercase tracking-wide shadow-[var(--shadow-pop)]",
+        "inline-flex max-w-full select-none items-center gap-1 whitespace-nowrap rounded px-3.5 py-1.5 font-sticker-label text-sticker-label uppercase shadow-[0_4px_0_0_#0F1210]",
         TONES[tone],
         className,
       )}

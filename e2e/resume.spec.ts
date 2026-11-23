@@ -22,9 +22,9 @@ test.afterAll(async () => {
 async function signUp(page: Page, email: string) {
   await page.getByRole("button", { name: /Start the shoot/i }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
-  await page.getByLabel("Item 01 · Full name").fill("Asha Test");
-  await page.getByLabel("Item 02 · Email").fill(email);
-  await page.getByLabel("Item 03 · Password").fill(password);
+  await page.getByLabel("ITEM 01 Name").fill("Asha Test");
+  await page.getByLabel("ITEM 02 Email").fill(email);
+  await page.getByLabel("ITEM 03 Password").fill(password);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /Claim ticket/i }).click();
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
@@ -57,7 +57,7 @@ test("résumé: guards, number question, skill check, live scores, saved choices
   await expect(cards).toHaveCount(3);
   // The invented "team of 10 analysts at a large bank" line never shows up.
   await expect(page.getByText(/large bank/i)).toHaveCount(0);
-  await expect(page.getByTestId("audit-slip")).toContainText(/Suggestions dropped \(not in your CV\)\s*1/);
+  await expect(page.getByTestId("audit-slip")).toContainText(/Suggestions dropped \(not in your CV\)\s*1/i);
   // Kubernetes is not in the job description, so it isn't asked about.
   await expect(page.getByTestId("skill-card").filter({ hasText: /kubernetes/i })).toHaveCount(0);
 
@@ -69,12 +69,12 @@ test("résumé: guards, number question, skill check, live scores, saved choices
   await expect(numberCard).toContainText("cutting report time by your number%");
   await expect(numberCard.getByRole("button", { name: "Accept" })).toBeDisabled();
   await numberCard.getByLabel("Your number").fill("abc");
-  await numberCard.getByRole("button", { name: "Save number" }).click();
+  await numberCard.getByRole("button", { name: "Inject metric" }).click();
   await expect(numberCard.getByText(/Add a number, like 15%/)).toBeVisible();
   await expect(numberCard.getByRole("button", { name: "Accept" })).toBeDisabled();
   await numberCard.getByLabel("Your number").fill("15");
-  await numberCard.getByRole("button", { name: "Save number" }).click();
-  await expect(numberCard.getByRole("button", { name: "Saved" })).toBeVisible();
+  await numberCard.getByRole("button", { name: "Inject metric" }).click();
+  await expect(numberCard.getByRole("button", { name: "Injected" })).toBeVisible();
   await expect(numberCard).toContainText("15%");
   await expect(numberCard.getByRole("button", { name: "Accept" })).toBeEnabled();
 
@@ -132,7 +132,7 @@ test("résumé downloads as PDF and DOCX", async ({ page }) => {
   // The real buttons start a download too.
   await page.goto(`${jobUrl}/resume`);
   const download = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download PDF" }).click();
+  await page.getByRole("link", { name: /Export final PDF/i }).click();
   expect((await download).suggestedFilename()).toMatch(/^Resume-.+\.pdf$/);
 });
 

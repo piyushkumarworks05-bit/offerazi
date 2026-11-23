@@ -20,14 +20,14 @@ type FieldShellProps = {
 export function FieldShell({ label, error, hint, tone = "dark", optional, className, id, children, labelRight }: FieldShellProps) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <div className="flex items-baseline justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
         <label
           htmlFor={id}
-          className={cn("font-mono text-[11px] font-bold uppercase tracking-widest", tone === "paper" ? "text-on-paper" : "text-fg")}
+          className={cn("font-label-caps text-label-caps uppercase", tone === "paper" ? "text-on-paper" : "text-on-surface")}
         >
           {label}
           {optional && (
-            <span className={cn("ml-1 normal-case tracking-normal", tone === "paper" ? "text-on-paper-muted" : "text-muted")}>
+            <span className={cn("ml-1 font-body-sm text-body-sm normal-case", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant")}>
               (optional)
             </span>
           )}
@@ -36,12 +36,12 @@ export function FieldShell({ label, error, hint, tone = "dark", optional, classN
       </div>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className={cn("flex items-start gap-1 text-xs font-semibold", tone === "paper" ? "text-[#c53030]" : "text-danger")}>
+        <p id={`${id}-error`} role="alert" className={cn("flex items-start gap-1 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-[#c53030]" : "text-pink")}>
           <Icon name="error" className="mt-px text-[14px]" />
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className={cn("text-xs", tone === "paper" ? "text-on-paper-muted" : "text-muted")}>
+        <p id={`${id}-hint`} className={cn("font-body-sm text-body-sm", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant")}>
           {hint}
         </p>
       ) : null}
@@ -50,13 +50,15 @@ export function FieldShell({ label, error, hint, tone = "dark", optional, classN
 }
 
 export function fieldClasses(tone: "dark" | "paper", invalid: boolean) {
+  // Stitch fields: no border, filled surface, lighter fill on focus. The thin lime ring is only
+  // for keyboard users (visible focus is a must-have).
   return cn(
-    "w-full rounded-field border-2 px-4 text-sm outline-none transition-colors",
-    "focus-visible:outline-none focus:border-sky focus:ring-2 focus:ring-sky/40",
+    "w-full rounded-lg px-4 font-body-md text-body-md outline-none transition-colors",
+    "focus-visible:ring-2 focus-visible:ring-lime/60",
     tone === "paper"
-      ? "bg-white text-on-paper placeholder:text-on-paper-muted/70 border-paper-line"
-      : "bg-card-2 text-fg placeholder:text-muted border-line",
-    invalid && (tone === "paper" ? "border-[#c53030]" : "border-danger"),
+      ? "bg-white text-on-paper placeholder:text-on-paper-muted/70 border-2 border-paper-line"
+      : "bg-surface-container text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high",
+    invalid && (tone === "paper" ? "border-[#c53030]" : "ring-2 ring-pink/70"),
   );
 }
 
@@ -69,10 +71,12 @@ type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "id"> & {
   wrapperClassName?: string;
   prefix?: string;
   labelRight?: React.ReactNode;
+  /** Material Symbols icon shown inside the field on the left (Stitch style). */
+  icon?: string;
 };
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, error, hint, tone = "dark", optional, wrapperClassName, className, prefix, type, labelRight, ...rest },
+  { label, error, hint, tone = "dark", optional, wrapperClassName, className, prefix, type, labelRight, icon, ...rest },
   ref,
 ) {
   const id = useId();
@@ -82,6 +86,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <FieldShell label={label} error={error} hint={hint} tone={tone} optional={optional} className={wrapperClassName} id={id} labelRight={labelRight}>
       <div className="relative flex items-center">
+        {icon && (
+          <Icon
+            name={icon}
+            className={cn("pointer-events-none absolute left-3.5 text-[20px]", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant")}
+          />
+        )}
         {prefix && (
           <span className={cn("pointer-events-none absolute left-4 text-sm font-semibold", tone === "paper" ? "text-on-paper-muted" : "text-muted")}>
             {prefix}
@@ -93,14 +103,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           type={isPassword && show ? "text" : type}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn(fieldClasses(tone, !!error), "h-12", prefix && "pl-14", isPassword && "pr-12", className)}
+          className={cn(fieldClasses(tone, !!error), "py-3", icon && "pl-11", prefix && "pl-14", isPassword && "pr-12", className)}
           {...rest}
         />
         {isPassword && (
           <button
             type="button"
             onClick={() => setShow((s) => !s)}
-            className={cn("absolute right-2 grid size-9 place-items-center rounded-md", tone === "paper" ? "text-on-paper-muted" : "text-muted")}
+            className={cn("absolute right-2 grid size-9 place-items-center rounded-md transition-colors", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant hover:text-on-surface")}
             aria-label={show ? "Hide password" : "Show password"}
             aria-pressed={show}
           >
@@ -159,7 +169,7 @@ export function Checkbox({
   const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className={cn("flex cursor-pointer items-start gap-3 text-sm", tone === "paper" ? "text-on-paper" : "text-fg")}>
+      <label htmlFor={id} className={cn("flex cursor-pointer select-none items-start gap-2.5 font-body-sm text-body-sm", tone === "paper" ? "text-on-paper" : "text-on-surface-variant")}>
         <input
           id={id}
           type="checkbox"
@@ -168,12 +178,12 @@ export function Checkbox({
           onBlur={onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[var(--c-lime)]"
+          className="mt-px size-4 shrink-0 cursor-pointer rounded accent-lime"
         />
         <span>{children}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} role="alert" className={cn("pl-8 text-xs font-semibold", tone === "paper" ? "text-[#c53030]" : "text-danger")}>
+        <p id={`${id}-error`} role="alert" className={cn("pl-7 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-[#c53030]" : "text-pink")}>
           {error}
         </p>
       )}

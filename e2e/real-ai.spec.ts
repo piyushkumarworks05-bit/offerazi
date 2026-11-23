@@ -18,9 +18,9 @@ test("real model tailors a résumé without inventing anything", async ({ page }
   await fillStart(page);
   await page.getByRole("button", { name: /Start the shoot/i }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
-  await page.getByLabel("Item 01 · Full name").fill("Asha Test");
-  await page.getByLabel("Item 02 · Email").fill(email);
-  await page.getByLabel("Item 03 · Password").fill(password);
+  await page.getByLabel("ITEM 01 Name").fill("Asha Test");
+  await page.getByLabel("ITEM 02 Email").fill(email);
+  await page.getByLabel("ITEM 03 Password").fill(password);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /Claim ticket/i }).click();
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });

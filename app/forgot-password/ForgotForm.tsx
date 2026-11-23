@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
+import { StitchFieldError } from "@/components/stitch/StitchFieldError";
 import { createClient } from "@/lib/supabase/client";
 import { validateEmail } from "@/lib/validation";
 
+/** Copied exactly from Stitch 03-login ("STATE 3: FORGOT PASSWORD"), wired to Supabase. */
 export function ForgotForm() {
   const toast = useToast();
   const [email, setEmail] = useState("");
@@ -39,40 +38,67 @@ export function ForgotForm() {
   }
 
   return (
-    <>
-      <h1 className="font-display text-5xl leading-none text-fg-strong uppercase">Happens to the best of us.</h1>
-      <p className="mt-3 text-sm text-muted">Enter the email tied to your prep and we&apos;ll send a reset link to your inbox.</p>
-      {sent ? (
-        <div role="status" className="mt-6 flex items-start gap-2 rounded-field border-2 border-lime bg-card-2 p-4 text-sm">
-          <Icon name="mark_email_read" className="text-lime" />
-          <p>
-            If <span className="font-bold">{email.trim()}</span> has an account, a reset link is on its way. Check your inbox and spam
-            folder.
-          </p>
+    <div className="flex flex-col" id="view-forgot">
+      <div className="mb-2">
+        <h1 className="font-headline-lg text-headline-lg text-paper uppercase tracking-tight leading-none">
+          HAPPENS TO THE <span className="text-gold">BEST OF US.</span>
+        </h1>
+      </div>
+      <p className="font-body-md text-body-md text-on-surface-variant mb-6">
+        Enter the email tied to your prep dossier and we&apos;ll dispatch an instant magic script reset straight to your inbox.
+      </p>
+      <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
+        <div className="flex flex-col gap-1.5">
+          <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-recovery-email">
+            YOUR RECOVERY EMAIL
+          </label>
+          <div className="relative flex items-center">
+            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">mark_email_unread</span>
+            <input
+              className="w-full bg-surface-container rounded-lg pl-11 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
+              id="input-recovery-email"
+              placeholder="piyush@example.com"
+              required
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              value={email}
+              aria-invalid={!!error}
+              aria-describedby={error ? "input-recovery-email-error" : undefined}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError(null);
+              }}
+              onBlur={() => setError(validateEmail(email))}
+            />
+          </div>
+          <StitchFieldError id="input-recovery-email-error" msg={error} />
         </div>
-      ) : (
-        <form onSubmit={onSubmit} noValidate className="mt-6 space-y-5">
-          <Input
-            label="Your recovery email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (error) setError(null);
-            }}
-            onBlur={() => setError(validateEmail(email))}
-            error={error}
-          />
-          <Button type="submit" size="lg" icon="outgoing_mail" loading={submitting} className="w-full">
-            Send reset link
-          </Button>
-        </form>
+        <div className="pt-2">
+          <button
+            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase py-4 rounded-full transition-all duration-150 flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
+            type="submit"
+            disabled={submitting}
+            aria-busy={submitting}
+          >
+            <span>DISPATCH RESET LINK</span>
+            <span className={`material-symbols-outlined text-[20px]${submitting ? " animate-spin" : ""}`}>
+              {submitting ? "progress_activity" : "outgoing_mail"}
+            </span>
+          </button>
+        </div>
+      </form>
+      {sent && (
+        <div role="status" className="mt-4 p-3 bg-surface-container rounded-lg text-center font-body-sm text-body-sm text-lime" id="forgot-success-msg">
+          ★ Reset token dispatched! Check spam or inbox within 60 seconds.
+        </div>
       )}
-      <Link href="/login" className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-lime hover:underline">
-        <Icon name="arrow_back" /> Back to log in
-      </Link>
-    </>
+      <div className="mt-6 pt-2 text-center">
+        <Link className="font-title-md text-title-md text-on-surface-variant hover:text-paper inline-flex items-center gap-1 transition-colors" href="/login">
+          <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+          Back to safe log in
+        </Link>
+      </div>
+    </div>
   );
 }

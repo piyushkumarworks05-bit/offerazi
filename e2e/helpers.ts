@@ -116,8 +116,8 @@ export async function fillStart(page: Page, opts: { url?: string; jd?: string; f
 
 export async function logIn(page: Page, email: string, password: string, next?: string) {
   await page.goto(next ? `/login?next=${encodeURIComponent(next)}` : "/login");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByLabel("REGISTERED WORK EMAIL").fill(email);
+  await page.getByLabel("SECURITY SCRIPT (PASSWORD)", { exact: true }).fill(password);
   await page.getByRole("button", { name: /Enter prep rehearsal/i }).click();
 }
 
