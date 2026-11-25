@@ -49,3 +49,11 @@ next-env.d.ts
 # screenshots for comparing with Stitch
 /design-compare/
 /screenshots/
+
+# your own CV and job description for the real-AI test (private)
+/my-cv.*
+/my-jd.*
+
+# Your own CV and job description (used only for the real-AI test)
+/Piyush_Resume.pdf
+/Company _ SuperKalam .docx

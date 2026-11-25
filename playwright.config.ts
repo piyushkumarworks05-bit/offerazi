@@ -26,5 +26,7 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 300_000,
     env: { LLM_MOCK: realAi ? "0" : "1", NODE_OPTIONS: "--use-system-ca" },
+    // With real AI, show the server log so you can see which provider answered ("[ai] ... answered by ...").
+    stdout: realAi ? "pipe" : "ignore",
   },
 });
