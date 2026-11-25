@@ -3,7 +3,6 @@ import Link from "next/link";
 import { loadStep, stepTitle } from "@/lib/data";
 import { STEPS, STEP_META, nextUnfinished, premiereLabel, stepHref } from "@/lib/steps";
 import { readChoices, type MissingSkill } from "@/lib/resume-core";
-import { sampleQuestions } from "@/lib/sample";
 import { createClient } from "@/lib/supabase/server";
 
 type Props = { params: Promise<{ jobId: string }> };
@@ -43,12 +42,14 @@ export default async function OverviewPage({ params }: Props) {
   const shortDay = new Intl.DateTimeFormat("en-IN", { weekday: "short", timeZone: IST }).format(now).toUpperCase();
   const clock = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: IST }).format(now);
 
-  // Questions are still sample data (the real bank comes with Milestone 3).
-  const practised = sampleQuestions.filter((q) => q.practised).length;
-  const totalQuestions = sampleQuestions.length;
-  const deficit = totalQuestions - practised;
-
   const supabase = await createClient();
+  const { data: bank } = await supabase.from("questions").select("id, practised, weak").eq("job_id", jobId).order("sort", { ascending: true });
+  const questions = bank ?? [];
+  const practised = questions.filter((q) => q.practised).length;
+  const totalQuestions = questions.length;
+  const deficit = totalQuestions - practised;
+  const weakQuestions = questions.filter((q) => q.weak);
+  const questionsHref = weakQuestions[0] ? `${stepHref(jobId, "questions")}?q=${weakQuestions[0].id}` : stepHref(jobId, "questions");
   const { data: resume } = await supabase
     .from("resume_results")
     .select("status, ats_before, ats_after, missing_skills, accepted, rejected, answers, skill_choices")
@@ -152,7 +153,9 @@ export default async function OverviewPage({ params }: Props) {
                   <span className="font-label-caps text-[9px] bg-white/10 text-primary px-1.5 py-0.5 rounded uppercase font-mono">CRITIC TAKE</span>
                 </div>
                 <p className="font-body-md text-[13px] text-paper/90 leading-snug">
-                  Strong product instincts and storytelling. Telemetry flagged 3 weak spots in SQL joins &amp; cohort retention.
+                  {practised === 0
+                    ? "No takes scored yet. Practise a few questions and Naisha will tell you where you're strong and where you wobble."
+                    : `${practised} answer${practised === 1 ? "" : "s"} scored so far. ${weakQuestions.length === 0 ? "No weak spots flagged. Keep the streak going." : `Naisha flagged ${weakQuestions.length} weak spot${weakQuestions.length === 1 ? "" : "s"} to re-shoot.`}`}
                 </p>
               </div>
 
@@ -224,7 +227,7 @@ export default async function OverviewPage({ params }: Props) {
           </div>
         </div>
 
-        {/* DIRECTOR ROAST strip (question numbers are sample for now) */}
+        {/* DIRECTOR ROAST strip */}
         <div className="relative flex flex-col md:flex-row items-center justify-between gap-3 bg-surface-container-high border border-border-dark px-4 py-2.5 rounded-xl shadow-[2px_2px_0_0_#000000] overflow-hidden">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <div className="flex items-center gap-1.5 shrink-0">
@@ -234,7 +237,13 @@ export default async function OverviewPage({ params }: Props) {
             <div className="flex items-center gap-2 truncate font-body-sm text-[13px] text-on-surface leading-none">
               <span aria-hidden className="material-symbols-outlined text-gold text-[16px] shrink-0">campaign</span>
               <span className="truncate">
-                “You&apos;ve rehearsed <span className="text-lime font-bold">{practised} questions</span>. {company} asks <span className="text-pink font-bold">{totalQuestions}</span> — that’s a <strong className="text-pink">{deficit}-scene deficit</strong>, star.”
+                {totalQuestions === 0 ? (
+                  <>“No script yet. Write your questions and start rehearsing, star.”</>
+                ) : (
+                  <>
+                    “You&apos;ve rehearsed <span className="text-lime font-bold">{practised} questions</span>. {company} could ask <span className="text-pink font-bold">{totalQuestions}</span> — that’s a <strong className="text-pink">{deficit}-scene deficit</strong>, star.”
+                  </>
+                )}
               </span>
             </div>
           </div>
@@ -246,7 +255,7 @@ export default async function OverviewPage({ params }: Props) {
               href={stepHref(jobId, "questions")}
               className="inline-flex items-center gap-1.5 bg-lime hover:bg-lime/90 text-ink font-body-sm text-[12px] font-bold px-3 py-1 rounded-lg shadow-[1px_1px_0_0_#000000] hover:-translate-y-0.5 transition-all cursor-pointer border border-black"
             >
-              <span>View {totalQuestions} Questions</span>
+              <span>{totalQuestions ? `View ${totalQuestions} Questions` : "Write Questions"}</span>
               <span aria-hidden className="material-symbols-outlined text-[14px]">arrow_forward</span>
             </Link>
           </div>
@@ -361,9 +370,10 @@ export default async function OverviewPage({ params }: Props) {
             </div>
           </Link>
 
-          {/* Card 4: Lime (questions are sample for now) */}
+          {/* Card 4: Lime. Goes straight to the first weak spot when there is one. */}
           <Link
-            href={stepHref(jobId, "questions")}
+            href={questionsHref}
+            data-testid="questions-card"
             className="group relative flex flex-col justify-between bg-lime text-ink rounded-xl p-5 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_#000000] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] hover:rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_#000000] transition-all cursor-pointer border border-black overflow-hidden"
           >
             <div className="flex items-center justify-between border-b border-dashed border-ink/20 pb-2">
@@ -374,16 +384,20 @@ export default async function OverviewPage({ params }: Props) {
             </div>
             <div className="my-2 flex flex-col gap-1">
               <div className="font-headline-md text-headline-md sm:text-[32px] leading-tight uppercase tracking-tight font-normal text-primary" style={CARD_TEXT_STYLE}>
-                {totalQuestions} QUESTIONS ASKED HERE BEFORE
+                {weakQuestions.length > 0 ? `${weakQuestions.length} WEAK SPOT${weakQuestions.length === 1 ? "" : "S"} TO RE-SHOOT` : totalQuestions > 0 ? `${totalQuestions} QUESTIONS THEY COULD ASK` : "40 QUESTIONS TO WRITE"}
               </div>
-              <p className="font-body-md text-body-md text-ink/90 font-medium leading-snug">Sample telemetry. Real {company} questions arrive in the next update.</p>
+              <p className="font-body-md text-body-md text-ink/90 font-medium leading-snug">
+                {totalQuestions === 0
+                  ? `Likely ${company} questions from the job post, your CV and their website.`
+                  : `${practised} of ${totalQuestions} practised. ${weakQuestions.length > 0 ? "Answers under 6/10 land here until you beat them." : "Likely questions, not leaked ones."}`}
+              </p>
             </div>
             <div className="flex items-center justify-between pt-1">
               <span className="inline-flex items-center gap-1.5 bg-ink text-primary group-hover:bg-black/90 px-3.5 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
-                <span>See them</span>
+                <span>{weakQuestions.length > 0 ? "Fix the first one" : totalQuestions > 0 ? "See them" : "Write them"}</span>
                 <span aria-hidden className="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
-              <span className="font-mono text-[10px] text-ink/70 font-semibold uppercase tracking-wider">ALUMNI LEAKS</span>
+              <span className="font-mono text-[10px] text-ink/70 font-semibold uppercase tracking-wider">WEAK-SPOT LOOP</span>
             </div>
           </Link>
         </div>

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { finishOnboarding, saveJobDetails } from "@/app/actions/jobs";
+import { briefCompany } from "@/app/actions/company";
+import { writeQuestions } from "@/app/actions/questions";
 import { readCv, tailorResume } from "@/app/actions/resume";
 import { flashToast, useToast } from "@/components/ui/Toast";
 import { SceneBuild } from "./SceneBuild";
@@ -10,10 +12,10 @@ import { SceneCast } from "./SceneCast";
 import { ScenePremiere } from "./ScenePremiere";
 import { todayIso, type Failure, type TaskKey, type TaskState } from "./shared";
 
-// "cv" and "resume" run for real. Company research and questions arrive in Milestone 3, so they're previews.
+// All four scenes run for real: read the CV, tailor the résumé, research the company, write the questions.
 const ORDER: TaskKey[] = ["cv", "resume", "company", "questions"];
 const WAITING: Record<TaskKey, TaskState> = { cv: "waiting", resume: "waiting", company: "waiting", questions: "waiting" };
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const RUN = { cv: readCv, resume: tailorResume, company: (id: string) => briefCompany(id), questions: writeQuestions } as const;
 
 export function Onboarding({
   jobId,
@@ -54,7 +56,7 @@ export function Onboarding({
     heading.current?.focus({ preventScroll: true });
   }, [step]);
 
-  /** Runs the build from one task onwards: the real CV and résumé steps, then the two previews. */
+  /** Runs the build from one task onwards. Every scene is a real server step. */
   const build = useCallback(
     async (from: TaskKey) => {
       if (running.current) return;
@@ -63,19 +65,16 @@ export function Onboarding({
       const mark = (key: TaskKey, state: TaskState) => setTasks((t) => ({ ...t, [key]: state }));
       for (const key of ORDER.slice(ORDER.indexOf(from))) {
         mark(key, "running");
-        if (key === "cv" || key === "resume") {
-          const res = key === "cv" ? await readCv(jobId) : await tailorResume(jobId);
-          if (!res.ok) {
-            // A résumé run can discover the CV is unreadable; show that on the CV row.
-            const failedKey: TaskKey = res.reason === "cv" ? "cv" : key;
-            mark(key, "waiting");
-            mark(failedKey, "failed");
-            setFailure({ key: failedKey, message: res.message });
-            running.current = false;
-            return;
-          }
-        } else {
-          await wait(key === "company" ? 1400 : 1100);
+        const res = await RUN[key](jobId);
+        if (!res.ok) {
+          // A résumé run can discover the CV is unreadable; show that on the CV row.
+          const failedKey: TaskKey = res.reason === "cv" && key === "resume" ? "cv" : key;
+          const message = res.reason === "site" ? `${res.message} Skip this scene and set their website on the Company page.` : res.message;
+          mark(key, "waiting");
+          mark(failedKey, "failed");
+          setFailure({ key: failedKey, message });
+          running.current = false;
+          return;
         }
         mark(key, "done");
       }
@@ -84,11 +83,12 @@ export function Onboarding({
     [jobId],
   );
 
-  /** Skip a failed real step; the user can finish it any time on the Résumé page. */
+  /** Skip a failed step; the user can finish it any time on its own page. The CV feeds the résumé, so both skip. */
   function skip(key: TaskKey) {
     setTasks((t) => ({ ...t, [key]: "skipped", ...(key === "cv" ? { resume: "skipped" as const } : {}) }));
     setFailure(null);
-    void build("company");
+    const after = ORDER[ORDER.indexOf(key === "cv" ? "resume" : key) + 1];
+    if (after) void build(after);
   }
 
   // Arriving at step 3 (or coming back to it after a refresh) starts or resumes the build.
@@ -150,7 +150,7 @@ export function Onboarding({
   const finished = ORDER.filter((k) => tasks[k] === "done" || tasks[k] === "skipped").length;
   const allDone = finished === ORDER.length;
   const pct = Math.round((finished / ORDER.length) * 100);
-  const skippedAny = tasks.cv === "skipped" || tasks.resume === "skipped";
+  const skippedAny = ORDER.some((k) => tasks[k] === "skipped");
 
   if (step === 1) {
     return (
@@ -220,7 +220,7 @@ export function Onboarding({
       finishing={finishing}
       headingRef={heading}
       onRetryCv={() => void build("cv")}
-      onRetryResume={() => void build("resume")}
+      onRetry={(key) => void build(key)}
       onSkip={skip}
       onFinish={() => void goToOverview()}
     />

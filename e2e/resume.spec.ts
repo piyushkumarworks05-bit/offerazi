@@ -152,6 +152,15 @@ test("unreadable CV → Replace CV; AI hiccup → Try again", async ({ page }) =
   await resumeRow.getByRole("button", { name: "Try again" }).click();
   await expect(resumeRow).toHaveAttribute("data-state", "done", { timeout: 60_000 });
 
+  // The same hiccup hits the company brief and the questions; each recovers with Try again.
+  for (const key of ["company", "questions"]) {
+    const row = page.getByTestId(`task-${key}`);
+    await expect(row).toHaveAttribute("data-state", "failed", { timeout: 60_000 });
+    await expect(row.getByRole("alert")).toContainText(/stuck in traffic/i);
+    await row.getByRole("button", { name: /Try again/i }).click();
+    await expect(row).toHaveAttribute("data-state", "done", { timeout: 60_000 });
+  }
+
   await page.getByRole("button", { name: /Go to my prep/i }).click({ timeout: 20_000 });
   await expect(page).toHaveURL(/\/overview$/, { timeout: 20_000 });
   await page.goto(page.url().replace(/\/overview$/, "/resume"));

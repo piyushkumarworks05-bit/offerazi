@@ -31,6 +31,13 @@ export async function mockAi(task: string, user: string): Promise<unknown> {
     }
   }
 
+  if (task === "company_brief") return mockBrief();
+  if (task === "questions") return mockQuestions(user);
+  if (task === "practice_feedback") return mockFeedback(user);
+  if (task === "hint") return { hint: "Start with the situation in one line, then say what YOU did and the result with a number." };
+  if (task === "model_answer") {
+    return { answer: "At my last role I noticed our weekly report took two days. I rebuilt it in SQL, checked it with the team, and it now runs in an hour. The lesson: fix the slow thing everyone has accepted." };
+  }
   if (task !== "tailor_resume") throw new Error(`Mock AI has no answer for ${task}`);
 
   const lines = [...cv.matchAll(/^(b\d+): (.+)$/gm)].map((m) => ({ id: m[1], text: m[2] })).filter((l) => l.text.length >= 30);
@@ -54,5 +61,92 @@ export async function mockAi(task: string, user: string): Promise<unknown> {
     ],
     changes,
     seniority_fit: 7,
+  };
+}
+
+/** Matches the pretend website in lib/site.ts. Includes invented items the guard must drop. */
+function mockBrief() {
+  return {
+    plot: {
+      facts: [
+        { text: "Builds simple money tools for small shops in India.", source: "P1" },
+        { text: "Runs 300 offices worldwide.", source: "P1" }, // invented number: dropped
+      ],
+      metric: { label: "Merchants", value: "20,000", source: "P1" },
+      missing: null,
+    },
+    cast: {
+      people: [
+        { name: "Asha Rao", title: "CEO and co-founder", source: "P2" },
+        { name: "Vikram Shetty", title: "CTO and co-founder", source: "P2" },
+        { name: "Rahul Mehta", title: "VP Sales", source: "P2" }, // not on the page: dropped
+      ],
+      facts: [{ text: "Founded in 2021 in Bengaluru.", source: "P2" }],
+      missing: "Team size isn't on their website.",
+    },
+    box_office: {
+      facts: [
+        { text: "Raised a seed round led by Example Ventures in 2023.", source: "P2" },
+        { text: "Raised a $40M Series C.", source: "P2" }, // invented: dropped
+      ],
+      missing: null,
+    },
+    breaking: { items: [{ date: "Mar 2026", text: "Launched Ledger Lite, a free bookkeeping app for kirana stores.", source: "P4" }], missing: null },
+    rivals: { names: ["Khata Giant"], edge: null, missing: null }, // rival not named on the site: dropped
+    off_camera: {
+      facts: [
+        { text: "Small teams of five that write things down and ship every week.", source: "P3" },
+        { text: "Values: be honest, be curious, keep it simple.", source: "P3" },
+      ],
+      missing: null,
+    },
+    talking_points: [
+      { title: "Small-shop empathy", text: "Link your work with small business users to their 20,000 merchants." },
+      { title: "Weekly shipping", text: "Your weekly reporting habit fits a team that ships every week." },
+      { title: "Keep it simple", text: "Show how you made a complex dashboard simple for leadership." },
+    ],
+    questions_to_ask: [
+      "What has Ledger Lite taught you about how kirana owners keep books?",
+      "How do the teams of five decide what to ship each week?",
+      "Which merchant metric matters most to the team right now?",
+      "What would success look like in this role after 90 days?",
+      "How does the team write things down: docs, tickets or something else?",
+    ],
+    quiz: [
+      { q: "Who is the CEO?", options: ["Asha Rao", "Vikram Shetty", "Example Ventures", "Ledger Lite"], answer: 0, explain: "About page: Asha Rao (CEO)." },
+      { q: "When was the company founded?", options: ["2019", "2021", "2023", "2026"], answer: 1, explain: "Founded in 2021 in Bengaluru." },
+      { q: "Who led the seed round?", options: ["Example Ventures", "Asha Rao", "Kirana Fund", "No one"], answer: 0, explain: "Seed led by Example Ventures in 2023." },
+      { q: "What did they launch in March 2026?", options: ["A loan app", "Ledger Lite", "A card", "A POS machine"], answer: 1, explain: "Ledger Lite, free bookkeeping." },
+      { q: "How big are their teams?", options: ["Two", "Five", "Ten", "Fifty"], answer: 1, explain: "Small teams of five." },
+    ],
+  };
+}
+
+function mockQuestions(user: string) {
+  const role = user.match(/^Role: (.+)$/m)?.[1] ?? "this role";
+  const make = (category: string, n: number, text: (i: number) => string) =>
+    Array.from({ length: n }, (_, i) => ({ category, text: text(i + 1), why_they_ask: `They want to see how you think about ${category} topic ${i + 1}.` }));
+  return {
+    questions: [
+      ...make("role", 12, (i) => `Role question ${i}: how would you approach a key part of the ${role} job?`),
+      ...make("resume", 10, (i) => `CV question ${i}: walk me through one line on your CV and what you did.`),
+      ...make("behavioural", 10, (i) => `Behavioural question ${i}: tell me about a time you handled a hard situation.`),
+      ...make("company", 8, (i) => `Company question ${i}: what do you know about how this company works?`),
+      { category: "role", text: "Role question 1: how would you approach a key part of the " + role + " job?", why_they_ask: "Duplicate: must be removed." },
+    ],
+  };
+}
+
+/** Short answers score low (weak spot); answers of 60+ words score well. */
+function mockFeedback(user: string) {
+  const answer = between(user, "<<ANSWER>>", "<</ANSWER>>").trim();
+  const n = answer ? answer.split(/\s+/).length : 0;
+  const good = n >= 60;
+  return {
+    scores: { structure: good ? 8 : 4, specificity: good ? 7 : 3, relevance: good ? 8 : 5, confidence: good ? 7 : 4 },
+    overall: good ? 7.5 : 4,
+    verdict: good ? "Solid take. Clear story with a result." : "Too short. We need the situation, your action and the result.",
+    strengths: good ? ["Clear structure", "Ends on a result"] : ["You answered the question"],
+    fixes: good ? ["Add one number to the result."] : ["Use STAR: situation, task, action, result.", "Add a real number from your work.", "Aim for 150 to 200 words."],
   };
 }

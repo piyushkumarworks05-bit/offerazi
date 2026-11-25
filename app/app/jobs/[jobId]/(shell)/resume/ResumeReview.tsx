@@ -181,7 +181,8 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
     setSaveState("saving");
     const p = (async () => {
       const res = await saveResumeChoices(jobId, latest.current);
-      if (res.ok) setSaveState("saved");
+      // A newer change may be waiting: only claim "saved" when nothing is left to send.
+      if (res.ok) setSaveState(dirty.current ? "saving" : "saved");
       else {
         dirty.current = true;
         setSaveState("error");

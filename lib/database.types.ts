@@ -1,4 +1,4 @@
-// Generated from the Supabase schema (supabase/migrations/0001_init.sql + 0002_resume_tailoring.sql).
+// Generated from the Supabase schema (supabase/migrations/0001_init.sql + 0002_resume_tailoring.sql + 0003_company_questions.sql).
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 type Table<Row, Required extends keyof Row = never> = {
@@ -30,6 +30,9 @@ export type JobRow = {
   status: string;
   cv_status: "pending" | "done" | "failed";
   cv_error: string | null;
+  questions_status: "pending" | "running" | "done" | "failed";
+  questions_error: string | null;
+  questions_updated_at: string | null;
   created_at: string;
 };
 
@@ -63,6 +66,12 @@ export type CompanyBriefRow = {
   talking_points: Json;
   questions_to_ask: Json;
   sources: Json;
+  status: "pending" | "running" | "done" | "failed";
+  error: string | null;
+  site_url: string | null;
+  quiz: Json;
+  quiz_score: number | null;
+  updated_at: string;
   created_at: string;
 };
 
@@ -75,6 +84,12 @@ export type QuestionRow = {
   why_they_ask: string | null;
   practised: boolean;
   weak: boolean;
+  sort: number;
+  hint: string | null;
+  model_answer: string | null;
+  hint_used: boolean;
+  attempts: number;
+  best_score: number | null;
   created_at: string;
 };
 

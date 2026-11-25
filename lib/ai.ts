@@ -25,7 +25,7 @@ export class AiError extends Error {
   }
 }
 
-export type AiTask = "tailor_resume";
+export type AiTask = "tailor_resume" | "company_brief" | "questions" | "practice_feedback" | "hint" | "model_answer";
 
 type AiCall<T> = {
   /** Which job this is (used for logs and by the test-mode AI). */

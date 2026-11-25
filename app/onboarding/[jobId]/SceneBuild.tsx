@@ -21,7 +21,7 @@ type Props = {
   finishing: boolean;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onRetryCv: () => void;
-  onRetryResume: () => void;
+  onRetry: (key: TaskKey) => void;
   onSkip: (key: TaskKey) => void;
   onFinish: () => void;
 };
@@ -65,7 +65,7 @@ function useRotating(lines: string[], on: boolean) {
 
 const BARCODE = ["w-[3px]", "w-[1px]", "w-[4px]", "w-[1.5px]", "w-[3px]", "w-[2px]", "w-[5px]", "w-[1px]", "w-[2.5px]", "w-[4px]", "w-[1px]", "w-[3.5px]", "w-[2px]", "w-[4px]", "w-[1px]", "w-[3px]", "w-[5px]", "w-[2px]", "w-[1px]", "w-[3px]"];
 
-type Row = { key: TaskKey; label: string; done: string; preview?: boolean };
+type Row = { key: TaskKey; label: string; done: string };
 
 /** Stitch 17 · Scene 3: the box-office ticket dispenser printing the prep dossier. */
 export function SceneBuild(p: Props) {
@@ -95,14 +95,15 @@ export function SceneBuild(p: Props) {
   const rows: Row[] = [
     { key: "cv", label: "CV ANALYSIS", done: "VERIFIED" },
     { key: "resume", label: "RÉSUMÉ REWRITE", done: "READY" },
-    { key: "company", label: `${COMPANY} INTEL`, done: "FILED", preview: true },
-    { key: "questions", label: "LIKELY QUESTIONS", done: "ARMED", preview: true },
+    { key: "company", label: `${COMPANY} INTEL`, done: "FILED" },
+    { key: "questions", label: "LIKELY QUESTIONS", done: "ARMED" },
   ];
 
   const phrases = [
     "Reading your CV. Inventing nothing. Mild candidate anxiety detected.",
     `Rewriting your résumé for ${p.company}. Every line comes from your CV.`,
-    `Scouting ${p.company} from your job description and recruiter-speak.`,
+    `Reading ${p.company}'s own website. Every fact gets a source.`,
+    "Writing 40 likely questions. Likely, not leaked.",
     "Polishing STAR pitch deck with Main-Character cinematic confidence.",
     "Thermal ink printing at 240 DPI. Final interview pass emerging.",
   ];
@@ -111,7 +112,7 @@ export function SceneBuild(p: Props) {
     ? "Reel jammed. One scene needs you: see the ticket."
     : p.allDone
       ? p.skippedAny
-        ? "Dossier printed. Finish your résumé any time on the Résumé page."
+        ? "Dossier printed. Finish the skipped scenes any time from your prep pages."
         : "Dossier printed. Your prep kit is ready. Take a bow."
       : ticker.line;
 
@@ -320,7 +321,6 @@ export function SceneBuild(p: Props) {
                         {state === "running" && <span aria-hidden className="w-2 h-2 shrink-0 rounded-full bg-pink animate-ping"></span>}
                         {state === "failed" && <Sym name="error" className="text-[13px] text-pink" />}
                         <span className="truncate">{r.label}</span>
-                        {r.preview && <span className="shrink-0 text-[8px] font-extrabold tracking-wider bg-ink/10 text-ink/70 px-1 py-px rounded">PREVIEW</span>}
                       </span>
                     );
 
@@ -354,7 +354,7 @@ export function SceneBuild(p: Props) {
                               ) : (
                                 <button
                                   type="button"
-                                  onClick={p.onRetryResume}
+                                  onClick={() => p.onRetry(r.key)}
                                   className="w-full py-2 bg-lime text-ink rounded font-mono text-xs font-black uppercase shadow-[2px_2px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-1.5 border border-[#090c0a]"
                                 >
                                   <Sym name="replay" className="text-[15px]" /> TRY AGAIN ↻

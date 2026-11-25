@@ -22,7 +22,7 @@ import {
 } from "@/lib/resume-core";
 
 type Sb = SupabaseClient<Database>;
-export type StepResult = { ok: true } | { ok: false; message: string; reason: "cv" | "ai" | "other" };
+export type StepResult = { ok: true } | { ok: false; message: string; reason: "cv" | "ai" | "site" | "other" };
 
 /* ───────────── step 1: read the CV ───────────── */
 
