@@ -64,19 +64,79 @@ test("prep steps: mark done updates readiness; scorecard is locked", async ({ pa
   await expect(page).toHaveURL(/\/interview$/);
 });
 
-test("finishing a mock round unlocks the scorecard", async ({ page }) => {
+const ANSWER =
+  "At Paisa Labs I cut weekly report time by 40 percent in 3 months by rebuilding the dashboard pipeline, which saved the team about 12 hours every week and let finance ship two new metrics.";
+
+/** Plays a typed mock round: enter, switch to typing, answer twice, then end it and land on the scorecard. */
+async function playRound(page: Page, round: 1 | 2, opts: { checkConfirm?: boolean } = {}) {
+  await page.goto(`${jobUrl}/room?round=${round}`);
+  await page.getByRole("button", { name: /Enter the room/i }).click();
+  const typeBtn = page.getByRole("button", { name: "Type instead" });
+  await expect(typeBtn.or(page.getByRole("button", { name: "Speak instead" }))).toBeVisible();
+  if (await typeBtn.isVisible()) await typeBtn.click();
+  await expect(page.getByRole("button", { name: "Speak instead" })).toBeVisible();
+
+  const box = page.locator("#typed-answer");
+  for (let i = 0; i < 2; i++) {
+    await expect(box).toBeEnabled({ timeout: 30_000 });
+    await box.fill(ANSWER);
+    await page.getByRole("button", { name: "Send answer" }).click();
+    await expect(box).toBeHidden({ timeout: 20_000 });
+  }
+
+  await page.getByRole("button", { name: /End round/i }).click();
+  const dialog = page.getByRole("dialog", { name: /end/i });
+  await expect(dialog).toBeVisible();
+  if (opts.checkConfirm) {
+    // Ending asks first; "Keep going" closes the dialog and the round carries on.
+    await dialog.getByRole("button", { name: "Keep going" }).click();
+    await expect(dialog).toBeHidden();
+    await page.getByRole("button", { name: /End round/i }).click();
+  }
+  await page.getByRole("button", { name: "End & see scorecard" }).click();
+  await expect(page).toHaveURL(new RegExp(`/scorecard\\?round=${round}$`), { timeout: 60_000 });
+}
+
+test("a typed mock round saves the transcript and opens a real scorecard", async ({ page }) => {
   await logIn(page, email, password);
   await expect(page).toHaveURL(/\/overview$/);
-  await page.goto(`${jobUrl}/room?round=1`);
-  await expect(page.getByTestId("room-caption")).toContainText(/Naisha/);
-  await page.getByRole("button", { name: /End round/i }).click();
-  await page.getByRole("button", { name: /see scorecard/i }).click();
-  await expect(page).toHaveURL(/\/scorecard$/, { timeout: 20_000 });
-  await expect(page.getByRole("heading", { name: /tighten the script/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Next: Round 2/i })).toBeVisible();
+  await expect(page.getByTestId("overview-mock")).toHaveText(/No mock round scored yet/i);
 
+  await playRound(page, 1, { checkConfirm: true });
+  await expect(page.getByRole("heading", { level: 1, name: /tighten the script/i })).toBeVisible();
+  await expect(page.getByTestId("delivery-stats")).toBeVisible();
+  await expect(page.getByTestId("dim-content")).toBeVisible();
+  await expect(page.getByTestId("round-tabs")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Start Round 2: HR/i })).toBeVisible();
+
+  // One overall everywhere: scorecard, receipt and Overview.
+  const overall = (await page.getByTestId("scorecard-overall").innerText()).trim();
+  expect(overall).toMatch(/^\d+\.\d$/);
+  await expect(page.getByTestId("receipt-overall")).toContainText(overall);
   await page.goto(`${jobUrl}/overview`);
+  await expect(page.getByTestId("overview-overall")).toHaveText(overall);
   await expect(page.getByTestId("overview-readiness")).toHaveText("40%");
+});
+
+test("Drill this adds the fix to the question bank", async ({ page }) => {
+  await logIn(page, email, password);
+  await expect(page).toHaveURL(/\/overview$/);
+  await page.goto(`${jobUrl}/scorecard?round=1`);
+  await page.getByTestId("top-fixes").getByRole("button", { name: "Drill this" }).first().click();
+  await expect(page).toHaveURL(/\/questions\?q=/, { timeout: 30_000 });
+  await expect(page.getByText("From your mock round").first()).toBeVisible();
+});
+
+test("Round 2 adds round tabs to the scorecard", async ({ page }) => {
+  await logIn(page, email, password);
+  await expect(page).toHaveURL(/\/overview$/);
+  await playRound(page, 2);
+  const tabs = page.getByTestId("round-tabs");
+  await expect(tabs).toBeVisible();
+  await expect(tabs.getByRole("link", { name: /Round 2/i })).toHaveAttribute("aria-current", "page");
+  await tabs.getByRole("link", { name: /Round 1/i }).click();
+  await expect(page).toHaveURL(/\?round=1$/);
+  await expect(page.getByRole("link", { name: /Start Round 2: HR/i })).toBeVisible();
 });
 
 test("log out, then log in with ?next= returns to that page", async ({ page }) => {
@@ -119,7 +179,7 @@ test("390px: sidebar becomes a slide-out menu", async ({ page }) => {
   await expect(nav).toBeInViewport();
   await page.keyboard.press("Escape");
   await expect(nav).not.toBeInViewport();
-  for (const step of ["overview", "resume", "company", "questions", "interview", "scorecard"]) {
+  for (const step of ["overview", "resume", "company", "questions", "interview", "scorecard", "scorecard?round=1"]) {
     await page.goto(`${jobUrl}/${step}`);
     const offenders = await sidewaysOverflow(page);
     expect(offenders, `${step} overflows at 390px`).toEqual([]);

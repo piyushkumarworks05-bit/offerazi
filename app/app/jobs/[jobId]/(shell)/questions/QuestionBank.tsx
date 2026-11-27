@@ -236,7 +236,7 @@ export function QuestionBank({
                         <span className={`font-label-caps text-label-caps uppercase tracking-caps ${s.label} ${active ? "font-bold" : ""}`}>{s.text}</span>
                       </span>
                       <span className={`inline-block px-space-xs py-[2px] ${SOURCE_TONE[q.category]} text-ink font-label-caps text-label-caps rounded-sm uppercase font-black transition-transform ${TILTS[i % TILTS.length]}`}>
-                        {SOURCE_LABEL[q.category]}
+                        {q.label ?? SOURCE_LABEL[q.category]}
                       </span>
                     </span>
                     <span
@@ -276,7 +276,7 @@ export function QuestionBank({
                 <span className="px-space-xs py-[2px] bg-pink text-primary font-label-caps text-label-caps rounded-sm font-bold uppercase shadow-[1px_1px_0_#000000]" data-testid="studio-badge">
                   {studioBadge}
                 </span>
-                <span className="text-ink opacity-75 font-body-sm text-body-sm">• {SOURCE_LABEL[current.category]}</span>
+                <span className="text-ink opacity-75 font-body-sm text-body-sm">• {current.label ?? SOURCE_LABEL[current.category]}</span>
               </div>
               <button
                 type="button"

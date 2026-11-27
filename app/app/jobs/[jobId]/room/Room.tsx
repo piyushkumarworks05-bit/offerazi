@@ -3,77 +3,331 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { completeInterview } from "@/app/actions/interviews";
+import { endInterview, startInterview, takeTurn } from "@/app/actions/interviews";
 import { flashToast, useToast } from "@/components/ui/Toast";
-
-type Step = { title: string; mins: number; desc: string; q: string; hint: string };
-
-/* The five plan steps from the Stitch 08 panel, one question each. */
-const PLANS: Record<1 | 2, Step[]> = {
-  1: [
-    { title: "Intro", mins: 2, desc: "Warmup & background elevator pitch", q: "Tell me about yourself, in about a minute.", hint: "Present, past, future: what you do now, one proof point, why this role." },
-    { title: "Résumé deep-dive", mins: 6, desc: "The biggest claim on your CV", q: "Walk me through a project on your CV you're proudest of. What exactly did you own?", hint: "Start with your part in one sentence. Then the result, with a number." },
-    { title: "Projects", mins: 5, desc: "How you measure what you ship", q: "How would you measure whether a new feature is working?", hint: "Name one main metric, one guardrail metric, and how long you'd wait." },
-    { title: "Role questions", mins: 5, desc: "Product execution, trade-offs, edge cases", q: "Two teams need the same engineer this sprint. How do you decide?", hint: "Say what you'd compare (impact, deadline, risk), then make the call." },
-    { title: "Wrap-up", mins: 2, desc: "Reverse questions for Naisha & debrief", q: "What would you like to ask me about the role?", hint: "Ask one question about how success is measured in the first 90 days." },
-  ],
-  2: [
-    { title: "Intro", mins: 2, desc: "Warmup & why this company", q: "Why do you want to work here?", hint: "One thing about the company, one thing about the role, one thing about you." },
-    { title: "Motivation", mins: 3, desc: "Where you're headed next", q: "Where do you see yourself in two years?", hint: "Show ambition that fits this role, not a jump away from it." },
-    { title: "Behavioural", mins: 4, desc: "Conflict and how you handle it", q: "Tell me about a time you disagreed with a teammate.", hint: "Situation, what you did, what changed. Keep it calm and specific." },
-    { title: "Culture fit", mins: 4, desc: "How you work with others", q: "Tell me about feedback that changed how you work.", hint: "Name the feedback, what you changed, and the result." },
-    { title: "Wrap-up", mins: 2, desc: "Reverse questions for Naisha & debrief", q: "What would you like to ask me about the team?", hint: "Ask how the team celebrates wins or handles misses." },
-  ],
-};
+import { LIMIT_SEC, LONG_PAUSE_SEC, PLANS, deliveryStats, mmss, paceLabel, type Turn } from "@/lib/interview";
 
 type Device = "unknown" | "on" | "off" | "blocked";
+/** waiting = before "Enter the room"; speaking = Naisha talking; listening = your turn; thinking = Naisha deciding; done = round over. */
+type Phase = "waiting" | "speaking" | "listening" | "thinking" | "done";
 
-function mmss(s: number) {
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+/* Minimal Web Speech API types (not in the TS DOM lib). */
+type RecResult = { isFinal: boolean; 0: { transcript: string } };
+type RecEvent = { resultIndex: number; results: ArrayLike<RecResult> };
+type Rec = {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((e: RecEvent) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+};
+type RecCtor = new () => Rec;
+function recognitionCtor(): RecCtor | null {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-/* Exact port of Stitch 08-mock-interview. Naisha reads the questions aloud; scoring arrives later. */
+/** Seconds of silence after you've spoken that end your answer. */
+const SILENCE_END_SEC = 6;
+
+/* Exact port of Stitch 08-mock-interview. Naisha asks out loud, you answer by voice (or typing), she follows up. */
 export function Room({ jobId, round, company, role, firstName }: { jobId: string; round: 1 | 2; company: string; role: string; firstName: string }) {
   const router = useRouter();
   const toast = useToast();
   const plan = PLANS[round];
-  const limit = round === 1 ? 20 * 60 : 15 * 60;
+  const limit = LIMIT_SEC[round];
+  const roundName = round === 1 ? "Round 1" : "Round 2";
+  const opener = `Hi ${firstName}, I'm Naisha. Welcome to ${roundName} for ${role} at ${company}. ${plan[0].q}`;
+
   const [elapsed, setElapsed] = useState(0);
-  const [idx, setIdx] = useState(0);
+  const [phase, setPhase] = useState<Phase>("waiting");
+  const [caption, setCaption] = useState(opener);
+  const [stage, setStage] = useState(0);
+  const [transcript, setTranscript] = useState<Turn[]>([]);
+  const [mode, setMode] = useState<"voice" | "text">("voice");
+  const [live, setLive] = useState("");
+  const [typed, setTyped] = useState("");
   const [hintsLeft, setHintsLeft] = useState(1);
   const [showHint, setShowHint] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
   const [mic, setMic] = useState<Device>("unknown");
   const [cam, setCam] = useState<Device>("unknown");
   const [online, setOnline] = useState(true);
   const [planOpen, setPlanOpen] = useState(true);
-  const [techOpen, setTechOpen] = useState(false);
+  const [techOpen, setTechOpen] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [savingStep, setSavingStep] = useState(0);
+
   const streamRef = useRef<MediaStream | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const techBtnRef = useRef<HTMLButtonElement>(null);
   const endBtnRef = useRef<HTMLButtonElement>(null);
+  const typedRef = useRef<HTMLTextAreaElement>(null);
+  const idRef = useRef<string | null>(null);
+  const startingRef = useRef(false);
+  const t0Ref = useRef<number | null>(null);
+  const transcriptRef = useRef<Turn[]>([]);
+  const stageRef = useRef(0);
+  const modeRef = useRef<"voice" | "text">("voice");
+  const phaseRef = useRef<Phase>("waiting");
+  const recRef = useRef<Rec | null>(null);
+  const answerRef = useRef({ finals: "", interim: "", startedAt: 0, lastHeard: 0, pauses: [] as number[], heard: false });
+  const silenceRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const speakTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const finishAnswerRef = useRef<() => void>(() => {});
 
-  const roundName = round === 1 ? "Round 1" : "Round 2";
-  const caption = idx === 0 ? `Hi ${firstName}, I'm Naisha. Welcome to ${roundName} for ${role} at ${company}. ${plan[0].q}` : plan[idx].q;
   const initials = firstName.slice(0, 2).toUpperCase();
 
-  const speak = useCallback((text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-IN";
-    u.onstart = () => setSpeaking(true);
-    u.onend = () => setSpeaking(false);
-    u.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(u);
+  /* ───── small helpers (refs keep async callbacks in sync with state) ───── */
+
+  const now = () => (t0Ref.current === null ? 0 : (performance.now() - t0Ref.current) / 1000);
+  const setPhaseBoth = (p: Phase) => {
+    phaseRef.current = p;
+    setPhase(p);
+  };
+  const setModeBoth = (m: "voice" | "text") => {
+    modeRef.current = m;
+    setMode(m);
+  };
+  const pushTurn = (t: Turn) => {
+    transcriptRef.current = [...transcriptRef.current, t];
+    setTranscript(transcriptRef.current);
+  };
+  const focusTyped = () => setTimeout(() => typedRef.current?.focus(), 50);
+
+  /* ───── listening (Web Speech API) ───── */
+
+  const stopRecognition = useCallback(() => {
+    if (silenceRef.current) clearInterval(silenceRef.current);
+    silenceRef.current = null;
+    const rec = recRef.current;
+    recRef.current = null;
+    if (!rec) return;
+    rec.onend = null;
+    rec.onresult = null;
+    rec.onerror = null;
+    try {
+      rec.abort();
+    } catch {
+      /* already stopped */
+    }
   }, []);
 
+  const startRecognition = useCallback(() => {
+    const Ctor = recognitionCtor();
+    if (!Ctor) {
+      setModeBoth("text");
+      focusTyped();
+      return;
+    }
+    stopRecognition();
+    const rec = new Ctor();
+    rec.lang = "en-IN";
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onresult = (e) => {
+      const a = answerRef.current;
+      const t = now();
+      if (a.heard && t - a.lastHeard > LONG_PAUSE_SEC) a.pauses.push(Math.round((t - a.lastHeard) * 10) / 10);
+      a.lastHeard = t;
+      a.heard = true;
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) a.finals = `${a.finals} ${r[0].transcript}`.trim();
+        else interim += r[0].transcript;
+      }
+      a.interim = interim.trim();
+      setLive(`${a.finals} ${a.interim}`.trim());
+    };
+    rec.onerror = (e) => {
+      if (e.error === "no-speech" || e.error === "aborted") return;
+      stopRecognition();
+      setModeBoth("text");
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") setMic("blocked");
+      const a = answerRef.current;
+      setTyped(`${a.finals} ${a.interim}`.trim());
+      toast("Voice isn't working here, so you can type your answers instead.", "info");
+      focusTyped();
+    };
+    // Chrome stops listening on its own after a while: keep going until the answer is done.
+    rec.onend = () => {
+      if (recRef.current !== rec || phaseRef.current !== "listening") return;
+      try {
+        rec.start();
+      } catch {
+        setModeBoth("text");
+        focusTyped();
+      }
+    };
+    recRef.current = rec;
+    try {
+      rec.start();
+    } catch {
+      setModeBoth("text");
+      focusTyped();
+      return;
+    }
+    silenceRef.current = setInterval(() => {
+      const a = answerRef.current;
+      if (phaseRef.current === "listening" && a.heard && now() - a.lastHeard >= SILENCE_END_SEC) finishAnswerRef.current();
+    }, 500);
+  }, [stopRecognition, toast]);
+
+  const beginListening = useCallback(() => {
+    answerRef.current = { finals: "", interim: "", startedAt: now(), lastHeard: now(), pauses: [], heard: false };
+    setLive("");
+    setPhaseBoth("listening");
+    if (modeRef.current === "voice") startRecognition();
+    else focusTyped();
+  }, [startRecognition]);
+
+  /* ───── Naisha speaking (speechSynthesis), with a timer in case onend never fires ───── */
+
+  const speak = useCallback((text: string, then?: () => void) => {
+    if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+      then?.();
+    };
+    const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+    const words = text.split(/\s+/).length;
+    speakTimerRef.current = setTimeout(done, synth ? words * 420 + 2500 : 600);
+    if (!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-IN";
+    const voices = synth.getVoices();
+    const voice = voices.find((v) => v.lang === "en-IN") ?? voices.find((v) => v.lang.startsWith("en"));
+    if (voice) u.voice = voice;
+    u.onend = done;
+    u.onerror = done;
+    synth.speak(u);
+  }, []);
+
+  const say = useCallback(
+    (text: string, nextStage: number, last: boolean) => {
+      setCaption(text);
+      stageRef.current = nextStage;
+      setStage(nextStage);
+      setShowHint(false);
+      pushTurn({ who: "naisha", text, at: Math.round(now()), stage: nextStage });
+      setPhaseBoth("speaking");
+      speak(text, () => {
+        if (phaseRef.current !== "speaking") return;
+        if (last) {
+          setPhaseBoth("done");
+          setConfirming(true);
+        } else beginListening();
+      });
+    },
+    [beginListening, speak],
+  );
+
+  /* ───── your answer ───── */
+
+  const submit = useCallback(
+    async (text: string, answerMode: "voice" | "text", pauses: number[]) => {
+      const id = idRef.current;
+      if (!id || phaseRef.current !== "listening") return;
+      const clean = text.trim();
+      if (!clean) {
+        toast(answerMode === "voice" ? "We didn't catch that. Say it again, or tap Type instead." : "Type your answer first.", "info");
+        if (answerMode === "text") focusTyped();
+        return;
+      }
+      stopRecognition();
+      const t = now();
+      const startedAt = answerRef.current.startedAt;
+      pushTurn({ who: "you", text: clean.slice(0, 6000), at: Math.round(startedAt), stage: stageRef.current, dur: Math.max(1, Math.round(t - startedAt)), pauses, mode: answerMode });
+      setLive("");
+      setTyped("");
+      setPhaseBoth("thinking");
+      const res = await takeTurn(id, transcriptRef.current, t);
+      if ((phaseRef.current as Phase) !== "thinking") return; // round ended meanwhile
+      if (!res.ok) {
+        toast(res.message, "error");
+        setPhaseBoth("listening");
+        if (modeRef.current === "voice") startRecognition();
+        return;
+      }
+      say(res.say, res.stage, res.done);
+    },
+    [say, startRecognition, stopRecognition, toast],
+  );
+
   useEffect(() => {
-    const t = setInterval(() => setElapsed((e) => e + 1), 1000);
+    finishAnswerRef.current = () => {
+      const a = answerRef.current;
+      void submit(`${a.finals} ${a.interim}`, "voice", a.pauses);
+    };
+  }, [submit]);
+
+  function doneAnswering() {
+    if (mode === "text") void submit(typed, "text", []);
+    else finishAnswerRef.current();
+  }
+
+  function switchMode() {
+    if (mode === "voice") {
+      stopRecognition();
+      const a = answerRef.current;
+      setTyped(`${a.finals} ${a.interim}`.trim());
+      setModeBoth("text");
+      focusTyped();
+    } else {
+      setModeBoth("voice");
+      if (phaseRef.current === "listening") startRecognition();
+    }
+  }
+
+  /* ───── starting the round ───── */
+
+  async function enterRoom() {
+    setTechOpen(false);
+    if (phaseRef.current !== "waiting" || startingRef.current) return;
+    startingRef.current = true;
+    if (!recognitionCtor()) setModeBoth("text");
+    const res = await startInterview(jobId, round);
+    if (!res.ok) {
+      startingRef.current = false;
+      toast(res.message, "error");
+      setTechOpen(true);
+      return;
+    }
+    idRef.current = res.id;
+    t0Ref.current = performance.now();
+    say(opener, 0, false);
+  }
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (t0Ref.current !== null) setElapsed(Math.floor((performance.now() - t0Ref.current) / 1000));
+    }, 1000);
     return () => clearInterval(t);
   }, []);
+
+  // Time's up: stop listening and offer to end the round.
+  useEffect(() => {
+    if (elapsed < limit || phaseRef.current === "done" || phaseRef.current === "waiting") return;
+    stopRecognition();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    phaseRef.current = "done";
+    const t = setTimeout(() => {
+      setPhase("done");
+      setCaption("We're out of time for this round. Thank you! Tap End round to see your scorecard.");
+      setConfirming(true);
+    }, 0);
+    return () => clearTimeout(t);
+  }, [elapsed, limit, stopRecognition]);
 
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
@@ -86,22 +340,33 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
     };
   }, []);
 
+  // Warn before leaving mid-round with answers that aren't scored yet.
+  const answered = transcript.some((t) => t.who === "you");
+  useEffect(() => {
+    if (!answered || saving) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [answered, saving]);
+
   useEffect(
     () => () => {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+      stopRecognition();
       streamRef.current?.getTracks().forEach((t) => t.stop());
     },
-    [],
+    [stopRecognition],
   );
 
-  // Esc closes whichever dialog is open.
+  // Esc closes whichever dialog is open (the first tech check needs "Enter the room").
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      if (techOpen) {
+      if (techOpen && phaseRef.current !== "waiting") {
         setTechOpen(false);
         techBtnRef.current?.focus();
-      } else if (confirming && !saving) {
+      } else if (confirming && !saving && phaseRef.current !== "done") {
         setConfirming(false);
         endBtnRef.current?.focus();
       }
@@ -126,6 +391,14 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
     if (mic === "on") {
       streamRef.current?.getAudioTracks().forEach((t) => (t.enabled = false));
       setMic("off");
+      if (modeRef.current === "voice") {
+        stopRecognition();
+        setModeBoth("text");
+        if (phaseRef.current === "listening") {
+          toast("Mic off. Type your answer instead.", "info");
+          focusTyped();
+        }
+      }
       return;
     }
     const existing = streamRef.current?.getAudioTracks();
@@ -136,7 +409,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
     }
     const s = await ensureStream(cam === "on");
     setMic(s ? "on" : "blocked");
-    if (!s) toast("Mic is blocked. Allow it from the address bar.", "error");
+    if (!s) toast("Mic is blocked. Allow it from the address bar, or type your answers.", "error");
   }
 
   async function toggleCam() {
@@ -163,36 +436,69 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
     setShowHint(true);
   }
 
-  function next() {
-    setShowHint(false);
-    if (idx < plan.length - 1) {
-      const n = idx + 1;
-      setIdx(n);
-      speak(plan[n].q);
-    } else {
-      setConfirming(true);
-    }
+  function repeat() {
+    if (phaseRef.current !== "listening") return;
+    const wasVoice = modeRef.current === "voice";
+    if (wasVoice) stopRecognition();
+    setPhaseBoth("speaking");
+    speak(caption, () => {
+      if (phaseRef.current !== "speaking") return;
+      setPhaseBoth("listening");
+      if (wasVoice) startRecognition();
+      else focusTyped();
+    });
   }
 
   async function endRound() {
     if (saving) return;
-    setSaving(true);
+    const id = idRef.current;
+    stopRecognition();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    const res = await completeInterview(jobId, round, elapsed);
+    phaseRef.current = "done";
+    setPhase("done");
+    if (!id) {
+      router.push(`/app/jobs/${jobId}/interview`);
+      return;
+    }
+    setSaving(true);
+    setSavingStep(0);
+    const steps = setInterval(() => setSavingStep((n) => Math.min(n + 1, 2)), 4000);
+    const res = await endInterview(jobId, id, transcriptRef.current, now());
+    clearInterval(steps);
     if (!res.ok) {
       setSaving(false);
       toast(res.message, "error");
       return;
     }
     streamRef.current?.getTracks().forEach((t) => t.stop());
-    flashToast(`Round ${round} saved. Here are your reviews.`);
-    router.push(`/app/jobs/${jobId}/scorecard`);
+    if (res.empty) {
+      flashToast("No answers yet, so there was nothing to score.");
+      router.push(`/app/jobs/${jobId}/interview`);
+      return;
+    }
+    flashToast(res.scored ? `Round ${round} saved. Here are your reviews.` : `Round ${round} saved. Your review needs one more try.`);
+    router.push(`/app/jobs/${jobId}/scorecard?round=${round}`);
     router.refresh();
   }
 
   const shown = Math.min(elapsed, limit);
+  const stats = deliveryStats(transcript);
   const deviceLabel = (d: Device, on: string) => (d === "on" ? on : d === "blocked" ? "Blocked" : d === "off" ? "Off" : "Not checked");
   const deviceOk = (d: Device) => d === "on";
+  const listening = phase === "listening";
+  const statusText =
+    phase === "speaking"
+      ? "Naisha is speaking…"
+      : phase === "thinking"
+        ? "Naisha is thinking…"
+        : phase === "done"
+          ? "Round over"
+          : phase === "waiting"
+            ? "Naisha is ready"
+            : mode === "voice"
+              ? "Naisha is listening…"
+              : "Your turn · type your answer";
+  const savingText = ["Saving your transcript…", "Scoring 7 dimensions…", "Writing your receipt…"][savingStep];
 
   return (
     <div className="s08 w-full h-screen flex flex-col bg-ink text-paper antialiased relative">
@@ -283,8 +589,8 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             <div className="inline-flex items-center space-x-2 bg-ink-card/90 border border-ink-border px-4 py-2 rounded-full backdrop-blur-md">
               <span aria-hidden className="w-2 h-2 rounded-full bg-lime animate-ping"></span>
               <span aria-hidden className="w-2 h-2 rounded-full bg-lime -ml-4"></span>
-              <span className="text-xs font-medium text-paper tracking-wide">{speaking ? "Naisha is speaking…" : "Naisha is listening…"}</span>
-              <span className="text-xs text-paper/40 ml-1">· Preview room: answers aren&apos;t scored yet</span>
+              <span className="text-xs font-medium text-paper tracking-wide" data-testid="room-status">{statusText}</span>
+              <span className="text-xs text-paper/40 ml-1">· Answers save as you go</span>
             </div>
 
             {/* Role Context Badge (Discreet) */}
@@ -323,7 +629,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               </div>
 
               {/* Subtle audio visualizer aura around Naisha's feed */}
-              <div aria-hidden className={`absolute inset-0 pointer-events-none rounded-2xl border-2 border-lime/20 ${speaking ? "opacity-100" : "opacity-40"}`}></div>
+              <div aria-hidden className={`absolute inset-0 pointer-events-none rounded-2xl border-2 border-lime/20 ${phase === "speaking" ? "opacity-100" : "opacity-40"}`}></div>
             </div>
 
             {/* LIVE CAPTIONS UNDER HER (Clear, readable, high contrast) */}
@@ -341,12 +647,58 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 {showHint && (
                   <p className="mt-2 text-xs text-gold leading-relaxed">
                     <span className="font-semibold uppercase tracking-caps">Hint: </span>
-                    {plan[idx].hint}
+                    {plan[stage].hint}
                   </p>
+                )}
+                {listening && mode === "voice" && (
+                  <p className="mt-2 text-sm text-paper/60 italic leading-relaxed" data-testid="room-answer-live">
+                    <span className="not-italic font-semibold text-sky">You: </span>
+                    {live || "Start speaking. Pause for a few seconds or tap Done when you finish."}
+                  </p>
+                )}
+                {mode === "text" && (listening || phase === "thinking") && (
+                  <form
+                    className="mt-3 flex flex-col gap-2"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      doneAnswering();
+                    }}
+                  >
+                    <label htmlFor="typed-answer" className="text-xs font-semibold tracking-caps uppercase text-sky">
+                      Your answer
+                    </label>
+                    <textarea
+                      id="typed-answer"
+                      ref={typedRef}
+                      value={typed}
+                      onChange={(e) => setTyped(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                          e.preventDefault();
+                          doneAnswering();
+                        }
+                      }}
+                      disabled={!listening}
+                      rows={3}
+                      maxLength={6000}
+                      placeholder="Type what you'd say out loud…"
+                      className="w-full rounded-lg bg-ink border border-ink-border px-3 py-2 text-sm text-paper placeholder:text-paper/30 focus:border-lime focus:outline-none disabled:opacity-60"
+                    />
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs text-paper/40">Ctrl + Enter to send</span>
+                      <button
+                        type="submit"
+                        disabled={!listening || !typed.trim()}
+                        className="px-4 py-2 rounded-lg bg-lime text-ink text-xs font-sora font-semibold hover:bg-lime/90 active:scale-95 transition disabled:opacity-50"
+                      >
+                        {phase === "thinking" ? "Sending…" : "Send answer"}
+                      </button>
+                    </div>
+                  </form>
                 )}
               </div>
               <div className="text-xs text-paper/40 self-center font-mono">
-                Q{idx + 1} OF {plan.length}
+                Q{stage + 1} OF {plan.length}
               </div>
             </div>
           </div>
@@ -357,9 +709,12 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             <div className="w-56 text-xs text-paper/50 flex flex-col justify-end pb-1">
               <div className="flex items-center space-x-2 text-paper/70 mb-0.5">
                 <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-sky"></span>
-                <span className="font-medium">Preview Mode</span>
+                <span className="font-medium">{mode === "voice" ? "Voice Mode" : "Typing Mode"}</span>
               </div>
-              <span>Answer out loud · Live scoring arrives in a later update</span>
+              <span>{mode === "voice" ? "Answer out loud · Pause or tap Done to finish" : "Type each answer · Naisha still speaks"}</span>
+              <button type="button" onClick={switchMode} disabled={phase === "done"} className="mt-1 self-start text-sky hover:text-paper underline underline-offset-2 transition disabled:opacity-50">
+                {mode === "voice" ? "Type instead" : "Speak instead"}
+              </button>
             </div>
 
             {/* CENTRE: ROUND CONTROL BUTTONS WITH LABELS */}
@@ -407,7 +762,8 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 <button
                   type="button"
                   aria-label="Repeat question"
-                  onClick={() => speak(caption)}
+                  onClick={repeat}
+                  disabled={!listening}
                   className="w-12 h-12 rounded-full bg-ink border border-ink-border hover:border-sky/60 hover:text-sky text-paper flex items-center justify-center transition active:scale-95 shadow-sm group"
                 >
                   <svg aria-hidden="true" className="w-5 h-5 text-paper/80 group-hover:text-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -434,19 +790,20 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 <span aria-hidden className="text-xs text-gold font-medium mt-2">Hint ({hintsLeft} left)</span>
               </div>
 
-              {/* Next question */}
+              {/* Done answering */}
               <div className="flex flex-col items-center">
                 <button
                   type="button"
-                  aria-label={idx < plan.length - 1 ? "Next question" : "Finish round"}
-                  onClick={next}
-                  className="w-12 h-12 rounded-full bg-ink border border-lime/40 hover:border-lime hover:text-lime text-lime flex items-center justify-center transition active:scale-95 shadow-sm"
+                  aria-label="Done answering"
+                  onClick={doneAnswering}
+                  disabled={!listening}
+                  className="w-12 h-12 rounded-full bg-ink border border-lime/40 hover:border-lime hover:text-lime text-lime flex items-center justify-center transition active:scale-95 shadow-sm disabled:opacity-40 disabled:active:scale-100"
                 >
                   <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                   </svg>
                 </button>
-                <span aria-hidden className="text-xs text-lime font-medium mt-2">{idx < plan.length - 1 ? "Next" : "Finish"}</span>
+                <span aria-hidden className="text-xs text-lime font-medium mt-2">Done</span>
               </div>
             </div>
 
@@ -511,7 +868,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
 
           <ol className="p-4 flex-1 overflow-y-auto custom-scrollbar space-y-3">
             {plan.map((p, i) =>
-              i < idx ? (
+              i < stage ? (
                 <li key={p.title} className="p-3 rounded-xl bg-ink-card/60 border border-ink-border/70 flex items-start space-x-3 opacity-60">
                   <div className="w-5 h-5 rounded-full bg-lime/20 text-lime flex items-center justify-center text-xs font-bold mt-0.5">
                     <span aria-hidden>✓</span>
@@ -527,7 +884,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                     <p className="text-xs text-paper/50 mt-0.5">{p.desc}</p>
                   </div>
                 </li>
-              ) : i === idx ? (
+              ) : i === stage ? (
                 <li key={p.title} aria-current="step" className="p-4 rounded-xl bg-ink-card border-2 border-lime/80 shadow-lg relative flex items-start space-x-3">
                   <div aria-hidden className="w-5 h-5 rounded-full bg-lime text-ink flex items-center justify-center text-xs font-bold mt-0.5 shadow-sm">
                     ▶
@@ -565,15 +922,15 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
           <div className="p-4 border-t border-ink-border bg-ink-deep/50 text-xs text-paper/60 space-y-2">
             <div className="flex justify-between items-center">
               <span>Overall Pacing</span>
-              <span className="text-paper/80 font-mono">Not measured yet</span>
+              <span className="text-paper/80 font-mono">{stats.answers === 0 ? "No answers yet" : stats.wpm === null ? "Typed" : `${stats.wpm} WPM · ${paceLabel(stats.wpm)}`}</span>
             </div>
             <div className="flex justify-between items-center">
               <span>Filler Words Detected</span>
-              <span className="text-paper/80 font-mono">Not measured yet</span>
+              <span className="text-paper/80 font-mono">{stats.answers === 0 ? "No answers yet" : stats.fillerTotal}</span>
             </div>
             <div className="flex justify-between items-center">
               <span>Metrics cited</span>
-              <span className="text-paper/80 font-mono">Not measured yet</span>
+              <span className="text-paper/80 font-mono">{stats.answers === 0 ? "No answers yet" : stats.metrics}</span>
             </div>
           </div>
         </aside>
@@ -590,6 +947,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
                 <span className="font-sora text-xs font-semibold tracking-caps text-lime uppercase">PRE-CALL TECH CHECK</span>
               </div>
+              {phase !== "waiting" && (
               <button
                 type="button"
                 aria-label="Close tech check"
@@ -601,6 +959,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               >
                 ✕ Esc
               </button>
+              )}
             </div>
 
             <h2 id="tech-title" className="font-anton text-4xl tracking-wide uppercase text-paper mb-2">
@@ -693,19 +1052,16 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             <button
               type="button"
               autoFocus
-              onClick={() => {
-                setTechOpen(false);
-                speak(caption);
-              }}
+              onClick={enterRoom}
               className="w-full py-4 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2"
             >
-              <span>Enter the room</span>
+              <span>{phase === "waiting" ? "Enter the room" : "Back to the room"}</span>
               <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </button>
 
-            <div className="text-center mt-3 text-xs text-paper/40">Takes you straight into the live simulation room.</div>
+            <div className="text-center mt-3 text-xs text-paper/40">{phase === "waiting" ? "Naisha starts talking as soon as you enter." : "Your round keeps going in the background."}</div>
           </div>
         </div>
       )}
@@ -721,8 +1077,15 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             <h2 id="end-title" className="font-anton text-4xl tracking-wide uppercase text-paper mb-2">
               END ROUND {round}?
             </h2>
-            <p className="text-xs text-paper/70 mb-6">We&apos;ll save this round and open your scorecard.</p>
+            <p className="text-xs text-paper/70 mb-6" aria-live="polite">
+              {saving
+                ? `${savingText} This can take up to a minute.`
+                : answered
+                  ? "We'll save this round and open your scorecard."
+                  : "You haven't answered anything yet, so there's nothing to score. Leave the room?"}
+            </p>
             <div className="flex flex-wrap justify-end gap-3">
+              {phase !== "done" && (
               <button
                 type="button"
                 disabled={saving}
@@ -734,6 +1097,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               >
                 Keep going
               </button>
+              )}
               <button
                 type="button"
                 autoFocus
@@ -742,7 +1106,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 onClick={endRound}
                 className="px-4 py-3 rounded-xl bg-pink text-white text-xs font-sora font-semibold hover:bg-pink/90 active:scale-95 transition disabled:opacity-60"
               >
-                {saving ? "Saving…" : "End & see scorecard"}
+                {saving ? "Saving…" : answered ? "End & see scorecard" : "Leave room"}
               </button>
             </div>
           </div>

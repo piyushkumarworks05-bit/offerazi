@@ -4,6 +4,7 @@ import { loadStep, stepTitle } from "@/lib/data";
 import { STEPS, STEP_META, nextUnfinished, premiereLabel, stepHref } from "@/lib/steps";
 import { readChoices, type MissingSkill } from "@/lib/resume-core";
 import { createClient } from "@/lib/supabase/server";
+import { readScorecard } from "@/lib/interview-server";
 
 type Props = { params: Promise<{ jobId: string }> };
 
@@ -70,6 +71,20 @@ export default async function OverviewPage({ params }: Props) {
         : { big: "IN PRODUCTION", small: "NOT YET RELEASED" };
   const nextIndex = STEPS.indexOf(next) + 1;
 
+  // Latest scored mock round: the same stored overall the scorecard and receipt show.
+  const lastRound = ctx.completedInterviews[0] ?? null;
+  const { data: scRow } = lastRound ? await supabase.from("scorecards").select("*").eq("interview_id", lastRound.id).maybeSingle() : { data: null };
+  const sc = scRow ? readScorecard(scRow) : null;
+  const dimScore = (key: string) => sc?.dimensions.find((d) => d.key === key)?.score ?? null;
+  const toneOf = (v: number | null) => (v === null ? { t: "text-outline", b: "bg-outline" } : v >= 7 ? { t: "text-lime", b: "bg-lime" } : v >= 6 ? { t: "text-gold", b: "bg-gold" } : { t: "text-pink", b: "bg-pink" });
+  const bars = [
+    { k: "CONTENT", key: "content" },
+    { k: "STRUCTURE", key: "structure" },
+    { k: "CLARITY", key: "clarity" },
+    { k: "DELIVERY", key: "delivery" },
+    { k: "INTEL", key: "company_knowledge" },
+  ].map((b) => ({ k: b.k, v: dimScore(b.key), ...toneOf(dimScore(b.key)) }));
+
   return (
     <div className="flex flex-col w-full">
       <div className="w-full max-w-content mx-auto flex flex-col gap-space-lg pb-16">
@@ -78,7 +93,7 @@ export default async function OverviewPage({ params }: Props) {
           <div className="flex flex-col gap-2 max-w-reading">
             <div className="flex items-center gap-2">
               <span aria-hidden className="inline-block w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
-              <span className="font-label-caps text-label-caps uppercase text-outline tracking-caps">Sample data · {weekday} · Live Telemetry</span>
+              <span className="font-label-caps text-label-caps uppercase text-outline tracking-caps">{sc ? "Your data" : "No mock round yet"} · {weekday} · Live Telemetry</span>
             </div>
             <h1 className="font-display-hero text-h1 text-primary uppercase tracking-wide">
               {greeting()}, {first}. Cameras are on you.
@@ -136,7 +151,15 @@ export default async function OverviewPage({ params }: Props) {
                     <div className="flex items-center gap-2">
                       <span className="font-sticker-label text-sm bg-pink text-primary px-2 py-1 rounded uppercase font-bold tracking-caps border border-black shadow-[1px_1px_0_0_#000000] -rotate-1">OVERALL READINESS</span>
                     </div>
-                    <span className="font-body-sm text-xs text-ink/70 font-semibold pt-1">Round {ctx.round1Done ? 2 : 1} Role Mock Telemetry</span>
+                    <span className="font-body-sm text-xs text-ink/70 font-semibold pt-1" data-testid="overview-mock">
+                      {sc && lastRound ? (
+                        <>
+                          Last mock: Round {lastRound.round} · <span className="font-bold text-ink" data-testid="overview-overall">{sc.overall.toFixed(1)}</span>/10 · {sc.verdict}
+                        </>
+                      ) : (
+                        "No mock round scored yet"
+                      )}
+                    </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 self-start sm:self-auto">
@@ -146,37 +169,33 @@ export default async function OverviewPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Critic Review Box (sample until mock rounds are scored) */}
+              {/* Critic Review Box */}
               <div className="bg-ink text-paper rounded-xl p-4 sm:p-4 border border-black shadow-[2px_2px_0_0_#000000]">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-sticker-label text-xs text-gold tracking-caps uppercase font-bold">ARCHETYPE: MAIN CHARACTER, SIDE-QUEST WALLET</span>
+                  <span className="font-sticker-label text-xs text-gold tracking-caps uppercase font-bold">ARCHETYPE: {sc ? sc.archetype.toUpperCase() : "AWAITING YOUR FIRST TAKE"}</span>
                   <span className="font-label-caps text-xs bg-white/10 text-primary px-2 py-1 rounded uppercase font-mono">CRITIC TAKE</span>
                 </div>
                 <p className="font-body-md text-sm text-paper/90 leading-snug">
-                  {practised === 0
+                  {sc
+                    ? `${sc.headline.charAt(0)}${sc.headline.slice(1).toLowerCase()} ${sc.topFixes[0] ? `First fix: ${sc.topFixes[0].title}.` : ""}`
+                    : practised === 0
                     ? "No takes scored yet. Practise a few questions and Naisha will tell you where you're strong and where you wobble."
                     : `${practised} answer${practised === 1 ? "" : "s"} scored so far. ${weakQuestions.length === 0 ? "No weak spots flagged. Keep the streak going." : `Naisha flagged ${weakQuestions.length} weak spot${weakQuestions.length === 1 ? "" : "s"} to re-shoot.`}`}
                 </p>
               </div>
 
-              {/* 5 Dimension Telemetry Bars (sample) */}
+              {/* 5 Dimension Telemetry Bars (from the latest scored mock round) */}
               <div className="flex flex-col gap-2 pt-1">
-                <span className="font-label-caps text-xs text-ink/70 font-bold uppercase tracking-caps">Telemetry Dimensions</span>
+                <span className="font-label-caps text-xs text-ink/70 font-bold uppercase tracking-caps">Telemetry Dimensions{sc ? "" : " · after your first mock round"}</span>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
-                  {[
-                    { k: "CONTENT", v: 7, t: "text-lime", b: "bg-lime" },
-                    { k: "STRUCTURE", v: 5, t: "text-pink", b: "bg-pink" },
-                    { k: "CLARITY", v: 7, t: "text-lime", b: "bg-lime" },
-                    { k: "DELIVERY", v: 6, t: "text-gold", b: "bg-gold" },
-                    { k: "INTEL", v: 5, t: "text-pink", b: "bg-pink" },
-                  ].map((bar, i) => (
+                  {bars.map((bar, i) => (
                     <div key={bar.k} className={"flex flex-col gap-1 bg-ink/5 p-2 rounded border border-ink/10" + (i === 4 ? " col-span-2 sm:col-span-1" : "")}>
                       <div className="flex items-center justify-between text-xs font-mono font-bold text-ink">
                         <span>{bar.k}</span>
-                        <span className={`${bar.t} bg-ink px-1 rounded text-xs`}>{bar.v}/10</span>
+                        <span className={`${bar.t} bg-ink px-1 rounded text-xs`}>{bar.v === null ? "—" : `${bar.v}/10`}</span>
                       </div>
                       <div aria-hidden className="w-full bg-ink/15 h-1.5 rounded-full overflow-hidden">
-                        <div className={`${bar.b} h-full rounded-full`} style={{ width: `${bar.v * 10}%` }}></div>
+                        <div className={`${bar.b} h-full rounded-full`} style={{ width: `${(bar.v ?? 0) * 10}%` }}></div>
                       </div>
                     </div>
                   ))}

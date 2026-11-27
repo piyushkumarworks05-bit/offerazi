@@ -40,6 +40,8 @@ export type BankQuestion = {
   best: number | null;
   hint: string | null;
   modelAnswer: string | null;
+  /** Where the question came from, e.g. "From your mock round"; null uses the category's label. */
+  label: string | null;
 };
 
 export const isCategory = (v: string): v is Category => (CATEGORIES as readonly string[]).includes(v);

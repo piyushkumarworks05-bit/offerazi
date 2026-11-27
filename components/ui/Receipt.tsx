@@ -1,56 +1,81 @@
-import { forwardRef } from "react";
+import { Barcode } from "@/components/ui/Barcode";
 import { cn } from "@/lib/cn";
-import { verdictFor, type Verdict } from "@/lib/scores";
+import type { Verdict } from "@/lib/scores";
 
 export type ReceiptLine = { label: string; value: string };
 
 const STAMP: Record<Verdict, string> = {
-  HIT: "border-[#1f7a1f] text-[#1f7a1f]",
-  "SEMI-HIT": "border-[#b7791f] text-[#b7791f]",
-  FLOP: "border-[#c53030] text-[#c53030]",
+  HIT: "border-lime text-ink bg-lime/30",
+  "SEMI-HIT": "border-gold text-ink bg-gold/30",
+  FLOP: "border-pink text-pink bg-pink/10",
 };
 
-/** Box-office receipt for a mock round. */
-export const Receipt = forwardRef<
-  HTMLDivElement,
-  { title: string; lines: ReceiptLine[]; overall: number; archetype: string; className?: string; footer?: string }
->(function Receipt({ title, lines, overall, archetype, className, footer }, ref) {
-  const verdict = verdictFor(overall);
+/**
+ * The box-office receipt for a mock round, in the paper-ticket style of the Overview "Box-Office Report".
+ * The score shown is always the stored overall, so it matches the scorecard and the Overview.
+ */
+export function Receipt({
+  round,
+  lines,
+  overall,
+  verdict,
+  archetype,
+  code,
+  className,
+}: {
+  round: string;
+  lines: ReceiptLine[];
+  overall: number;
+  verdict: Verdict;
+  archetype: string;
+  code: string;
+  className?: string;
+}) {
   return (
     <div
-      ref={ref}
-      className={cn("ticket-notch-top relative mx-auto w-full max-w-sm bg-paper px-6 pt-8 pb-6 font-mono text-on-paper", className)}
+      data-testid="receipt"
+      className={cn("relative w-full max-w-sm mx-auto bg-paper text-ink rounded-xl border-2 border-black shadow-[4px_4px_0px_#000000] overflow-hidden select-none", className)}
     >
-      <p className="text-center text-xs font-bold tracking-[0.3em] text-on-paper-muted">OFFERAZI BOX OFFICE</p>
-      <h3 className="mt-1 text-center font-display text-2xl uppercase">{title}</h3>
-      <div className="my-4 border-t-2 border-dashed border-paper-line" />
-      <dl className="space-y-2 text-xs">
-        {lines.map((l) => (
-          <div key={l.label} className="flex justify-between gap-4">
-            <dt className="uppercase text-on-paper-muted">{l.label}</dt>
-            <dd className="text-right font-bold">{l.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="my-4 border-t-2 border-dashed border-paper-line" />
-      <div className="flex items-end justify-between">
-        <div>
-          <p className="text-xs font-bold tracking-widest text-on-paper-muted">OVERALL SCORE</p>
-          <p className="font-display text-5xl leading-none">
-            {overall.toFixed(1)}
-            <span className="text-xl text-on-paper-muted"> / 10</span>
-          </p>
+      <div aria-hidden className="pointer-events-none absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background border-2 border-black z-20"></div>
+      <div aria-hidden className="pointer-events-none absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background border-2 border-black z-20"></div>
+      <div className="relative flex flex-col gap-4 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-ink/20 pb-3">
+          <span className="font-sticker-label text-xs bg-ink text-gold px-2.5 py-0.5 rounded font-bold uppercase tracking-wider border border-black shadow-[1px_1px_0_0_#000000]">ADMIT ONE</span>
+          <span className="font-mono text-xs uppercase tracking-wider font-semibold text-ink/75">{round}</span>
         </div>
-        <span
-          className={cn("-rotate-12 rounded-md border-4 px-2 py-1 font-display text-2xl tracking-wider", STAMP[verdict])}
-          aria-label={`Verdict: ${verdict}`}
-        >
-          {verdict}
-        </span>
+        <h2 className="font-display-hero text-4xl leading-none uppercase tracking-wide text-ink m-0">BOX-OFFICE REPORT</h2>
+        <dl className="flex flex-col gap-2 font-mono text-xs m-0">
+          {lines.map((l) => (
+            <div key={l.label} className="flex items-start justify-between gap-4 border-b border-dotted border-ink/15 pb-1.5">
+              <dt className="uppercase tracking-wider text-ink/70 font-bold shrink-0">{l.label}</dt>
+              <dd className="text-right font-bold m-0 min-w-0 break-words">{l.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex items-end justify-between gap-3 pt-1">
+          <div className="flex flex-col">
+            <span className="font-label-caps text-xs text-ink/70 font-bold uppercase tracking-wider">OVERALL</span>
+            <span className="font-display-hero text-6xl leading-none text-ink tracking-tight" data-testid="receipt-overall">
+              {overall.toFixed(1)}
+              <span className="font-mono text-base text-ink/60">/10</span>
+            </span>
+          </div>
+          <span
+            className={cn("-rotate-12 rounded-md border-4 px-2.5 py-1 font-display-hero text-2xl tracking-wider uppercase shadow-[2px_2px_0_0_#000000]", STAMP[verdict])}
+            aria-label={`Verdict: ${verdict}`}
+          >
+            {verdict}
+          </span>
+        </div>
+        <div className="bg-ink text-paper rounded-xl p-3.5 border border-black shadow-[2px_2px_0_0_#000000]">
+          <span className="font-sticker-label text-xs text-lime tracking-wider uppercase font-bold block mb-1">ARCHETYPE</span>
+          <p className="font-body-md text-sm text-paper/90 leading-snug m-0">{archetype}</p>
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-dashed border-ink/25 pt-3">
+          <Barcode className="h-8 w-36 text-ink" />
+          <span className="font-mono text-xs text-ink/70 tracking-wider font-bold uppercase">{code}</span>
+        </div>
       </div>
-      <p className="mt-4 text-center text-xs italic">&ldquo;{archetype}&rdquo;</p>
-      <div className="barcode mx-auto mt-4 h-10 w-48 text-on-paper" aria-hidden />
-      {footer && <p className="mt-2 text-center text-xs text-on-paper-muted">{footer}</p>}
     </div>
   );
-});
+}

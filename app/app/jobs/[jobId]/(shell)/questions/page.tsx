@@ -35,6 +35,7 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
     best: r.best_score === null ? null : Number(r.best_score),
     hint: r.hint,
     modelAnswer: r.model_answer,
+    label: r.source_label ?? null,
   }));
   const reviews = await latestFeedback(supabase, questions.filter((x) => x.attempts > 0).map((x) => x.id));
 

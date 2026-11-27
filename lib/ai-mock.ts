@@ -38,6 +38,8 @@ export async function mockAi(task: string, user: string): Promise<unknown> {
   if (task === "model_answer") {
     return { answer: "At my last role I noticed our weekly report took two days. I rebuilt it in SQL, checked it with the team, and it now runs in an hour. The lesson: fix the slow thing everyone has accepted." };
   }
+  if (task === "interview_turn") return mockTurn(user);
+  if (task === "scorecard") return mockScorecard(user);
   if (task !== "tailor_resume") throw new Error(`Mock AI has no answer for ${task}`);
 
   const lines = [...cv.matchAll(/^(b\d+): (.+)$/gm)].map((m) => ({ id: m[1], text: m[2] })).filter((l) => l.text.length >= 30);
@@ -148,5 +150,48 @@ function mockFeedback(user: string) {
     verdict: good ? "Solid take. Clear story with a result." : "Too short. We need the situation, your action and the result.",
     strengths: good ? ["Clear structure", "Ends on a result"] : ["You answered the question"],
     fixes: good ? ["Add one number to the result."] : ["Use STAR: situation, task, action, result.", "Add a real number from your work.", "Aim for 150 to 200 words."],
+  };
+}
+
+/** Short answers get one follow-up; otherwise Naisha moves to the next stage's question. */
+function mockTurn(user: string) {
+  const lines = between(user, "<<T>>", "<</T>>").trim().split(/\r?\n/);
+  const last = lines[lines.length - 1] ?? "";
+  const answer = last.replace(/^\[\d+s\] Candidate: /, "");
+  const next = user.match(/Its opening question: "(.+)"/)?.[1] ?? "Tell me more about that.";
+  const mustMove = user.includes("you MUST move on now");
+  const words = answer.split(/\s+/).filter(Boolean).length;
+  if (!mustMove && words < 25 && !/\d/.test(answer)) return { say: "By how much? Give me the number.", move_on: false };
+  return { say: next, move_on: true };
+}
+
+/** Scores from the transcript itself so the tests can check quotes, numbers and the overall maths. */
+function mockScorecard(user: string) {
+  const answers = between(user, "<<T>>", "<</T>>")
+    .split(/\r?\n/)
+    .filter((l) => l.includes("] Candidate: "))
+    .map((l) => l.replace(/^\[\d+s\] Candidate: /, ""));
+  const first = answers[0] ?? "";
+  const quote = first.split(/\s+/).slice(0, 8).join(" ");
+  const keys = ["content", "structure", "clarity", "delivery", "confidence", "resume_ownership", "company_knowledge"];
+  const scores = [7, 6, 8, 6, 7, 5, 6]; // average 6.4 → SEMI-HIT
+  return {
+    dimensions: keys.map((key, i) => ({ key, score: scores[i], quote: i === 0 ? quote : i === 1 ? "this sentence was never said" : null, note: `Mock note for ${key}.` })),
+    inconsistencies: [
+      { said: quote, cv: "a line that is not in the CV at all", fix: "Invented: must be dropped." },
+    ],
+    top_fixes: [
+      { title: "Lead with a number", why: "Your answers had few results.", tag: "Content", drill: ["What result are you proudest of, and what was the number?", "Tell me about a project where you measured the impact."] },
+      { title: "Use STAR", why: "Stories wandered.", tag: "Structure", drill: ["Walk me through a hard problem using situation, task, action, result.", "Tell me about a time a plan failed."] },
+      { title: "Own your part", why: "Too much 'we'.", tag: "Ownership", drill: ["What exactly did you own on your last project?", "Which decision on your CV was yours alone?"] },
+    ],
+    directors_cut: [
+      { question: "", before: quote, after: `${first} My part was the analysis, and the team shipped it.`, note: "Say what you owned." },
+      { question: "", before: quote, after: "I grew revenue by 900% in a week.", note: "Invented number: must be dropped." },
+    ],
+    archetype: "The Humble Hero",
+    headline: "PROMISING, BUT TIGHTEN THE SCRIPT.",
+    strongest: quote,
+    weakest: "never said this either",
   };
 }
