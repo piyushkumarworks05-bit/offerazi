@@ -200,8 +200,8 @@ export function QuestionBank({
       <div className="grid grid-cols-12 gap-space-lg items-start mb-space-xl">
         {/* LEFT COLUMN: Question List */}
         <div className="col-span-12 lg:col-span-5 flex flex-col gap-space-md">
-          <div className="flex items-center justify-between px-space-xs pb-space-xs">
-            <div className="flex items-center gap-space-sm">
+          <div className="flex flex-wrap items-center justify-between gap-x-space-sm gap-y-space-xs px-space-xs pb-space-xs">
+            <div className="flex flex-wrap items-center gap-space-sm min-w-0">
               <h2 className="font-headline-md text-headline-md text-primary tracking-wide">LEAKED REPERTOIRE</h2>
               <span className="bg-surface-container text-lime font-label-caps text-label-caps px-space-xs py-1 rounded">SORT: LIKELIHOOD</span>
             </div>

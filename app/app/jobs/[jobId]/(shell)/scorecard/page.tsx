@@ -684,7 +684,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
                         <div className="mt-3 pt-2 border-t border-border-dark flex items-center justify-between gap-2 text-xs">
                           <span className="font-mono text-on-surface-variant text-xs font-semibold">Scene {String(i + 1).padStart(2, "0")} · {f.tag}</span>
                           {f.copy && (
-                            <StitchCopy className="inline-flex items-center gap-2 px-3 py-1 bg-lime text-ink hover:bg-primary-fixed-dim text-xs font-bold rounded-lg shadow-[1px_1px_0px_#000000] border border-ink transition-all" text={f.copy} label="Copy the stronger take">
+                            <StitchCopy className="inline-flex items-center gap-2 px-3 py-1 bg-lime text-ink hover:bg-primary-fixed-dim text-xs font-bold rounded-lg shadow-[1px_1px_0px_#000000] border border-ink transition-all" text={f.copy} label="Adopt Script: copy the stronger take">
                               <span aria-hidden className="material-symbols-outlined icon-sm font-bold">movie_filter</span>
                               <span>Adopt Script</span>
                             </StitchCopy>

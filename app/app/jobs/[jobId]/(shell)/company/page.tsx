@@ -177,7 +177,7 @@ function Dossier({ brief, company, site, asOf }: { brief: Brief; company: string
                 <div className={`w-11 h-11 rounded-full ${i % 2 ? "bg-pink" : "bg-violet"} text-paper font-headline-md text-xl flex items-center justify-center shrink-0 shadow-[0_2px_0_0_#000000]`}>{initials(p.name)}</div>
                 <div className="min-w-0">
                   <div className="font-body-md text-body-md font-bold text-ink leading-tight">{p.name}</div>
-                  <div className="font-body-sm text-body-sm text-ink/80 truncate mt-0.5">{p.title}</div>
+                  <div className="font-body-sm text-body-sm text-ink/80 truncate mt-0.5" title={p.title}>{p.title}</div>
                 </div>
               </div>
             ))}

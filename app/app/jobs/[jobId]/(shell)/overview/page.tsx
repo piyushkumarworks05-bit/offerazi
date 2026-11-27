@@ -98,9 +98,9 @@ export default async function OverviewPage({ params }: Props) {
             <h1 className="font-display-hero text-h1 text-primary uppercase tracking-wide">
               {greeting()}, {first}. Cameras are on you.
             </h1>
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-col items-start sm:flex-row sm:items-center gap-2 pt-1">
               <span className="font-sticker-label text-sticker-label bg-surface-container-high border border-border-dark text-lime px-3 py-1 rounded font-bold uppercase tracking-caps">{company}</span>
-              <span aria-hidden className="text-outline text-xs">•</span>
+              <span aria-hidden className="hidden sm:inline text-outline text-xs">•</span>
               <p className="font-body-md text-body-md text-on-surface-variant font-medium">
                 {job.role_title || "Role"} track · Round {ctx.round1Done ? 2 : 1} Simulation
               </p>
@@ -253,14 +253,14 @@ export default async function OverviewPage({ params }: Props) {
               <span aria-hidden className="w-2 h-2 rounded-full bg-pink animate-pulse"></span>
               <span className="font-sticker-label text-xs bg-gold text-ink px-2 py-1 rounded font-bold uppercase tracking-caps border border-black shadow-[1px_1px_0_0_#000000] -rotate-1 leading-none">DIRECTOR ROAST</span>
             </div>
-            <div className="flex items-start md:items-center gap-2 min-w-0 md:truncate font-body-sm text-sm text-on-surface leading-snug md:leading-none">
+            <div className="flex items-start md:items-center gap-2 min-w-0 font-body-sm text-sm text-on-surface leading-snug">
               <span aria-hidden className="material-symbols-outlined text-gold icon-sm shrink-0">campaign</span>
-              <span className="md:truncate">
+              <span className="min-w-0">
                 {totalQuestions === 0 ? (
                   <>“No script yet. Write your questions and start rehearsing, star.”</>
                 ) : (
                   <>
-                    “You&apos;ve rehearsed <span className="text-lime font-bold">{practised} questions</span>. {company} could ask <span className="text-pink font-bold">{totalQuestions}</span> — that’s a <strong className="text-pink">{deficit}-scene deficit</strong>, star.”
+                    “You&apos;ve rehearsed <span className="text-lime font-bold">{practised} question{practised === 1 ? "" : "s"}</span>. {company} could ask <span className="text-pink font-bold">{totalQuestions}</span> — that’s a <strong className="text-pink">{deficit}-scene deficit</strong>, star.”
                   </>
                 )}
               </span>
@@ -311,8 +311,8 @@ export default async function OverviewPage({ params }: Props) {
                     : "Every JD skill shows up on your CV."}
               </p>
             </div>
-            <div className="flex items-center justify-between pt-1">
-              <span className="inline-flex items-center gap-2 bg-ink text-primary group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
+              <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 bg-ink text-primary group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
                 <span>{weakSpots === null ? "Tailor my résumé" : "Drill them"}</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
@@ -352,8 +352,8 @@ export default async function OverviewPage({ params }: Props) {
                 {tailored ? `ATS score, after edits for ${company} keywords` : "ATS score appears once your résumé is tailored"}
               </p>
             </div>
-            <div className="flex items-center justify-between pt-1">
-              <span className="inline-flex items-center gap-2 bg-ink text-primary group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
+              <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 bg-ink text-primary group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
                 <span>Open résumé</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
@@ -380,8 +380,8 @@ export default async function OverviewPage({ params }: Props) {
                 {roundsDone === 2 ? "Both rounds done. Retake any time to sharpen the scene." : "AI interviewer Naisha is waiting. Cold feet don’t clear rounds."}
               </p>
             </div>
-            <div className="flex items-center justify-between pt-1">
-              <span className="inline-flex items-center gap-2 bg-ink text-lime group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
+              <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 bg-ink text-lime group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
                 <span>Face Naisha</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
@@ -411,8 +411,8 @@ export default async function OverviewPage({ params }: Props) {
                   : `${practised} of ${totalQuestions} practised. ${weakQuestions.length > 0 ? "Answers under 6/10 land here until you beat them." : "Likely questions, not leaked ones."}`}
               </p>
             </div>
-            <div className="flex items-center justify-between pt-1">
-              <span className="inline-flex items-center gap-2 bg-ink text-primary group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
+              <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 bg-ink text-primary group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
                 <span>{weakQuestions.length > 0 ? "Fix the first one" : totalQuestions > 0 ? "See them" : "Write them"}</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>

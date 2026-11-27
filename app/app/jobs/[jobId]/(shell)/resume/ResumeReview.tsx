@@ -474,11 +474,11 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
                         onClick={() => setSkill(m.skill, "have")}
                         className={`w-full flex items-center justify-between gap-2 bg-surface-container-high hover:bg-surface-bright ${t.btn} font-body-sm text-body-sm font-bold py-3 px-4 rounded-lg shadow-[0_2px_0_0_#000000] transition-all cursor-pointer group`}
                       >
-                        <span className="flex items-center gap-2">
+                        <span className="flex items-center gap-2 min-w-0 text-left">
                           <span aria-hidden className={`material-symbols-outlined text-base ${t.iconTone}`}>{v === "have" ? "check_circle" : t.icon}</span>
                           <span>I have this experience</span>
                         </span>
-                        <span className={`font-label-caps text-xs ${t.tag} text-ink px-2 py-1 rounded font-bold uppercase tracking-caps group-hover:scale-105 transition-transform`}>
+                        <span className={`shrink-0 whitespace-nowrap font-label-caps text-xs ${t.tag} text-ink px-2 py-1 rounded font-bold uppercase tracking-caps group-hover:scale-105 transition-transform`}>
                           {v === "have" ? "ADDED" : "+ ADD STUB"}
                         </span>
                       </button>

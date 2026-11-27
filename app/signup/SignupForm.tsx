@@ -129,8 +129,8 @@ export function SignupForm() {
     <div className="s02 bg-ink font-body-md text-on-surface antialiased selection:bg-lime selection:text-ink">
       <header className="fixed top-0 left-0 right-0 z-50 bg-ink/90 backdrop-blur-xl border-b border-border-dark">
         <div className="h-topbar max-w-content mx-auto px-page flex items-center justify-between">
-          <Link className="flex min-h-tap items-center gap-2 group" href="/" aria-label="Offerazi home">
-            <span className="font-headline-md text-headline-md tracking-wide uppercase text-lime group-hover:opacity-90 transition-opacity">OFFERAZI</span>
+          <Link className="flex min-h-tap items-center gap-2 group" href="/" aria-label="Offerazi Premiere home">
+            <span className="font-headline-md text-headline-md tracking-wide uppercase text-lime group-hover:opacity-90 transition-opacity">OFFERAZI</span>{" "}
             <span className="font-sticker-label text-sticker-label bg-pink text-ink px-space-xs py-1 rounded -rotate-2 uppercase font-black badge-tactile-wobble" style={{ "--base-rot": "-2deg" } as React.CSSProperties}>
               PREMIERE
             </span>

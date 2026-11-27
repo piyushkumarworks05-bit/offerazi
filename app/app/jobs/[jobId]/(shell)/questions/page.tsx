@@ -80,7 +80,7 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
         </Link>
         <div className="flex items-center gap-space-md flex-wrap justify-end">
           <span className="font-body-sm text-body-sm text-outline hidden sm:inline-block" data-testid="practise-count">
-            Step 3 of 5 {done ? "Complete" : "In progress"} • {practised} of {PRACTISE_GOAL} practised • {remaining} questions remaining in bucket
+            Step 3 of 5 {done ? "Complete" : "In progress"} • {practised} of {PRACTISE_GOAL} practised • {remaining} question{remaining === 1 ? "" : "s"} remaining in bucket
           </span>
           {total > 0 && <StitchMarkDone jobId={jobId} step="questions" done={done} label="I've practised" doneLabel="Questions done" />}
           <Link

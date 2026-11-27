@@ -203,7 +203,7 @@ function Sidebar({
                       className="relative bg-[#161B18] border-l-2 border-lime px-3 py-2 min-h-tap rounded-lg text-primary cursor-pointer transition-all flex items-center justify-between"
                     >
                       <div className="flex flex-col min-w-0">
-                        <span className="font-body-md text-sm font-bold text-lime truncate">{name}</span>
+                        <span className="font-body-md text-sm font-bold text-lime truncate" title={j.company || undefined}>{name}</span>
                         <span className="font-body-sm text-xs text-[#8d937b]">{j.role || "Role not set"}</span>
                       </div>
                       <div aria-hidden className="w-3.5 h-3.5 rounded-full border-2 border-lime flex items-center justify-center shrink-0">
@@ -219,7 +219,7 @@ function Sidebar({
                     className="px-3 py-2 min-h-tap rounded-lg text-primary hover:bg-[#161B18]/60 cursor-pointer transition-all flex items-center justify-between"
                   >
                     <div className="flex flex-col min-w-0">
-                      <span className="font-body-md text-sm font-bold text-on-surface truncate">{name}</span>
+                      <span className="font-body-md text-sm font-bold text-on-surface truncate" title={j.company || undefined}>{name}</span>
                       <span className="font-body-sm text-xs text-[#8d937b]">{j.role || "Role not set"}</span>
                     </div>
                     <span className="font-label-caps text-xs bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-2 py-1 rounded font-bold uppercase tracking-caps shrink-0">
@@ -299,7 +299,7 @@ function Sidebar({
           <span aria-hidden className="material-symbols-outlined text-[#0F1210] icon-md">person</span>
         </div>
         <div className="flex flex-col min-w-0">
-          <span className="font-body-sm text-sm font-bold text-primary truncate leading-snug">{userName}</span>
+          <span className="font-body-sm text-sm font-bold text-primary truncate leading-snug" title={userName}>{userName}</span>
           <div className="flex items-center gap-2">
             <span className="font-body-sm text-xs text-lime font-medium leading-none">Candidate • Ready</span>
           </div>
@@ -432,7 +432,7 @@ function AccountMenu({ userName, className }: { userName: string; className: str
       </button>
       {open && (
         <div role="menu" className="absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border-dark bg-[#161B18] shadow-[2px_2px_0_0_#000000]">
-          <p className="truncate border-b border-border-dark px-4 py-3 font-body-sm text-sm font-bold text-primary">{userName}</p>
+          <p className="truncate border-b border-border-dark px-4 py-3 font-body-sm text-sm font-bold text-primary" title={userName}>{userName}</p>
           <Link
             role="menuitem"
             href="/app/settings"

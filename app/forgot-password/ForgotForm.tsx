@@ -55,7 +55,7 @@ export function ForgotForm() {
           <div className="relative flex items-center">
             <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">mark_email_unread</span>
             <input
-              className="w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
+              className="w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high transition-colors"
               id="input-recovery-email"
               placeholder="piyush@example.com"
               required

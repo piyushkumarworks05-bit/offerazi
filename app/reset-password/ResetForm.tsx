@@ -41,7 +41,7 @@ export function ResetForm() {
   }
 
   const inputClass =
-    "w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors";
+    "w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high transition-colors";
 
   return (
     <div className="flex flex-col">

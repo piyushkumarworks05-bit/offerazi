@@ -83,7 +83,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
           <div className="relative flex items-center">
             <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">alternate_email</span>
             <input
-              className="w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
+              className="w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high transition-colors"
               id="input-email"
               placeholder="your.email@domain.com"
               type="email"
@@ -113,7 +113,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
           <div className="relative flex items-center">
             <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">lock</span>
             <input
-              className="w-full bg-surface-container rounded-field pl-12 pr-12 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
+              className="w-full bg-surface-container rounded-field pl-12 pr-12 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high transition-colors"
               id="input-password"
               placeholder="••••••••••••"
               type={showPassword ? "text" : "password"}

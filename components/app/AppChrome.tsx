@@ -175,8 +175,8 @@ function Sidebar({
                     {initials(j.company || "Job")}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{j.company || "Untitled job"}</span>
-                    <span className="block truncate text-xs text-muted">{j.role || "Role not set"}</span>
+                    <span className="block truncate font-semibold" title={j.company || undefined}>{j.company || "Untitled job"}</span>
+                    <span className="block truncate text-xs text-muted" title={j.role || undefined}>{j.role || "Role not set"}</span>
                   </span>
                   {j.status === "onboarding" && <span className="font-mono text-[9px] font-bold text-gold">SETUP</span>}
                 </Link>
@@ -251,7 +251,7 @@ function Sidebar({
           {initials(userName)}
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-sm font-semibold text-fg-strong">{userName}</span>
+          <span className="block truncate text-sm font-semibold text-fg-strong" title={userName}>{userName}</span>
           <span className="block text-xs text-muted">Settings</span>
         </span>
       </Link>
@@ -366,7 +366,7 @@ function AvatarMenu({ userName }: { userName: string }) {
       </button>
       {open && (
         <div role="menu" className="absolute right-0 mt-2 w-52 overflow-hidden rounded-field border-2 border-black bg-card-2 shadow-[var(--shadow-pop-lg)]">
-          <p className="truncate border-b border-line px-4 py-3 text-sm font-semibold">{userName}</p>
+          <p className="truncate border-b border-line px-4 py-3 text-sm font-semibold" title={userName}>{userName}</p>
           <Link role="menuitem" href="/app/settings" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-3 text-sm hover:bg-card-3">
             <Icon name="settings" /> Settings
           </Link>

@@ -166,7 +166,7 @@ export function ScenePremiere(p: Props) {
                     <div className="min-w-0">
                       <div className="font-label-caps text-xs text-gold uppercase tracking-caps font-bold flex items-center gap-2 mb-2">
                         <Sym name="local_activity" className="icon-sm text-gold" />
-                        <span className="truncate">{p.company} &amp; OFFERAZI STUDIOS PRESENT</span>
+                        <span className="truncate" title={`${p.company} & OFFERAZI STUDIOS PRESENT`}>{p.company} &amp; OFFERAZI STUDIOS PRESENT</span>
                       </div>
                       <div className="flex items-center gap-3 flex-wrap">
                         <span className="font-headline-md text-3xl md:text-5xl text-paper uppercase tracking-wide leading-tight font-black break-all">{firstName}</span>
