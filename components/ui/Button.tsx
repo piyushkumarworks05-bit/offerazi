@@ -20,15 +20,15 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "py-2 px-4 font-label-caps text-label-caps gap-1.5",
-  md: "py-3 px-6 font-sticker-label text-sticker-label gap-2",
-  lg: "py-4 px-8 font-sticker-label text-sticker-label gap-2",
+  sm: "tap-target h-control-sm px-4 font-label-caps text-label-caps gap-2",
+  md: "h-control-md px-6 font-sticker-label text-sticker-label gap-2",
+  lg: "h-control-lg px-8 font-sticker-label text-sticker-label gap-2",
 };
 
 export function buttonClasses(variant: ButtonVariant = "lime", size: Size = "md", className?: string) {
   return cn(
     "inline-flex select-none items-center justify-center rounded-full uppercase whitespace-nowrap",
-    "transition-all duration-150 enabled:active:scale-[0.99]",
+    "transition-all duration-fast ease-standard enabled:active:scale-[0.99]",
     "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
@@ -66,9 +66,9 @@ export function Button({
       className={buttonClasses(variant, size, className)}
       {...rest}
     >
-      {loading ? <Icon name="progress_activity" className="animate-spin text-[20px]" /> : icon && <Icon name={icon} className="text-[20px]" />}
+      {loading ? <Icon name="progress_activity" className="animate-spin icon-md" /> : icon && <Icon name={icon} className="icon-md" />}
       <span>{children}</span>
-      {iconRight && !loading && <Icon name={iconRight} className="text-[20px]" />}
+      {iconRight && !loading && <Icon name={iconRight} className="icon-md" />}
     </button>
   );
 }
@@ -85,9 +85,9 @@ export function ButtonLink({
 }: CommonProps & { href: string } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   return (
     <Link href={href} className={buttonClasses(variant, size, className)} {...rest}>
-      {icon && <Icon name={icon} className="text-[20px]" />}
+      {icon && <Icon name={icon} className="icon-md" />}
       <span>{children}</span>
-      {iconRight && <Icon name={iconRight} className="text-[20px]" />}
+      {iconRight && <Icon name={iconRight} className="icon-md" />}
     </Link>
   );
 }

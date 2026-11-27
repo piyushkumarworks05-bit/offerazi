@@ -26,7 +26,7 @@ export function Sticker({
     <span
       style={{ transform: `rotate(${rotate}deg)` }}
       className={cn(
-        "inline-flex max-w-full select-none items-center gap-1 whitespace-nowrap rounded px-3.5 py-1.5 font-sticker-label text-sticker-label uppercase shadow-[0_4px_0_0_#0F1210]",
+        "inline-flex max-w-full select-none items-center gap-1 whitespace-nowrap rounded px-4 py-2 font-sticker-label text-sticker-label uppercase shadow-[0_4px_0_0_#0F1210]",
         TONES[tone],
         className,
       )}

@@ -71,10 +71,10 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
       {/* PAGE FOOTER NAVIGATION */}
       <nav aria-label="Step navigation" className="w-full pt-space-xl pb-space-xl mt-space-md flex items-center justify-between flex-wrap gap-space-md">
         <Link
-          className="flex items-center gap-space-xs text-on-surface hover:text-lime font-title-md text-title-md transition-colors px-space-md py-space-sm rounded-full hover:bg-card-dark"
+          className="flex items-center gap-space-xs text-on-surface hover:text-lime font-title-md text-title-md transition-colors px-4 h-control-md rounded-full hover:bg-card-dark"
           href={stepHref(jobId, "company")}
         >
-          <span aria-hidden className="material-symbols-outlined text-[20px]">arrow_back</span>
+          <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
           <span>Back: Company Prep</span>
         </Link>
         <div className="flex items-center gap-space-md flex-wrap justify-end">
@@ -83,11 +83,11 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
           </span>
           {total > 0 && <StitchMarkDone jobId={jobId} step="questions" done={done} label="I've practised" doneLabel="Questions done" />}
           <Link
-            className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-title-md px-space-lg py-space-sm rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]"
+            className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-title-md px-6 h-control-md rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]"
             href={stepHref(jobId, "interview")}
           >
             <span>Next: Mock interview</span>
-            <span aria-hidden className="material-symbols-outlined text-[20px]">arrow_forward</span>
+            <span aria-hidden className="material-symbols-outlined icon-md">arrow_forward</span>
           </Link>
         </div>
       </nav>

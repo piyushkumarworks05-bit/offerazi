@@ -59,7 +59,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
       </p>
       {(failed || linkError) && (
         <div role="alert" className="mb-6 p-4 rounded-lg bg-surface-container-highest shadow-md flex items-start gap-3" id="error-alert-box">
-          <span className="material-symbols-outlined text-pink text-[22px] flex-shrink-0 mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <span className="material-symbols-outlined text-pink icon-lg flex-shrink-0 mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
             error
           </span>
           <div className="flex-1">
@@ -74,16 +74,16 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
           </div>
         </div>
       )}
-      <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
-        <div className="flex flex-col gap-1.5">
+      <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
+        <div className="flex flex-col gap-2">
           <label className="font-label-caps text-label-caps text-on-surface flex items-center justify-between" htmlFor="input-email">
             <span>REGISTERED WORK EMAIL</span>
             <span className="text-on-surface-variant font-body-sm text-body-sm">e.g. name@company.com</span>
           </label>
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">alternate_email</span>
+            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">alternate_email</span>
             <input
-              className="w-full bg-surface-container rounded-lg pl-11 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
+              className="w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
               id="input-email"
               placeholder="your.email@domain.com"
               type="email"
@@ -101,19 +101,19 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
           </div>
           <StitchFieldError id="input-email-error" msg={errors.email} />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-password">
               SECURITY SCRIPT (PASSWORD)
             </label>
-            <Link className="font-label-caps text-label-caps text-gold hover:text-lime transition-colors" href="/forgot-password">
+            <Link className="tap-target font-label-caps text-label-caps text-gold hover:text-lime transition-colors" href="/forgot-password">
               FORGOT PASSWORD?
             </Link>
           </div>
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">lock</span>
+            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">lock</span>
             <input
-              className="w-full bg-surface-container rounded-lg pl-11 pr-11 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
+              className="w-full bg-surface-container rounded-field pl-12 pr-12 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
               id="input-password"
               placeholder="••••••••••••"
               type={showPassword ? "text" : "password"}
@@ -130,11 +130,11 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
             <button
               aria-label={showPassword ? "Hide password" : "Show password"}
               aria-pressed={showPassword}
-              className="absolute right-3.5 text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center p-1"
+              className="absolute right-1 size-tap rounded-full text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center"
               type="button"
               onClick={() => setShowPassword((v) => !v)}
             >
-              <span className="material-symbols-outlined text-[20px]" id="eye-icon">
+              <span className="material-symbols-outlined icon-md" id="eye-icon">
                 {showPassword ? "visibility_off" : "visibility"}
               </span>
             </button>
@@ -142,7 +142,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
           <StitchFieldError id="input-password-error" msg={errors.password} />
         </div>
         <div className="flex items-center justify-between pt-1">
-          <label className="flex items-center gap-2.5 cursor-pointer select-none">
+          <label className="flex items-center gap-3 cursor-pointer select-none">
             <input
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
@@ -154,7 +154,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
         </div>
         <div className="pt-2">
           <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase py-4 rounded-full transition-all duration-150 flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
+            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
@@ -166,11 +166,11 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
           </button>
         </div>
       </form>
-      <div className="mt-6 pt-5 text-center bg-surface-container/50 rounded-lg p-3">
+      <div className="mt-6 pt-6 text-center bg-surface-container/50 rounded-lg p-3">
         <span className="font-body-sm text-body-sm text-on-surface-variant">New protagonist in town? </span>
-        <Link className="font-title-md text-title-md text-lime hover:underline inline-flex items-center gap-0.5 ml-1" href="/start">
+        <Link className="font-title-md text-title-md text-lime hover:underline inline-flex items-center gap-1 ml-1" href="/start">
           Upload your CV to start
-          <span className="material-symbols-outlined text-[16px]">north_east</span>
+          <span className="material-symbols-outlined icon-sm">north_east</span>
         </Link>
       </div>
     </div>

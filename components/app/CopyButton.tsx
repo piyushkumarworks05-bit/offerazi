@@ -20,7 +20,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
       aria-label={`${label}: ${text}`}
       className="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-card-2 hover:text-fg"
     >
-      <Icon name="content_copy" className="text-[18px]" />
+      <Icon name="content_copy" className="icon-md" />
     </button>
   );
 }

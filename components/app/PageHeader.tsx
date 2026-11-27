@@ -15,9 +15,9 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-6">
       <div className="min-w-0 max-w-3xl">
-        <p className="font-mono text-[11px] font-bold tracking-widest text-muted uppercase">{kicker}</p>
-        <h1 className="mt-2 font-display text-5xl leading-[0.95] text-fg-strong uppercase sm:text-6xl">{title}</h1>
-        {sub && <p className="mt-3 text-fg">{sub}</p>}
+        <p className="font-mono text-xs font-bold tracking-caps text-muted uppercase">{kicker}</p>
+        <h1 className="mt-2 font-display text-h1 text-fg-strong uppercase">{title}</h1>
+        {sub && <p className="mt-3 text-body-l text-fg">{sub}</p>}
       </div>
       {aside}
     </div>

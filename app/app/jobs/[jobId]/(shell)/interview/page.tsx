@@ -22,8 +22,8 @@ export default async function InterviewPage({ params }: Props) {
 
       {/* BOTTOM WORKSPACE FOOTER */}
       <nav aria-label="Step navigation" className="w-full bg-ink py-space-md px-space-lg rounded-xl mb-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-[4px_4px_0px_#000000]">
-        <Link className="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors font-title-md text-[14px]" href={stepHref(jobId, "questions")}>
-          <span aria-hidden className="material-symbols-outlined text-[18px]">arrow_back</span>
+        <Link className="flex min-h-tap items-center gap-2 rounded-md text-on-surface-variant hover:text-on-surface transition-colors font-title-md text-sm" href={stepHref(jobId, "questions")}>
+          <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
           <span>Back: Questions</span>
         </Link>
         <div className="flex items-center gap-space-xs text-on-surface-variant text-body-sm text-center">
@@ -31,9 +31,9 @@ export default async function InterviewPage({ params }: Props) {
           <span>{rounds ? `${rounds} round${rounds === 1 ? "" : "s"} done` : "No rounds yet"}</span>
         </div>
         {ctx.scorecardUnlocked ? (
-          <Link className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-[14px] px-space-md py-space-sm rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]" href={stepHref(jobId, "scorecard")}>
+          <Link className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-sm px-4 h-control-md rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]" href={stepHref(jobId, "scorecard")}>
             <span>Next: Scorecard</span>
-            <span aria-hidden className="material-symbols-outlined text-[18px] font-bold">arrow_forward</span>
+            <span aria-hidden className="material-symbols-outlined icon-md font-bold">arrow_forward</span>
           </Link>
         ) : (
           <span className="text-on-surface-variant text-body-sm">Scorecard unlocks after a round</span>

@@ -7,17 +7,17 @@ import Link from "next/link";
 export function StitchTopBar({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <header className="fixed top-0 w-full z-50 bg-ink border-b border-border-dark">
-      <div className="h-[72px] max-w-[1440px] mx-auto px-margin flex items-center justify-between">
-        <Link className="flex items-center gap-space-xs" href="/" aria-label="Offerazi home">
-          <span className="font-headline-md text-headline-md tracking-wider text-primary uppercase">OFFERAZI</span>
-          <span aria-hidden className="material-symbols-outlined text-lime text-[20px] select-none">auto_awesome</span>
+      <div className="h-topbar max-w-content mx-auto px-page flex items-center justify-between">
+        <Link className="flex items-center gap-1" href="/" aria-label="Offerazi home">
+          <span className="font-headline-md text-headline-md tracking-wide text-primary uppercase leading-none">OFFERAZI</span>
+          <span aria-hidden className="material-symbols-outlined text-lime icon-md select-none">auto_awesome</span>
         </Link>
         <nav className="flex items-center gap-space-md">
-          <Link className="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href={signedIn ? "/app" : "/login"}>
+          <Link className="inline-flex min-h-tap items-center rounded-md font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href={signedIn ? "/app" : "/login"}>
             {signedIn ? "My prep" : "Log in"}
           </Link>
-          <div aria-hidden className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-            <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          <div aria-hidden className="w-9 h-9 rounded-full bg-primary flex items-center justify-center">
+            <span className="material-symbols-outlined text-on-primary icon-md">person</span>
           </div>
         </nav>
       </div>

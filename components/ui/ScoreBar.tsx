@@ -19,7 +19,7 @@ export function ScoreBar({
   return (
     <div className={cn("w-full", className)}>
       <div className="mb-1 flex items-baseline justify-between gap-2 text-xs">
-        <span className="font-bold uppercase tracking-wide">{label}</span>
+        <span className="font-bold uppercase tracking-caps">{label}</span>
         {showValue && (
           <span className="font-mono font-bold">
             {max === 100 ? `${Math.round(value)}%` : `${value.toFixed(1)}/${max}`}
@@ -34,7 +34,7 @@ export function ScoreBar({
         aria-valuemin={0}
         aria-valuemax={max}
       >
-        <div className={cn("h-full rounded-full transition-[width] duration-500", tone)} style={{ width: `${pct}%` }} />
+        <div className={cn("h-full rounded-full transition-[width] duration-slow", tone)} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

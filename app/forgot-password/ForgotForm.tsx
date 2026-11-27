@@ -47,15 +47,15 @@ export function ForgotForm() {
       <p className="font-body-md text-body-md text-on-surface-variant mb-6">
         Enter the email tied to your prep dossier and we&apos;ll dispatch an instant magic script reset straight to your inbox.
       </p>
-      <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
-        <div className="flex flex-col gap-1.5">
+      <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
+        <div className="flex flex-col gap-2">
           <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-recovery-email">
             YOUR RECOVERY EMAIL
           </label>
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">mark_email_unread</span>
+            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">mark_email_unread</span>
             <input
-              className="w-full bg-surface-container rounded-lg pl-11 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
+              className="w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors"
               id="input-recovery-email"
               placeholder="piyush@example.com"
               required
@@ -76,7 +76,7 @@ export function ForgotForm() {
         </div>
         <div className="pt-2">
           <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase py-4 rounded-full transition-all duration-150 flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
+            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
@@ -95,7 +95,7 @@ export function ForgotForm() {
       )}
       <div className="mt-6 pt-2 text-center">
         <Link className="font-title-md text-title-md text-on-surface-variant hover:text-paper inline-flex items-center gap-1 transition-colors" href="/login">
-          <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span className="material-symbols-outlined icon-md">arrow_back</span>
           Back to safe log in
         </Link>
       </div>

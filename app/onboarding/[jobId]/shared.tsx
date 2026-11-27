@@ -14,7 +14,7 @@ export function HelpButton({
   className,
   labelClassName,
   icon = "help",
-  iconClassName = "text-[16px]",
+  iconClassName = "text-base",
   children,
 }: {
   label: string;
@@ -47,7 +47,7 @@ export function HelpButton({
         </span>
       </button>
       {open && (
-        <div id={id} role="dialog" aria-label={label} className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] z-[60] bg-card-dark border border-border-dark rounded-lg shadow-[4px_4px_0px_#000000] p-4 text-left font-body-sm text-[12px] leading-5 text-on-surface normal-case tracking-normal font-normal">
+        <div id={id} role="dialog" aria-label={label} className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] z-[60] bg-card-dark border border-border-dark rounded-lg shadow-[4px_4px_0px_#000000] p-4 text-left font-body-sm text-xs leading-5 text-on-surface normal-case tracking-normal font-normal">
           {children}
         </div>
       )}
@@ -89,15 +89,15 @@ export function Sym({ name, className = "" }: { name: string; className?: string
 export function Logo({ tone = "plain" }: { tone?: "plain" | "lime" }) {
   if (tone === "lime") {
     return (
-      <Link href="/app" className="font-headline-md text-headline-md tracking-wider text-lime uppercase">
+      <Link href="/app" className="font-headline-md text-headline-md tracking-wide text-lime uppercase">
         OFFERAZI
       </Link>
     );
   }
   return (
     <Link href="/app" className="flex items-center gap-space-xs group">
-      <Sym name="auto_awesome" className="text-lime text-[26px] transition-transform duration-200 group-hover:rotate-12" />
-      <span className="font-headline-md text-headline-md tracking-wider text-primary uppercase flex items-center gap-1.5">
+      <Sym name="auto_awesome" className="text-lime icon-lg transition-transform duration-fast group-hover:rotate-12" />
+      <span className="font-headline-md text-headline-md tracking-wide text-primary uppercase flex items-center gap-2">
         OFFERAZI
       </span>
     </Link>
@@ -107,7 +107,7 @@ export function Logo({ tone = "plain" }: { tone?: "plain" | "lime" }) {
 export function Avatar({ name }: { name: string }) {
   return (
     <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center border border-border-dark" title={name}>
-      <Sym name="person" className="text-on-primary text-[18px]" />
+      <Sym name="person" className="text-on-primary icon-md" />
       <span className="sr-only">Signed in as {name}</span>
     </div>
   );

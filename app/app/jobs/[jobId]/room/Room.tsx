@@ -200,9 +200,9 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
       <header className="h-16 border-b border-ink-border bg-ink-deep/90 px-6 flex items-center justify-between z-30 select-none backdrop-blur-sm">
         {/* Left: Round Tag & Session Details */}
         <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-2.5 bg-ink-card px-3 py-1.5 rounded-lg border border-ink-border">
+          <div className="flex items-center space-x-3 bg-ink-card px-3 py-2 rounded-lg border border-ink-border">
             <span aria-hidden className="w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
-            <span className="font-sora font-semibold text-xs tracking-wider uppercase text-paper">{round === 1 ? "ROUND 1 · ROLE INTERVIEW" : "ROUND 2 · HR INTERVIEW"}</span>
+            <span className="font-sora font-semibold text-xs tracking-caps uppercase text-paper">{round === 1 ? "ROUND 1 · ROLE INTERVIEW" : "ROUND 2 · HR INTERVIEW"}</span>
           </div>
           <div aria-hidden className="h-4 w-px bg-ink-border"></div>
           <div className="flex items-center space-x-2">
@@ -213,7 +213,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
 
         {/* Center: Timer & Mode */}
         <div className="flex items-center space-x-6">
-          <div className="flex items-center space-x-2 bg-ink-card/80 border border-ink-border px-4 py-1.5 rounded-lg">
+          <div className="flex items-center space-x-2 bg-ink-card/80 border border-ink-border px-4 py-2 rounded-lg">
             <svg aria-hidden="true" className="w-3.5 h-3.5 text-paper/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" strokeWidth="2" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6l4 2" />
@@ -226,7 +226,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
           <div className="flex items-center space-x-2 text-xs text-paper/70">
             <span aria-hidden className="w-2 h-2 rounded-full bg-sky"></span>
             <span>Transcript only</span>
-            <span className="text-paper/40 text-[10px] bg-ink-card px-1.5 py-0.5 rounded border border-ink-border">Zero Video Recording</span>
+            <span className="text-paper/40 text-xs bg-ink-card px-2 py-1 rounded border border-ink-border">Zero Video Recording</span>
           </div>
         </div>
 
@@ -237,7 +237,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             type="button"
             aria-haspopup="dialog"
             onClick={() => setTechOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-ink-card border border-ink-border text-xs text-paper/80 hover:text-lime hover:border-lime/40 transition flex items-center space-x-1.5"
+            className="px-3 py-2 rounded-lg bg-ink-card border border-ink-border text-xs text-paper/80 hover:text-lime hover:border-lime/40 transition flex items-center space-x-2"
           >
             <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -251,7 +251,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             aria-expanded={planOpen}
             aria-controls="planPanel"
             onClick={() => setPlanOpen((o) => !o)}
-            className="px-3 py-1.5 rounded-lg bg-ink-card border border-ink-border text-xs text-paper/80 hover:text-paper hover:border-paper/40 transition flex items-center space-x-1.5"
+            className="px-3 py-2 rounded-lg bg-ink-card border border-ink-border text-xs text-paper/80 hover:text-paper hover:border-paper/40 transition flex items-center space-x-2"
           >
             <svg aria-hidden="true" className="w-3.5 h-3.5 text-paper/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -264,7 +264,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             type="button"
             aria-haspopup="dialog"
             onClick={() => setConfirming(true)}
-            className="bg-pink text-white font-sora font-semibold text-xs px-4 py-2 rounded-lg hover:bg-pink/90 active:scale-95 transition shadow-sm flex items-center space-x-1.5"
+            className="bg-pink text-white font-sora font-semibold text-xs px-4 py-2 rounded-lg hover:bg-pink/90 active:scale-95 transition shadow-sm flex items-center space-x-2"
           >
             <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 8l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M5 3a2 2 0 00-2 2v1c0 8.284 6.716 15 15 15h1a2 2 0 002-2v-3.28a1 1 0 00-.684-.948l-4.493-1.498a1 1 0 00-1.21.502l-1.13 2.257a11.042 11.042 0 01-5.516-5.517l2.257-1.128a1 1 0 00.502-1.21L9.228 3.683A1 1 0 008.279 3H5z" />
@@ -280,7 +280,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
         <div className="flex-1 flex flex-col justify-between p-6 relative">
           {/* TOP STATUS INDICATOR */}
           <div className="flex justify-between items-center z-10">
-            <div className="inline-flex items-center space-x-2 bg-ink-card/90 border border-ink-border px-3.5 py-1.5 rounded-full backdrop-blur-md">
+            <div className="inline-flex items-center space-x-2 bg-ink-card/90 border border-ink-border px-4 py-2 rounded-full backdrop-blur-md">
               <span aria-hidden className="w-2 h-2 rounded-full bg-lime animate-ping"></span>
               <span aria-hidden className="w-2 h-2 rounded-full bg-lime -ml-4"></span>
               <span className="text-xs font-medium text-paper tracking-wide">{speaking ? "Naisha is speaking…" : "Naisha is listening…"}</span>
@@ -288,7 +288,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             </div>
 
             {/* Role Context Badge (Discreet) */}
-            <div className="text-xs text-paper/50 bg-ink-card/80 border border-ink-border px-3 py-1.5 rounded-lg flex items-center space-x-2">
+            <div className="text-xs text-paper/50 bg-ink-card/80 border border-ink-border px-3 py-2 rounded-lg flex items-center space-x-2">
               <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-gold"></span>
               <span>
                 Target: <strong>{company}</strong>
@@ -310,12 +310,12 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               />
 
               {/* Subtle video call status overlays */}
-              <div className="absolute top-4 left-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
+              <div className="absolute top-4 left-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-3 py-1 rounded-md border border-white/10">
                 <span aria-hidden className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span className="text-[11px] font-medium tracking-wide text-white">Naisha (VP Product Clone)</span>
+                <span className="text-xs font-medium tracking-wide text-white">Naisha (VP Product Clone)</span>
               </div>
 
-              <div className="absolute top-4 right-4 flex items-center space-x-1.5 bg-ink/75 backdrop-blur-md px-2 py-1 rounded-md border border-white/10 text-[11px] text-white/70">
+              <div className="absolute top-4 right-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-2 py-1 rounded-md border border-white/10 text-xs text-white/70">
                 <svg aria-hidden="true" className="w-3 h-3 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
                 </svg>
@@ -327,25 +327,25 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             </div>
 
             {/* LIVE CAPTIONS UNDER HER (Clear, readable, high contrast) */}
-            <div aria-live="polite" className="w-full max-w-3xl mt-4 px-6 py-3.5 bg-ink-card/95 border border-ink-border rounded-xl shadow-lg backdrop-blur-md flex items-start space-x-3">
+            <div aria-live="polite" className="w-full max-w-3xl mt-4 px-6 py-4 bg-ink-card/95 border border-ink-border rounded-xl shadow-lg backdrop-blur-md flex items-start space-x-3">
               <div aria-hidden className="mt-0.5 p-1 rounded bg-ink-border text-paper/60">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
                 </svg>
               </div>
               <div className="flex-1">
-                <div className="text-[11px] font-semibold tracking-wider text-lime uppercase mb-0.5">Live Closed Captions</div>
+                <div className="text-xs font-semibold tracking-caps text-lime uppercase mb-0.5">Live Closed Captions</div>
                 <p className="text-base text-paper font-medium tracking-tight leading-relaxed" data-testid="room-caption">
                   &ldquo;{caption}&rdquo;
                 </p>
                 {showHint && (
                   <p className="mt-2 text-xs text-gold leading-relaxed">
-                    <span className="font-semibold uppercase tracking-wider">Hint: </span>
+                    <span className="font-semibold uppercase tracking-caps">Hint: </span>
                     {plan[idx].hint}
                   </p>
                 )}
               </div>
-              <div className="text-[10px] text-paper/40 self-center font-mono">
+              <div className="text-xs text-paper/40 self-center font-mono">
                 Q{idx + 1} OF {plan.length}
               </div>
             </div>
@@ -355,7 +355,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
           <div className="w-full max-w-4xl mx-auto flex items-end justify-between z-20">
             {/* Contextual Left Info */}
             <div className="w-56 text-xs text-paper/50 flex flex-col justify-end pb-1">
-              <div className="flex items-center space-x-1.5 text-paper/70 mb-0.5">
+              <div className="flex items-center space-x-2 text-paper/70 mb-0.5">
                 <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-sky"></span>
                 <span className="font-medium">Preview Mode</span>
               </div>
@@ -363,7 +363,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             </div>
 
             {/* CENTRE: ROUND CONTROL BUTTONS WITH LABELS */}
-            <div className="flex items-center space-x-5 bg-ink-card/90 border border-ink-border px-6 py-3 rounded-2xl shadow-xl backdrop-blur-md">
+            <div className="flex items-center space-x-6 bg-ink-card/90 border border-ink-border px-6 py-3 rounded-2xl shadow-xl backdrop-blur-md">
               {/* Mic Control */}
               <div className="flex flex-col items-center">
                 <button
@@ -379,7 +379,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                     {mic !== "on" && <path strokeLinecap="round" strokeWidth="2" d="M4 4l16 16" />}
                   </svg>
                 </button>
-                <span aria-hidden className="text-[11px] text-paper/70 font-medium mt-1.5">Mic</span>
+                <span aria-hidden className="text-xs text-paper/70 font-medium mt-2">Mic</span>
               </div>
 
               {/* Camera Control */}
@@ -397,7 +397,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                     {cam !== "on" && <path strokeLinecap="round" strokeWidth="2" d="M4 4l16 16" />}
                   </svg>
                 </button>
-                <span aria-hidden className="text-[11px] text-paper/70 font-medium mt-1.5">Camera</span>
+                <span aria-hidden className="text-xs text-paper/70 font-medium mt-2">Camera</span>
               </div>
 
               <div aria-hidden className="h-8 w-px bg-ink-border my-auto"></div>
@@ -414,7 +414,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
                 </button>
-                <span aria-hidden className="text-[11px] text-paper/70 font-medium mt-1.5">Repeat</span>
+                <span aria-hidden className="text-xs text-paper/70 font-medium mt-2">Repeat</span>
               </div>
 
               {/* Hint */}
@@ -429,9 +429,9 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                   <svg aria-hidden="true" className="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
-                  <span aria-hidden className="absolute -top-1 -right-1 bg-gold text-ink font-unbounded text-[9px] font-bold px-1.5 py-0.2 rounded-full border border-ink">{hintsLeft}</span>
+                  <span aria-hidden className="absolute -top-1 -right-1 bg-gold text-ink font-unbounded text-xs font-bold px-2 py-0.2 rounded-full border border-ink">{hintsLeft}</span>
                 </button>
-                <span aria-hidden className="text-[11px] text-gold font-medium mt-1.5">Hint ({hintsLeft} left)</span>
+                <span aria-hidden className="text-xs text-gold font-medium mt-2">Hint ({hintsLeft} left)</span>
               </div>
 
               {/* Next question */}
@@ -446,12 +446,12 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
-                <span aria-hidden className="text-[11px] text-lime font-medium mt-1.5">{idx < plan.length - 1 ? "Next" : "Finish"}</span>
+                <span aria-hidden className="text-xs text-lime font-medium mt-2">{idx < plan.length - 1 ? "Next" : "Finish"}</span>
               </div>
             </div>
 
             {/* BOTTOM-RIGHT: SMALL SELF-VIEW WITH MIC LEVEL BAR */}
-            <div className="w-56 h-36 rounded-xl bg-ink-card border border-ink-border relative overflow-hidden shadow-2xl flex flex-col justify-between p-2.5 group">
+            <div className="w-56 h-36 rounded-xl bg-ink-card border border-ink-border relative overflow-hidden shadow-2xl flex flex-col justify-between p-3 group">
               <div className="absolute inset-0 bg-gradient-to-tr from-ink to-[#1C231F] flex items-center justify-center">
                 <div aria-hidden className="w-16 h-16 rounded-full bg-ink-border/80 border border-white/10 flex items-center justify-center text-paper font-sora font-semibold text-lg shadow-inner">
                   {initials}
@@ -461,16 +461,16 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
 
               {/* Candidate Name Tag */}
               <div className="z-10 flex items-center justify-between">
-                <span className="text-[10px] bg-ink/80 backdrop-blur-md px-2 py-0.5 rounded text-paper/80 font-medium border border-white/5">{firstName} (You)</span>
-                <span className="text-[10px] text-lime font-mono">{cam === "on" ? "LIVE" : "CAM OFF"}</span>
+                <span className="text-xs bg-ink/80 backdrop-blur-md px-2 py-1 rounded text-paper/80 font-medium border border-white/5">{firstName} (You)</span>
+                <span className="text-xs text-lime font-mono">{cam === "on" ? "LIVE" : "CAM OFF"}</span>
               </div>
 
               {/* MIC LEVEL BAR */}
-              <div className="z-10 bg-ink/85 backdrop-blur-md px-2.5 py-1.5 rounded-lg border border-white/5 flex items-center space-x-2">
+              <div className="z-10 bg-ink/85 backdrop-blur-md px-3 py-2 rounded-lg border border-white/5 flex items-center space-x-2">
                 <svg aria-hidden="true" className={`w-3 h-3 ${mic === "on" ? "text-lime" : "text-paper/40"}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clipRule="evenodd" />
                 </svg>
-                <div aria-hidden className="flex-1 flex items-center space-x-0.5 h-2">
+                <div aria-hidden className="flex-1 flex items-center space-x-1 h-2">
                   {mic === "on" ? (
                     <>
                       <div className="w-1 bg-lime rounded-full wave-bar-1"></div>
@@ -487,22 +487,22 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                   <div className="w-1 bg-ink-border rounded-full h-1"></div>
                   <div className="w-1 bg-ink-border rounded-full h-1"></div>
                 </div>
-                <span className="text-[9px] text-paper/50 font-mono">{mic === "on" ? "ON" : "OFF"}</span>
+                <span className="text-xs text-paper/50 font-mono">{mic === "on" ? "ON" : "OFF"}</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* RIGHT PANEL: INTERVIEW PLAN (Collapsible) */}
-        <aside id="planPanel" aria-labelledby="plan-title" hidden={!planOpen} className="w-72 border-l border-ink-border bg-ink-deep flex flex-col transition-all duration-300 z-20">
+        <aside id="planPanel" aria-labelledby="plan-title" hidden={!planOpen} className="w-72 border-l border-ink-border bg-ink-deep flex flex-col transition-all duration-base z-20">
           <div className="p-4 border-b border-ink-border flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
-              <h2 id="plan-title" className="font-sora font-semibold text-xs tracking-wider uppercase text-paper">
+              <h2 id="plan-title" className="font-sora font-semibold text-xs tracking-caps uppercase text-paper">
                 INTERVIEW PLAN
               </h2>
             </div>
-            <button type="button" aria-label="Close plan" onClick={() => setPlanOpen(false)} className="text-paper/40 hover:text-paper p-1 rounded transition">
+            <button type="button" aria-label="Close plan" onClick={() => setPlanOpen(false)} className="-m-2 grid size-tap place-items-center text-paper/40 hover:text-paper rounded-full transition">
               <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -522,13 +522,13 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                       <span className="text-xs font-medium text-paper">
                         {i + 1}. {p.title}
                       </span>
-                      <span className="text-[10px] text-paper/40">{p.mins} mins</span>
+                      <span className="text-xs text-paper/40">{p.mins} mins</span>
                     </div>
-                    <p className="text-[11px] text-paper/50 mt-0.5">{p.desc}</p>
+                    <p className="text-xs text-paper/50 mt-0.5">{p.desc}</p>
                   </div>
                 </li>
               ) : i === idx ? (
-                <li key={p.title} aria-current="step" className="p-3.5 rounded-xl bg-ink-card border-2 border-lime/80 shadow-lg relative flex items-start space-x-3">
+                <li key={p.title} aria-current="step" className="p-4 rounded-xl bg-ink-card border-2 border-lime/80 shadow-lg relative flex items-start space-x-3">
                   <div aria-hidden className="w-5 h-5 rounded-full bg-lime text-ink flex items-center justify-center text-xs font-bold mt-0.5 shadow-sm">
                     ▶
                   </div>
@@ -537,10 +537,10 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                       <span className="text-xs font-semibold text-lime">
                         {i + 1}. {p.title} (now)
                       </span>
-                      <span className="text-[10px] font-mono bg-lime/10 text-lime px-1.5 py-0.5 rounded border border-lime/30">In Progress</span>
+                      <span className="text-xs font-mono bg-lime/10 text-lime px-2 py-1 rounded border border-lime/30">In Progress</span>
                     </div>
-                    <p className="text-[11px] text-paper/90 mt-1 leading-snug">{p.desc}.</p>
-                    <div className="mt-2 pt-2 border-t border-ink-border flex items-center justify-between text-[10px] text-paper/60">
+                    <p className="text-xs text-paper/90 mt-1 leading-snug">{p.desc}.</p>
+                    <div className="mt-2 pt-2 border-t border-ink-border flex items-center justify-between text-xs text-paper/60">
                       <span>Target answer: ~90s</span>
                       <span className="text-lime">STAR method</span>
                     </div>
@@ -552,9 +552,9 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium text-paper/70">{p.title}</span>
-                      <span className="text-[10px] text-paper/40">{p.mins} mins</span>
+                      <span className="text-xs text-paper/40">{p.mins} mins</span>
                     </div>
-                    <p className="text-[11px] text-paper/40 mt-0.5">{p.desc}</p>
+                    <p className="text-xs text-paper/40 mt-0.5">{p.desc}</p>
                   </div>
                 </li>
               ),
@@ -562,7 +562,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
           </ol>
 
           {/* Right Panel Footer Telemetry */}
-          <div className="p-4 border-t border-ink-border bg-ink-deep/50 text-[11px] text-paper/60 space-y-2">
+          <div className="p-4 border-t border-ink-border bg-ink-deep/50 text-xs text-paper/60 space-y-2">
             <div className="flex justify-between items-center">
               <span>Overall Pacing</span>
               <span className="text-paper/80 font-mono">Not measured yet</span>
@@ -582,13 +582,13 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
       {/* PRE-CALL CARD MODAL (LIGHTS. CAMERA. HIRED?) */}
       {techOpen && (
         <div className="fixed inset-0 bg-ink-deep/85 backdrop-blur-md z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tech-title">
-          <div className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-7 relative overflow-hidden">
+          <div className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-8 relative overflow-hidden">
             <div aria-hidden className="absolute -top-24 -right-24 w-48 h-48 bg-lime/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-2">
                 <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
-                <span className="font-sora text-xs font-semibold tracking-wider text-lime uppercase">PRE-CALL TECH CHECK</span>
+                <span className="font-sora text-xs font-semibold tracking-caps text-lime uppercase">PRE-CALL TECH CHECK</span>
               </div>
               <button
                 type="button"
@@ -650,12 +650,12 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                     </div>
                     <div>
                       <div className="text-xs font-medium text-paper">{row.name}</div>
-                      <div className="text-[10px] text-paper/40">{row.sub}</div>
+                      <div className="text-xs text-paper/40">{row.sub}</div>
                     </div>
                   </div>
-                  <button type="button" onClick={() => (row.name === "Camera" ? toggleCam() : toggleMic())} className={`flex items-center space-x-1.5 text-xs font-medium font-sora ${row.ok ? "text-lime" : "text-paper/70 hover:text-lime"}`}>
+                  <button type="button" onClick={() => (row.name === "Camera" ? toggleCam() : toggleMic())} className={`flex items-center space-x-2 text-xs font-medium font-sora ${row.ok ? "text-lime" : "text-paper/70 hover:text-lime"}`}>
                     <span>{row.label}</span>
-                    <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${row.ok ? "bg-lime/20 text-lime" : "bg-ink-border text-paper/50"}`}>
+                    <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${row.ok ? "bg-lime/20 text-lime" : "bg-ink-border text-paper/50"}`}>
                       {row.ok ? "✓" : "?"}
                     </span>
                   </button>
@@ -671,19 +671,19 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                   </div>
                   <div>
                     <div className="text-xs font-medium text-paper">Connection Health</div>
-                    <div className="text-[10px] text-paper/40">{online ? "You're online" : "You're offline · Check your connection"}</div>
+                    <div className="text-xs text-paper/40">{online ? "You're online" : "You're offline · Check your connection"}</div>
                   </div>
                 </div>
-                <div className={`flex items-center space-x-1.5 text-xs font-medium font-sora ${online ? "text-lime" : "text-pink"}`}>
+                <div className={`flex items-center space-x-2 text-xs font-medium font-sora ${online ? "text-lime" : "text-pink"}`}>
                   <span>{online ? "Network good" : "Offline"}</span>
-                  <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${online ? "bg-lime/20 text-lime" : "bg-pink/20 text-pink"}`}>
+                  <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${online ? "bg-lime/20 text-lime" : "bg-pink/20 text-pink"}`}>
                     {online ? "✓" : "!"}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-ink border border-ink-border text-xs text-paper/60 mb-6 flex items-start space-x-2.5">
+            <div className="p-3 rounded-lg bg-ink border border-ink-border text-xs text-paper/60 mb-6 flex items-start space-x-3">
               <svg aria-hidden="true" className="w-4 h-4 text-sky mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -697,7 +697,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 setTechOpen(false);
                 speak(caption);
               }}
-              className="w-full py-3.5 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2"
+              className="w-full py-4 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2"
             >
               <span>Enter the room</span>
               <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -705,7 +705,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               </svg>
             </button>
 
-            <div className="text-center mt-3 text-[11px] text-paper/40">Takes you straight into the live simulation room.</div>
+            <div className="text-center mt-3 text-xs text-paper/40">Takes you straight into the live simulation room.</div>
           </div>
         </div>
       )}
@@ -713,10 +713,10 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
       {/* END ROUND CONFIRM (same card as the pre-call modal) */}
       {confirming && (
         <div className="fixed inset-0 bg-ink-deep/85 backdrop-blur-md z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="end-title">
-          <div className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-7 relative overflow-hidden">
+          <div className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-8 relative overflow-hidden">
             <div className="flex items-center space-x-2 mb-4">
               <span aria-hidden className="w-2 h-2 rounded-full bg-pink"></span>
-              <span className="font-sora text-xs font-semibold tracking-wider text-pink uppercase">CUT. THAT&apos;S A WRAP?</span>
+              <span className="font-sora text-xs font-semibold tracking-caps text-pink uppercase">CUT. THAT&apos;S A WRAP?</span>
             </div>
             <h2 id="end-title" className="font-anton text-4xl tracking-wide uppercase text-paper mb-2">
               END ROUND {round}?
@@ -730,7 +730,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                   setConfirming(false);
                   endBtnRef.current?.focus();
                 }}
-                className="px-4 py-2.5 rounded-xl bg-ink border border-ink-border text-xs font-sora font-semibold text-paper/80 hover:text-paper hover:border-paper/40 transition disabled:opacity-50"
+                className="px-4 py-3 rounded-xl bg-ink border border-ink-border text-xs font-sora font-semibold text-paper/80 hover:text-paper hover:border-paper/40 transition disabled:opacity-50"
               >
                 Keep going
               </button>
@@ -740,7 +740,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 disabled={saving}
                 aria-busy={saving}
                 onClick={endRound}
-                className="px-4 py-2.5 rounded-xl bg-pink text-white text-xs font-sora font-semibold hover:bg-pink/90 active:scale-95 transition disabled:opacity-60"
+                className="px-4 py-3 rounded-xl bg-pink text-white text-xs font-sora font-semibold hover:bg-pink/90 active:scale-95 transition disabled:opacity-60"
               >
                 {saving ? "Saving…" : "End & see scorecard"}
               </button>

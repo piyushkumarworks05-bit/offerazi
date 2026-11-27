@@ -14,7 +14,7 @@ export function Icon({
 }) {
   return (
     <span
-      className={cn("icon text-[1.25em]", fill && "icon-fill", className)}
+      className={cn("icon", !/icon-(sm|md|lg)/.test(className ?? "") && "text-[1.25em]", fill && "icon-fill", className)}
       aria-hidden={label ? undefined : true}
       role={label ? "img" : undefined}
       aria-label={label}

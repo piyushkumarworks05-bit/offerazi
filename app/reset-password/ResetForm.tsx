@@ -41,7 +41,7 @@ export function ResetForm() {
   }
 
   const inputClass =
-    "w-full bg-surface-container rounded-lg pl-11 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors";
+    "w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:bg-surface-container-high transition-colors";
 
   return (
     <div className="flex flex-col">
@@ -51,13 +51,13 @@ export function ResetForm() {
         </h1>
       </div>
       <p className="font-body-md text-body-md text-on-surface-variant mb-6">Choose a new password for your account. At least 8 characters.</p>
-      <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
-        <div className="flex flex-col gap-1.5">
+      <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
+        <div className="flex flex-col gap-2">
           <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-new-password">
             NEW PASSWORD
           </label>
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">lock</span>
+            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">lock</span>
             <input
               className={inputClass}
               id="input-new-password"
@@ -75,12 +75,12 @@ export function ResetForm() {
           </div>
           <StitchFieldError id="input-new-password-error" msg={errors.password} />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2">
           <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-confirm-password">
             CONFIRM NEW PASSWORD
           </label>
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">lock</span>
+            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">lock</span>
             <input
               className={inputClass}
               id="input-confirm-password"
@@ -100,7 +100,7 @@ export function ResetForm() {
         </div>
         <div className="pt-2">
           <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase py-4 rounded-full transition-all duration-150 flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
+            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
             type="submit"
             disabled={submitting}
             aria-busy={submitting}

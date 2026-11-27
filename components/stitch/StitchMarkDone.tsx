@@ -47,11 +47,11 @@ export function StitchMarkDone({
   if (isDone) {
     return (
       <span className="inline-flex items-center gap-3">
-        <span className="flex items-center gap-1.5 text-lime border border-lime/40 font-body-sm text-body-sm font-bold px-4 py-2.5 rounded-xl bg-lime/10">
-          <span aria-hidden className="material-symbols-outlined text-[18px]">check_circle</span>
+        <span className="flex items-center gap-2 text-lime border border-lime/40 font-body-sm text-body-sm font-bold px-4 py-3 rounded-xl bg-lime/10">
+          <span aria-hidden className="material-symbols-outlined icon-md">check_circle</span>
           <span>{doneLabel}</span>
         </span>
-        <button type="button" onClick={toggle} disabled={pending} className="font-body-sm text-[12px] text-on-surface-variant underline hover:text-primary cursor-pointer">
+        <button type="button" onClick={toggle} disabled={pending} className="font-body-sm text-xs text-on-surface-variant underline hover:text-primary cursor-pointer">
           Undo
         </button>
       </span>
@@ -63,9 +63,9 @@ export function StitchMarkDone({
       onClick={toggle}
       disabled={pending}
       aria-busy={pending || undefined}
-      className="flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-bright text-lime border border-border-dark hover:border-lime/40 font-body-sm text-body-sm font-bold px-4 py-2.5 rounded-xl transition-all shadow-[0_2px_0_0_#000000] cursor-pointer disabled:opacity-60"
+      className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-bright text-lime border border-border-dark hover:border-lime/40 font-body-sm text-body-sm font-bold px-4 py-3 rounded-xl transition-all shadow-[0_2px_0_0_#000000] cursor-pointer disabled:opacity-60"
     >
-      <span aria-hidden className="material-symbols-outlined text-[18px]">{pending ? "progress_activity" : "check"}</span>
+      <span aria-hidden className="material-symbols-outlined icon-md">{pending ? "progress_activity" : "check"}</span>
       <span>{label}</span>
     </button>
   );

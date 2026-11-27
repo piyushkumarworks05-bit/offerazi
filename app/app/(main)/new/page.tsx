@@ -9,7 +9,7 @@ export default function NewJobPage() {
   return (
     <div className="mx-auto max-w-2xl py-8 text-center">
       <Chip tone="pink">New production</Chip>
-      <h1 className="mt-4 font-display text-6xl leading-none text-fg-strong uppercase">Another premiere?</h1>
+      <h1 className="mt-4 font-display text-h1 leading-none text-fg-strong uppercase">Another premiere?</h1>
       <p className="mt-4 text-lg">
         Every job gets its own prep: a tailored résumé, a company brief, likely questions and mock rounds. Bring your CV, the job
         description and the company website.
@@ -25,7 +25,7 @@ export default function NewJobPage() {
           </li>
         ))}
       </ul>
-      <ButtonLink href="/start" size="lg" icon="add" className="mt-10">
+      <ButtonLink href="/start" size="lg" icon="add" className="mt-12">
         Start a new job
       </ButtonLink>
     </div>

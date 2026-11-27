@@ -18,7 +18,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
       <p className="mt-6 max-w-lg text-lg">Something went wrong on our side. Your prep is safe. Try again, or head back to the lobby.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button onClick={reset} icon="refresh">Try again</Button>
-        <Link href="/" className="inline-flex h-11 items-center rounded-field border-2 border-line px-5 text-sm font-bold uppercase hover:border-muted">
+        <Link href="/" className="inline-flex h-11 items-center rounded-field border-2 border-line px-6 text-sm font-bold uppercase hover:border-muted">
           Back to the lobby
         </Link>
       </div>

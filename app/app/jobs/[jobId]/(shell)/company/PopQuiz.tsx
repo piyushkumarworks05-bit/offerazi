@@ -43,20 +43,20 @@ export function PopQuiz({ jobId, quiz, savedScore }: { jobId: string; quiz: Quiz
     }
   }
 
-  const card = "bg-lime text-ink rounded-2xl p-6 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] paper-grain-overlay dossier-card-tilt";
+  const card = "bg-lime text-ink rounded-2xl p-6 border-2 border-ink shadow-[4px_4px_0_#000000] relative transition-all duration-fast hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] paper-grain-overlay dossier-card-tilt";
   const dark =
-    "w-full flex items-center justify-center gap-2 bg-ink text-lime font-body-md text-body-md font-bold py-3 px-4 rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-card-dark active:scale-[0.98] transition-all cursor-pointer border-2 border-ink group";
+    "w-full flex items-center justify-center gap-2 bg-ink text-lime font-body-md text-body-md font-bold h-control-md px-4 rounded-full shadow-[0_3px_0_0_#000000] hover:bg-card-dark active:scale-[0.98] transition-all cursor-pointer border-2 border-ink group";
 
   return (
     <section className={card} aria-labelledby="quiz-title" data-testid="pop-quiz">
       <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-1.5">
-          <span aria-hidden className="material-symbols-outlined text-ink text-[26px]">electric_bolt</span>
+        <div className="flex items-center gap-2">
+          <span aria-hidden className="material-symbols-outlined text-ink icon-lg">electric_bolt</span>
           <h2 id="quiz-title" ref={heading} tabIndex={-1} className="font-headline-md text-headline-md uppercase tracking-wide leading-none text-ink focus:outline-none">
             QUIZ ME ON THIS INTEL
           </h2>
         </div>
-        <span className="font-sticker-label text-[11px] bg-ink text-lime px-2.5 py-1 rounded -rotate-2 font-bold uppercase shadow-[0_2px_0_0_#000000] shrink-0">
+        <span className="font-sticker-label text-xs bg-ink text-lime px-3 py-1 rounded -rotate-2 font-bold uppercase shadow-[0_2px_0_0_#000000] shrink-0">
           {current ? `${step! + 1} / ${total}` : "SPEED DRILL"}
         </span>
       </div>
@@ -106,7 +106,7 @@ export function PopQuiz({ jobId, quiz, savedScore }: { jobId: string; quiz: Quiz
                 : `${total} rapid-fire questions to check you remember their numbers, people and plans before interview day.`}
           </p>
           <button type="button" onClick={start} className={dark}>
-            <span aria-hidden className="material-symbols-outlined text-[20px] text-lime group-hover:animate-pulse motion-reduce:animate-none">play_circle</span>
+            <span aria-hidden className="material-symbols-outlined icon-md text-lime group-hover:animate-pulse motion-reduce:animate-none">play_circle</span>
             <span className="text-primary font-bold">{finished || best !== null ? "Retake The Pop Quiz →" : "Take The Pop Quiz →"}</span>
           </button>
         </div>

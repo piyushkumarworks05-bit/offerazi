@@ -78,7 +78,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               STYLES[t.kind].box,
             )}
           >
-            <span className="icon icon-fill mt-0.5 text-[20px]" aria-hidden>
+            <span className="icon icon-fill mt-0.5 icon-md" aria-hidden>
               {STYLES[t.kind].icon}
             </span>
             <p className="flex-1">{t.message}</p>
@@ -88,7 +88,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               className="-m-1 rounded p-1 opacity-70 hover:opacity-100"
               aria-label="Dismiss message"
             >
-              <span className="icon text-[18px]" aria-hidden>
+              <span className="icon icon-md" aria-hidden>
                 close
               </span>
             </button>

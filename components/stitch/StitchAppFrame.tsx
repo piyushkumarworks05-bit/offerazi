@@ -52,11 +52,11 @@ const ROOT: Record<Screen, string> = {
   s10: "s10 bg-background font-body-md text-on-surface antialiased selection:bg-lime selection:text-ink",
 };
 const MAIN: Record<Screen, string> = {
-  s04: "relative pt-[72px] min-h-screen bg-ink max-w-[1440px] px-space-xl py-space-xl max-sm:px-4",
-  s06: "relative pt-24 min-h-screen bg-ink max-w-[1440px] px-space-xl pb-16 max-sm:px-4",
-  s07: "relative pt-[72px] min-h-screen bg-ink max-w-[1440px] px-space-xl py-space-xl max-sm:px-4",
-  s09: "relative pt-[72px] min-h-screen bg-background w-full px-space-lg max-sm:px-4",
-  s10: "relative pt-[72px] min-h-screen bg-background w-full px-space-lg max-sm:px-4",
+  s04: "relative pt-[calc(var(--spacing-topbar)+2rem)] pb-16 min-h-screen bg-ink px-page",
+  s06: "relative pt-[calc(var(--spacing-topbar)+2rem)] pb-16 min-h-screen bg-ink px-page",
+  s07: "relative pt-[calc(var(--spacing-topbar)+2rem)] pb-16 min-h-screen bg-ink px-page",
+  s09: "relative pt-[calc(var(--spacing-topbar)+2rem)] pb-16 min-h-screen bg-background w-full px-page",
+  s10: "relative pt-[calc(var(--spacing-topbar)+2rem)] pb-16 min-h-screen bg-background w-full px-page",
 };
 
 function screenFor(pathname: string): Screen {
@@ -117,7 +117,7 @@ export function StitchAppFrame({ userName, jobs, current, children }: ChromeProp
 
       <Sidebar open={open} onClose={() => setOpen(false)} userName={userName} jobs={jobs} current={current} pathname={pathname} />
 
-      <div className="pl-[260px] max-lg:pl-0">
+      <div className="pl-sidebar max-lg:pl-0">
         <Header
           variant={screen === "s09" || screen === "s10" ? "b" : "a"}
           title={pageTitle(pathname)}
@@ -155,41 +155,41 @@ function Sidebar({
       id="app-sidebar"
       aria-label="App navigation"
       className={
-        "fixed left-0 top-0 bottom-0 w-[260px] bg-[#0c0f0d] border-r border-[#242C27] z-50 flex flex-col justify-between overflow-y-auto select-none p-4 max-lg:transition-transform max-lg:duration-200 motion-reduce:transition-none " +
+        "fixed left-0 top-0 bottom-0 w-sidebar bg-[#0c0f0d] border-r border-[#242C27] z-50 flex flex-col justify-between overflow-y-auto select-none p-4 max-lg:transition-transform max-lg:duration-fast motion-reduce:transition-none " +
         (open ? "max-lg:translate-x-0" : "max-lg:-translate-x-full max-lg:invisible")
       }
     >
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6">
         <div className="flex items-center gap-2 pt-1 px-1">
-          <span aria-hidden className="material-symbols-outlined text-lime text-[24px]">auto_awesome</span>
-          <Link href="/app" className="font-headline-md text-[28px] tracking-wide text-primary uppercase leading-none">OFFERAZI</Link>
+          <span aria-hidden className="material-symbols-outlined text-lime icon-lg">auto_awesome</span>
+          <Link href="/app" className="font-headline-md text-3xl tracking-wide text-primary uppercase leading-none">OFFERAZI</Link>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="ml-auto w-8 h-8 rounded-full flex items-center justify-center text-[#8d937b] hover:text-primary lg:hidden"
+            className="ml-auto -mr-2 size-tap rounded-full flex items-center justify-center text-[#8d937b] hover:text-primary lg:hidden"
           >
-            <span aria-hidden className="material-symbols-outlined text-[20px]">close</span>
+            <span aria-hidden className="material-symbols-outlined icon-md">close</span>
           </button>
         </div>
         <Link
           href="/app/new"
-          className="w-full flex items-center justify-center gap-1.5 bg-lime hover:bg-lime/90 text-ink font-body-md text-[14px] font-bold py-2.5 px-4 rounded-full transition-all cursor-pointer shadow-[0_2px_8px_rgba(198,255,61,0.2)]"
+          className="w-full flex items-center justify-center gap-2 bg-lime hover:bg-lime/90 text-ink font-body-md text-sm font-bold h-control-md px-4 rounded-full transition-all cursor-pointer shadow-[0_2px_8px_rgba(198,255,61,0.2)]"
         >
-          <span aria-hidden className="material-symbols-outlined text-[18px] font-bold text-ink">add</span>
+          <span aria-hidden className="material-symbols-outlined icon-md font-bold text-ink">add</span>
           <span>Add a job</span>
         </Link>
 
-        <nav aria-label="Jobs and prep steps" className="flex flex-col gap-5">
+        <nav aria-label="Jobs and prep steps" className="flex flex-col gap-6">
           <div className="flex flex-col gap-2 pt-1">
             <div className="flex items-center justify-between px-1">
-              <span className="font-label-caps text-[11px] tracking-widest text-[#8d937b] uppercase font-bold">MY JOBS</span>
-              <span className="font-label-caps text-[10px] bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+              <span className="font-label-caps text-xs tracking-caps text-[#8d937b] uppercase font-bold">MY JOBS</span>
+              <span className="font-label-caps text-xs bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-2 py-1 rounded-full font-bold uppercase tracking-caps">
                 {jobs.length} ACTIVE
               </span>
             </div>
-            <div className="flex flex-col gap-1.5">
-              {jobs.length === 0 && <p className="px-2.5 py-2 font-body-sm text-[12px] text-[#8d937b]">No jobs yet.</p>}
+            <div className="flex flex-col gap-2">
+              {jobs.length === 0 && <p className="px-3 py-2 font-body-sm text-xs text-[#8d937b]">No jobs yet.</p>}
               {jobs.map((j) => {
                 const active = current?.job.id === j.id;
                 const href = j.status === "onboarding" ? `/onboarding/${j.id}` : stepHref(j.id, "overview");
@@ -200,11 +200,11 @@ function Sidebar({
                       key={j.id}
                       href={href}
                       aria-current="true"
-                      className="relative bg-[#161B18] border-l-2 border-lime p-2.5 rounded-lg text-primary cursor-pointer transition-all flex items-center justify-between"
+                      className="relative bg-[#161B18] border-l-2 border-lime px-3 py-2 min-h-tap rounded-lg text-primary cursor-pointer transition-all flex items-center justify-between"
                     >
                       <div className="flex flex-col min-w-0">
-                        <span className="font-body-md text-[13px] font-bold text-lime truncate">{name}</span>
-                        <span className="font-body-sm text-[11px] text-[#8d937b]">{j.role || "Role not set"}</span>
+                        <span className="font-body-md text-sm font-bold text-lime truncate">{name}</span>
+                        <span className="font-body-sm text-xs text-[#8d937b]">{j.role || "Role not set"}</span>
                       </div>
                       <div aria-hidden className="w-3.5 h-3.5 rounded-full border-2 border-lime flex items-center justify-center shrink-0">
                         <div className="w-1.5 h-1.5 rounded-full bg-lime"></div>
@@ -216,13 +216,13 @@ function Sidebar({
                   <Link
                     key={j.id}
                     href={href}
-                    className="p-2.5 rounded-lg text-primary hover:bg-[#161B18]/60 cursor-pointer transition-all flex items-center justify-between"
+                    className="px-3 py-2 min-h-tap rounded-lg text-primary hover:bg-[#161B18]/60 cursor-pointer transition-all flex items-center justify-between"
                   >
                     <div className="flex flex-col min-w-0">
-                      <span className="font-body-md text-[13px] font-bold text-on-surface truncate">{name}</span>
-                      <span className="font-body-sm text-[11px] text-[#8d937b]">{j.role || "Role not set"}</span>
+                      <span className="font-body-md text-sm font-bold text-on-surface truncate">{name}</span>
+                      <span className="font-body-sm text-xs text-[#8d937b]">{j.role || "Role not set"}</span>
                     </div>
-                    <span className="font-label-caps text-[9px] bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider shrink-0">
+                    <span className="font-label-caps text-xs bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-2 py-1 rounded font-bold uppercase tracking-caps shrink-0">
                       {j.status === "onboarding" ? "DRAFT" : "SAVED"}
                     </span>
                   </Link>
@@ -234,7 +234,7 @@ function Sidebar({
           {current && (
             <div className="flex flex-col gap-2 pt-2">
               <div className="px-1">
-                <span className="font-label-caps text-[11px] tracking-widest text-[#8d937b] uppercase font-bold">PREP STEPS</span>
+                <span className="font-label-caps text-xs tracking-caps text-[#8d937b] uppercase font-bold">PREP STEPS</span>
               </div>
               <div className="flex flex-col gap-1">
                 {STEPS.map((s, i) => {
@@ -249,17 +249,17 @@ function Sidebar({
                         key={s}
                         aria-disabled="true"
                         title="Finish a mock round first"
-                        className="group relative flex items-center justify-between px-2 py-2 rounded-lg text-[#8d937b]/60 cursor-not-allowed"
+                        className="group relative flex items-center justify-between px-2 min-h-tap rounded-lg text-[#8d937b]/60 cursor-not-allowed"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <span aria-hidden className="material-symbols-outlined text-[17px]">{STEP_ICON[s]}</span>
-                          <span className="font-body-sm text-[13px]">{label}</span>
+                        <div className="flex items-center gap-3">
+                          <span aria-hidden className="material-symbols-outlined icon-sm">{STEP_ICON[s]}</span>
+                          <span className="font-body-sm text-sm">{label}</span>
                         </div>
-                        <span aria-hidden className="material-symbols-outlined text-[16px]">lock</span>
+                        <span aria-hidden className="material-symbols-outlined icon-sm">lock</span>
                         <span className="sr-only">(locked: finish a mock round first)</span>
                         <span
                           role="tooltip"
-                          className="pointer-events-none absolute top-full left-2 z-10 mt-1 hidden rounded-md border border-[#242C27] bg-[#161B18] px-2 py-1 font-body-sm text-[11px] whitespace-nowrap text-on-surface group-hover:block"
+                          className="pointer-events-none absolute top-full left-2 z-10 mt-1 hidden rounded-md border border-[#242C27] bg-[#161B18] px-2 py-1 font-body-sm text-xs whitespace-nowrap text-on-surface group-hover:block"
                         >
                           Finish a mock round first
                         </span>
@@ -271,15 +271,15 @@ function Sidebar({
                       key={s}
                       href={href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className="flex items-center justify-between px-2 py-2 rounded-lg text-on-surface hover:bg-[#161B18] transition-all group"
+                      className="flex items-center justify-between px-2 min-h-tap rounded-lg text-on-surface hover:bg-[#161B18] transition-all group"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <span aria-hidden className="material-symbols-outlined text-[17px] text-[#8d937b] group-hover:text-primary">{STEP_ICON[s]}</span>
-                        <span className="font-body-sm text-[13px] font-medium text-on-surface">{label}</span>
+                      <div className="flex items-center gap-3">
+                        <span aria-hidden className="material-symbols-outlined icon-sm text-[#8d937b] group-hover:text-primary">{STEP_ICON[s]}</span>
+                        <span className="font-body-sm text-sm font-medium text-on-surface">{label}</span>
                       </div>
                       {done ? (
                         <>
-                          <span aria-hidden className="material-symbols-outlined text-[17px] text-lime">check_circle</span>
+                          <span aria-hidden className="material-symbols-outlined icon-sm text-lime">check_circle</span>
                           <span className="sr-only">(done)</span>
                         </>
                       ) : isCurrent ? (
@@ -294,14 +294,14 @@ function Sidebar({
         </nav>
       </div>
 
-      <Link href="/app/settings" className="pt-4 pb-2 border-t border-[#242C27] flex items-center gap-3 px-1">
+      <Link href="/app/settings" className="mt-4 pt-4 pb-2 min-h-tap border-t border-[#242C27] flex items-center gap-3 px-1">
         <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
-          <span aria-hidden className="material-symbols-outlined text-[#0F1210] text-[18px]">person</span>
+          <span aria-hidden className="material-symbols-outlined text-[#0F1210] icon-md">person</span>
         </div>
         <div className="flex flex-col min-w-0">
-          <span className="font-body-sm text-[13px] font-bold text-primary truncate leading-snug">{userName}</span>
-          <div className="flex items-center gap-1.5">
-            <span className="font-body-sm text-[11px] text-lime font-medium leading-none">Candidate • Ready</span>
+          <span className="font-body-sm text-sm font-bold text-primary truncate leading-snug">{userName}</span>
+          <div className="flex items-center gap-2">
+            <span className="font-body-sm text-xs text-lime font-medium leading-none">Candidate • Ready</span>
           </div>
         </div>
       </Link>
@@ -309,7 +309,7 @@ function Sidebar({
   );
 }
 
-/* Two Stitch header styles: "a" from 04/06/07, "b" from 09/10. */
+/* Header tint follows Stitch: "a" from 04/06/07, "b" from 09/10. */
 function Header({
   variant,
   title,
@@ -332,56 +332,49 @@ function Header({
       ref={menuButtonRef}
       type="button"
       onClick={onMenu}
-      className="w-9 h-9 rounded-lg border border-border-dark flex items-center justify-center text-on-surface shrink-0 lg:hidden"
+      className="size-tap -ml-1 rounded-lg border border-border-dark flex items-center justify-center text-on-surface shrink-0 lg:hidden"
       aria-label="Open menu"
       aria-expanded={menuOpen}
       aria-controls="app-sidebar"
     >
-      <span aria-hidden className="material-symbols-outlined text-[20px]">menu</span>
+      <span aria-hidden className="material-symbols-outlined icon-md">menu</span>
     </button>
   );
 
-  if (variant === "a") {
-    return (
-      <header className="fixed top-0 left-[260px] max-lg:left-0 right-0 h-[72px] bg-ink border-b border-border-dark z-40 px-space-xl max-sm:px-4 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-space-sm min-w-0">
-          {menuBtn}
-          <span className="font-title-lg text-title-lg text-primary font-bold truncate" data-testid="topbar-title">{title}</span>
-          <span className="font-sticker-label text-[12px] bg-gold text-ink px-2 py-0.5 rounded -rotate-2 font-bold max-sm:hidden">MAIN CHARACTER</span>
-        </div>
-        <div className="flex items-center gap-space-md">
-          <Link
-            href={interviewHref}
-            aria-label="Start mock interview"
-            className="flex items-center gap-space-xs bg-lime text-ink font-body-md text-body-md font-bold px-space-md py-space-sm rounded-xl shadow-[0_3px_0_0_#000000] hover:bg-lime/90 transition-all"
-          >
-            <span aria-hidden className="material-symbols-outlined text-[18px]">play_arrow</span>
-            <span className="max-sm:hidden">Start mock interview</span>
-          </Link>
-          <AccountMenu userName={userName} className="w-8 h-8 rounded-full bg-primary flex items-center justify-center" />
-        </div>
-      </header>
-    );
-  }
+  // One header for every app page (polish pass): same height, left edge, CTA shape and
+  // account button. Only the per-screen look (title tint, sticker shadow) follows Stitch.
+  const a = variant === "a";
   return (
-    <header className="fixed top-0 left-[260px] max-lg:left-0 right-0 h-[72px] bg-ink z-40 border-b border-border-dark flex items-center justify-between gap-2 px-space-lg max-sm:px-4">
-      <div className="flex items-center gap-space-md min-w-0">
+    <header className="fixed top-0 left-sidebar max-lg:left-0 right-0 h-topbar bg-ink border-b border-border-dark z-40 px-page flex items-center justify-between gap-2">
+      <div className="flex items-center gap-3 min-w-0">
         {menuBtn}
-        <span className="font-title-lg text-title-lg text-on-surface font-bold truncate" data-testid="topbar-title">{title}</span>
-        <span className="inline-block px-space-sm py-[2px] bg-gold text-ink font-sticker-label text-sticker-label rotate-[-2deg] rounded-sm uppercase tracking-wider shadow-[2px_2px_0px_#000000] max-sm:hidden">MAIN CHARACTER</span>
+        <span className={"font-title-lg text-title-lg font-bold truncate " + (a ? "text-primary" : "text-on-surface")} data-testid="topbar-title">
+          {title}
+        </span>
+        <span
+          className={
+            "inline-flex h-tag items-center px-2 bg-gold text-ink font-sticker-label text-xs font-bold uppercase tracking-caps rounded-tag -rotate-2 max-sm:hidden " +
+            (a ? "" : "shadow-[2px_2px_0px_#000000]")
+          }
+        >
+          MAIN CHARACTER
+        </span>
       </div>
-      <div className="flex items-center gap-space-md">
+      <div className="flex items-center gap-3">
         <Link
           href={interviewHref}
           aria-label="Start mock interview"
-          className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-title-md px-space-md py-space-sm rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]"
+          className={
+            "flex items-center justify-center gap-2 h-control-md min-w-tap px-4 max-sm:px-0 rounded-full bg-lime text-ink font-body-md text-sm font-bold transition-all duration-fast ease-standard active:scale-[0.98] " +
+            (a ? "shadow-[0_3px_0_0_#000000] hover:bg-lime/90" : "shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim")
+          }
         >
-          <span aria-hidden className="material-symbols-outlined text-[20px] fill-current">play_arrow</span>
+          <span aria-hidden className="material-symbols-outlined icon-md">play_arrow</span>
           <span className="max-sm:hidden">Start mock interview</span>
         </Link>
         <AccountMenu
           userName={userName}
-          className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer hover:ring-2 hover:ring-lime transition-all"
+          className="tap-target w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer hover:ring-2 hover:ring-lime transition-all duration-fast"
         />
       </div>
     </header>
@@ -435,27 +428,27 @@ function AccountMenu({ userName, className }: { userName: string; className: str
         aria-label="Account menu"
         className={className}
       >
-        <span aria-hidden className="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        <span aria-hidden className="material-symbols-outlined text-on-primary icon-md">person</span>
       </button>
       {open && (
         <div role="menu" className="absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border-dark bg-[#161B18] shadow-[2px_2px_0_0_#000000]">
-          <p className="truncate border-b border-border-dark px-4 py-3 font-body-sm text-[13px] font-bold text-primary">{userName}</p>
+          <p className="truncate border-b border-border-dark px-4 py-3 font-body-sm text-sm font-bold text-primary">{userName}</p>
           <Link
             role="menuitem"
             href="/app/settings"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-4 py-3 font-body-sm text-[13px] text-on-surface hover:bg-[#1d201e]"
+            className="flex items-center gap-2 px-4 py-3 font-body-sm text-sm text-on-surface hover:bg-[#1d201e]"
           >
-            <span aria-hidden className="material-symbols-outlined text-[18px]">settings</span> Settings
+            <span aria-hidden className="material-symbols-outlined icon-md">settings</span> Settings
           </Link>
           <button
             role="menuitem"
             type="button"
             onClick={logout}
             disabled={busy}
-            className="flex w-full items-center gap-2 px-4 py-3 text-left font-body-sm text-[13px] text-on-surface hover:bg-[#1d201e]"
+            className="flex w-full items-center gap-2 px-4 py-3 text-left font-body-sm text-sm text-on-surface hover:bg-[#1d201e]"
           >
-            <span aria-hidden className="material-symbols-outlined text-[18px]">logout</span> {busy ? "Logging out…" : "Log out"}
+            <span aria-hidden className="material-symbols-outlined icon-md">logout</span> {busy ? "Logging out…" : "Log out"}
           </button>
         </div>
       )}

@@ -21,7 +21,7 @@ export const Receipt = forwardRef<
       ref={ref}
       className={cn("ticket-notch-top relative mx-auto w-full max-w-sm bg-paper px-6 pt-8 pb-6 font-mono text-on-paper", className)}
     >
-      <p className="text-center text-[10px] font-bold tracking-[0.3em] text-on-paper-muted">OFFERAZI BOX OFFICE</p>
+      <p className="text-center text-xs font-bold tracking-[0.3em] text-on-paper-muted">OFFERAZI BOX OFFICE</p>
       <h3 className="mt-1 text-center font-display text-2xl uppercase">{title}</h3>
       <div className="my-4 border-t-2 border-dashed border-paper-line" />
       <dl className="space-y-2 text-xs">
@@ -35,7 +35,7 @@ export const Receipt = forwardRef<
       <div className="my-4 border-t-2 border-dashed border-paper-line" />
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-[10px] font-bold tracking-widest text-on-paper-muted">OVERALL SCORE</p>
+          <p className="text-xs font-bold tracking-widest text-on-paper-muted">OVERALL SCORE</p>
           <p className="font-display text-5xl leading-none">
             {overall.toFixed(1)}
             <span className="text-xl text-on-paper-muted"> / 10</span>
@@ -50,7 +50,7 @@ export const Receipt = forwardRef<
       </div>
       <p className="mt-4 text-center text-xs italic">&ldquo;{archetype}&rdquo;</p>
       <div className="barcode mx-auto mt-4 h-10 w-48 text-on-paper" aria-hidden />
-      {footer && <p className="mt-2 text-center text-[10px] text-on-paper-muted">{footer}</p>}
+      {footer && <p className="mt-2 text-center text-xs text-on-paper-muted">{footer}</p>}
     </div>
   );
 });

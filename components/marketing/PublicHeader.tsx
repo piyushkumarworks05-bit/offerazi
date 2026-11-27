@@ -6,18 +6,18 @@ import { Sunburst } from "@/components/ui/Sunburst";
 export function PublicHeader({ right }: { right?: React.ReactNode }) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border-dark bg-ink">
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-margin">
+      <div className="mx-auto flex h-topbar max-w-content items-center justify-between gap-4 px-page">
         <Logo />
         {right ?? (
           <nav aria-label="Account" className="flex items-center gap-space-md">
             <Link
               href="/login"
-              className="rounded-md font-body-md text-body-md text-on-surface-variant transition-colors hover:text-on-surface"
+              className="inline-flex min-h-tap items-center rounded-md font-body-md text-body-md text-on-surface-variant transition-colors hover:text-on-surface"
             >
               Log in
             </Link>
-            <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-primary">
-              <span className="material-symbols-outlined text-[18px] text-on-primary">person</span>
+            <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-primary">
+              <span className="material-symbols-outlined icon-md text-on-primary">person</span>
             </span>
           </nav>
         )}
@@ -29,16 +29,16 @@ export function PublicHeader({ right }: { right?: React.ReactNode }) {
 /** Stitch public footer (from the upload screen). */
 export function PublicFooter() {
   return (
-    <footer className="relative w-full border-t border-border-dark bg-ink py-space-md">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-space-sm px-margin md:flex-row">
-        <p className="text-center font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant md:text-left">
+    <footer className="relative w-full border-t border-border-dark bg-ink py-3">
+      <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-2 px-page md:flex-row">
+        <p className="text-center font-label-caps text-label-caps uppercase tracking-caps text-on-surface-variant md:text-left">
           OFFERAZI • NO CANDIDATES WERE HARMED IN THE MAKING OF THIS PREP
         </p>
         <div className="flex items-center gap-space-md">
-          <Link href="/privacy" className="font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
+          <Link href="/privacy" className="inline-flex min-h-tap items-center font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
             Privacy
           </Link>
-          <Link href="/terms" className="font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
+          <Link href="/terms" className="inline-flex min-h-tap items-center font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
             Terms
           </Link>
         </div>

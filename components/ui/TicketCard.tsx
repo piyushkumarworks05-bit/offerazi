@@ -52,7 +52,7 @@ export function StatStub({
   return (
     <div className="ticket-notch-x relative overflow-hidden rounded-card bg-paper p-4 text-on-paper">
       <span className={cn("absolute inset-y-0 left-0 w-2", accent)} aria-hidden />
-      <p className="pl-2 font-mono text-[10px] font-bold uppercase tracking-widest text-on-paper-muted">{label}</p>
+      <p className="pl-2 font-mono text-xs font-bold uppercase tracking-caps text-on-paper-muted">{label}</p>
       <p className="pl-2 font-display text-3xl leading-tight">{value}</p>
       {sub && <p className="pl-2 text-xs text-on-paper-muted">{sub}</p>}
     </div>

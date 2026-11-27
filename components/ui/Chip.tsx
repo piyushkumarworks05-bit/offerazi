@@ -28,12 +28,12 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center gap-1 rounded-chip border px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider",
+        "inline-flex h-tag max-w-full items-center gap-1 rounded-tag border px-2 font-mono text-xs font-bold uppercase tracking-caps",
         TONES[tone],
         className,
       )}
     >
-      {icon && <Icon name={icon} className="text-[14px]" />}
+      {icon && <Icon name={icon} className="icon-sm" />}
       <span className="truncate">{children}</span>
     </span>
   );
@@ -57,13 +57,13 @@ export function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-full border-2 px-4 text-xs font-bold uppercase tracking-wide transition-colors",
+        "tap-target inline-flex h-chip items-center gap-2 rounded-control border-2 px-3 text-xs font-bold uppercase tracking-caps transition-colors duration-fast",
         active ? "border-black bg-lime text-on-accent" : "border-line bg-card text-fg hover:border-muted",
       )}
     >
       {children}
       {count !== undefined && (
-        <span className={cn("rounded-full px-1.5 font-mono text-[10px]", active ? "bg-black/15" : "bg-card-3")}>{count}</span>
+        <span className={cn("rounded-full px-2 font-mono text-xs", active ? "bg-black/15" : "bg-card-3")}>{count}</span>
       )}
     </button>
   );

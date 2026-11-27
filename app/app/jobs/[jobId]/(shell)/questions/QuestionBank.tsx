@@ -206,7 +206,7 @@ export function QuestionBank({
               <span className="bg-surface-container text-lime font-label-caps text-label-caps px-space-xs py-1 rounded">SORT: LIKELIHOOD</span>
             </div>
             <div className="flex items-center gap-space-xs text-outline transition-colors">
-              <span aria-hidden className="material-symbols-outlined text-[20px]">filter_list</span>
+              <span aria-hidden className="material-symbols-outlined icon-md">filter_list</span>
               <span className="font-label-caps text-label-caps uppercase">{list.length} shown</span>
             </div>
           </div>
@@ -233,7 +233,7 @@ export function QuestionBank({
                     <span className="flex items-center justify-between mb-space-sm">
                       <span className="flex items-center gap-space-xs">
                         <span aria-hidden className={`w-2.5 h-2.5 rounded-full ${s.dot}`}></span>
-                        <span className={`font-label-caps text-label-caps uppercase tracking-wider ${s.label} ${active ? "font-bold" : ""}`}>{s.text}</span>
+                        <span className={`font-label-caps text-label-caps uppercase tracking-caps ${s.label} ${active ? "font-bold" : ""}`}>{s.text}</span>
                       </span>
                       <span className={`inline-block px-space-xs py-[2px] ${SOURCE_TONE[q.category]} text-ink font-label-caps text-label-caps rounded-sm uppercase font-black transition-transform ${TILTS[i % TILTS.length]}`}>
                         {SOURCE_LABEL[q.category]}
@@ -250,7 +250,7 @@ export function QuestionBank({
                     <span className="flex items-center justify-between mt-space-md pt-space-xs text-outline font-body-sm text-body-sm">
                       {active && q.weak ? (
                         <span className="flex items-center gap-1 text-on-surface-variant font-semibold">
-                          <span aria-hidden className="material-symbols-outlined text-gold text-[16px]">bolt</span>
+                          <span aria-hidden className="material-symbols-outlined text-gold icon-sm">bolt</span>
                           {attemptsText(q.attempts)}
                         </span>
                       ) : (
@@ -269,7 +269,7 @@ export function QuestionBank({
         <div className="col-span-12 lg:col-span-7 flex flex-col gap-space-md">
           <section
             aria-labelledby="practice"
-            className="bg-paper text-ink p-space-lg rounded-2xl shadow-[4px_4px_0_#000000] border-2 border-ink flex flex-col transition-all hover:-translate-y-3 hover:shadow-[10px_14px_0_#000000] duration-300 ease-out hover:border-lime motion-reduce:hover:translate-y-0"
+            className="bg-paper text-ink p-space-lg rounded-2xl shadow-[4px_4px_0_#000000] border-2 border-ink flex flex-col transition-all hover:-translate-y-3 hover:shadow-[10px_14px_0_#000000] duration-base ease-standard hover:border-lime motion-reduce:hover:translate-y-0"
           >
             <div className="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm">
               <div className="flex items-center gap-space-xs flex-wrap">
@@ -284,7 +284,7 @@ export function QuestionBank({
                 onClick={() => setPinned((p) => ({ ...p, [current.id]: !p[current.id] }))}
                 className="text-ink hover:text-orange flex items-center gap-1 font-body-sm text-body-sm font-semibold transition-colors cursor-pointer"
               >
-                <span aria-hidden className="material-symbols-outlined text-[16px]">{pinned[current.id] ? "bookmark_added" : "bookmark"}</span>
+                <span aria-hidden className="material-symbols-outlined icon-sm">{pinned[current.id] ? "bookmark_added" : "bookmark"}</span>
                 <span>{pinned[current.id] ? "Pinned" : "Pin Question"}</span>
               </button>
             </div>
@@ -294,8 +294,8 @@ export function QuestionBank({
             <details open className="mt-space-md bg-ink border border-border-dark rounded-xl p-space-md shadow-sm group/drawer">
               <summary className="flex items-center justify-between cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-center gap-space-xs">
-                  <span aria-hidden className="material-symbols-outlined text-orange text-[20px]">psychology_alt</span>
-                  <span className="font-title-md text-title-md text-primary font-bold uppercase tracking-wider">Why they ask this (The Subtext)</span>
+                  <span aria-hidden className="material-symbols-outlined text-orange icon-md">psychology_alt</span>
+                  <span className="font-title-md text-title-md text-primary font-bold uppercase tracking-caps">Why they ask this (The Subtext)</span>
                 </span>
                 <span aria-hidden className="material-symbols-outlined text-on-surface-variant transition-transform group-open/drawer:rotate-180">expand_more</span>
               </summary>
@@ -305,13 +305,13 @@ export function QuestionBank({
             </details>
             {current.hint && (
               <div className="mt-space-md bg-gold/20 border-2 border-ink rounded-xl p-space-md flex items-start gap-space-sm" data-testid="hint">
-                <span aria-hidden className="material-symbols-outlined text-orange text-[20px] shrink-0 mt-0.5">lightbulb</span>
+                <span aria-hidden className="material-symbols-outlined text-orange icon-md shrink-0 mt-0.5">lightbulb</span>
                 <p className="font-body-md text-body-md text-ink leading-relaxed">{current.hint}</p>
               </div>
             )}
             <div className="mt-space-lg flex flex-col">
               <div className="flex items-center justify-between pb-space-xs px-space-xs">
-                <label htmlFor="draft" className="font-label-caps text-label-caps text-ink/75 font-bold uppercase tracking-wider">
+                <label htmlFor="draft" className="font-label-caps text-label-caps text-ink/75 font-bold uppercase tracking-caps">
                   YOUR DRAFT • STAR METHOD RIGOR
                 </label>
                 <span className="font-label-caps text-label-caps text-ink bg-lime px-space-xs py-[2px] rounded font-bold shadow-[1px_1px_0_#000000]">KEPT ON THIS SCREEN</span>
@@ -333,7 +333,7 @@ export function QuestionBank({
                 />
                 <div className="flex items-center justify-between pt-space-sm border-t border-border-dark text-on-surface-variant font-body-sm text-body-sm">
                   <div className="flex items-center gap-space-xs">
-                    <span aria-hidden className={`material-symbols-outlined text-[16px] ${n >= 150 ? "text-lime" : "text-outline"}`}>verified</span>
+                    <span aria-hidden className={`material-symbols-outlined icon-sm ${n >= 150 ? "text-lime" : "text-outline"}`}>verified</span>
                     <span className="text-primary font-bold" aria-live="polite">
                       {n} word{n === 1 ? "" : "s"}
                     </span>
@@ -351,7 +351,7 @@ export function QuestionBank({
                     aria-describedby="feedback-note"
                     className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-title-md px-space-lg py-space-sm rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98] border border-ink disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <span aria-hidden className={`material-symbols-outlined text-[20px] ${busy === "feedback" ? "animate-spin motion-reduce:animate-none" : ""}`}>
+                    <span aria-hidden className={`material-symbols-outlined icon-md ${busy === "feedback" ? "animate-spin motion-reduce:animate-none" : ""}`}>
                       {busy === "feedback" ? "progress_activity" : "bolt"}
                     </span>
                     <span>{busy === "feedback" ? "Naisha is reading…" : review ? "Get feedback again" : "Get feedback"}</span>
@@ -364,7 +364,7 @@ export function QuestionBank({
                     aria-describedby="feedback-note"
                     className="flex items-center gap-space-xs bg-ink/10 text-ink font-title-md text-title-md px-space-md py-space-sm rounded-full hover:bg-ink/15 transition-colors border border-ink/20 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <span aria-hidden className={`material-symbols-outlined text-orange text-[18px] ${busy === "hint" ? "animate-spin motion-reduce:animate-none" : ""}`}>
+                    <span aria-hidden className={`material-symbols-outlined text-orange icon-md ${busy === "hint" ? "animate-spin motion-reduce:animate-none" : ""}`}>
                       {busy === "hint" ? "progress_activity" : "lightbulb"}
                     </span>
                     <span>{current.hint ? "Hint used" : busy === "hint" ? "Thinking…" : "Hint (1 left)"}</span>
@@ -380,15 +380,15 @@ export function QuestionBank({
                       aria-expanded={!!showModel[current.id]}
                       className="flex items-center gap-space-xs bg-ink/10 text-ink font-title-md text-title-md px-space-md py-space-sm rounded-full hover:bg-ink/15 transition-colors border border-ink/20 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      <span aria-hidden className={`material-symbols-outlined text-[18px] ${busy === "model" ? "animate-spin motion-reduce:animate-none" : ""}`}>
+                      <span aria-hidden className={`material-symbols-outlined icon-md ${busy === "model" ? "animate-spin motion-reduce:animate-none" : ""}`}>
                         {busy === "model" ? "progress_activity" : "lock_open"}
                       </span>
                       <span>{showModel[current.id] ? "Hide model answer" : "Model answer"}</span>
                     </button>
                   ) : (
                     <>
-                      <button className="flex items-center gap-space-xs bg-ink/5 text-ink/40 font-title-md text-title-md px-space-md py-space-sm rounded-full cursor-not-allowed opacity-60 border border-ink/10" disabled type="button" aria-describedby="model-note">
-                        <span aria-hidden className="material-symbols-outlined text-[18px]">lock</span>
+                      <button className="flex items-center gap-space-xs bg-ink/5 text-ink/40 font-title-md text-title-md px-4 h-control-md rounded-full cursor-not-allowed opacity-60 border border-ink/10" disabled type="button" aria-describedby="model-note">
+                        <span aria-hidden className="material-symbols-outlined icon-md">lock</span>
                         <span>Model answer</span>
                       </button>
                       <div id="model-note" role="tooltip" className="absolute bottom-full right-0 mb-2 hidden group-hover:block bg-ink text-paper font-body-sm text-body-sm px-space-sm py-1 rounded shadow-lg whitespace-nowrap z-30">
@@ -398,12 +398,12 @@ export function QuestionBank({
                   )}
                 </div>
               </div>
-              <p id="feedback-note" className={`mt-space-sm font-body-sm text-[12px] font-semibold ${note ? "text-pink" : "text-ink/70"}`} role={note ? "alert" : undefined}>
+              <p id="feedback-note" className={`mt-space-sm font-body-sm text-xs font-semibold ${note ? "text-pink" : "text-ink/70"}`} role={note ? "alert" : undefined}>
                 {note ?? `Write at least ${MIN_WORDS} words, then get Naisha's score. Under ${WEAK_BELOW}/10 goes on your weak-spot list. Score ${MODEL_UNLOCK}+ to unlock the model answer.`}
               </p>
               {showModel[current.id] && current.modelAnswer && (
                 <div className="mt-space-md bg-ink text-primary rounded-xl p-space-md border-2 border-border-dark" data-testid="model-answer">
-                  <span className="block font-label-caps text-label-caps uppercase text-lime font-bold tracking-wider mb-space-xs">Model answer • built from your CV</span>
+                  <span className="block font-label-caps text-label-caps uppercase text-lime font-bold tracking-caps mb-space-xs">Model answer • built from your CV</span>
                   <p className="font-body-md text-body-md leading-relaxed whitespace-pre-line">{current.modelAnswer}</p>
                 </div>
               )}
@@ -415,7 +415,7 @@ export function QuestionBank({
             aria-label="Naisha's review"
             aria-live="polite"
             data-testid="review-card"
-            className="relative bg-paper text-ink p-space-lg rounded-2xl shadow-[4px_4px_0_#000000] overflow-hidden hover:-translate-y-3 hover:shadow-[10px_14px_0_#000000] duration-300 ease-out motion-reduce:hover:translate-y-0"
+            className="relative bg-paper text-ink p-space-lg rounded-2xl shadow-[4px_4px_0_#000000] overflow-hidden hover:-translate-y-3 hover:shadow-[10px_14px_0_#000000] duration-base ease-standard motion-reduce:hover:translate-y-0"
           >
             <div aria-hidden className="relative mb-space-lg -mx-space-lg flex items-center pointer-events-none select-none">
               <div className="w-5 h-7 bg-background rounded-r-full shrink-0"></div>
@@ -425,19 +425,19 @@ export function QuestionBank({
             <div className="flex flex-wrap items-center justify-between gap-space-md pb-space-lg border-b border-dashed border-ink/20">
               <div className="flex items-center gap-space-md">
                 <div aria-hidden className="w-12 h-12 rounded-full bg-pink text-paper flex items-center justify-center font-headline-md text-headline-md shadow-[2px_2px_0_#000000] shrink-0">N</div>
-                <div className="flex flex-col gap-0.5">
+                <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-space-xs flex-wrap">
                     <h3 className="font-headline-md text-headline-md tracking-wider leading-none">BOX OFFICE TELEMETRY</h3>
                     <span className="bg-ink text-lime font-sticker-label text-sticker-label px-space-xs py-[2px] uppercase -rotate-2 rounded-sm shadow-[1px_1px_0_#000000]">{review ? "LATEST ROAST" : "NO ROAST YET"}</span>
                   </div>
-                  <p className="font-body-md text-[14px] text-ink/80 mt-1 font-normal">Naisha AI • Thinking like a {company} interviewer</p>
+                  <p className="font-body-md text-sm text-ink/80 mt-1 font-normal">Naisha AI • Thinking like a {company} interviewer</p>
                 </div>
               </div>
               <div className="text-right shrink-0 bg-ink/5 px-space-md py-space-xs rounded-xl border border-ink/10">
-                <span className="block font-label-caps text-label-caps uppercase text-ink/60 font-bold tracking-wider">CRITIC SCORE</span>
+                <span className="block font-label-caps text-label-caps uppercase text-ink/60 font-bold tracking-caps">CRITIC SCORE</span>
                 <div className="font-headline-md text-headline-md text-ink leading-tight" data-testid="critic-score">
                   {review ? review.feedback.overall : "–"}
-                  <span className="text-[16px] text-ink/60 font-semibold">/10</span>
+                  <span className="text-base text-ink/60 font-semibold">/10</span>
                 </div>
               </div>
             </div>
@@ -447,19 +447,19 @@ export function QuestionBank({
                 <div className="border-b border-dashed border-ink/20 my-space-lg"></div>
                 <div className="flex flex-col gap-space-md">
                   <div className="flex items-center justify-between flex-wrap gap-space-xs">
-                    <h3 className="text-[16px] font-bold text-ink uppercase tracking-wide">Critique Feedback</h3>
-                    <span className="font-body-sm text-[14px] font-normal text-ink/70">
+                    <h3 className="text-base font-bold text-ink uppercase tracking-caps">Critique Feedback</h3>
+                    <span className="font-body-sm text-sm font-normal text-ink/70">
                       Structure {review.feedback.scores.structure} • Specifics {review.feedback.scores.specificity} • Relevance {review.feedback.scores.relevance} • Confidence {review.feedback.scores.confidence}
                     </span>
                   </div>
                   <div className="flex flex-col gap-space-sm">
                     {flags.map((f, i) => (
                       <div key={i} className="bg-ink/5 p-space-md rounded-xl flex items-start gap-space-sm border border-ink/10">
-                        <span aria-hidden className={`material-symbols-outlined text-[20px] shrink-0 mt-0.5 ${i === 0 ? "text-pink" : "text-orange"}`}>{i === 0 ? "priority_high" : "warning"}</span>
+                        <span aria-hidden className={`material-symbols-outlined icon-md shrink-0 mt-0.5 ${i === 0 ? "text-pink" : "text-orange"}`}>{i === 0 ? "priority_high" : "warning"}</span>
                         <div className="flex flex-col gap-1">
-                          <h4 className="text-[16px] font-bold text-ink leading-tight">{i === 0 ? `"${f}"` : f}</h4>
+                          <h4 className="text-base font-bold text-ink leading-tight">{i === 0 ? `"${f}"` : f}</h4>
                           {i === 0 && review.feedback.strengths[0] && (
-                            <span className="text-[14px] font-normal text-ink/80 leading-relaxed">What worked: {review.feedback.strengths.join(" ")}</span>
+                            <span className="text-sm font-normal text-ink/80 leading-relaxed">What worked: {review.feedback.strengths.join(" ")}</span>
                           )}
                         </div>
                       </div>
@@ -468,7 +468,7 @@ export function QuestionBank({
                 </div>
               </>
             ) : (
-              <p className="my-space-lg font-body-md text-[14px] text-ink/80 leading-relaxed">
+              <p className="my-space-lg font-body-md text-sm text-ink/80 leading-relaxed">
                 Naisha hasn&apos;t reviewed this one yet. Write your answer above and hit Get feedback.
               </p>
             )}
@@ -477,7 +477,7 @@ export function QuestionBank({
             <div className="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
               {current.weak ? (
                 <div className="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-pink text-primary font-sticker-label text-sticker-label uppercase rotate-[-1deg] shadow-[2px_2px_0_#000000] rounded-sm" data-testid="weak-sticker">
-                  <span aria-hidden className="material-symbols-outlined text-[18px]">emergency</span>
+                  <span aria-hidden className="material-symbols-outlined icon-md">emergency</span>
                   <span>ADDED TO PLOT HOLES (WEAKNESS TRACKER)</span>
                 </div>
               ) : (
@@ -486,11 +486,11 @@ export function QuestionBank({
               <div className="flex items-center gap-space-sm flex-wrap">
                 <Link
                   href={`/app/jobs/${jobId}/interview`}
-                  className="inline-flex items-center gap-2 px-space-md py-space-sm rounded-xl border border-ink bg-ink text-paper text-[14px] font-semibold hover:bg-surface-bright hover:border-lime hover:text-lime transition-all shadow-[2px_2px_0_#000000] active:scale-95"
+                  className="inline-flex items-center gap-2 px-4 h-control-md rounded-full border border-ink bg-ink text-paper text-sm font-semibold hover:bg-surface-bright hover:border-lime hover:text-lime transition-all shadow-[2px_2px_0_#000000] active:scale-95"
                 >
-                  <span aria-hidden className="material-symbols-outlined text-[18px] text-pink">mic</span>
+                  <span aria-hidden className="material-symbols-outlined icon-md text-pink">mic</span>
                   <span>Re-record with Naisha Voice</span>
-                  <span aria-hidden className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  <span aria-hidden className="material-symbols-outlined icon-sm">arrow_forward</span>
                 </Link>
               </div>
             </div>
