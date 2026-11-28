@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { endInterview, startInterview, takeTurn } from "@/app/actions/interviews";
 import { flashToast, useToast } from "@/components/ui/Toast";
 import { LIMIT_SEC, LONG_PAUSE_SEC, PLANS, deliveryStats, mmss, paceLabel, type Turn } from "@/lib/interview";
+import NaishaFeed from "./NaishaFeed";
 
 type Device = "unknown" | "on" | "off" | "blocked";
 /** waiting = before "Enter the room"; speaking = Naisha talking; listening = your turn; thinking = Naisha deciding; done = round over. */
@@ -610,12 +611,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
           <div className="w-full max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center my-2 relative z-10">
             {/* Video Box */}
             <div className="w-full aspect-video rounded-2xl overflow-hidden border border-ink-border bg-ink-card relative shadow-2xl flex items-center justify-center group">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3aB2K89OVuYJ-kpBMPK8zsFBDQXdhSahlRfHppC3ruBg74X_bvnpLyPpzUx4ZgTiVZahx1ZpAEjkPZUnYw6azd6t-VO4S8qoz-FH7WzKzA-_rp0KswP0V6g97nyzmialmXmGvmnpYVezXs8KyMFUu2u0wHJ_JwWLWttxXtTUZfgDZbGF3lAwl5kd3z9Q1xOqlNXVvgE0U2yO2kVQuFM1mzwm-MWxXLH6vMlrytQQ"
-                alt="Naisha - Hiring Manager"
-                className="w-full h-full object-cover"
-              />
+              <NaishaFeed speaking={phase === "speaking"} />
 
               {/* Subtle video call status overlays */}
               <div className="absolute top-4 left-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-3 py-1 rounded-md border border-white/10">

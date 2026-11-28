@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import NaishaFeed from "@/app/app/jobs/[jobId]/room/NaishaFeed";
 
 /**
  * Hidden design-system reference (polish pass, Step 2).
@@ -76,6 +77,12 @@ export default function StyleguidePage() {
       </p>
 
       <div className="mt-12 flex flex-col gap-12">
+        <Section title="Interview room · Naisha feed">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="aspect-video overflow-hidden rounded-2xl border border-ink-border"><NaishaFeed speaking={false} /></div>
+            <div className="aspect-video overflow-hidden rounded-2xl border border-ink-border"><NaishaFeed speaking /></div>
+          </div>
+        </Section>
         <Section title="Type · 7 sizes">
           <div className="flex flex-col gap-6">
             {TYPE.map((t) => (
