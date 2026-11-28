@@ -164,7 +164,7 @@ export function SignupForm() {
                 <span aria-hidden className="material-symbols-outlined icon-sm">confirmation_number</span>
                 AUD-01 • BALCONY ROW-A • SEAT-07
               </span>
-              <span className="hidden sm:inline bg-pink/20 text-pink border border-pink/30 px-2 py-1 rounded text-xs font-bold">HOUSEFULL</span>
+              <span className="hidden sm:inline bg-pink/20 text-pink-bright border border-pink/30 px-2 py-1 rounded text-xs font-bold">HOUSEFULL</span>
             </div>
           </div>
           {/* OVERSIZED AUTHENTIC HYBRID: THERMAL BOX-OFFICE RECEIPT + VIP PREMIERE STUB */}
@@ -208,7 +208,7 @@ export function SignupForm() {
                       OFFERAZI TALKIES 70MM • BOX-OFFICE DISPATCH
                     </div>
                     <h1 className="font-headline-lg text-3xl sm:text-5xl uppercase text-ink tracking-tight leading-none">
-                      CLAIM YOUR <span className="text-orange">CLOSE-UP</span>
+                      CLAIM YOUR <span className="text-orange-deep">CLOSE-UP</span>
                     </h1>
                   </div>
                   <div className="bg-stone-100 border border-stone-300 px-3 py-2 rounded text-left sm:text-right font-mono-receipt text-xs leading-tight text-stone-700">
@@ -238,11 +238,11 @@ export function SignupForm() {
                     <label htmlFor="name-input" className="flex items-center gap-2 text-ink font-bold">
                       <span className="bg-ink text-white px-1 py-0.2 rounded text-xs">ITEM 01</span> Name
                     </label>
-                    <span aria-hidden className="text-stone-400 font-mono-receipt hidden sm:inline">. . . . . . . . . . . . . .</span>
-                    <span className="text-orange font-bold font-mono-receipt">REQUIRED</span>
+                    <span aria-hidden className="text-stone-600 font-mono-receipt hidden sm:inline">. . . . . . . . . . . . . .</span>
+                    <span className="text-orange-deep font-bold font-mono-receipt">REQUIRED</span>
                   </div>
                   <div className="relative flex items-center mt-2">
-                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-500 icon-md">badge</span>
+                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-600 icon-md">badge</span>
                     <input
                       className={inputClass}
                       id="name-input"
@@ -268,11 +268,11 @@ export function SignupForm() {
                     <label htmlFor="email-input" className="flex items-center gap-2 text-ink font-bold">
                       <span className="bg-ink text-white px-1 py-0.2 rounded text-xs">ITEM 02</span> Email
                     </label>
-                    <span aria-hidden className="text-stone-400 font-mono-receipt hidden sm:inline">. . . . . . . .</span>
+                    <span aria-hidden className="text-stone-600 font-mono-receipt hidden sm:inline">. . . . . . . .</span>
                     <span className="text-[#384e00] font-bold font-mono-receipt">CONFIDENTIAL</span>
                   </div>
                   <div className="relative flex items-center mt-2">
-                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-500 icon-md">alternate_email</span>
+                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-600 icon-md">alternate_email</span>
                     <input
                       className={inputClass}
                       id="email-input"
@@ -300,11 +300,11 @@ export function SignupForm() {
                     <label htmlFor="password-input" className="flex items-center gap-2 text-ink font-bold">
                       <span className="bg-ink text-white px-1 py-0.2 rounded text-xs">ITEM 03</span> Password
                     </label>
-                    <span aria-hidden className="text-stone-400 font-mono-receipt hidden sm:inline">. . . . . . . .</span>
+                    <span aria-hidden className="text-stone-600 font-mono-receipt hidden sm:inline">. . . . . . . .</span>
                     <span className="bg-lime/40 text-ink font-bold px-2 py-1 rounded text-xs badge-tactile-wobble">BLOCKBUSTER: 100% BULLETPROOF</span>
                   </div>
                   <div className="relative flex items-center mt-2">
-                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-500 icon-md">key</span>
+                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-600 icon-md">key</span>
                     <input
                       className="w-full bg-stone-50 border border-stone-200 text-ink pl-12 pr-12 h-field rounded-field font-body-md text-base placeholder:text-stone-400 focus:outline-none focus:bg-white focus:border-ink transition-colors"
                       id="password-input"
@@ -322,7 +322,7 @@ export function SignupForm() {
                       onBlur={blur("password")}
                     />
                     <button
-                      className="tap-target absolute right-3 text-stone-500 hover:text-ink transition-colors"
+                      className="tap-target absolute right-3 text-stone-600 hover:text-ink transition-colors"
                       title="Toggle passphrase visibility"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                       aria-pressed={showPassword}
@@ -341,11 +341,11 @@ export function SignupForm() {
                       <span className="bg-ink text-white px-1 py-0.2 rounded text-xs">ITEM 04</span>
                       [ROLE AUDITION] TARGET TRACK SELECTION
                     </label>
-                    <span aria-hidden className="text-stone-400 font-mono-receipt hidden sm:inline">. . . . . . . . .</span>
+                    <span aria-hidden className="text-stone-600 font-mono-receipt hidden sm:inline">. . . . . . . . .</span>
                     <span className="text-gold font-bold bg-ink px-2 py-1 rounded text-xs badge-tactile-wobble">CASTING CALL</span>
                   </div>
                   <div className="relative flex items-center mt-2">
-                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-500 icon-md">theater_comedy</span>
+                    <span aria-hidden className="material-symbols-outlined absolute left-3 text-stone-600 icon-md">theater_comedy</span>
                     <input
                       className="w-full bg-stone-50 border border-stone-200 text-ink pl-12 pr-4 h-field rounded-field font-body-md text-base font-semibold focus:outline-none focus:bg-white focus:border-ink transition-colors"
                       id="role-input"
@@ -357,7 +357,7 @@ export function SignupForm() {
                   </div>
                   {/* Ticket Add-On Role Chips */}
                   <div className="flex flex-wrap items-center gap-2 mt-2 font-mono-receipt text-xs">
-                    <span className="basis-full sm:basis-auto text-stone-500 text-xs font-bold uppercase">ADD-ON CHIPS:</span>
+                    <span className="basis-full sm:basis-auto text-stone-600 text-xs font-bold uppercase">ADD-ON CHIPS:</span>
                     {ROLE_CHIPS.map((chip) => (
                       <button
                         key={chip}
@@ -386,7 +386,7 @@ export function SignupForm() {
                   </div>
                   <div className="flex justify-between items-center text-stone-600">
                     <span>Leaked Question Intel &amp; Dossier</span>
-                    <span className="text-orange font-bold">₹0.00 [UNLOCKED]</span>
+                    <span className="text-orange-deep font-bold">₹0.00 [UNLOCKED]</span>
                   </div>
                   <div className="flex justify-between items-center text-stone-600">
                     <span>Entertainment &amp; Filmi GST Tax</span>
@@ -449,9 +449,9 @@ export function SignupForm() {
               <div className="relative z-10">
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="font-mono-receipt text-xs uppercase font-bold text-orange tracking-caps block">PASS NO. #0094-VIP</span>
+                    <span className="font-mono-receipt text-xs uppercase font-bold text-orange-deep tracking-caps block">PASS NO. #0094-VIP</span>
                     <h2 className="font-headline-lg text-4xl text-ink uppercase tracking-wide font-black leading-tight">STUB</h2>
-                    <span className="font-mono-receipt text-xs uppercase tracking-caps text-stone-500">AUDITORIUM PASS</span>
+                    <span className="font-mono-receipt text-xs uppercase tracking-caps text-stone-600">AUDITORIUM PASS</span>
                   </div>
                   <div className="bg-gold text-ink border-2 border-ink px-3 py-1 rounded rotate-3 shadow-md flex items-center gap-1 font-bold badge-tactile-wobble" style={{ "--base-rot": "3deg" } as React.CSSProperties}>
                     <span aria-hidden className="material-symbols-outlined text-sm font-bold">stars</span>
@@ -461,22 +461,22 @@ export function SignupForm() {
                 {/* Admission Seat Grid */}
                 <div className="mt-4 grid grid-cols-3 gap-1 bg-stone-100 p-2 rounded border border-stone-300 font-mono-receipt text-center">
                   <div>
-                    <div className="text-xs text-stone-500 uppercase">SCREEN</div>
+                    <div className="text-xs text-stone-600 uppercase">SCREEN</div>
                     <div className="text-sm font-bold text-ink">01</div>
                   </div>
                   <div className="border-x border-stone-300">
-                    <div className="text-xs text-stone-500 uppercase">ROW</div>
+                    <div className="text-xs text-stone-600 uppercase">ROW</div>
                     <div className="text-sm font-bold text-ink">A</div>
                   </div>
                   <div>
-                    <div className="text-xs text-stone-500 uppercase">SEAT</div>
+                    <div className="text-xs text-stone-600 uppercase">SEAT</div>
                     <div className="text-sm font-bold text-ink">12</div>
                   </div>
                 </div>
                 {/* VIP Inclusions List with Neon Accents */}
                 <div className="mt-6 bg-white border border-stone-300 p-4 rounded-xl shadow-sm">
                   <div className="flex items-center gap-2 mb-2 pb-1 border-b border-stone-200">
-                    <span aria-hidden className="material-symbols-outlined text-orange text-lg">hotel_class</span>
+                    <span aria-hidden className="material-symbols-outlined text-orange-deep text-lg">hotel_class</span>
                     <span className="font-title-md text-xs font-bold text-ink uppercase tracking-caps">VIP ADMISSION INCLUSIONS</span>
                   </div>
                   <ul className="space-y-2 font-body-md text-xs text-stone-700">
@@ -512,7 +512,7 @@ export function SignupForm() {
                     Log in here
                   </Link>
                 </div>
-                <div className="pt-2 text-center font-mono-receipt text-xs text-stone-500 uppercase tracking-caps border-t border-dashed border-stone-300">
+                <div className="pt-2 text-center font-mono-receipt text-xs text-stone-600 uppercase tracking-caps border-t border-dashed border-stone-300">
                   ★ ADMIT ONE CANDIDATE • STRICTLY NON-TRANSFERABLE ★
                 </div>
               </div>

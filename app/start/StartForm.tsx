@@ -342,7 +342,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-pink font-bold">STUB #01</span>
+<span className="font-label-caps text-label-caps text-pink-deep font-bold">STUB #01</span>
 <span className="material-symbols-outlined text-ink icon-sm">description</span>
 </div>
 <p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">TAILORED RÉSUMÉ</p>
@@ -380,7 +380,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-violet font-bold">STUB #02</span>
+<span className="font-label-caps text-label-caps text-violet-deep font-bold">STUB #02</span>
 <span className="material-symbols-outlined text-ink icon-sm">domain</span>
 </div>
 <p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">COMPANY BRIEF</p>
@@ -416,7 +416,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-sky font-bold">STUB #03</span>
+<span className="font-label-caps text-label-caps text-sky-deep font-bold">STUB #03</span>
 <span className="material-symbols-outlined text-ink icon-sm">live_help</span>
 </div>
 <p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">LIKELY QUESTIONS</p>
@@ -452,7 +452,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-orange font-bold">STUB #04</span>
+<span className="font-label-caps text-label-caps text-orange-deep font-bold">STUB #04</span>
 <span className="material-symbols-outlined text-ink icon-sm">record_voice_over</span>
 </div>
 <p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">2 MOCK ROUNDS</p>
@@ -487,7 +487,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-lime font-bold">STUB #05</span>
+<span className="font-label-caps text-label-caps text-lime-deep font-bold">STUB #05</span>
 <span className="material-symbols-outlined text-ink icon-sm">grade</span>
 </div>
 <p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">SCORECARD + FIXES</p>

@@ -76,7 +76,7 @@ export function PopQuiz({ jobId, quiz, savedScore }: { jobId: string; quiz: Quiz
                   type="button"
                   onClick={() => choose(i)}
                   aria-disabled={picked !== null}
-                  className={`text-left p-3 rounded-xl border-2 border-ink font-body-sm text-body-sm font-medium shadow-[0_2px_0_0_#000000] transition-all cursor-pointer ${right ? "bg-ink text-lime" : wrong ? "bg-pink text-paper" : "bg-paper text-ink hover:bg-primary"}`}
+                  className={`text-left p-3 rounded-xl border-2 border-ink font-body-sm text-body-sm font-medium shadow-[0_2px_0_0_#000000] transition-all cursor-pointer ${right ? "bg-ink text-lime" : wrong ? "bg-pink-deep text-paper" : "bg-paper text-ink hover:bg-primary"}`}
                 >
                   {o}
                   {right && <span className="sr-only"> (correct answer)</span>}

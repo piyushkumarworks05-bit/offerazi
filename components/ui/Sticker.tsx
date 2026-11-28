@@ -4,7 +4,7 @@ type Tone = "gold" | "lime" | "pink" | "violet" | "sky" | "paper";
 const TONES: Record<Tone, string> = {
   gold: "bg-gold text-ink",
   lime: "bg-lime text-ink",
-  pink: "bg-pink text-paper",
+  pink: "bg-pink-deep text-paper",
   violet: "bg-violet text-paper",
   sky: "bg-sky text-ink",
   paper: "bg-paper text-ink",

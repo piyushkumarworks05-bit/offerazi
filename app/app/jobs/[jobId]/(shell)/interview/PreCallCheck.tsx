@@ -112,7 +112,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
                   </div>
                   <div>
                     <div className="text-xs font-medium text-paper">{row.name}</div>
-                    <div className={`text-xs ${bad ? "text-pink" : "text-paper/40"}`}>{sub(row.state, row.ok)}</div>
+                    <div className={`text-xs ${bad ? "text-pink" : "text-paper/60"}`}>{sub(row.state, row.ok)}</div>
                   </div>
                 </div>
                 <button
@@ -139,7 +139,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
               </div>
               <div>
                 <div className="text-xs font-medium text-paper">Connection Health</div>
-                <div className="text-xs text-paper/40">{online ? "You're online" : "You're offline · Check your connection"}</div>
+                <div className="text-xs text-paper/60">{online ? "You're online" : "You're offline · Check your connection"}</div>
               </div>
             </div>
             <div className={`flex items-center space-x-2 text-xs font-medium font-sora ${online ? "text-lime" : "text-pink"}`}>
@@ -169,7 +169,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
           </svg>
         </Link>
 
-        <div className="text-center mt-3 text-xs text-paper/40">Takes you straight into the live simulation room.</div>
+        <div className="text-center mt-3 text-xs text-paper/60">Takes you straight into the live simulation room.</div>
       </section>
     </div>
   );

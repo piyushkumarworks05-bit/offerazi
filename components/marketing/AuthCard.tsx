@@ -17,7 +17,7 @@ export function AuthCard({ children }: { children: React.ReactNode }) {
           {/* MAIN CARD CONTAINER */}
           <div className="relative z-10 w-full max-w-[calc(var(--container-form)+2rem)] px-4">
             <div className="absolute -top-5 right-1 z-30 transform rotate-3 transition-transform hover:scale-105 select-none">
-              <div className="bg-pink text-paper font-sticker-label text-sticker-label px-4 py-2 rounded shadow-[0_4px_0_0_#0F1210] flex items-center gap-1">
+              <div className="bg-pink-deep text-paper font-sticker-label text-sticker-label px-4 py-2 rounded shadow-[0_4px_0_0_#0F1210] flex items-center gap-1">
                 <span>★ BACKSTAGE PASS</span>
               </div>
             </div>

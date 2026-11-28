@@ -107,7 +107,7 @@ export function ScenePremiere(p: Props) {
                 <span className="sr-only">(done)</span>
               </li>
               <li aria-hidden className="w-3 h-px bg-border-dark"></li>
-              <li aria-current="step" className="flex items-center gap-space-xs px-space-sm py-1 bg-pink text-primary rounded-full shadow-[0_0_12px_rgba(255,62,127,0.5)] font-label-caps text-label-caps">
+              <li aria-current="step" className="flex items-center gap-space-xs px-space-sm py-1 bg-pink-deep text-primary rounded-full shadow-[0_0_12px_rgba(255,62,127,0.5)] font-label-caps text-label-caps">
                 <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
                 <Sym name="theaters" className="icon-sm" />
                 <span className="font-bold tracking-wide">SCENE 2: PREMIERE DATE</span>
@@ -233,7 +233,7 @@ export function ScenePremiere(p: Props) {
                           >
                             <span aria-hidden className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-surface-container border-r border-primary z-10"></span>
                             <span aria-hidden className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-surface-container border-l border-primary z-10"></span>
-                            <span aria-hidden className="absolute -top-2.5 -right-2 bg-pink text-primary text-xs font-sticker-label px-2 py-1 rounded-full uppercase tracking-caps font-extrabold shadow-[2px_2px_0px_#000000] z-20 flex items-center gap-1">
+                            <span aria-hidden className="absolute -top-2.5 -right-2 bg-pink-deep text-primary text-xs font-sticker-label px-2 py-1 rounded-full uppercase tracking-caps font-extrabold shadow-[2px_2px_0px_#000000] z-20 flex items-center gap-1">
                               <span className="w-1 h-1 rounded-full bg-primary animate-ping"></span>LOCKED
                             </span>
                             <span aria-hidden className="font-label-caps text-xs tracking-caps text-ink uppercase font-extrabold">{wd}</span>
@@ -327,7 +327,7 @@ export function ScenePremiere(p: Props) {
                   </div>
 
                   {p.error && (
-                    <div id="date-error" role="alert" className="mt-space-sm p-2 bg-pink text-primary rounded flex items-center gap-2">
+                    <div id="date-error" role="alert" className="mt-space-sm p-2 bg-pink-deep text-primary rounded flex items-center gap-2">
                       <Sym name="error" className="icon-sm" />
                       <span className="font-body-sm text-body-sm font-semibold">{p.error}</span>
                     </div>

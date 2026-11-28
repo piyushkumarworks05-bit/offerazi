@@ -9,7 +9,7 @@ type Size = "sm" | "md" | "lg";
 const POP = "shadow-[0_4px_0_0_#0F1210] hover:brightness-110";
 const VARIANTS: Record<ButtonVariant, string> = {
   lime: `bg-lime text-ink ${POP}`,
-  pink: `bg-pink text-paper ${POP}`,
+  pink: `bg-pink-deep text-paper ${POP}`,
   gold: `bg-gold text-ink ${POP}`,
   violet: `bg-violet text-paper ${POP}`,
   sky: `bg-sky text-ink ${POP}`,

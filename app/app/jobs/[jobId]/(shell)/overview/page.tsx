@@ -149,7 +149,7 @@ export default async function OverviewPage({ params }: Props) {
                   </span>
                   <div className="flex flex-col">
                     <div className="flex items-center gap-2">
-                      <span className="font-sticker-label text-sm bg-pink text-primary px-2 py-1 rounded uppercase font-bold tracking-caps border border-black shadow-[1px_1px_0_0_#000000] -rotate-1">OVERALL READINESS</span>
+                      <span className="font-sticker-label text-sm bg-pink-deep text-primary px-2 py-1 rounded uppercase font-bold tracking-caps border border-black shadow-[1px_1px_0_0_#000000] -rotate-1">OVERALL READINESS</span>
                     </div>
                     <span className="font-body-sm text-xs text-ink/70 font-semibold pt-1" data-testid="overview-mock">
                       {sc && lastRound ? (
@@ -260,7 +260,7 @@ export default async function OverviewPage({ params }: Props) {
                   <>“No script yet. Write your questions and start rehearsing, star.”</>
                 ) : (
                   <>
-                    “You&apos;ve rehearsed <span className="text-lime font-bold">{practised} question{practised === 1 ? "" : "s"}</span>. {company} could ask <span className="text-pink font-bold">{totalQuestions}</span> — that’s a <strong className="text-pink">{deficit}-scene deficit</strong>, star.”
+                    “You&apos;ve rehearsed <span className="text-lime font-bold">{practised} question{practised === 1 ? "" : "s"}</span>. {company} could ask <span className="text-pink-bright font-bold">{totalQuestions}</span> — that’s a <strong className="text-pink-bright">{deficit}-scene deficit</strong>, star.”
                   </>
                 )}
               </span>
@@ -316,7 +316,7 @@ export default async function OverviewPage({ params }: Props) {
                 <span>{weakSpots === null ? "Tailor my résumé" : "Drill them"}</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
-              <span className="font-mono text-xs text-ink/70 font-semibold uppercase tracking-caps">
+              <span className="font-mono text-xs text-ink font-semibold uppercase tracking-caps">
                 CRITICALITY: {weakSpots === null ? "UNKNOWN" : weakSpots >= 3 ? "HIGH" : weakSpots > 0 ? "MEDIUM" : "LOW"}
               </span>
             </div>
@@ -364,7 +364,7 @@ export default async function OverviewPage({ params }: Props) {
           {/* Card 3: Violet */}
           <Link
             href={stepHref(jobId, "interview")}
-            className="group relative flex flex-col justify-between bg-violet text-primary rounded-xl p-6 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_#000000] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] hover:-rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_#000000] transition-all cursor-pointer border border-black overflow-hidden"
+            className="group relative flex flex-col justify-between bg-violet-deep text-primary rounded-xl p-6 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_#000000] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#000000] hover:-rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_#000000] transition-all cursor-pointer border border-black overflow-hidden"
           >
             <div className="flex items-center justify-between border-b border-dashed border-white/20 pb-2">
               <span className="font-label-caps text-label-caps uppercase tracking-caps text-primary font-bold">INTERVAL CHECK</span>
@@ -376,7 +376,7 @@ export default async function OverviewPage({ params }: Props) {
               <div className="font-headline-md text-headline-md sm:text-3xl leading-tight text-primary uppercase tracking-tight font-normal" style={CARD_TEXT_STYLE}>
                 {roundsDone} OF 2 MOCK ROUNDS DONE
               </div>
-              <p className="font-body-md text-body-md text-primary/90 font-medium leading-snug">
+              <p className="font-body-md text-body-md text-primary font-medium leading-snug">
                 {roundsDone === 2 ? "Both rounds done. Retake any time to sharpen the scene." : "AI interviewer Naisha is waiting. Cold feet don’t clear rounds."}
               </p>
             </div>
@@ -385,7 +385,7 @@ export default async function OverviewPage({ params }: Props) {
                 <span>Face Naisha</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
-              <span className="font-mono text-xs text-primary/70 font-semibold uppercase tracking-caps">REQUIRED SIM</span>
+              <span className="font-mono text-xs text-primary font-semibold uppercase tracking-caps">REQUIRED SIM</span>
             </div>
           </Link>
 

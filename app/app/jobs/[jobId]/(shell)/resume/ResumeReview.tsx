@@ -34,7 +34,7 @@ type Props = {
 
 /* Stitch 04 accent sets, used in the same order as the design. */
 const SKILL_TONES = [
-  { dot: "bg-pink", hover: "hover:border-pink/40", badge: "bg-pink/20 text-pink border border-pink/40", btn: "text-lime border border-lime/40 hover:border-lime", icon: "add_task", iconTone: "text-pink", tag: "bg-lime" },
+  { dot: "bg-pink", hover: "hover:border-pink/40", badge: "bg-pink/20 text-pink-bright border border-pink/40", btn: "text-lime border border-lime/40 hover:border-lime", icon: "add_task", iconTone: "text-pink", tag: "bg-lime" },
   { dot: "bg-gold", hover: "hover:border-gold/40", badge: "bg-gold/20 text-gold border border-gold/40", btn: "text-gold border border-gold/40 hover:border-gold", icon: "tune", iconTone: "text-gold", tag: "bg-gold" },
   { dot: "bg-sky", hover: "hover:border-sky/40", badge: "bg-sky/20 text-sky border border-sky/40", btn: "text-sky border border-sky/40 hover:border-sky", icon: "handshake", iconTone: "text-sky", tag: "bg-sky" },
 ];
@@ -321,7 +321,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
       id: "impact",
       stub: "STUB #03 // HARD-METRIC",
       pill: `${signed(impactBoost)} PTS`,
-      pillCls: "bg-violet/20 text-violet border border-violet/40",
+      pillCls: "bg-violet/20 text-violet-bright border border-violet/40",
       icon: "trending_up",
       title: "QUANTIFIED IMPACT",
       hover: "hover:border-violet",
@@ -364,7 +364,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
             </div>
             <div className="py-4 my-1 flex flex-col items-center justify-center text-center">
               <div className="flex items-center justify-center gap-2 mb-2" data-testid={`stat-${s.id}`}>
-                <span className="font-display-number text-2xl text-outline/60 line-through">{s.before}</span>
+                <span className="font-display-number text-2xl text-outline line-through">{s.before}</span>
                 <span aria-hidden className={`material-symbols-outlined ${s.arrow} text-xl font-bold`}>arrow_forward</span>
                 <span className="sr-only">→</span>
                 <span className="font-display-hero text-headline-lg lg:text-5xl text-primary tracking-tight leading-none group-hover:scale-105 transition-transform drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{s.after}</span>
@@ -503,7 +503,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
               <span aria-hidden className="material-symbols-outlined text-ink text-xl flex-shrink-0 mt-0.5 font-bold">campaign</span>
               <div className="flex flex-col gap-1">
                 <span className="font-label-caps text-xs text-ink uppercase font-extrabold tracking-caps">DIRECTOR CUT ADVISORY</span>
-                <p className="font-body-sm text-xs leading-tight text-ink/90 font-semibold">
+                <p className="font-body-sm text-xs leading-tight text-ink font-semibold">
                   Done it? Tell us. Not done it? We won&apos;t pretend. Interviewers smell fabricated syntax in 10 seconds flat.
                 </p>
               </div>
@@ -526,7 +526,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
               </div>
               <div className="flex items-center justify-between mt-1">
                 <h3 className="font-headline-md text-headline-md uppercase text-ink tracking-tight leading-none">BOX-OFFICE AUDIT SLIP</h3>
-                <div className="font-sticker-label text-xs border-2 border-pink text-pink px-3 py-1 rounded font-bold uppercase tracking-caps -rotate-6 admit-badge shadow-[0_1px_0_0_#000000]">PANEL READY</div>
+                <div className="font-sticker-label text-xs border-2 border-pink text-pink-deep px-3 py-1 rounded font-bold uppercase tracking-caps -rotate-6 admit-badge shadow-[0_1px_0_0_#000000]">PANEL READY</div>
               </div>
               <div className="flex items-center justify-between text-ink/70 font-label-caps text-xs tracking-caps pt-1">
                 <span>SLIP #OFFR-AUD-{jobId.slice(0, 4).toUpperCase()}</span>
@@ -644,7 +644,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
                   <div className="flex flex-col gap-3">
                     <div className="bg-ink/5 p-4 rounded-xl border border-ink/20 flex flex-col gap-2">
                       <div className="flex items-center justify-between">
-                        <span className="font-label-caps text-xs text-pink font-bold uppercase tracking-caps flex items-center gap-1">
+                        <span className="font-label-caps text-xs text-pink-ink font-bold uppercase tracking-caps flex items-center gap-1">
                           <span aria-hidden className="material-symbols-outlined icon-sm">close</span>
                           TAKE 01 • AUDITION CUT (YOUR LINE)
                         </span>
@@ -676,12 +676,12 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
                     </div>
                     <div className="flex items-center gap-space-md ml-auto flex-wrap justify-end">
                       {blocked && !isRejected ? (
-                        <span id={`${c.id}-blocked`} className="font-body-sm text-xs font-bold text-pink max-w-[260px]">
+                        <span id={`${c.id}-blocked`} className="font-body-sm text-xs font-bold text-pink-deep max-w-[260px]">
                           {blocked}
                         </span>
                       ) : (
                         <div className="hidden sm:flex flex-col items-end opacity-70">
-                          <span className="font-label-caps text-xs text-ink/70 tracking-caps uppercase font-mono font-bold">OFFR-{n}-{c.id.slice(0, 4).toUpperCase()}</span>
+                          <span className="font-label-caps text-xs text-ink tracking-caps uppercase font-mono font-bold">OFFR-{n}-{c.id.slice(0, 4).toUpperCase()}</span>
                         </div>
                       )}
                       <div className="flex items-center gap-3">
@@ -798,7 +798,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
             >
               <span aria-hidden className="material-symbols-outlined icon-md text-sky">article</span>
               <span>DOCX</span>
-              <span className="font-label-caps text-xs bg-sky/20 text-sky px-2 py-0.2 rounded font-bold">ATS</span>
+              <span className="font-label-caps text-xs bg-sky/20 text-sky-bright px-2 py-0.2 rounded font-bold">ATS</span>
             </a>
             <div className="relative">
               <div aria-hidden className="absolute -top-3 -right-2 z-20 pointer-events-none">

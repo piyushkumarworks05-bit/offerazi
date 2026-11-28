@@ -110,7 +110,7 @@ export function Landing() {
 </div>
 {/* Readiness Score Badge */}
 <div className="flex flex-col items-end">
-<span className="text-xs uppercase font-bold tracking-caps text-pinkAccent">Readiness</span>
+<span className="text-xs uppercase font-bold tracking-caps text-pink-deep">Readiness</span>
 <span className="font-unbounded font-black text-3xl sm:text-4xl text-ink leading-none">92<span className="text-sm font-bold text-ink/60">/100</span></span>
 </div>
 </div>
@@ -118,7 +118,7 @@ export function Landing() {
 <div className="bg-ink/5 p-4 rounded-xl border border-dashed border-ink/30 mb-4 space-y-3 font-sora text-xs">
 <div className="flex justify-between items-center font-bold">
 <span className="uppercase font-anton text-sm tracking-caps text-ink">ROAST RECEIPT: LIVE DRILL</span>
-<span className="text-xs bg-pinkAccent text-white px-2 py-1 rounded font-mono">STRICT MODE</span>
+<span className="text-xs bg-pink-deep text-white px-2 py-1 rounded font-mono">STRICT MODE</span>
 </div>
 <div className="flex justify-between text-ink/80 pt-1 border-t border-ink/10">
 <span>Leading Role:</span>
@@ -130,7 +130,7 @@ export function Landing() {
 </div>
 <div className="flex justify-between text-ink/80">
 <span>Filler words ("Basically"):</span>
-<span className="font-semibold text-pinkAccent">Count: 14</span>
+<span className="font-semibold text-pink-ink">Count: 14</span>
 </div>
 <div className="flex justify-between text-ink/80">
 <span>Company Revenue Model cited:</span>
@@ -145,7 +145,7 @@ export function Landing() {
                 </div>
 </div>
 {/* Tilted Vibrant Pop-Culture Sticker Badges Overlaid */}
-<div className="absolute -top-5 -left-4 px-4 py-2 bg-pinkAccent text-white font-anton text-xs sm:text-sm tracking-caps uppercase rounded-lg shadow-lg rotate-[-7deg] border-2 border-ink">
+<div className="absolute -top-5 -left-4 px-4 py-2 bg-pink-deep text-white font-anton text-xs sm:text-sm tracking-caps uppercase rounded-lg shadow-lg rotate-[-7deg] border-2 border-ink">
                 ★ PREMIERE IN 4 DAYS
               </div>
 <div className="absolute -bottom-4 right-6 px-4 py-2 bg-limeAccent text-ink font-anton text-xs sm:text-sm tracking-caps uppercase rounded-lg shadow-lg rotate-[6deg] border-2 border-ink">
@@ -274,7 +274,7 @@ export function Landing() {
 </div>
 </div>
 {/* Ticket 03: Face Naisha */}
-<div className="relative bg-pinkAccent text-white rounded-3xl p-8 shadow-2xl border-4 border-ink flex flex-col justify-between ticket-edge hover:-translate-y-2 transition-transform duration-base">
+<div className="relative bg-pink-deep text-white rounded-3xl p-8 shadow-2xl border-4 border-ink flex flex-col justify-between ticket-edge hover:-translate-y-2 transition-transform duration-base">
 <div>
 {/* Ticket Top Notch Details */}
 <div className="flex justify-between items-start border-b-2 border-dashed border-white/30 pb-4 mb-6">
@@ -284,12 +284,12 @@ export function Landing() {
 <h3 className="font-anton uppercase text-3xl text-white leading-tight mb-3">
               FACE NAISHA
             </h3>
-<p className="font-sora text-white/90 text-base leading-relaxed mb-6">
+<p className="font-sora text-white text-base leading-relaxed mb-6">
               Two live mock rounds with our relentless AI interviewer. Role round + culture check, followed by an unapologetic box-office roast receipt.
             </p>
 </div>
 <div>
-<div className="bg-black/30 p-4 rounded-xl border border-white/20 mb-6 font-mono text-xs text-white/90 flex items-center justify-between">
+<div className="bg-black/30 p-4 rounded-xl border border-white/20 mb-6 font-mono text-xs text-white flex items-center justify-between">
 <span>FORMAT: 15-MIN WEBCAM DRILL</span>
 <span>🎙️ REC</span>
 </div>
@@ -315,7 +315,7 @@ export function Landing() {
 {/* 6 Bold Flat Color Posters Grid */}
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 {/* Poster 1: Pink */}
-<div className="bg-pinkAccent text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div className="bg-pink-deep text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
 <div>
 <span className="inline-block px-3 py-1 bg-ink text-white font-anton text-xs uppercase rounded-md tracking-caps mb-4 border border-white/20">
               01 • RESUME REWRITE
@@ -323,7 +323,7 @@ export function Landing() {
 <h3 className="font-anton uppercase text-3xl leading-tight text-white mb-3">
               MAKEOVER, NOT A FAKE-OVER
             </h3>
-<p className="font-sora text-white/90 text-sm leading-relaxed">
+<p className="font-sora text-white text-sm leading-relaxed">
               Your real experience rewritten with punchy STAR metrics for this exact role. Every single bullet point backed by facts.
             </p>
 </div>
@@ -331,7 +331,7 @@ export function Landing() {
 <span className="inline-block bg-limeAccent text-ink font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[-2deg]">
               Zero fake facts.
             </span>
-<span className="font-unbounded font-black text-4xl text-black/20">#01</span>
+<span aria-hidden="true" data-n="#01" className="font-unbounded font-black text-4xl text-black/20 before:content-[attr(data-n)]"></span>
 </div>
 </div>
 {/* Poster 2: Gold */}
@@ -351,27 +351,27 @@ export function Landing() {
 <span className="inline-block bg-ink text-white font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[2deg]">
               Gossip, but cited.
             </span>
-<span className="font-unbounded font-black text-4xl text-black/20">#02</span>
+<span aria-hidden="true" data-n="#02" className="font-unbounded font-black text-4xl text-black/20 before:content-[attr(data-n)]"></span>
 </div>
 </div>
 {/* Poster 3: Violet */}
-<div className="bg-violetAccent text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div className="bg-violet-deep text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
 <div>
-<span className="inline-block px-3 py-1 bg-white text-violetAccent font-anton text-xs uppercase rounded-md tracking-caps mb-4">
+<span className="inline-block px-3 py-1 bg-white text-violet-deep font-anton text-xs uppercase rounded-md tracking-caps mb-4">
               03 • QUESTION VAULT
             </span>
 <h3 className="font-anton uppercase text-3xl leading-tight text-white mb-3">
               THE SCRIPT LEAKED
             </h3>
-<p className="font-sora text-white/90 text-sm leading-relaxed">
+<p className="font-sora text-white text-sm leading-relaxed">
               Questions this firm actually grilled people on over the last 90 days, cross-referenced with your CV’s exact vulnerabilities.
             </p>
 </div>
 <div className="pt-6 flex justify-between items-center">
-<span className="inline-block bg-pinkAccent text-white font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[-3deg]">
+<span className="inline-block bg-pink-deep text-white font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[-3deg]">
               Legally leaked.
             </span>
-<span className="font-unbounded font-black text-4xl text-black/20">#03</span>
+<span aria-hidden="true" data-n="#03" className="font-unbounded font-black text-4xl text-black/20 before:content-[attr(data-n)]"></span>
 </div>
 </div>
 {/* Poster 4: Lime */}
@@ -391,7 +391,7 @@ export function Landing() {
 <span className="inline-block bg-white text-ink font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[3deg] border border-ink">
               Unlimited retakes.
             </span>
-<span className="font-unbounded font-black text-4xl text-black/20">#04</span>
+<span aria-hidden="true" data-n="#04" className="font-unbounded font-black text-4xl text-black/20 before:content-[attr(data-n)]"></span>
 </div>
 </div>
 {/* Poster 5: Sky */}
@@ -411,11 +411,11 @@ export function Landing() {
 <span className="inline-block bg-ink text-limeAccent font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[-2deg]">
               She notices everything.
             </span>
-<span className="font-unbounded font-black text-4xl text-black/20">#05</span>
+<span aria-hidden="true" data-n="#05" className="font-unbounded font-black text-4xl text-black/20 before:content-[attr(data-n)]"></span>
 </div>
 </div>
 {/* Poster 6: Orange */}
-<div className="bg-orangeAccent text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
+<div className="bg-orange-deep text-white p-8 rounded-3xl border-4 border-ink flex flex-col justify-between min-h-[340px] relative overflow-hidden group shadow-xl hover:-translate-y-1 transition">
 <div>
 <span className="inline-block px-3 py-1 bg-ink text-white font-anton text-xs uppercase rounded-md tracking-caps mb-4">
               06 • THE VERDICT
@@ -423,7 +423,7 @@ export function Landing() {
 <h3 className="font-anton uppercase text-3xl leading-tight text-white mb-3">
               BOX OFFICE REPORT
             </h3>
-<p className="font-sora text-white/90 text-sm leading-relaxed">
+<p className="font-sora text-white text-sm leading-relaxed">
               A cinema roast receipt: pacing breakdown, filler words counted, clarity score, and the exact 3 fixes to make before 9 a.m.
             </p>
 </div>
@@ -431,7 +431,7 @@ export function Landing() {
 <span className="inline-block bg-paper text-ink font-anton text-xs uppercase px-3 py-1 rounded shadow rotate-[2deg] border border-ink">
               "Basically" × 14. We counted.
             </span>
-<span className="font-unbounded font-black text-4xl text-black/20">#06</span>
+<span aria-hidden="true" data-n="#06" className="font-unbounded font-black text-4xl text-black/20 before:content-[attr(data-n)]"></span>
 </div>
 </div>
 </div>
@@ -458,7 +458,7 @@ export function Landing() {
 </div>
 {/* Tabloid Top Main Banner Story */}
 <div className="border-b-4 border-ink pb-8 mb-8">
-<div className="bg-pinkAccent text-white font-anton text-sm uppercase px-3 py-1 inline-block mb-3">
+<div className="bg-pink-deep text-white font-anton text-sm uppercase px-3 py-1 inline-block mb-3">
               FRONT PAGE EXCLUSIVE
             </div>
 <h3 className="font-anton uppercase text-h1 leading-[0.9] text-ink mb-4">
@@ -472,7 +472,7 @@ export function Landing() {
 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b-2 border-ink pb-8 mb-6">
 {/* Col 1 */}
 <div className="md:border-r-2 md:border-ink md:pr-6">
-<span className="text-xs font-bold uppercase tracking-caps text-pinkAccent block mb-1">PSYCHOLOGY CORNER</span>
+<span className="text-xs font-bold uppercase tracking-caps text-pink-deep block mb-1">PSYCHOLOGY CORNER</span>
 <h4 className="font-anton text-2xl uppercase leading-tight text-ink mb-2">
                 "TELL ME ABOUT YOURSELF" ANSWERED IN 90 SECONDS
               </h4>
@@ -492,7 +492,7 @@ export function Landing() {
 </div>
 {/* Col 3 */}
 <div>
-<span className="text-xs font-bold uppercase tracking-caps text-violetAccent block mb-1">POLICE BLOTTER</span>
+<span className="text-xs font-bold uppercase tracking-caps text-violet-deep block mb-1">POLICE BLOTTER</span>
 <h4 className="font-anton text-2xl uppercase leading-tight text-ink mb-2">
                 GENERIC RESUME CLICHÉS CONFISCATED AT BORDER
               </h4>
@@ -526,8 +526,8 @@ export function Landing() {
 {/* Video Window Top Bar */}
 <div className="bg-neutral-950 px-6 py-4 flex items-center justify-between border-b border-white/10">
 <div className="flex items-center gap-3">
-<span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white font-mono text-xs font-bold tracking-wider animate-pulse">
-<span className="w-2 h-2 rounded-full bg-white"></span> REC
+<span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white font-mono text-xs font-bold tracking-wider">
+<span aria-hidden="true" className="w-2 h-2 rounded-full bg-white animate-pulse"></span> REC
                 </span>
 <span className="text-xs font-sora text-white/80 font-medium hidden sm:inline">Mock Round 1 • Product Strategy</span>
 </div>
@@ -682,13 +682,13 @@ export function Landing() {
 </div>
 {/* F-Tier Row: Winging it */}
 <div className="flex flex-col sm:flex-row items-stretch bg-paper/5 border-2 border-pinkAccent/50 rounded-2xl overflow-hidden hover:bg-paper/10 transition">
-<div className="bg-pinkAccent text-white font-anton text-4xl sm:text-5xl px-8 py-6 flex items-center justify-center min-w-[120px] border-b sm:border-b-0 sm:border-r-4 border-ink">
+<div className="bg-pink-deep text-white font-anton text-4xl sm:text-5xl px-8 py-6 flex items-center justify-center min-w-[120px] border-b sm:border-b-0 sm:border-r-4 border-ink">
             F
           </div>
 <div className="p-6 flex-1 flex flex-col justify-center">
 <div className="flex items-center gap-3">
 <h3 className="font-anton text-2xl uppercase text-pinkAccent tracking-wide">"I'll just wing it"</h3>
-<span className="text-xs bg-pinkAccent/20 text-pinkAccent px-3 py-1 rounded font-bold uppercase">Disaster</span>
+<span className="text-xs bg-pinkAccent/20 text-pink-bright px-3 py-1 rounded font-bold uppercase">Disaster</span>
 </div>
 <p className="font-sora text-paper/70 text-sm sm:text-base mt-1">
               "Sir, could you repeat the question? Also, what does your company actually do?"
@@ -920,7 +920,7 @@ export function Landing() {
 <p><span className="text-white font-semibold">Starring:</span> You (In your best form)</p>
 <p><span className="text-white font-semibold">Interviewer:</span> Naisha</p>
 <p><span className="text-white font-semibold">Produced by:</span> Offerazi Productions</p>
-<p className="text-paper/40 italic pt-2">No candidates were harmed in the making of this rehearsal.</p>
+<p className="text-paper/50 italic pt-2">No candidates were harmed in the making of this rehearsal.</p>
 </div>
 </div>
 {/* Navigation & Legal Links */}

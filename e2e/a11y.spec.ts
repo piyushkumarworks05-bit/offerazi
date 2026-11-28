@@ -6,8 +6,8 @@ import { deleteTestAccount, fillStart } from "./helpers";
 /*
  * Accessibility audit (WCAG 2.1 AA). Runs axe-core on every screen, and tabs through each
  * screen checking that every focused control shows a visible focus ring. Full findings go to
- * test-results/a11y/report.json; the test fails on any serious or critical axe issue
- * (colour contrast is reported, not failed, because colours are fixed by the Stitch design).
+ * test-results/a11y/report.json; the test fails on any serious or critical axe issue,
+ * colour contrast included (accent text uses the readable "-deep"/"-bright" shades from the theme).
  */
 
 const email = `a11y.${Date.now()}@example.com`;
@@ -36,7 +36,7 @@ async function axe(page: Page): Promise<Finding[]> {
       id: v.id,
       impact: v.impact,
       help: v.help,
-      nodes: v.nodes.slice(0, 12).map((n) => {
+      nodes: v.nodes.map((n) => {
         const d = n.any[0]?.data;
         const c = d?.contrastRatio ? ` [${d.fgColor} on ${d.bgColor} = ${d.contrastRatio}:1, needs ${d.expectedContrastRatio}]` : "";
         return n.target.join(" ") + c;
@@ -81,7 +81,7 @@ async function audit(page: Page, key: string) {
   const found = await axe(page);
   const focus = await focusRings(page);
   report[key] = { axe: found, focus };
-  return found.filter((f) => (f.impact === "serious" || f.impact === "critical") && f.id !== "color-contrast");
+  return found.filter((f) => f.impact === "serious" || f.impact === "critical");
 }
 
 const fails: Record<string, string[]> = {};

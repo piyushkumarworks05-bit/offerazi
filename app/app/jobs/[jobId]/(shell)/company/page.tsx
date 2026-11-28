@@ -105,8 +105,8 @@ function Dossier({ brief, company, site, asOf }: { brief: Brief; company: string
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b-2 border-dashed border-ink/20 pb-4 mb-4">
           <div>
             <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="font-headline-md text-headline-md bg-pink text-primary px-3 py-1 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center font-bold">01</span>
-              <span className="font-sticker-label text-sticker-label bg-pink text-paper px-3 py-1 rounded -rotate-2 uppercase shadow-[0_2px_0_0_#000000]">THE PLOT</span>
+              <span className="font-headline-md text-headline-md bg-pink-deep text-primary px-3 py-1 rounded shadow-[0_2px_0_0_#000000] leading-none inline-flex items-center justify-center font-bold">01</span>
+              <span className="font-sticker-label text-sticker-label bg-pink-deep text-paper px-3 py-1 rounded -rotate-2 uppercase shadow-[0_2px_0_0_#000000]">THE PLOT</span>
               <span className="font-title-md text-title-md font-bold text-ink">SCENE 01 // WHAT THEY DO</span>
             </div>
             <div className="font-label-caps text-xs text-ink/70 flex items-center gap-2 flex-wrap">
@@ -210,7 +210,7 @@ function Dossier({ brief, company, site, asOf }: { brief: Brief; company: string
 
       {/* 4. BREAKING */}
       <article className={`${ARTICLE} dossier-card-tilt-alt`}>
-        <CardHead n="04" sticker="BREAKING" tone="bg-pink text-primary" title="Dated News Dispatch" right="TABLOID RADAR" />
+        <CardHead n="04" sticker="BREAKING" tone="bg-pink-deep text-primary" title="Dated News Dispatch" right="TABLOID RADAR" />
         {s.breaking.items.length > 0 && (
           <div className="flex flex-col gap-3 mb-4">
             {s.breaking.items.map((d, i) => (

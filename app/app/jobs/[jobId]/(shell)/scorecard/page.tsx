@@ -26,9 +26,9 @@ const toneFor = (score: number): Tone => (score >= 7 ? "lime" : score >= 6 ? "go
 const VERDICT_CHIP: Record<ScorecardData["verdict"], { label: string; cls: string }> = {
   HIT: { label: "Safe Pass", cls: "bg-lime/10 text-lime border-lime/30" },
   "SEMI-HIT": { label: "Conditional Pass", cls: "bg-gold/10 text-gold border-gold/30" },
-  FLOP: { label: "Needs Work", cls: "bg-pink/10 text-pink border-pink/30" },
+  FLOP: { label: "Needs Work", cls: "bg-pink/10 text-pink-ink border-pink/30" },
 };
-const FIX_TAG = ["bg-pink/20 text-pink border border-pink/40", "bg-gold text-ink shadow-[1px_1px_0px_#000000]", "bg-lime text-ink shadow-[1px_1px_0px_#000000]"];
+const FIX_TAG = ["bg-pink/20 text-pink-ink border border-pink/40", "bg-gold text-ink shadow-[1px_1px_0px_#000000]", "bg-lime text-ink shadow-[1px_1px_0px_#000000]"];
 const ROUND_NAME = { 1: "Role", 2: "HR" } as const;
 
 const clip = (text: string, n: number) => (text.length > n ? `${text.slice(0, n - 1).trimEnd()}…` : text);
@@ -188,9 +188,9 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
   const avg = d.avgAnswerSec;
   const avgBadge =
     avg > TARGET_ANSWER_SEC
-      ? { left: `-${Math.round(((avg - TARGET_ANSWER_SEC) / avg) * 100)}% NEEDED`, right: "OVERLONG", rightCls: "text-pink bg-pink/10 border border-pink/30" }
+      ? { left: `-${Math.round(((avg - TARGET_ANSWER_SEC) / avg) * 100)}% NEEDED`, right: "OVERLONG", rightCls: "text-pink-ink bg-pink/10 border border-pink/30" }
       : avg < 30
-        ? { left: "ADD DETAIL", right: "TOO SHORT", rightCls: "text-pink bg-pink/10 border border-pink/30" }
+        ? { left: "ADD DETAIL", right: "TOO SHORT", rightCls: "text-pink-ink bg-pink/10 border border-pink/30" }
         : { left: "ON TARGET", right: "SPOT ON", rightCls: "text-ink/80 bg-ink/10" };
   const fillerHeavy = d.fillerTotal >= 5;
   const maxPause = Math.round(d.maxPause * 10) / 10;
@@ -397,7 +397,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
                 </div>
                 <div className="my-2">
                   <div className="flex items-baseline gap-1">
-                    <span className="font-headline-md text-3xl leading-none text-pink font-black tracking-tight" data-testid="filler-total">{d.fillerTotal}×</span>
+                    <span className="font-headline-md text-3xl leading-none text-pink-deep font-black tracking-tight" data-testid="filler-total">{d.fillerTotal}×</span>
                   </div>
                   <p className="font-body-sm text-xs text-ink/80 mt-2 mb-0 font-medium leading-snug">
                     {d.topFiller ? (
@@ -412,7 +412,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
               </div>
               <div className="mt-3 pt-3 border-t border-ink/10 flex items-center justify-between gap-2 flex-wrap">
                 {fillerHeavy ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-1 bg-pink text-white rounded font-label-caps text-xs font-bold uppercase tracking-caps border border-ink shadow-[1px_1px_0px_#000000]">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 bg-pink-deep text-white rounded font-label-caps text-xs font-bold uppercase tracking-caps border border-ink shadow-[1px_1px_0px_#000000]">
                     <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-white"></span> CRUTCH ALERT
                   </span>
                 ) : (
@@ -420,7 +420,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
                     <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-ink"></span> CLEAN TAKE
                   </span>
                 )}
-                <span className="font-mono text-xs text-pink bg-pink/10 border border-pink/30 px-2 py-1 rounded font-bold uppercase tracking-caps">
+                <span className="font-mono text-xs text-pink-ink bg-pink/10 border border-pink/30 px-2 py-1 rounded font-bold uppercase tracking-caps">
                   {d.fillersPerMin === null ? "TYPED" : `${d.fillersPerMin} / MIN`}
                 </span>
               </div>
@@ -628,7 +628,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
             </div>
 
             {/* Violet Card: Director's Cut Re-Graded Answer */}
-            <div data-testid="directors-cut" className="bg-violet text-ink w-full p-6 rounded-2xl shadow-[6px_6px_0px_#000000] border-2 border-ink relative overflow-hidden select-none">
+            <div data-testid="directors-cut" className="bg-violet-deep text-ink w-full p-6 rounded-2xl shadow-[6px_6px_0px_#000000] border-2 border-ink relative overflow-hidden select-none">
               <div className="flex flex-col gap-2 mb-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">

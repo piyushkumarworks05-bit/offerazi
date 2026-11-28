@@ -38,7 +38,7 @@ function ChalkCircle() {
 
 function ErrorBanner({ id, children }: { id: string; children: string }) {
   return (
-    <div id={id} role="alert" className="mt-1 p-2 bg-pink text-primary rounded flex items-center gap-2">
+    <div id={id} role="alert" className="mt-1 p-2 bg-pink-deep text-primary rounded flex items-center gap-2">
       <Sym name="error" className="icon-sm" />
       <span className="font-body-sm text-xs font-semibold">{children}</span>
     </div>
@@ -93,7 +93,7 @@ export function SceneCast(p: Props) {
                   )}
                   <span
                     aria-current={i === 0 ? "step" : undefined}
-                    className={`flex items-center gap-2 px-3 py-1 rounded-full text-label-caps uppercase ${i === 0 ? "bg-pink text-primary font-bold" : "text-on-surface-variant"}`}
+                    className={`flex items-center gap-2 px-3 py-1 rounded-full text-label-caps uppercase ${i === 0 ? "bg-pink-deep text-primary font-bold" : "text-on-surface-variant"}`}
                   >
                     <Sym name={s.icon} className="icon-sm" />
                     <span>
@@ -145,7 +145,7 @@ export function SceneCast(p: Props) {
                 <span key={s.label} className="flex items-center gap-2">
                   {i > 0 && <span className="text-on-surface-variant text-xs">→</span>}
                   <span
-                    className={`flex items-center gap-2 px-3 py-1 rounded-full ${i === 0 ? "bg-pink text-primary shadow-[1px_1px_0px_#000000]" : "bg-surface-container-high text-on-surface-variant opacity-60"}`}
+                    className={`flex items-center gap-2 px-3 py-1 rounded-full ${i === 0 ? "bg-pink-deep text-primary shadow-[1px_1px_0px_#000000]" : "bg-surface-container-high text-on-surface-variant opacity-75"}`}
                   >
                     <Sym name={i === 2 ? "military_tech" : s.icon} className="icon-sm" />
                     <span className={`font-label-caps text-xs tracking-caps uppercase ${i === 0 ? "font-bold" : ""}`}>
@@ -294,7 +294,7 @@ export function SceneCast(p: Props) {
                   <button
                     type="submit"
                     disabled={p.locked}
-                    className={`w-full h-control-lg px-6 rounded-full font-title-lg text-base font-bold tracking-caps uppercase flex items-center justify-center gap-2 shadow-[3px_3px_0px_#000000] hover:translate-y-0.5 active:translate-y-1 transition-all cursor-pointer disabled:cursor-wait ${p.locked ? "bg-pink text-primary" : "bg-lime text-ink"}`}
+                    className={`w-full h-control-lg px-6 rounded-full font-title-lg text-base font-bold tracking-caps uppercase flex items-center justify-center gap-2 shadow-[3px_3px_0px_#000000] hover:translate-y-0.5 active:translate-y-1 transition-all cursor-pointer disabled:cursor-wait ${p.locked ? "bg-pink-deep text-primary" : "bg-lime text-ink"}`}
                   >
                     {p.locked ? (
                       <>
@@ -314,7 +314,7 @@ export function SceneCast(p: Props) {
                 </div>
               </div>
             </form>
-            <div aria-hidden className="mt-2 text-center text-outline-variant text-xs font-mono tracking-widest flex items-center justify-center gap-2">
+            <div aria-hidden className="mt-2 text-center text-outline text-xs font-mono tracking-widest flex items-center justify-center gap-2">
               <span className="text-lime">[+]</span>
               <span>STAND HERE FOR CLOSE-UP</span>
               <span className="text-lime">[+]</span>

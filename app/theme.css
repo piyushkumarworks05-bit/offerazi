@@ -37,6 +37,18 @@
   --c-orange: #ff6b2c;
   --c-on-accent: #0f1210;   /* text on any accent colour */
 
+  /* Readable accent text (WCAG AA 4.5:1). Same hues, only as much darker/lighter as needed.
+     "-deep" = accent text on paper/cream/white; "-ink" = on a pale pink tint; "-bright" = on a dark tint. */
+  --c-pink-deep: #d70048;
+  --c-pink-ink: #b8003e;
+  --c-pink-bright: #ff6a9c;
+  --c-orange-deep: #c23a00;
+  --c-violet-deep: #6c45ff;
+  --c-violet-bright: #a28aff;
+  --c-sky-deep: #006fb0;
+  --c-sky-bright: #5cc3ff;
+  --c-lime-deep: #537500;
+
   /* Status */
   --c-danger: #ff6b6b;
   --c-danger-bg: #3a1414;
@@ -71,6 +83,15 @@
   --color-sky: var(--c-sky);
   --color-orange: var(--c-orange);
   --color-on-accent: var(--c-on-accent);
+  --color-pink-deep: var(--c-pink-deep);
+  --color-pink-ink: var(--c-pink-ink);
+  --color-pink-bright: var(--c-pink-bright);
+  --color-orange-deep: var(--c-orange-deep);
+  --color-violet-deep: var(--c-violet-deep);
+  --color-violet-bright: var(--c-violet-bright);
+  --color-sky-deep: var(--c-sky-deep);
+  --color-sky-bright: var(--c-sky-bright);
+  --color-lime-deep: var(--c-lime-deep);
 
   --color-danger: var(--c-danger);
   --color-danger-bg: var(--c-danger-bg);

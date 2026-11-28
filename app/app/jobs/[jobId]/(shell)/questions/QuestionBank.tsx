@@ -273,7 +273,7 @@ export function QuestionBank({
           >
             <div className="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm">
               <div className="flex items-center gap-space-xs flex-wrap">
-                <span className="px-space-xs py-[2px] bg-pink text-primary font-label-caps text-label-caps rounded-sm font-bold uppercase shadow-[1px_1px_0_#000000]" data-testid="studio-badge">
+                <span className="px-space-xs py-[2px] bg-pink-deep text-primary font-label-caps text-label-caps rounded-sm font-bold uppercase shadow-[1px_1px_0_#000000]" data-testid="studio-badge">
                   {studioBadge}
                 </span>
                 <span className="text-ink opacity-75 font-body-sm text-body-sm">• {current.label ?? SOURCE_LABEL[current.category]}</span>
@@ -424,7 +424,7 @@ export function QuestionBank({
             </div>
             <div className="flex flex-wrap items-center justify-between gap-space-md pb-space-lg border-b border-dashed border-ink/20">
               <div className="flex items-center gap-space-md">
-                <div aria-hidden className="w-12 h-12 rounded-full bg-pink text-paper flex items-center justify-center font-headline-md text-headline-md shadow-[2px_2px_0_#000000] shrink-0">N</div>
+                <div aria-hidden className="w-12 h-12 rounded-full bg-pink-deep text-paper flex items-center justify-center font-headline-md text-headline-md shadow-[2px_2px_0_#000000] shrink-0">N</div>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-space-xs flex-wrap">
                     <h3 className="font-headline-md text-headline-md tracking-wider leading-none">BOX OFFICE TELEMETRY</h3>
@@ -476,7 +476,7 @@ export function QuestionBank({
             <div className="border-b border-dashed border-ink/20 my-space-lg"></div>
             <div className="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
               {current.weak ? (
-                <div className="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-pink text-primary font-sticker-label text-sticker-label uppercase rotate-[-1deg] shadow-[2px_2px_0_#000000] rounded-sm" data-testid="weak-sticker">
+                <div className="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-pink-deep text-primary font-sticker-label text-sticker-label uppercase rotate-[-1deg] shadow-[2px_2px_0_#000000] rounded-sm" data-testid="weak-sticker">
                   <span aria-hidden className="material-symbols-outlined icon-md">emergency</span>
                   <span>ADDED TO PLOT HOLES (WEAKNESS TRACKER)</span>
                 </div>

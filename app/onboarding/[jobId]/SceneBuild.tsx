@@ -177,7 +177,7 @@ export function SceneBuild(p: Props) {
                       <span className="sr-only">Scene 3: spotlight (done)</span>
                     </span>
                   ) : (
-                    <span title="Scene 3: printing your prep" className="relative flex items-center justify-center w-4 h-4 rounded-full bg-pink text-primary shadow-[0_0_10px_#FF3E7F]">
+                    <span title="Scene 3: printing your prep" className="relative flex items-center justify-center w-4 h-4 rounded-full bg-pink-deep text-primary shadow-[0_0_10px_#FF3E7F]">
                       <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
                       <span className="sr-only">Scene 3: printing your prep</span>
                     </span>
@@ -206,7 +206,7 @@ export function SceneBuild(p: Props) {
                 <span aria-hidden className="w-2 h-2 rounded-full bg-lime animate-ping"></span>
                 LIVE SOUNDSTAGE 04 {"//"} 24 FPS OFFERAZI RAW
               </div>
-              <div className="inline-flex items-center gap-2 bg-pink text-primary font-mono font-bold text-xs uppercase tracking-caps px-3 py-1 rounded shadow-[2px_2px_0px_#000]">
+              <div className="inline-flex items-center gap-2 bg-pink-deep text-primary font-mono font-bold text-xs uppercase tracking-caps px-3 py-1 rounded shadow-[2px_2px_0px_#000]">
                 SCENE 3 OF 3: THE DISPENSE
               </div>
             </div>
@@ -335,7 +335,7 @@ export function SceneBuild(p: Props) {
                         >
                           <div className="flex items-center justify-between gap-2">
                             {label}
-                            <span className={`shrink-0 inline-flex items-center gap-1 font-extrabold px-2 py-1 rounded text-xs ${isFail ? "bg-pink text-primary" : "bg-gold text-ink"}`}>
+                            <span className={`shrink-0 inline-flex items-center gap-1 font-extrabold px-2 py-1 rounded text-xs ${isFail ? "bg-pink-deep text-primary" : "bg-gold text-ink"}`}>
                               {isFail ? "REEL JAMMED" : "PRINTING…"}
                             </span>
                           </div>
