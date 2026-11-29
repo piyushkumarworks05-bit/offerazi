@@ -6,7 +6,7 @@ export function SiteFooter({ credits = false }: { credits?: boolean }) {
     <footer className="border-t border-line bg-sidebar px-4 py-12 sm:px-6">
       {credits && (
         <div className="mx-auto mb-12 max-w-md text-center font-mono text-sm">
-          <p className="font-bold tracking-[0.3em] text-lime">— CAST &amp; CREW —</p>
+          <p className="font-bold tracking-[0.3em] text-lime-fg">— CAST &amp; CREW —</p>
           <p className="mt-3">
             <span className="text-muted">Starring:</span> You (in your best form)
           </p>
@@ -25,10 +25,10 @@ export function SiteFooter({ credits = false }: { credits?: boolean }) {
           <p className="text-xs text-muted">© 2026 Offerazi. All rights reserved.</p>
         </div>
         <nav aria-label="Legal" className="flex gap-6 text-sm">
-          <Link href="/privacy" className="text-muted hover:text-lime">
+          <Link href="/privacy" className="text-muted hover:text-lime-fg">
             Privacy Policy
           </Link>
-          <Link href="/terms" className="text-muted hover:text-lime">
+          <Link href="/terms" className="text-muted hover:text-lime-fg">
             Terms of Service
           </Link>
         </nav>

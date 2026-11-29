@@ -5,7 +5,7 @@
 export function StitchFieldError({ id, msg }: { id: string; msg?: string | null }) {
   if (!msg) return null;
   return (
-    <p id={id} role="alert" className="font-body-sm text-body-sm text-pink">
+    <p id={id} role="alert" className="font-body-sm text-body-sm text-pink-fg">
       {msg}
     </p>
   );

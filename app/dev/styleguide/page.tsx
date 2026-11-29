@@ -69,7 +69,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-content px-page py-16">
-      <p className="text-caption uppercase tracking-caps text-lime">Internal · not linked</p>
+      <p className="text-caption uppercase tracking-caps text-lime-fg">Internal · not linked</p>
       <h1 className="mt-2 font-display text-h1 uppercase text-fg-strong">Offerazi design system</h1>
       <p className="mt-4 max-w-reading text-body-l text-muted">
         One scale for type, spacing, layout, components and motion. Colours and fonts are unchanged from Stitch. Every new or
@@ -88,7 +88,7 @@ export default function StyleguidePage() {
             {TYPE.map((t) => (
               <div key={t.name} className="grid gap-2 md:grid-cols-[160px_1fr] md:gap-6">
                 <div>
-                  <p className="text-caption uppercase tracking-caps text-lime">{t.name}</p>
+                  <p className="text-caption uppercase tracking-caps text-lime-fg">{t.name}</p>
                   <p className="mt-1 text-caption text-muted">{t.spec}</p>
                   <p className="text-caption text-muted">{t.use}</p>
                 </div>

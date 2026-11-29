@@ -25,7 +25,8 @@ const VIEWS = [
   { label: "1440-text200", width: 1440, height: 900, zoom: true },
 ];
 
-const outDir = path.join("test-results", "worst-case");
+/** One report folder per look (Playwright project): chromium = Filmi, pro-dark, pro-light. */
+const outDir = () => path.join("test-results", "worst-case", test.info().project.name);
 let jobUrl = "";
 
 test.describe.configure({ mode: "serial" });
@@ -131,8 +132,8 @@ async function check(page: Page, screen: string, v: (typeof VIEWS)[number]) {
   const key = `${screen.replace(/[?=]/g, "_")} @ ${v.label}`;
   const b = await breaks(page);
   if (b.length) found[key] = b;
-  fs.mkdirSync(outDir, { recursive: true });
-  await page.screenshot({ path: path.join(outDir, `${key.replace(/ @ /, "--")}.png`), fullPage: true });
+  fs.mkdirSync(outDir(), { recursive: true });
+  await page.screenshot({ path: path.join(outDir(), `${key.replace(/ @ /, "--")}.png`), fullPage: true });
 }
 
 test("every screen holds up with worst-case data", async ({ page }) => {
@@ -148,6 +149,6 @@ test("every screen holds up with worst-case data", async ({ page }) => {
       await check(page, screen.replace("../../", ""), v);
     }
   }
-  fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(found, null, 2));
+  fs.writeFileSync(path.join(outDir(), "report.json"), JSON.stringify(found, null, 2));
   expect(found).toEqual({});
 });

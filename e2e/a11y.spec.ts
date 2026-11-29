@@ -12,7 +12,8 @@ import { deleteTestAccount, fillStart } from "./helpers";
 
 const email = `a11y.${Date.now()}@example.com`;
 const password = "Rehearse-2026!";
-const outDir = path.join("test-results", "a11y");
+/** One report folder per look (Playwright project): chromium = Filmi, pro-dark, pro-light. */
+const outDir = () => path.join("test-results", "a11y", test.info().project.name);
 const AXE = path.join("node_modules", "axe-core", "axe.min.js");
 let jobUrl = "";
 
@@ -21,8 +22,8 @@ const report: Record<string, { axe: Finding[]; focus: string[] }> = {};
 
 test.describe.configure({ mode: "serial" });
 test.afterAll(async () => {
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2));
+  fs.mkdirSync(outDir(), { recursive: true });
+  fs.writeFileSync(path.join(outDir(), "report.json"), JSON.stringify(report, null, 2));
   await deleteTestAccount(email, password);
 });
 

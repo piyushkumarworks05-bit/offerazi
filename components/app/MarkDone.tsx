@@ -51,7 +51,7 @@ export function MarkDone({
   if (isDone) {
     return (
       <span className="inline-flex flex-wrap items-center gap-3">
-        <span className="inline-flex h-11 items-center gap-2 rounded-field border-2 border-lime px-4 text-sm font-bold text-lime uppercase">
+        <span className="inline-flex h-11 items-center gap-2 rounded-field border-2 border-lime px-4 text-sm font-bold text-lime-fg uppercase">
           <Icon name="check_circle" fill /> {doneLabel}
         </span>
         <button type="button" onClick={toggle} disabled={pending} className="text-xs text-muted underline hover:text-fg">

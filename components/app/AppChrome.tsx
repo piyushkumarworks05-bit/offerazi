@@ -168,7 +168,7 @@ function Sidebar({
                 >
                   <span
                     className={cn(
-                      "grid size-8 shrink-0 place-items-center rounded-md border-2 border-black font-pop text-[11px] font-bold",
+                      "grid size-8 shrink-0 place-items-center rounded-md border-2 border-black-edge font-pop text-[11px] font-bold",
                       active ? "bg-lime text-on-accent" : "bg-card-3 text-fg",
                     )}
                   >
@@ -178,7 +178,7 @@ function Sidebar({
                     <span className="block truncate font-semibold" title={j.company || undefined}>{j.company || "Untitled job"}</span>
                     <span className="block truncate text-xs text-muted" title={j.role || undefined}>{j.role || "Role not set"}</span>
                   </span>
-                  {j.status === "onboarding" && <span className="font-mono text-[9px] font-bold text-gold">SETUP</span>}
+                  {j.status === "onboarding" && <span className="font-mono text-[9px] font-bold text-gold-fg">SETUP</span>}
                 </Link>
               </li>
             );
@@ -188,7 +188,7 @@ function Sidebar({
         {current && (
           <>
             <p className="mt-6 flex items-center justify-between px-2 font-mono text-[10px] font-bold tracking-widest text-muted">
-              PREP STEPS <span className="text-lime">{current.readiness}% READY</span>
+              PREP STEPS <span className="text-lime-fg">{current.readiness}% READY</span>
             </p>
             <ol className="mt-2 space-y-1">
               {STEPS.map((s, i) => {
@@ -233,7 +233,7 @@ function Sidebar({
                       <span className="flex-1">{label}</span>
                       {done && (
                         <>
-                          <Icon name="check_circle" fill className={cn("text-[18px]", isCurrent ? "text-on-accent" : "text-lime")} />
+                          <Icon name="check_circle" fill className={cn("text-[18px]", isCurrent ? "text-on-accent" : "text-lime-fg")} />
                           <span className="sr-only">(done)</span>
                         </>
                       )}
@@ -247,7 +247,7 @@ function Sidebar({
       </nav>
 
       <Link href="/app/settings" className="flex items-center gap-3 border-t border-line px-5 py-4 hover:bg-card">
-        <span className="grid size-9 place-items-center rounded-full border-2 border-black bg-violet font-pop text-xs font-bold text-on-accent">
+        <span className="grid size-9 place-items-center rounded-full border-2 border-black-edge bg-violet font-pop text-xs font-bold text-on-accent">
           {initials(userName)}
         </span>
         <span className="min-w-0">
@@ -360,12 +360,12 @@ function AvatarMenu({ userName }: { userName: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
-        className="grid size-10 place-items-center rounded-full border-2 border-black bg-violet font-pop text-xs font-bold text-on-accent"
+        className="grid size-10 place-items-center rounded-full border-2 border-black-edge bg-violet font-pop text-xs font-bold text-on-accent"
       >
         {initials(userName)}
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 mt-2 w-52 overflow-hidden rounded-field border-2 border-black bg-card-2 shadow-[var(--shadow-pop-lg)]">
+        <div role="menu" className="absolute right-0 mt-2 w-52 overflow-hidden rounded-field border-2 border-black-edge bg-card-2 shadow-[var(--shadow-pop-lg)]">
           <p className="truncate border-b border-line px-4 py-3 text-sm font-semibold" title={userName}>{userName}</p>
           <Link role="menuitem" href="/app/settings" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-3 text-sm hover:bg-card-3">
             <Icon name="settings" /> Settings

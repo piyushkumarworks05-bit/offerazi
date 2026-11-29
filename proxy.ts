@@ -1,11 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { LOOK_COOKIE, LOOK_HEADER, MODE_COOKIE, MODE_HEADER, parseLook, parseMode, usesSavedLook } from "@/lib/look";
 
 const PROTECTED = ["/app", "/onboarding"];
 
 /** Refreshes the Supabase session cookie and sends logged-out visitors to /login?next=... */
 export async function proxy(request: NextRequest) {
-  let response = NextResponse.next({ request });
+  // Tell the root layout which look to render (Filmi on public pages, the saved look inside the app).
+  const saved = usesSavedLook(request.nextUrl.pathname);
+  const look = saved ? parseLook(request.cookies.get(LOOK_COOKIE)?.value) : "filmi";
+  const mode = saved ? parseMode(request.cookies.get(MODE_COOKIE)?.value) : "dark";
+  // Built fresh each time so refreshed session cookies (set below) are passed on too.
+  const next = () => {
+    const headers = new Headers(request.headers);
+    headers.set(LOOK_HEADER, look);
+    headers.set(MODE_HEADER, mode);
+    return NextResponse.next({ request: { headers } });
+  };
+  let response = next();
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -17,7 +29,7 @@ export async function proxy(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          response = NextResponse.next({ request });
+          response = next();
           cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
         },
       },

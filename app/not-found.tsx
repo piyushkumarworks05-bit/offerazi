@@ -12,7 +12,7 @@ export default function NotFound() {
         <Sticker tone="pink" rotate={-4}>Error 404 · Deleted scene</Sticker>
         <h1 className="mt-6 font-display text-7xl leading-none text-fg-strong uppercase sm:text-8xl">
           This scene <br />
-          <span className="text-lime">was cut.</span>
+          <span className="text-lime-fg">was cut.</span>
         </h1>
         <p className="mt-6 text-lg">The page you&apos;re looking for didn&apos;t make the final edit. It may have moved, or the link is wrong.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

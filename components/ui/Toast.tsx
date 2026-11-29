@@ -74,7 +74,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={t.id}
             role={t.kind === "error" ? "alert" : "status"}
             className={cn(
-              "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-field border-2 border-black px-4 py-3 text-sm font-semibold shadow-[var(--shadow-pop)]",
+              "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-field border-2 border-black-edge px-4 py-3 text-sm font-semibold shadow-[var(--shadow-pop)]",
               STYLES[t.kind].box,
             )}
           >

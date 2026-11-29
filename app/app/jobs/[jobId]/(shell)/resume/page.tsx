@@ -35,7 +35,7 @@ export default async function ResumePage({ params }: Props) {
         <div className="flex items-center justify-between flex-wrap gap-space-sm">
           <div className="inline-flex items-center gap-2 bg-surface-container-high px-space-md py-2 rounded-full flex-wrap">
             <span aria-hidden className="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
-            <span className="font-label-caps text-label-caps uppercase text-lime tracking-caps">STEP 1 OF 5 • RÉSUMÉ OPTIMIZER</span>
+            <span className="font-label-caps text-label-caps uppercase text-lime-fg tracking-caps">STEP 1 OF 5 • RÉSUMÉ OPTIMIZER</span>
             <span aria-hidden className="text-outline text-xs">/</span>
             <span className="font-body-sm text-body-sm text-on-surface-variant font-semibold uppercase">
               {company} ({role})
@@ -47,28 +47,28 @@ export default async function ResumePage({ params }: Props) {
           </div>
         </div>
         {/* Hero Title Block */}
-        <div className="relative bg-surface-container-low border-2 border-primary/30 hover:border-primary p-6 rounded-2xl shadow-[0_6px_0_0_#000000] hover:shadow-[0_8px_24px_rgba(0,0,0,0.8)] transition-all duration-fast hover:-translate-y-1.5 flex flex-col gap-4 overflow-hidden group">
+        <div className="relative bg-surface-container-low border-2 border-primary-edge/30 hover:border-primary-edge p-6 rounded-2xl shadow-[0_6px_0_0_var(--c-shadow)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.8)] transition-all duration-fast hover:-translate-y-1.5 flex flex-col gap-4 overflow-hidden group">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-sticker-label text-xs bg-pink text-ink px-3 py-1 rounded shadow-[0_2px_0_0_#000000] uppercase font-bold tracking-caps -rotate-1 inline-block">UNFILTERED TRUTH ENGINE</span>
+            <span className="font-sticker-label text-xs bg-pink text-ink-fg px-3 py-1 rounded shadow-[0_2px_0_0_var(--c-shadow)] uppercase font-bold tracking-caps -rotate-1 inline-block">UNFILTERED TRUTH ENGINE</span>
             <span className="font-label-caps text-xs text-outline uppercase tracking-caps font-mono">• CINEMA-GRADE RÉSUMÉ OPTIMIZER</span>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-6 w-full">
-                <h1 className="font-headline-lg text-h1 leading-tight uppercase tracking-tight text-primary font-bold">
+                <h1 className="font-headline-lg text-h1 leading-tight uppercase tracking-tight text-primary-fg font-bold">
                   MAKEOVER,{" "}
-                  <span className="bg-lime text-ink px-3 py-1 rounded border-2 border-ink shadow-[0_3px_0_0_#000000] inline-block -rotate-1 align-middle ml-1 mr-2 text-3xl md:text-3xl lg:text-5xl">
+                  <span className="bg-lime text-ink-fg px-3 py-1 rounded border-2 border-ink-edge shadow-[0_3px_0_0_var(--c-shadow)] inline-block -rotate-1 align-middle ml-1 mr-2 text-3xl md:text-3xl lg:text-5xl">
                     NOT A FAKE-OVER.
                   </span>
                 </h1>
-                <div className="border-2 border-dashed border-primary text-primary px-6 py-3 rounded-xl -rotate-3 transition-transform hover:rotate-0 hover:scale-105 cursor-default inline-flex flex-col items-center bg-primary/10 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)] flex-shrink-0 ml-auto">
+                <div className="border-2 border-dashed border-primary-edge text-primary-fg px-6 py-3 rounded-xl -rotate-3 transition-transform hover:rotate-0 hover:scale-105 cursor-default inline-flex flex-col items-center bg-primary/10 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)] flex-shrink-0 ml-auto">
                   <div className="flex items-center gap-1 mb-0.5">
-                    <span className="text-xs tracking-caps uppercase font-bold font-mono text-primary">★ OFFICIAL VERIFIED ★</span>
+                    <span className="text-xs tracking-caps uppercase font-bold font-mono text-primary-fg">★ OFFICIAL VERIFIED ★</span>
                   </div>
-                  <span className="font-headline-md text-xl leading-none text-primary tracking-tight font-extrabold uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">ZERO FAKE FACTS.</span>
-                  <div className="flex items-center justify-between w-full border-t border-primary/40 mt-2 pt-1 gap-3">
-                    <span className="text-xs font-mono tracking-caps font-bold uppercase text-primary">PANEL-PROOF</span>
-                    <span className="text-xs font-mono tracking-caps font-bold uppercase text-primary">100% FACTUAL</span>
+                  <span className="font-headline-md text-xl leading-none text-primary-fg tracking-tight font-extrabold uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">ZERO FAKE FACTS.</span>
+                  <div className="flex items-center justify-between w-full border-t border-primary-edge/40 mt-2 pt-1 gap-3">
+                    <span className="text-xs font-mono tracking-caps font-bold uppercase text-primary-fg">PANEL-PROOF</span>
+                    <span className="text-xs font-mono tracking-caps font-bold uppercase text-primary-fg">100% FACTUAL</span>
                   </div>
                 </div>
               </div>

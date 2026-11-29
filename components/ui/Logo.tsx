@@ -18,7 +18,7 @@ export function Logo({
 }) {
   const text = size === "lg" ? "text-headline-lg" : size === "sm" ? "text-2xl" : "text-headline-md";
   const sparkle = (
-    <span aria-hidden className="material-symbols-outlined select-none icon-md text-lime">
+    <span aria-hidden className="material-symbols-outlined select-none icon-md text-lime-fg">
       auto_awesome
     </span>
   );
@@ -29,7 +29,7 @@ export function Logo({
       className={cn("inline-flex items-center whitespace-nowrap", sparkleFirst ? "gap-2" : "gap-1", className)}
     >
       {sparkleFirst && sparkle}
-      <span className={cn("font-headline-md uppercase leading-none tracking-wide text-primary", text)}>OFFERAZI</span>
+      <span className={cn("font-headline-md uppercase leading-none tracking-wide text-primary-fg", text)}>OFFERAZI</span>
       {!sparkleFirst && sparkle}
     </Link>
   );

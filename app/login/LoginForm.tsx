@@ -50,8 +50,8 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
   return (
     <div className="flex flex-col" id="view-login">
       <div className="mb-2">
-        <h1 className="font-headline-lg text-headline-lg text-paper uppercase tracking-tight leading-none">
-          BACK FOR YOUR <span className="text-lime">CLOSE-UP?</span>
+        <h1 className="font-headline-lg text-headline-lg text-paper-fg uppercase tracking-tight leading-none">
+          BACK FOR YOUR <span className="text-lime-fg">CLOSE-UP?</span>
         </h1>
       </div>
       <p className="font-body-md text-body-md text-on-surface-variant mb-6">
@@ -59,14 +59,14 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
       </p>
       {(failed || linkError) && (
         <div role="alert" className="mb-6 p-4 rounded-lg bg-surface-container-highest shadow-md flex items-start gap-3" id="error-alert-box">
-          <span className="material-symbols-outlined text-pink icon-lg flex-shrink-0 mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <span className="material-symbols-outlined text-pink-fg icon-lg flex-shrink-0 mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
             error
           </span>
           <div className="flex-1">
-            <p className="font-title-md text-title-md text-pink">{failed ? "Email or password doesn't match" : "That link has expired"}</p>
+            <p className="font-title-md text-title-md text-pink-fg">{failed ? "Email or password doesn't match" : "That link has expired"}</p>
             <p className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
               {failed ? "Check for typos, or " : "It was already used or is too old. Log in, or "}
-              <Link className="text-lime font-title-md hover:underline inline" href="/forgot-password">
+              <Link className="text-lime-fg font-title-md hover:underline inline" href="/forgot-password">
                 {failed ? "reset your password" : "request a new reset link"}
               </Link>
               .
@@ -106,7 +106,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
             <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-password">
               SECURITY SCRIPT (PASSWORD)
             </label>
-            <Link className="tap-target font-label-caps text-label-caps text-gold hover:text-lime transition-colors" href="/forgot-password">
+            <Link className="tap-target font-label-caps text-label-caps text-gold-fg hover:text-lime-fg transition-colors" href="/forgot-password">
               FORGOT PASSWORD?
             </Link>
           </div>
@@ -154,7 +154,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
         </div>
         <div className="pt-2">
           <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
+            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink-fg font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_var(--c-ink)]"
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
@@ -168,7 +168,7 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
       </form>
       <div className="mt-6 pt-6 text-center bg-surface-container/50 rounded-lg p-3">
         <span className="font-body-sm text-body-sm text-on-surface-variant">New protagonist in town? </span>
-        <Link className="font-title-md text-title-md text-lime hover:underline inline-flex items-center gap-1 ml-1" href="/start">
+        <Link className="font-title-md text-title-md text-lime-fg hover:underline inline-flex items-center gap-1 ml-1" href="/start">
           Upload your CV to start
           <span className="material-symbols-outlined icon-sm">north_east</span>
         </Link>

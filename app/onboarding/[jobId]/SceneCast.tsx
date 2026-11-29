@@ -22,8 +22,8 @@ type Props = {
 };
 
 function Badge({ error, value, initial, parsedClass, parsedLabel }: { error: boolean; value: string; initial: string; parsedClass: string; parsedLabel: string }) {
-  if (error) return <span className="font-mono text-xs text-pink font-bold animate-pulse">REQUIRED!</span>;
-  if (value.trim() !== initial.trim()) return <span className="font-mono text-xs text-lime font-bold">EDITED</span>;
+  if (error) return <span className="font-mono text-xs text-pink-fg font-bold animate-pulse">REQUIRED!</span>;
+  if (value.trim() !== initial.trim()) return <span className="font-mono text-xs text-lime-fg font-bold">EDITED</span>;
   if (!initial.trim()) return null;
   return <span className={`font-mono text-xs font-bold ${parsedClass}`}>{parsedLabel}</span>;
 }
@@ -38,7 +38,7 @@ function ChalkCircle() {
 
 function ErrorBanner({ id, children }: { id: string; children: string }) {
   return (
-    <div id={id} role="alert" className="mt-1 p-2 bg-pink-deep text-primary rounded flex items-center gap-2">
+    <div id={id} role="alert" className="mt-1 p-2 bg-pink-deep text-primary-fg rounded flex items-center gap-2">
       <Sym name="error" className="icon-sm" />
       <span className="font-body-sm text-xs font-semibold">{children}</span>
     </div>
@@ -70,19 +70,19 @@ export function SceneCast(p: Props) {
   const firstName = p.name.split(" ")[0] || p.name;
   const timecode = useTimecode();
   return (
-    <div className="bg-ink font-body-md text-on-surface relative min-h-dvh flex flex-col selection:bg-lime selection:text-ink">
+    <div className="bg-ink font-body-md text-on-surface relative min-h-dvh flex flex-col selection:bg-lime selection:text-ink-fg">
       <div aria-hidden className="fixed inset-0 pointer-events-none film-grain z-0 opacity-40"></div>
       <div aria-hidden className="fixed inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.85)_100%)] z-0"></div>
 
       <header className="top-0 left-0 w-full z-50 bg-ink/90 backdrop-blur-xl border-b border-border-dark relative">
         <div className="h-14 max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Sym name="auto_awesome" className="text-lime icon-md animate-pulse" />
-            <Link href="/app" className="font-headline-md text-headline-md tracking-wide text-primary uppercase select-none flex items-center gap-2">
+            <Sym name="auto_awesome" className="text-lime-fg icon-md animate-pulse" />
+            <Link href="/app" className="font-headline-md text-headline-md tracking-wide text-primary-fg uppercase select-none flex items-center gap-2">
               OFFERAZI<span aria-hidden className="inline-block w-2 h-2 rounded-full bg-pink"></span>
             </Link>
           </div>
-          <div className="hidden md:flex items-center gap-2 bg-surface-container-lowest px-3 py-1 rounded-full border border-border-dark shadow-[2px_2px_0px_#000000]">
+          <div className="hidden md:flex items-center gap-2 bg-surface-container-lowest px-3 py-1 rounded-full border border-border-dark shadow-[2px_2px_0px_var(--c-shadow)]">
             <ol aria-label="Setup scenes" className="flex items-center gap-1">
               {SCENES.map((s, i) => (
                 <li key={s.label} className="flex items-center gap-1">
@@ -93,7 +93,7 @@ export function SceneCast(p: Props) {
                   )}
                   <span
                     aria-current={i === 0 ? "step" : undefined}
-                    className={`flex items-center gap-2 px-3 py-1 rounded-full text-label-caps uppercase ${i === 0 ? "bg-pink-deep text-primary font-bold" : "text-on-surface-variant"}`}
+                    className={`flex items-center gap-2 px-3 py-1 rounded-full text-label-caps uppercase ${i === 0 ? "bg-pink-deep text-primary-fg font-bold" : "text-on-surface-variant"}`}
                   >
                     <Sym name={s.icon} className="icon-sm" />
                     <span>
@@ -105,15 +105,15 @@ export function SceneCast(p: Props) {
             </ol>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden sm:inline-flex items-center px-3 py-1 bg-surface-container-high rounded text-lime font-label-caps text-label-caps tracking-caps border border-outline-variant/40 shadow-[1px_1px_0px_#000000]">
+            <div className="hidden lg:inline-flex items-center px-3 py-1 bg-surface-container-high rounded text-lime-fg font-label-caps text-label-caps tracking-caps border border-outline-variant/40 shadow-[1px_1px_0px_var(--c-shadow)]">
               <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-lime mr-2 animate-ping"></span>PRE-PRODUCTION {"//"} STAGE-01
             </div>
             <HelpButton
               label="Help"
-              className="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
+              className="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant hover:text-primary-fg transition-colors cursor-pointer"
               labelClassName="hidden lg:inline font-semibold text-xs"
             >
-              <p className="font-bold text-paper mb-1">Scene 1: who&apos;s hiring, for what?</p>
+              <p className="font-bold text-paper-fg mb-1">Scene 1: who&apos;s hiring, for what?</p>
               <p>We read the company and the role from your job description. Fix either one if it&apos;s wrong, then press &ldquo;That&apos;s a wrap on casting&rdquo;.</p>
               <p className="mt-2 text-on-surface-variant">Next you&apos;ll pick your interview date, then we build your prep.</p>
             </HelpButton>
@@ -130,13 +130,13 @@ export function SceneCast(p: Props) {
           {/* Top context track */}
           <div className="w-full flex items-center justify-between gap-3 pb-1 border-b border-border-dark/60 max-w-4xl mx-auto overflow-x-auto no-scrollbar whitespace-nowrap">
             <div className="flex items-center gap-2 shrink-0">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full shadow-[1px_1px_0px_#000000]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full shadow-[1px_1px_0px_var(--c-shadow)]">
                 <span aria-hidden className="w-2 h-2 rounded-full bg-pink animate-pulse"></span>
                 <span className="font-label-caps text-xs text-on-surface uppercase tracking-caps">SLATE PRE-FLIGHT</span>
               </div>
               <span className="text-on-surface-variant text-xs font-mono">ROLL {rollOf(p.jobId)}</span>
             </div>
-            <div aria-hidden className="flex items-center gap-2 font-mono text-xs text-pink shrink-0">
+            <div aria-hidden className="flex items-center gap-2 font-mono text-xs text-pink-fg shrink-0">
               <span className="inline-block w-2 h-2 rounded-full bg-pink animate-ping"></span>
               <span suppressHydrationWarning>REC [●] {timecode}</span>
             </div>
@@ -145,7 +145,7 @@ export function SceneCast(p: Props) {
                 <span key={s.label} className="flex items-center gap-2">
                   {i > 0 && <span className="text-on-surface-variant text-xs">→</span>}
                   <span
-                    className={`flex items-center gap-2 px-3 py-1 rounded-full ${i === 0 ? "bg-pink-deep text-primary shadow-[1px_1px_0px_#000000]" : "bg-surface-container-high text-on-surface-variant opacity-75"}`}
+                    className={`flex items-center gap-2 px-3 py-1 rounded-full ${i === 0 ? "bg-pink-deep text-primary-fg shadow-[1px_1px_0px_var(--c-shadow)]" : "bg-surface-container-high text-on-surface-variant opacity-75"}`}
                   >
                     <Sym name={i === 2 ? "military_tech" : s.icon} className="icon-sm" />
                     <span className={`font-label-caps text-xs tracking-caps uppercase ${i === 0 ? "font-bold" : ""}`}>
@@ -171,25 +171,25 @@ export function SceneCast(p: Props) {
               </SceneHeading>
               {/* "CLAP!" sticker */}
               <div aria-hidden className="absolute -top-5 -right-3 z-30 pointer-events-none transform rotate-12">
-                <div className="bg-lime text-ink font-sticker-label text-sticker-label px-3 py-1 rounded shadow-[3px_3px_0px_#000000] flex items-center gap-1 border border-ink">
+                <div className="bg-lime text-ink-fg font-sticker-label text-sticker-label px-3 py-1 rounded shadow-[3px_3px_0px_var(--c-shadow)] flex items-center gap-1 border border-ink-edge">
                   <Sym name="volume_up" className="icon-sm" />• CLAP!
                 </div>
               </div>
               {/* Clapper stick */}
               <div aria-hidden className="w-full h-9 bg-ink rounded-t-lg overflow-hidden flex items-center relative shadow-[0_4px_12px_rgba(0,0,0,0.6)] border-b border-border-dark origin-bottom-left -rotate-2">
-                <div className="absolute left-3 top-2 w-2.5 h-2.5 rounded-full bg-outline-variant shadow-[inset_1px_1px_1px_#000000]"></div>
+                <div className="absolute left-3 top-2 w-2.5 h-2.5 rounded-full bg-outline-variant shadow-[inset_1px_1px_1px_var(--c-shadow)]"></div>
               </div>
 
               {/* Slate body */}
-              <div className="w-full bg-card-dark rounded-b-xl px-6 py-4 shadow-[6px_6px_0px_#000000] flex flex-col gap-3 relative border border-border-dark">
+              <div className="w-full bg-card-dark rounded-b-xl px-6 py-4 shadow-[6px_6px_0px_var(--c-shadow)] flex flex-col gap-3 relative border border-border-dark">
                 <div className="flex items-center justify-between border-b border-dashed border-outline-variant/60 pb-2">
                   <div>
-                    <div className="font-headline-md text-xl text-paper tracking-wide uppercase leading-none">OFFERAZI SLATE</div>
-                    <div className="font-label-caps text-xs text-lime uppercase tracking-caps mt-0.5 font-bold">SCENE 01 {"//"} AUDITION TAKES</div>
+                    <div className="font-headline-md text-xl text-paper-fg tracking-wide uppercase leading-none">OFFERAZI SLATE</div>
+                    <div className="font-label-caps text-xs text-lime-fg uppercase tracking-caps mt-0.5 font-bold">SCENE 01 {"//"} AUDITION TAKES</div>
                   </div>
                   <div aria-hidden className="text-right">
-                    <span className="font-label-caps text-xs text-gold uppercase block tracking-caps">CAM-A • 4K</span>
-                    <span className="font-display-number text-sm text-primary font-mono">24 FPS</span>
+                    <span className="font-label-caps text-xs text-gold-fg uppercase block tracking-caps">CAM-A • 4K</span>
+                    <span className="font-display-number text-sm text-primary-fg font-mono">24 FPS</span>
                   </div>
                 </div>
 
@@ -197,10 +197,10 @@ export function SceneCast(p: Props) {
                 <div className="bg-surface-container-lowest px-3 py-2 rounded flex flex-col">
                   <div className="flex items-center justify-between mb-0.5">
                     <label className="font-label-caps text-xs text-on-surface-variant uppercase tracking-caps flex items-center gap-1" htmlFor="company-input">
-                      <Sym name="domain" className="icon-sm text-lime" />
+                      <Sym name="domain" className="icon-sm text-lime-fg" />
                       PRODUCTION (COMPANY)
                     </label>
-                    <Badge error={!!p.errors.company} value={p.company} initial={p.initialCompany} parsedClass="text-lime/90" parsedLabel="CONFIRMED" />
+                    <Badge error={!!p.errors.company} value={p.company} initial={p.initialCompany} parsedClass="text-lime-fg/90" parsedLabel="CONFIRMED" />
                   </div>
                   <div className="relative">
                     <input
@@ -215,7 +215,7 @@ export function SceneCast(p: Props) {
                       aria-describedby={p.errors.company ? "company-error" : undefined}
                       onChange={(e) => p.onCompany(e.target.value)}
                       onBlur={p.onBlurCompany}
-                      className="w-full bg-transparent text-paper font-title-lg text-base focus:text-lime focus:outline-none transition-colors border-b border-outline-variant/60 focus:border-lime py-1 placeholder:text-on-surface-variant/50"
+                      className="w-full bg-transparent text-paper-fg font-title-lg text-base focus:text-lime-fg focus:outline-none transition-colors border-b border-outline-variant/60 focus:border-lime py-1 placeholder:text-on-surface-variant/50"
                     />
                     {p.errors.company && <ChalkCircle />}
                   </div>
@@ -226,10 +226,10 @@ export function SceneCast(p: Props) {
                 <div className="bg-surface-container-lowest px-3 py-2 rounded flex flex-col relative transition-all">
                   <div className="flex items-center justify-between mb-0.5">
                     <label className="font-label-caps text-xs text-on-surface-variant uppercase tracking-caps flex items-center gap-1" htmlFor="role-input">
-                      <Sym name="work" className="icon-sm text-pink" />
+                      <Sym name="work" className="icon-sm text-pink-fg" />
                       ROLE TITLE (CHARACTER)
                     </label>
-                    <Badge error={!!p.errors.role} value={p.role} initial={p.initialRole} parsedClass="text-gold" parsedLabel="PARSED" />
+                    <Badge error={!!p.errors.role} value={p.role} initial={p.initialRole} parsedClass="text-gold-fg" parsedLabel="PARSED" />
                   </div>
                   <div className="relative">
                     <input
@@ -242,7 +242,7 @@ export function SceneCast(p: Props) {
                       aria-describedby={p.errors.role ? "role-error" : undefined}
                       onChange={(e) => p.onRole(e.target.value)}
                       onBlur={p.onBlurRole}
-                      className="w-full bg-transparent text-paper font-title-lg text-base focus:text-pink focus:outline-none transition-colors border-b border-outline-variant/60 focus:border-pink py-1 placeholder:text-on-surface-variant/50"
+                      className="w-full bg-transparent text-paper-fg font-title-lg text-base focus:text-pink-fg focus:outline-none transition-colors border-b border-outline-variant/60 focus:border-pink py-1 placeholder:text-on-surface-variant/50"
                     />
                     {p.errors.role && <ChalkCircle />}
                   </div>
@@ -253,16 +253,16 @@ export function SceneCast(p: Props) {
                 <div className="bg-surface-container-lowest px-3 py-2 rounded flex flex-col">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="font-label-caps text-xs text-on-surface-variant uppercase tracking-caps flex items-center gap-1">
-                      <Sym name="person" className="icon-sm text-gold" />
+                      <Sym name="person" className="icon-sm text-gold-fg" />
                       DIRECTOR (CANDIDATE)
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-label-caps uppercase bg-surface-container px-2 py-1 rounded text-gold">
+                    <span className="inline-flex items-center gap-1 text-xs font-label-caps uppercase bg-surface-container px-2 py-1 rounded text-gold-fg">
                       <Sym name="lock" className="icon-sm" />
                       DIRECTOR&apos;S CHAIR
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 py-1 border-b border-outline-variant/30">
-                    <span className="font-title-lg text-base text-paper font-bold truncate">{firstName}</span>
+                    <span className="font-title-lg text-base text-paper-fg font-bold truncate">{firstName}</span>
                     <span className="text-on-surface-variant text-xs italic shrink-0">That&apos;s you, superstar</span>
                   </div>
                 </div>
@@ -271,19 +271,19 @@ export function SceneCast(p: Props) {
                 <div aria-hidden className="grid grid-cols-4 gap-2 pt-1 text-center">
                   <div className="p-2 bg-surface-container-lowest rounded">
                     <span className="block font-label-caps text-xs text-on-surface-variant">SCENE</span>
-                    <span className="font-headline-md text-xl text-lime leading-tight">01</span>
+                    <span className="font-headline-md text-xl text-lime-fg leading-tight">01</span>
                   </div>
                   <div className="p-2 bg-surface-container-lowest rounded">
                     <span className="block font-label-caps text-xs text-on-surface-variant">TAKE</span>
-                    <span className="font-headline-md text-xl text-pink leading-tight">01</span>
+                    <span className="font-headline-md text-xl text-pink-fg leading-tight">01</span>
                   </div>
                   <div className="p-2 bg-surface-container-lowest rounded">
                     <span className="block font-label-caps text-xs text-on-surface-variant">ROLL</span>
-                    <span className="font-headline-md text-xl text-paper leading-tight">#84</span>
+                    <span className="font-headline-md text-xl text-paper-fg leading-tight">#84</span>
                   </div>
                   <div className="p-2 bg-surface-container-lowest rounded">
                     <span className="block font-label-caps text-xs text-on-surface-variant">DATE</span>
-                    <span suppressHydrationWarning className="font-headline-md text-xl text-gold leading-tight whitespace-nowrap">
+                    <span suppressHydrationWarning className="font-headline-md text-xl text-gold-fg leading-tight whitespace-nowrap">
                       {shortDate(todayIso())}
                     </span>
                   </div>
@@ -294,7 +294,7 @@ export function SceneCast(p: Props) {
                   <button
                     type="submit"
                     disabled={p.locked}
-                    className={`w-full h-control-lg px-6 rounded-full font-title-lg text-base font-bold tracking-caps uppercase flex items-center justify-center gap-2 shadow-[3px_3px_0px_#000000] hover:translate-y-0.5 active:translate-y-1 transition-all cursor-pointer disabled:cursor-wait ${p.locked ? "bg-pink-deep text-primary" : "bg-lime text-ink"}`}
+                    className={`w-full h-control-lg px-6 rounded-full font-title-lg text-base font-bold tracking-caps uppercase flex items-center justify-center gap-2 shadow-[3px_3px_0px_var(--c-shadow)] hover:translate-y-0.5 active:translate-y-1 transition-all cursor-pointer disabled:cursor-wait ${p.locked ? "bg-pink-deep text-primary-fg" : "bg-lime text-ink-fg"}`}
                   >
                     {p.locked ? (
                       <>
@@ -308,16 +308,16 @@ export function SceneCast(p: Props) {
                       </>
                     )}
                   </button>
-                  <button type="submit" disabled={p.locked} className="tap-target font-body-sm text-xs text-on-surface-variant hover:text-paper hover:underline transition-all cursor-pointer disabled:cursor-wait">
+                  <button type="submit" disabled={p.locked} className="tap-target font-body-sm text-xs text-on-surface-variant hover:text-paper-fg hover:underline transition-all cursor-pointer disabled:cursor-wait">
                     Skip &amp; edit later in script notes
                   </button>
                 </div>
               </div>
             </form>
             <div aria-hidden className="mt-2 text-center text-outline text-xs font-mono tracking-widest flex items-center justify-center gap-2">
-              <span className="text-lime">[+]</span>
+              <span className="text-lime-fg">[+]</span>
               <span>STAND HERE FOR CLOSE-UP</span>
-              <span className="text-lime">[+]</span>
+              <span className="text-lime-fg">[+]</span>
             </div>
           </div>
         </div>

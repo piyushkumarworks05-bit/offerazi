@@ -15,7 +15,7 @@ export function ScoreBar({
   showValue?: boolean;
 }) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
-  const tone = pct >= 80 ? "bg-lime" : pct >= 60 ? "bg-gold" : "bg-pink";
+  const tone = pct >= 80 ? "bg-good" : pct >= 60 ? "bg-ok" : "bg-low";
   return (
     <div className={cn("w-full", className)}>
       <div className="mb-1 flex items-baseline justify-between gap-2 text-xs">
@@ -27,7 +27,7 @@ export function ScoreBar({
         )}
       </div>
       <div
-        className="h-3 overflow-hidden rounded-full border-2 border-black bg-card-3"
+        className="h-3 overflow-hidden rounded-full border-2 border-black-edge bg-card-3"
         role="meter"
         aria-label={label}
         aria-valuenow={value}

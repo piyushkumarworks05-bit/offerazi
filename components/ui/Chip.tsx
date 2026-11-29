@@ -4,12 +4,12 @@ import { Icon } from "./Icon";
 export type ChipTone = "lime" | "pink" | "gold" | "violet" | "sky" | "orange" | "dark" | "paper";
 
 const TONES: Record<ChipTone, string> = {
-  lime: "bg-lime text-on-accent border-black",
-  pink: "bg-pink text-on-accent border-black",
-  gold: "bg-gold text-on-accent border-black",
-  violet: "bg-violet text-on-accent border-black",
-  sky: "bg-sky text-on-accent border-black",
-  orange: "bg-orange text-on-accent border-black",
+  lime: "bg-lime text-on-accent border-black-edge",
+  pink: "bg-pink text-on-accent border-black-edge",
+  gold: "bg-gold text-on-accent border-black-edge",
+  violet: "bg-violet text-on-accent border-black-edge",
+  sky: "bg-sky text-on-accent border-black-edge",
+  orange: "bg-orange text-on-accent border-black-edge",
   dark: "bg-card-2 text-fg border-line",
   paper: "bg-paper-2 text-on-paper border-paper-line",
 };
@@ -58,7 +58,7 @@ export function FilterChip({
       aria-pressed={active}
       className={cn(
         "tap-target inline-flex h-chip items-center gap-2 rounded-control border-2 px-3 text-xs font-bold uppercase tracking-caps transition-colors duration-fast",
-        active ? "border-black bg-lime text-on-accent" : "border-line bg-card text-fg hover:border-muted",
+        active ? "border-black-edge bg-lime text-on-accent" : "border-line bg-card text-fg hover:border-muted",
       )}
     >
       {children}

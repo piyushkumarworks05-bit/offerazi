@@ -28,7 +28,7 @@ export function PageFooter({ jobId, step, scorecardUnlocked }: { jobId: string; 
         ) : (
           <Link
             href={stepHref(jobId, next)}
-            className="inline-flex items-center gap-2 rounded-field border-2 border-black bg-lime px-4 py-2 text-sm font-bold text-on-accent shadow-[var(--shadow-pop)]"
+            className="inline-flex items-center gap-2 rounded-field border-2 border-black-edge bg-lime px-4 py-2 text-sm font-bold text-on-accent shadow-[var(--shadow-pop)]"
           >
             Next: {STEP_META[next].label} <Icon name="arrow_forward" />
           </Link>

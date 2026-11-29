@@ -18,7 +18,7 @@ export function StitchStepFooter({ jobId, step, scorecardUnlocked, children }: {
   return (
     <nav aria-label="Step navigation" className="flex items-center justify-between flex-wrap gap-space-md pt-space-lg border-t border-border-dark mt-space-md">
       {prev ? (
-        <Link href={stepHref(jobId, prev)} className="flex min-h-tap items-center gap-2 rounded-md text-on-surface-variant hover:text-primary transition-colors duration-fast font-body-md text-body-md font-semibold">
+        <Link href={stepHref(jobId, prev)} className="flex min-h-tap items-center gap-2 rounded-md text-on-surface-variant hover:text-primary-fg transition-colors duration-fast font-body-md text-body-md font-semibold">
           <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
           <span>← Back: {STEP_META[prev].label}</span>
         </Link>
@@ -41,7 +41,7 @@ export function StitchStepFooter({ jobId, step, scorecardUnlocked, children }: {
           ) : (
             <Link
               href={stepHref(jobId, next)}
-              className="flex h-control-md items-center gap-2 bg-lime text-ink font-body-md text-body-md font-bold px-6 rounded-full shadow-[0_3px_0_0_#000000] hover:bg-lime/90 transition-all duration-fast ease-standard"
+              className="flex h-control-md items-center gap-2 bg-lime text-ink-fg font-body-md text-body-md font-bold px-6 rounded-full shadow-[0_3px_0_0_var(--c-shadow)] hover:bg-lime/90 transition-all duration-fast ease-standard"
             >
               <span>Next: {STEP_META[next].label} →</span>
               <span aria-hidden className="material-symbols-outlined icon-md">arrow_forward</span>

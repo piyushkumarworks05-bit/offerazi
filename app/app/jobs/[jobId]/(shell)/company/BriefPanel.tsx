@@ -79,38 +79,38 @@ export function BriefPanel({ jobId, company, url, status, error }: { jobId: stri
 
   const stage = STAGES[Math.min(STAGES.length - 1, Math.floor(seconds / 10))];
   const lime =
-    "flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink font-body-md text-body-md font-extrabold px-6 h-control-md rounded-full shadow-[0_4px_0_0_#000000] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed";
+    "flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink-fg font-body-md text-body-md font-extrabold px-6 h-control-md rounded-full shadow-[0_4px_0_0_var(--c-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed";
   const shown = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
   /* Same dark ticket-card classes as the résumé edit-suite panel. */
   return (
-    <section aria-labelledby="brief-panel" data-testid="brief-panel" className="bg-surface-container-lowest text-primary rounded-2xl p-6 border-2 border-primary/30 shadow-[0_6px_0_0_#000000] relative overflow-hidden mb-space-xl">
-      <div aria-hidden className="absolute -left-3 top-[58px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary/30 z-20"></div>
-      <div aria-hidden className="absolute -right-3 top-[58px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary/30 z-20"></div>
-      <div className="pb-3 mb-4 border-b-2 border-dashed border-primary/20 flex items-center justify-between flex-wrap gap-2">
+    <section aria-labelledby="brief-panel" data-testid="brief-panel" className="bg-surface-container-lowest text-primary-fg rounded-2xl p-6 border-2 border-primary-edge/30 shadow-[0_6px_0_0_var(--c-shadow)] relative overflow-hidden mb-space-xl">
+      <div aria-hidden className="absolute -left-3 top-[58px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary-edge/30 z-20"></div>
+      <div aria-hidden className="absolute -right-3 top-[58px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary-edge/30 z-20"></div>
+      <div className="pb-3 mb-4 border-b-2 border-dashed border-primary-edge/20 flex items-center justify-between flex-wrap gap-2">
         <span className="font-label-caps text-xs uppercase tracking-caps text-outline font-mono">STUB #02 // RESEARCH DESK</span>
-        <span className="font-label-caps text-xs bg-lime text-ink px-2 py-1 rounded font-extrabold uppercase tracking-caps shadow-[0_1px_0_0_#000000]">
+        <span className="font-label-caps text-xs bg-lime text-ink-fg px-2 py-1 rounded font-extrabold uppercase tracking-caps shadow-[0_1px_0_0_var(--c-shadow)]">
           {running ? "ROLLING" : message ? "RETAKE" : "READY"}
         </span>
       </div>
 
       {running ? (
         <div role="status" aria-live="polite">
-          <h2 id="brief-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary">
-            <span aria-hidden className="material-symbols-outlined text-gold animate-spin motion-reduce:animate-none">progress_activity</span> Digging up the intel
+          <h2 id="brief-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary-fg">
+            <span aria-hidden className="material-symbols-outlined text-gold-fg animate-spin motion-reduce:animate-none">progress_activity</span> Digging up the intel
           </h2>
           <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
             {stage}… <span className="font-label-caps text-xs text-outline">{seconds}s</span>
           </p>
           <p className="mt-1 font-body-sm text-body-sm text-outline">Usually under a minute. Every fact will link to the page it came from.</p>
           <div aria-hidden className="mt-6 w-full h-2 bg-surface-container-highest rounded-full overflow-hidden border border-border-dark/60 p-[1px]">
-            <div className="h-full bg-lime rounded-full shadow-[0_0_8px_#C6FF3D] transition-all duration-1000" style={{ width: `${Math.min(92, 8 + seconds * 1.4)}%` }}></div>
+            <div className="h-full bg-lime rounded-full shadow-[0_0_8px_var(--c-lime)] transition-all duration-1000" style={{ width: `${Math.min(92, 8 + seconds * 1.4)}%` }}></div>
           </div>
         </div>
       ) : (
         <div>
-          <h2 id="brief-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary">
-            {message && <span aria-hidden className="material-symbols-outlined text-pink">travel_explore</span>}
+          <h2 id="brief-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary-fg">
+            {message && <span aria-hidden className="material-symbols-outlined text-pink-fg">travel_explore</span>}
             {message ? "Cut! We couldn't finish the brief" : `Ready to research ${company}`}
           </h2>
           {message ? (
@@ -119,7 +119,7 @@ export function BriefPanel({ jobId, company, url, status, error }: { jobId: stri
             </p>
           ) : (
             <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
-              We&apos;ll read {shown ? <strong className="text-primary">{shown}</strong> : "their website"} and write a brief where every fact links to its source. Anything we can&apos;t verify, we say so.
+              We&apos;ll read {shown ? <strong className="text-primary-fg">{shown}</strong> : "their website"} and write a brief where every fact links to its source. Anything we can&apos;t verify, we say so.
             </p>
           )}
 
@@ -142,7 +142,7 @@ export function BriefPanel({ jobId, company, url, status, error }: { jobId: stri
                 aria-invalid={!!siteErr}
                 aria-describedby={siteErr ? "company-site-err" : "company-site-help"}
                 placeholder="acme.com"
-                className="w-full bg-ink text-primary placeholder-outline font-body-md text-body-md px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-lime transition-all border border-border-dark"
+                className="w-full bg-ink text-primary-fg placeholder-outline font-body-md text-body-md px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-lime transition-all border border-border-dark"
               />
               {siteErr ? (
                 <StitchFieldError id="company-site-err" msg={siteErr} />
@@ -157,7 +157,7 @@ export function BriefPanel({ jobId, company, url, status, error }: { jobId: stri
                   <span>Save and read it</span>
                 </button>
                 {message && (
-                  <button type="button" onClick={run} className="tap-target font-body-sm text-body-sm text-on-surface-variant underline hover:text-primary cursor-pointer">
+                  <button type="button" onClick={run} className="tap-target font-body-sm text-body-sm text-on-surface-variant underline hover:text-primary-fg cursor-pointer">
                     Try the same address again
                   </button>
                 )}
@@ -169,7 +169,7 @@ export function BriefPanel({ jobId, company, url, status, error }: { jobId: stri
                 <span aria-hidden className="material-symbols-outlined icon-md font-bold">{message ? "refresh" : "travel_explore"}</span>
                 <span>{message ? "Try again" : "Research the company"}</span>
               </button>
-              <button type="button" onClick={() => setEditing(true)} className="tap-target font-body-sm text-body-sm text-on-surface-variant underline hover:text-primary cursor-pointer">
+              <button type="button" onClick={() => setEditing(true)} className="tap-target font-body-sm text-body-sm text-on-surface-variant underline hover:text-primary-fg cursor-pointer">
                 Wrong website? Change it
               </button>
             </div>

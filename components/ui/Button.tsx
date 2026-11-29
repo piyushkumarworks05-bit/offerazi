@@ -6,14 +6,14 @@ export type ButtonVariant = "lime" | "pink" | "gold" | "violet" | "sky" | "paper
 type Size = "sm" | "md" | "lg";
 
 // Stitch buttons: pill shape, Anton sticker-label caps, hard ink drop shadow, no border.
-const POP = "shadow-[0_4px_0_0_#0F1210] hover:brightness-110";
+const POP = "shadow-[0_4px_0_0_var(--c-ink)] hover:brightness-110";
 const VARIANTS: Record<ButtonVariant, string> = {
-  lime: `bg-lime text-ink ${POP}`,
-  pink: `bg-pink-deep text-paper ${POP}`,
-  gold: `bg-gold text-ink ${POP}`,
-  violet: `bg-violet text-paper ${POP}`,
-  sky: `bg-sky text-ink ${POP}`,
-  paper: `bg-paper text-ink ${POP}`,
+  lime: `bg-lime text-ink-fg ${POP}`,
+  pink: `bg-pink-deep text-paper-fg ${POP}`,
+  gold: `bg-gold text-ink-fg ${POP}`,
+  violet: `bg-violet text-paper-fg ${POP}`,
+  sky: `bg-sky text-ink-fg ${POP}`,
+  paper: `bg-paper text-ink-fg ${POP}`,
   dark: "bg-surface-container-high text-on-surface hover:bg-surface-bright",
   ghost: "bg-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container",
   danger: `bg-error-container text-on-error-container ${POP}`,

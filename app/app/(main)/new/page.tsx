@@ -21,7 +21,7 @@ export default function NewJobPage() {
           ["language", "The company's website"],
         ].map(([icon, text]) => (
           <li key={text} className="flex items-center gap-3 rounded-field border border-line bg-card p-3">
-            <Icon name={icon} className="text-lime" /> {text}
+            <Icon name={icon} className="text-lime-fg" /> {text}
           </li>
         ))}
       </ul>

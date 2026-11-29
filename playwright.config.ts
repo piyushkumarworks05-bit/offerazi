@@ -5,6 +5,21 @@ import { defineConfig, devices } from "@playwright/test";
 // real-AI smoke test against your actual model instead.
 const realAi = process.env.REAL_AI === "1";
 const PORT = 3100;
+const desktop = { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } };
+const PRO_SPECS = /(a11y|worst-case).spec.ts/;
+const lookCookies = (mode: "dark" | "light") => ({
+  cookies: (["oz_look", "oz_mode"] as const).map((name) => ({
+    name,
+    value: name === "oz_look" ? "pro" : mode,
+    domain: "localhost",
+    path: "/",
+    expires: -1,
+    httpOnly: false,
+    secure: false,
+    sameSite: "Lax" as const,
+  })),
+  origins: [],
+});
 
 export default defineConfig({
   testDir: "./e2e",
@@ -19,7 +34,13 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } }],
+  // "chromium" runs everything in the default Filmi look. The two Pro projects re-run the
+  // accessibility and worst-case checks with the Pro look cookies set (dark, then light).
+  projects: [
+    { name: "chromium", use: { ...desktop } },
+    { name: "pro-dark", testMatch: PRO_SPECS, use: { ...desktop, storageState: lookCookies("dark") } },
+    { name: "pro-light", testMatch: PRO_SPECS, use: { ...desktop, storageState: lookCookies("light") } },
+  ],
   webServer: {
     command: `npm run build && npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,

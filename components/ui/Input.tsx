@@ -36,7 +36,7 @@ export function FieldShell({ label, error, hint, tone = "dark", optional, classN
       </div>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className={cn("flex items-start gap-1 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-[#c53030]" : "text-pink")}>
+        <p id={`${id}-error`} role="alert" className={cn("flex items-start gap-1 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-red-ink" : "text-pink-fg")}>
           <Icon name="error" className="mt-px icon-sm" />
           {error}
         </p>
@@ -58,7 +58,7 @@ export function fieldClasses(tone: "dark" | "paper", invalid: boolean) {
     tone === "paper"
       ? "bg-white text-on-paper placeholder:text-on-paper-muted/70 border-2 border-paper-line"
       : "bg-surface-container text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high",
-    invalid && (tone === "paper" ? "border-[#c53030]" : "ring-2 ring-pink/70"),
+    invalid && (tone === "paper" ? "border-red-ink" : "ring-2 ring-pink/70"),
   );
 }
 
@@ -183,7 +183,7 @@ export function Checkbox({
         <span>{children}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} role="alert" className={cn("pl-8 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-[#c53030]" : "text-pink")}>
+        <p id={`${id}-error`} role="alert" className={cn("pl-8 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-red-ink" : "text-pink-fg")}>
           {error}
         </p>
       )}

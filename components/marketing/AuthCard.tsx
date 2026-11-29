@@ -17,7 +17,7 @@ export function AuthCard({ children }: { children: React.ReactNode }) {
           {/* MAIN CARD CONTAINER */}
           <div className="relative z-10 w-full max-w-[calc(var(--container-form)+2rem)] px-4">
             <div className="absolute -top-5 right-1 z-30 transform rotate-3 transition-transform hover:scale-105 select-none">
-              <div className="bg-pink-deep text-paper font-sticker-label text-sticker-label px-4 py-2 rounded shadow-[0_4px_0_0_#0F1210] flex items-center gap-1">
+              <div className="bg-pink-deep text-paper-fg font-sticker-label text-sticker-label px-4 py-2 rounded shadow-[0_4px_0_0_var(--c-ink)] flex items-center gap-1">
                 <span>★ BACKSTAGE PASS</span>
               </div>
             </div>
@@ -25,12 +25,12 @@ export function AuthCard({ children }: { children: React.ReactNode }) {
               <div className="bg-surface-container px-6 pt-6 pb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="inline-block w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
-                  <span className="font-label-caps text-label-caps text-lime tracking-caps uppercase">● CANDIDATE PORTAL</span>
+                  <span className="font-label-caps text-label-caps text-lime-fg tracking-caps uppercase">● CANDIDATE PORTAL</span>
                 </div>
                 <div className="flex items-center gap-2 font-label-caps text-label-caps text-on-surface-variant">
                   <span>STAGE-04</span>
                   <span>•</span>
-                  <span className="text-gold">ROLLING</span>
+                  <span className="text-gold-fg">ROLLING</span>
                 </div>
               </div>
               <div className="p-6 sm:p-12 flex flex-col">{children}</div>
@@ -45,11 +45,11 @@ export function AuthCard({ children }: { children: React.ReactNode }) {
                   <span className="font-label-caps text-xs text-on-surface-variant tracking-caps">OFFR-2025-TK2 // SCRIPT-ID: 884-AX</span>
                 </div>
                 <div className="flex items-center gap-2 text-right">
-                  <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-lime">
+                  <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-lime-fg">
                     <span className="material-symbols-outlined icon-sm">encrypted</span>
                   </div>
                   <div className="flex flex-col text-left">
-                    <span className="font-label-caps text-label-caps text-paper">ENCRYPTED ADMISSION</span>
+                    <span className="font-label-caps text-label-caps text-paper-fg">ENCRYPTED ADMISSION</span>
                     <span className="font-body-sm text-xs text-on-surface-variant leading-tight">Zero recruiter surveillance</span>
                   </div>
                 </div>

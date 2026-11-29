@@ -5,9 +5,9 @@ export function Sunburst() {
       <svg className="w-[1200px] h-[1200px] animate-[spin_120s_linear_infinite]" fill="none" viewBox="0 0 1000 1000">
         <defs>
           <radialGradient cx="50%" cy="50%" id="sunburstGrad" r="50%">
-            <stop offset="0%" stopColor="#FF3E7F" stopOpacity="0.8" />
-            <stop offset="60%" stopColor="#FFB627" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#0F1210" stopOpacity="0" />
+            <stop offset="0%" style={{ stopColor: "var(--c-pink)" }} stopOpacity="0.8" />
+            <stop offset="60%" style={{ stopColor: "var(--c-gold)" }} stopOpacity="0.2" />
+            <stop offset="100%" style={{ stopColor: "var(--c-ink)" }} stopOpacity="0" />
           </radialGradient>
         </defs>
         <path d="M500 500 L440 0 L560 0 Z" fill="url(#sunburstGrad)" />

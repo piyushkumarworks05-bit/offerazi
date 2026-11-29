@@ -180,7 +180,7 @@ function save(blob: Blob, name: string) {
 }
 
 const BTN =
-  "flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full font-title-md text-xs font-bold border-2 border-ink shadow-[2px_2px_0px_#000000] active:scale-[0.98] transition-all disabled:opacity-60";
+  "flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full font-title-md text-xs font-bold border-2 border-ink-edge shadow-[2px_2px_0px_var(--c-shadow)] active:scale-[0.98] transition-all disabled:opacity-60";
 
 /** "Download" saves a PNG of the receipt; "Share" uses the phone's share sheet, else downloads. */
 export function ReceiptActions({ data }: { data: ReceiptData }) {
@@ -219,11 +219,11 @@ export function ReceiptActions({ data }: { data: ReceiptData }) {
 
   return (
     <div className="flex items-center gap-3 w-full max-w-sm mx-auto">
-      <button type="button" onClick={() => run("download")} disabled={busy !== null} className={`${BTN} bg-lime text-ink hover:bg-primary-fixed-dim`}>
+      <button type="button" onClick={() => run("download")} disabled={busy !== null} className={`${BTN} bg-lime text-ink-fg hover:bg-primary-fixed-dim`}>
         <span aria-hidden className="material-symbols-outlined icon-sm font-bold">download</span>
         <span>{busy === "download" ? "Saving…" : "Download"}</span>
       </button>
-      <button type="button" onClick={() => run("share")} disabled={busy !== null} className={`${BTN} bg-paper text-ink hover:bg-white`}>
+      <button type="button" onClick={() => run("share")} disabled={busy !== null} className={`${BTN} bg-paper text-ink-fg hover:bg-white`}>
         <span aria-hidden className="material-symbols-outlined icon-sm font-bold">share</span>
         <span>{busy === "share" ? "Opening…" : "Share"}</span>
       </button>
@@ -253,7 +253,7 @@ export function DrillButton({ jobId, interviewId, index, drilled }: { jobId: str
       type="button"
       onClick={go}
       disabled={busy}
-      className="shrink-0 inline-flex items-center gap-2 bg-ink text-lime font-title-md text-xs font-bold px-4 py-2 rounded-full shadow-[2px_2px_0px_#000000] hover:bg-surface-container active:scale-95 transition-all self-end sm:self-center disabled:opacity-60"
+      className="shrink-0 inline-flex items-center gap-2 bg-ink text-lime-fg font-title-md text-xs font-bold px-4 py-2 rounded-full shadow-[2px_2px_0px_var(--c-shadow)] hover:bg-surface-container active:scale-95 transition-all self-end sm:self-center disabled:opacity-60"
     >
       <span>{busy ? "Adding…" : drilled ? "Practise again" : "Drill this"}</span>
       <span aria-hidden className="material-symbols-outlined icon-sm font-bold">arrow_forward</span>
@@ -284,12 +284,12 @@ export function RetryScore({ jobId, interviewId }: { jobId: string; interviewId:
         type="button"
         onClick={go}
         disabled={busy}
-        className="inline-flex items-center justify-center gap-2 px-6 h-control-md bg-lime text-ink font-title-md text-sm rounded-full shadow-[3px_3px_0px_#000000] hover:bg-primary-fixed-dim hover:-translate-y-0.5 transition-all active:scale-[0.98] border-2 border-ink font-bold disabled:opacity-60"
+        className="inline-flex items-center justify-center gap-2 px-6 h-control-md bg-lime text-ink-fg font-title-md text-sm rounded-full shadow-[3px_3px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim hover:-translate-y-0.5 transition-all active:scale-[0.98] border-2 border-ink-edge font-bold disabled:opacity-60"
       >
         <span aria-hidden className="material-symbols-outlined icon-sm font-bold">refresh</span>
         <span>{busy ? "Scoring 7 dimensions… this can take a minute" : "Try again"}</span>
       </button>
-      <p role="status" aria-live="polite" className="text-xs text-pink m-0 min-h-4">
+      <p role="status" aria-live="polite" className="text-xs text-pink-fg m-0 min-h-4">
         {error}
       </p>
     </div>

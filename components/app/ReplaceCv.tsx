@@ -70,7 +70,7 @@ export function ReplaceCv({ jobId, onReplaced, variant = "lime" }: { jobId: stri
         />
       </label>
       {error && (
-        <p className="mt-2 text-sm font-semibold text-pink" role="alert">
+        <p className="mt-2 text-sm font-semibold text-pink-fg" role="alert">
           {error}
         </p>
       )}

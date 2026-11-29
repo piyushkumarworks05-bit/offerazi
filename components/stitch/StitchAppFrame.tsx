@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { flashToast } from "@/components/ui/Toast";
+import { flashToast, useToast } from "@/components/ui/Toast";
+import { applyLook, savedLook } from "@/lib/look";
 import { createClient } from "@/lib/supabase/client";
 import { STEPS, STEP_META, stepHref, type ProgressMap, type Step } from "@/lib/steps";
 
@@ -48,8 +49,8 @@ const ROOT: Record<Screen, string> = {
   s04: "s04 bg-ink font-body-md text-on-surface antialiased",
   s06: "s06 bg-ink font-body-md text-on-surface antialiased",
   s07: "s07 bg-ink font-body-md text-on-surface antialiased",
-  s09: "s09 bg-background font-body-md text-on-surface antialiased selection:bg-lime selection:text-ink",
-  s10: "s10 bg-background font-body-md text-on-surface antialiased selection:bg-lime selection:text-ink",
+  s09: "s09 bg-background font-body-md text-on-surface antialiased selection:bg-lime selection:text-ink-fg",
+  s10: "s10 bg-background font-body-md text-on-surface antialiased selection:bg-lime selection:text-ink-fg",
 };
 const MAIN: Record<Screen, string> = {
   s04: "relative pt-[calc(var(--spacing-topbar)+2rem)] pb-16 min-h-screen bg-ink px-page",
@@ -108,7 +109,7 @@ export function StitchAppFrame({ userName, jobs, current, children }: ChromeProp
 
   return (
     <div className={ROOT[screen]}>
-      <a href="#main" className="sr-only z-[90] rounded-md bg-lime px-4 py-2 font-bold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+      <a href="#main" className="sr-only z-[90] rounded-md bg-lime px-4 py-2 font-bold text-ink-fg focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Skip to content
       </a>
 
@@ -155,41 +156,41 @@ function Sidebar({
       id="app-sidebar"
       aria-label="App navigation"
       className={
-        "fixed left-0 top-0 bottom-0 w-sidebar bg-[#0c0f0d] border-r border-[#242C27] z-50 flex flex-col justify-between overflow-y-auto select-none p-4 max-lg:transition-transform max-lg:duration-fast motion-reduce:transition-none " +
+        "fixed left-0 top-0 bottom-0 w-sidebar bg-sidebar border-r border-line z-50 flex flex-col justify-between overflow-y-auto select-none p-4 max-lg:transition-transform max-lg:duration-fast motion-reduce:transition-none " +
         (open ? "max-lg:translate-x-0" : "max-lg:-translate-x-full max-lg:invisible")
       }
     >
       <div className="flex flex-col gap-6">
         <div className="flex items-center gap-2 pt-1 px-1">
-          <span aria-hidden className="material-symbols-outlined text-lime icon-lg">auto_awesome</span>
-          <Link href="/app" className="font-headline-md text-3xl tracking-wide text-primary uppercase leading-none">OFFERAZI</Link>
+          <span aria-hidden className="material-symbols-outlined text-lime-fg icon-lg">auto_awesome</span>
+          <Link href="/app" className="font-headline-md text-3xl tracking-wide text-primary-fg uppercase leading-none">OFFERAZI</Link>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="ml-auto -mr-2 size-tap rounded-full flex items-center justify-center text-[#8d937b] hover:text-primary lg:hidden"
+            className="ml-auto -mr-2 size-tap rounded-full flex items-center justify-center text-outline hover:text-primary-fg lg:hidden"
           >
             <span aria-hidden className="material-symbols-outlined icon-md">close</span>
           </button>
         </div>
         <Link
           href="/app/new"
-          className="w-full flex items-center justify-center gap-2 bg-lime hover:bg-lime/90 text-ink font-body-md text-sm font-bold h-control-md px-4 rounded-full transition-all cursor-pointer shadow-[0_2px_8px_rgba(198,255,61,0.2)]"
+          className="w-full flex items-center justify-center gap-2 bg-lime hover:bg-lime/90 text-ink-fg font-body-md text-sm font-bold h-control-md px-4 rounded-full transition-all cursor-pointer shadow-[0_2px_8px_rgba(198,255,61,0.2)]"
         >
-          <span aria-hidden className="material-symbols-outlined icon-md font-bold text-ink">add</span>
+          <span aria-hidden className="material-symbols-outlined icon-md font-bold text-ink-fg">add</span>
           <span>Add a job</span>
         </Link>
 
         <nav aria-label="Jobs and prep steps" className="flex flex-col gap-6">
           <div className="flex flex-col gap-2 pt-1">
             <div className="flex items-center justify-between px-1">
-              <span className="font-label-caps text-xs tracking-caps text-[#8d937b] uppercase font-bold">MY JOBS</span>
-              <span className="font-label-caps text-xs bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-2 py-1 rounded-full font-bold uppercase tracking-caps">
+              <span className="font-label-caps text-xs tracking-caps text-outline uppercase font-bold">MY JOBS</span>
+              <span className="font-label-caps text-xs bg-card-2 text-outline border border-line px-2 py-1 rounded-full font-bold uppercase tracking-caps">
                 {jobs.length} ACTIVE
               </span>
             </div>
             <div className="flex flex-col gap-2">
-              {jobs.length === 0 && <p className="px-3 py-2 font-body-sm text-xs text-[#8d937b]">No jobs yet.</p>}
+              {jobs.length === 0 && <p className="px-3 py-2 font-body-sm text-xs text-outline">No jobs yet.</p>}
               {jobs.map((j) => {
                 const active = current?.job.id === j.id;
                 const href = j.status === "onboarding" ? `/onboarding/${j.id}` : stepHref(j.id, "overview");
@@ -200,11 +201,11 @@ function Sidebar({
                       key={j.id}
                       href={href}
                       aria-current="true"
-                      className="relative bg-[#161B18] border-l-2 border-lime px-3 py-2 min-h-tap rounded-lg text-primary cursor-pointer transition-all flex items-center justify-between"
+                      className="relative bg-card border-l-2 border-lime px-3 py-2 min-h-tap rounded-lg text-primary-fg cursor-pointer transition-all flex items-center justify-between"
                     >
                       <div className="flex flex-col min-w-0">
-                        <span className="font-body-md text-sm font-bold text-lime truncate" title={j.company || undefined}>{name}</span>
-                        <span className="font-body-sm text-xs text-[#8d937b]">{j.role || "Role not set"}</span>
+                        <span className="font-body-md text-sm font-bold text-lime-fg truncate" title={j.company || undefined}>{name}</span>
+                        <span className="font-body-sm text-xs text-outline">{j.role || "Role not set"}</span>
                       </div>
                       <div aria-hidden className="w-3.5 h-3.5 rounded-full border-2 border-lime flex items-center justify-center shrink-0">
                         <div className="w-1.5 h-1.5 rounded-full bg-lime"></div>
@@ -216,13 +217,13 @@ function Sidebar({
                   <Link
                     key={j.id}
                     href={href}
-                    className="px-3 py-2 min-h-tap rounded-lg text-primary hover:bg-[#161B18]/60 cursor-pointer transition-all flex items-center justify-between"
+                    className="px-3 py-2 min-h-tap rounded-lg text-primary-fg hover:bg-card/60 cursor-pointer transition-all flex items-center justify-between"
                   >
                     <div className="flex flex-col min-w-0">
                       <span className="font-body-md text-sm font-bold text-on-surface truncate" title={j.company || undefined}>{name}</span>
-                      <span className="font-body-sm text-xs text-[#8d937b]">{j.role || "Role not set"}</span>
+                      <span className="font-body-sm text-xs text-outline">{j.role || "Role not set"}</span>
                     </div>
-                    <span className="font-label-caps text-xs bg-[#1d201e] text-[#8d937b] border border-[#242C27] px-2 py-1 rounded font-bold uppercase tracking-caps shrink-0">
+                    <span className="font-label-caps text-xs bg-card-2 text-outline border border-line px-2 py-1 rounded font-bold uppercase tracking-caps shrink-0">
                       {j.status === "onboarding" ? "DRAFT" : "SAVED"}
                     </span>
                   </Link>
@@ -234,7 +235,7 @@ function Sidebar({
           {current && (
             <div className="flex flex-col gap-2 pt-2">
               <div className="px-1">
-                <span className="font-label-caps text-xs tracking-caps text-[#8d937b] uppercase font-bold">PREP STEPS</span>
+                <span className="font-label-caps text-xs tracking-caps text-outline uppercase font-bold">PREP STEPS</span>
               </div>
               <div className="flex flex-col gap-1">
                 {STEPS.map((s, i) => {
@@ -249,7 +250,7 @@ function Sidebar({
                         key={s}
                         aria-disabled="true"
                         title="Finish a mock round first"
-                        className="group relative flex items-center justify-between px-2 min-h-tap rounded-lg text-[#8d937b]/60 cursor-not-allowed"
+                        className="group relative flex items-center justify-between px-2 min-h-tap rounded-lg text-outline/60 cursor-not-allowed"
                       >
                         <div className="flex items-center gap-3">
                           <span aria-hidden className="material-symbols-outlined icon-sm">{STEP_ICON[s]}</span>
@@ -259,7 +260,7 @@ function Sidebar({
                         <span className="sr-only">(locked: finish a mock round first)</span>
                         <span
                           role="tooltip"
-                          className="pointer-events-none absolute top-full left-2 z-10 mt-1 hidden rounded-md border border-[#242C27] bg-[#161B18] px-2 py-1 font-body-sm text-xs whitespace-nowrap text-on-surface group-hover:block"
+                          className="pointer-events-none absolute top-full left-2 z-10 mt-1 hidden rounded-md border border-line bg-card px-2 py-1 font-body-sm text-xs whitespace-nowrap text-on-surface group-hover:block"
                         >
                           Finish a mock round first
                         </span>
@@ -271,19 +272,19 @@ function Sidebar({
                       key={s}
                       href={href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className="flex items-center justify-between px-2 min-h-tap rounded-lg text-on-surface hover:bg-[#161B18] transition-all group"
+                      className="flex items-center justify-between px-2 min-h-tap rounded-lg text-on-surface hover:bg-card transition-all group"
                     >
                       <div className="flex items-center gap-3">
-                        <span aria-hidden className="material-symbols-outlined icon-sm text-[#8d937b] group-hover:text-primary">{STEP_ICON[s]}</span>
+                        <span aria-hidden className="material-symbols-outlined icon-sm text-outline group-hover:text-primary-fg">{STEP_ICON[s]}</span>
                         <span className="font-body-sm text-sm font-medium text-on-surface">{label}</span>
                       </div>
                       {done ? (
                         <>
-                          <span aria-hidden className="material-symbols-outlined icon-sm text-lime">check_circle</span>
+                          <span aria-hidden className="material-symbols-outlined icon-sm text-lime-fg">check_circle</span>
                           <span className="sr-only">(done)</span>
                         </>
                       ) : isCurrent ? (
-                        <div aria-hidden className="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#C6FF3D]"></div>
+                        <div aria-hidden className="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_var(--c-lime)]"></div>
                       ) : null}
                     </Link>
                   );
@@ -294,14 +295,14 @@ function Sidebar({
         </nav>
       </div>
 
-      <Link href="/app/settings" className="mt-4 pt-4 pb-2 min-h-tap border-t border-[#242C27] flex items-center gap-3 px-1">
+      <Link href="/app/settings" className="mt-4 pt-4 pb-2 min-h-tap border-t border-line flex items-center gap-3 px-1">
         <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
-          <span aria-hidden className="material-symbols-outlined text-[#0F1210] icon-md">person</span>
+          <span aria-hidden className="material-symbols-outlined text-ink-fg icon-md">person</span>
         </div>
         <div className="flex flex-col min-w-0">
-          <span className="font-body-sm text-sm font-bold text-primary truncate leading-snug" title={userName}>{userName}</span>
+          <span className="font-body-sm text-sm font-bold text-primary-fg truncate leading-snug" title={userName}>{userName}</span>
           <div className="flex items-center gap-2">
-            <span className="font-body-sm text-xs text-lime font-medium leading-none">Candidate • Ready</span>
+            <span className="font-body-sm text-xs text-lime-fg font-medium leading-none">Candidate • Ready</span>
           </div>
         </div>
       </Link>
@@ -348,13 +349,13 @@ function Header({
     <header className="fixed top-0 left-sidebar max-lg:left-0 right-0 h-topbar bg-ink border-b border-border-dark z-40 px-page flex items-center justify-between gap-2">
       <div className="flex items-center gap-3 min-w-0">
         {menuBtn}
-        <span className={"font-title-lg text-title-lg font-bold truncate " + (a ? "text-primary" : "text-on-surface")} data-testid="topbar-title">
+        <span className={"font-title-lg text-title-lg font-bold truncate " + (a ? "text-primary-fg" : "text-on-surface")} data-testid="topbar-title">
           {title}
         </span>
         <span
           className={
-            "inline-flex h-tag items-center px-2 bg-gold text-ink font-sticker-label text-xs font-bold uppercase tracking-caps rounded-tag -rotate-2 max-sm:hidden " +
-            (a ? "" : "shadow-[2px_2px_0px_#000000]")
+            "inline-flex h-tag items-center px-2 bg-gold text-ink-fg font-sticker-label text-xs font-bold uppercase tracking-caps rounded-tag -rotate-2 max-sm:hidden " +
+            (a ? "" : "shadow-[2px_2px_0px_var(--c-shadow)]")
           }
         >
           MAIN CHARACTER
@@ -365,8 +366,8 @@ function Header({
           href={interviewHref}
           aria-label="Start mock interview"
           className={
-            "flex items-center justify-center gap-2 h-control-md min-w-tap px-4 max-sm:px-0 rounded-full bg-lime text-ink font-body-md text-sm font-bold transition-all duration-fast ease-standard active:scale-[0.98] " +
-            (a ? "shadow-[0_3px_0_0_#000000] hover:bg-lime/90" : "shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim")
+            "flex items-center justify-center gap-2 h-control-md min-w-tap px-4 max-sm:px-0 rounded-full bg-lime text-ink-fg font-body-md text-sm font-bold transition-all duration-fast ease-standard active:scale-[0.98] " +
+            (a ? "shadow-[0_3px_0_0_var(--c-shadow)] hover:bg-lime/90" : "shadow-[2px_2px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim")
           }
         >
           <span aria-hidden className="material-symbols-outlined icon-md">play_arrow</span>
@@ -384,7 +385,9 @@ function Header({
 /* The Stitch person circle, turned into the account menu. */
 function AccountMenu({ userName, className }: { userName: string; className: string }) {
   const router = useRouter();
+  const toast = useToast();
   const [open, setOpen] = useState(false);
+  const [isPro, setIsPro] = useState(false);
   const [busy, setBusy] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -408,6 +411,15 @@ function AccountMenu({ userName, className }: { userName: string; className: str
     };
   }, [open]);
 
+  function switchLook() {
+    const { look, mode } = savedLook();
+    const next = look === "pro" ? "filmi" : "pro";
+    applyLook(next, mode);
+    setOpen(false);
+    router.refresh(); // pages that show the choice (Settings) re-read the cookie
+    toast(next === "pro" ? "Pro look on. Pick dark or light in Settings." : "Filmi look on.", "success");
+  }
+
   async function logout() {
     if (busy) return;
     setBusy(true);
@@ -422,7 +434,10 @@ function AccountMenu({ userName, className }: { userName: string; className: str
       <button
         ref={button}
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setIsPro(savedLook().look === "pro");
+          setOpen((o) => !o);
+        }}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
@@ -431,22 +446,31 @@ function AccountMenu({ userName, className }: { userName: string; className: str
         <span aria-hidden className="material-symbols-outlined text-on-primary icon-md">person</span>
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border-dark bg-[#161B18] shadow-[2px_2px_0_0_#000000]">
-          <p className="truncate border-b border-border-dark px-4 py-3 font-body-sm text-sm font-bold text-primary" title={userName}>{userName}</p>
+        <div role="menu" className="absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border-dark bg-card shadow-[2px_2px_0_0_var(--c-shadow)]">
+          <p className="truncate border-b border-border-dark px-4 py-3 font-body-sm text-sm font-bold text-primary-fg" title={userName}>{userName}</p>
           <Link
             role="menuitem"
             href="/app/settings"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-4 py-3 font-body-sm text-sm text-on-surface hover:bg-[#1d201e]"
+            className="flex items-center gap-2 px-4 py-3 font-body-sm text-sm text-on-surface hover:bg-card-2"
           >
             <span aria-hidden className="material-symbols-outlined icon-md">settings</span> Settings
           </Link>
           <button
             role="menuitem"
             type="button"
+            onClick={switchLook}
+            className="flex w-full items-center gap-2 px-4 py-3 text-left font-body-sm text-sm text-on-surface hover:bg-card-2"
+          >
+            <span aria-hidden className="material-symbols-outlined icon-md">contrast</span>
+            {isPro ? "Switch to Filmi look" : "Switch to Pro look"}
+          </button>
+          <button
+            role="menuitem"
+            type="button"
             onClick={logout}
             disabled={busy}
-            className="flex w-full items-center gap-2 px-4 py-3 text-left font-body-sm text-sm text-on-surface hover:bg-[#1d201e]"
+            className="flex w-full items-center gap-2 px-4 py-3 text-left font-body-sm text-sm text-on-surface hover:bg-card-2"
           >
             <span aria-hidden className="material-symbols-outlined icon-md">logout</span> {busy ? "Logging out…" : "Log out"}
           </button>

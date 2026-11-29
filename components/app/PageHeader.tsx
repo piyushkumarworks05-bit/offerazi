@@ -28,7 +28,7 @@ export function PageHeader({
 export function SampleBanner({ what, when }: { what: string; when: string }) {
   return (
     <div role="note" className="mt-6 flex items-start gap-3 rounded-field border-2 border-dashed border-gold bg-gold/10 p-4 text-sm">
-      <Icon name="science" className="mt-0.5 text-gold" />
+      <Icon name="science" className="mt-0.5 text-gold-fg" />
       <p>
         <Chip tone="gold" className="mr-2">
           Sample

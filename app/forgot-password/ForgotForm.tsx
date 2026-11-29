@@ -40,8 +40,8 @@ export function ForgotForm() {
   return (
     <div className="flex flex-col" id="view-forgot">
       <div className="mb-2">
-        <h1 className="font-headline-lg text-headline-lg text-paper uppercase tracking-tight leading-none">
-          HAPPENS TO THE <span className="text-gold">BEST OF US.</span>
+        <h1 className="font-headline-lg text-headline-lg text-paper-fg uppercase tracking-tight leading-none">
+          HAPPENS TO THE <span className="text-gold-fg">BEST OF US.</span>
         </h1>
       </div>
       <p className="font-body-md text-body-md text-on-surface-variant mb-6">
@@ -76,7 +76,7 @@ export function ForgotForm() {
         </div>
         <div className="pt-2">
           <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
+            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink-fg font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_var(--c-ink)]"
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
@@ -89,12 +89,12 @@ export function ForgotForm() {
         </div>
       </form>
       {sent && (
-        <div role="status" className="mt-4 p-3 bg-surface-container rounded-lg text-center font-body-sm text-body-sm text-lime" id="forgot-success-msg">
+        <div role="status" className="mt-4 p-3 bg-surface-container rounded-lg text-center font-body-sm text-body-sm text-lime-fg" id="forgot-success-msg">
           ★ Reset token dispatched! Check spam or inbox within 60 seconds.
         </div>
       )}
       <div className="mt-6 pt-2 text-center">
-        <Link className="font-title-md text-title-md text-on-surface-variant hover:text-paper inline-flex items-center gap-1 transition-colors" href="/login">
+        <Link className="font-title-md text-title-md text-on-surface-variant hover:text-paper-fg inline-flex items-center gap-1 transition-colors" href="/login">
           <span className="material-symbols-outlined icon-md">arrow_back</span>
           Back to safe log in
         </Link>

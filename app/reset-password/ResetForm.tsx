@@ -46,8 +46,8 @@ export function ResetForm() {
   return (
     <div className="flex flex-col">
       <div className="mb-2">
-        <h1 className="font-headline-lg text-headline-lg text-paper uppercase tracking-tight leading-none">
-          NEW SCRIPT, <span className="text-lime">SAME STAR.</span>
+        <h1 className="font-headline-lg text-headline-lg text-paper-fg uppercase tracking-tight leading-none">
+          NEW SCRIPT, <span className="text-lime-fg">SAME STAR.</span>
         </h1>
       </div>
       <p className="font-body-md text-body-md text-on-surface-variant mb-6">Choose a new password for your account. At least 8 characters.</p>
@@ -100,7 +100,7 @@ export function ResetForm() {
         </div>
         <div className="pt-2">
           <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_#0F1210]"
+            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink-fg font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_var(--c-ink)]"
             type="submit"
             disabled={submitting}
             aria-busy={submitting}

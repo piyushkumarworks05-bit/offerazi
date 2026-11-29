@@ -3,9 +3,11 @@
  * Look: "Filmi Kitsch Pop" (from Stitch).
  *
  * Components only use the token names below (bg-card, text-lime, rounded-card...).
- * The "Pro" look (Milestone 5) will be a second block, e.g.
- *   [data-look="pro"] { --c-lime: #ffffff; ... }
- * so switching looks is a theme swap, not a rewrite.
+ * The "Pro" look is the html[data-look="pro"] block at the end of this file: it re-points the
+ * same tokens to calm neutrals and one indigo accent (dark by default, data-mode="light" or
+ * "system" for light / match-the-device) and turns off tilts, hard shadows and pulsing.
+ * The look is chosen in Settings (cookies oz_look / oz_mode), drawn by the server in
+ * app/layout.tsx, and only applies under /app and /onboarding; public pages stay Filmi.
  */
 
 :root {
@@ -58,6 +60,128 @@
   --c-focus: #3db8ff;
 }
 
+/* Stitch palette values + one-off Filmi shades. Components reach them through the --color-* names below. */
+:root {
+  --c-ink: #0f1210;
+  --c-background: var(--c-surface);
+  --c-surface-dim: var(--c-surface);
+  --c-surface-bright: #373a37;
+  --c-surface-container-lowest: var(--c-sidebar);
+  --c-surface-container-low: #191c1a;
+  --c-surface-container: var(--c-card-2);
+  --c-surface-container-high: var(--c-card-3);
+  --c-surface-container-highest: #323533;
+  --c-surface-variant: #323533;
+  --c-surface-tint: #a2d801;
+  --c-on-background: var(--c-fg);
+  --c-on-surface: var(--c-fg);
+  --c-on-surface-variant: #c3c9ae;
+  --c-outline: var(--c-muted);
+  --c-outline-variant: #434934;
+  --c-primary: #ffffff;
+  --c-on-primary: #263500;
+  --c-primary-container: #bdf532;
+  --c-on-primary-container: #516e00;
+  --c-primary-fixed: #bdf532;
+  --c-primary-fixed-dim: #a2d801;
+  --c-on-primary-fixed: #141f00;
+  --c-on-primary-fixed-variant: #384e00;
+  --c-inverse-primary: #4c6700;
+  --c-secondary: #ffb1c1;
+  --c-on-secondary: #66002a;
+  --c-secondary-container: #c9015a;
+  --c-on-secondary-container: #ffdbe1;
+  --c-secondary-fixed: #ffd9df;
+  --c-secondary-fixed-dim: #ffb1c1;
+  --c-on-secondary-fixed: #3f0017;
+  --c-on-secondary-fixed-variant: #90003e;
+  --c-tertiary: #ffffff;
+  --c-on-tertiary: #432c00;
+  --c-tertiary-container: #ffdead;
+  --c-on-tertiary-container: #865c00;
+  --c-tertiary-fixed: #ffdead;
+  --c-tertiary-fixed-dim: #ffba3b;
+  --c-on-tertiary-fixed: #281900;
+  --c-on-tertiary-fixed-variant: #604100;
+  --c-error: #ffb4ab;
+  --c-on-error: #690005;
+  --c-error-container: #93000a;
+  --c-on-error-container: #ffdad6;
+  --c-inverse-surface: var(--c-fg);
+  --c-inverse-on-surface: #2e312f;
+  --c-card-dark: var(--c-card);
+  --c-border-dark: var(--c-line);
+  --c-limeAccent: var(--c-lime);
+  --c-pinkAccent: var(--c-pink);
+  --c-goldAccent: var(--c-gold);
+  --c-violetAccent: var(--c-violet);
+  --c-orangeAccent: var(--c-orange);
+  --c-skyAccent: var(--c-sky);
+  --c-ink-deep: #080a09;
+  --c-ink-card: #161a17;
+  --c-ink-border: #222824;
+  --c-ink-night: #090c0a;
+  --c-line-strong: #343d36;
+  --c-line-soft: #1f2621;
+  --c-line-mid: #2a342d;
+  --c-muted-soft: #9ea68e;
+  --c-muted-dim: #7d8777;
+  --c-red-ink: #c53030;
+  --c-amber-ink: #92400e;
+  --c-panel-1: #0e1310;
+  --c-panel-2: #121714;
+  --c-panel-3: #131815;
+  --c-panel-4: #1a211c;
+  --c-panel-5: #1b221d;
+  --c-panel-6: #1c231f;
+  --c-panel-7: #28342c;
+  --c-lime-press: #b5f028;
+  --c-paper-warm: #f4eedf;
+  --c-white: #ffffff;
+  --c-doc: #ffffff;          /* résumé preview page: always white, in every look */
+  --c-black: #000000;
+  --c-shadow: #000000;
+  --c-good: var(--c-lime);
+  --c-ok: var(--c-gold);
+  --c-low: var(--c-pink);
+  --c-low-ink: var(--c-pink-ink);
+  /* Text twins (text-X-fg) and border twins (border-X-edge). Filmi: same as the colour itself.
+     They exist so the Pro look can colour text, fills and borders differently. */
+  --c-ink-fg: var(--c-ink);
+  --c-paper-fg: var(--c-paper);
+  --c-white-fg: var(--c-white);
+  --c-black-fg: var(--c-black);
+  --c-lime-fg: var(--c-lime);
+  --c-pink-fg: var(--c-pink);
+  --c-gold-fg: var(--c-gold);
+  --c-sky-fg: var(--c-sky);
+  --c-orange-fg: var(--c-orange);
+  --c-violet-fg: var(--c-violet);
+  --c-primary-fg: var(--c-primary);
+  --c-limeAccent-fg: var(--c-limeAccent);
+  --c-pinkAccent-fg: var(--c-pinkAccent);
+  --c-goldAccent-fg: var(--c-goldAccent);
+  --c-skyAccent-fg: var(--c-skyAccent);
+  --c-pink-deep-fg: var(--c-pink-deep);
+  --c-pink-ink-fg: var(--c-pink-ink);
+  --c-pink-bright-fg: var(--c-pink-bright);
+  --c-orange-deep-fg: var(--c-orange-deep);
+  --c-violet-deep-fg: var(--c-violet-deep);
+  --c-violet-bright-fg: var(--c-violet-bright);
+  --c-sky-deep-fg: var(--c-sky-deep);
+  --c-sky-bright-fg: var(--c-sky-bright);
+  --c-lime-deep-fg: var(--c-lime-deep);
+  --c-good-fg: var(--c-good);
+  --c-ok-fg: var(--c-ok);
+  --c-low-fg: var(--c-low);
+  --c-low-ink-fg: var(--c-low-ink);
+  --c-ink-edge: var(--c-ink);
+  --c-black-edge: var(--c-black);
+  --c-white-edge: var(--c-white);
+  --c-paper-edge: var(--c-paper);
+  --c-primary-edge: var(--c-primary);
+}
+
 @theme inline {
   --color-bg: var(--c-bg);
   --color-sidebar: var(--c-sidebar);
@@ -103,65 +227,123 @@
    * Names match Stitch's own class names, so screens use the same classes as the design
    * (bg-surface-container, text-on-surface-variant, font-label-caps text-label-caps...).
    */
-  --color-ink: #0f1210;
-  --color-background: #111412;
-  --color-surface-dim: #111412;
-  --color-surface-bright: #373a37;
-  --color-surface-container-lowest: #0c0f0d;
-  --color-surface-container-low: #191c1a;
-  --color-surface-container: #1d201e;
-  --color-surface-container-high: #282b28;
-  --color-surface-container-highest: #323533;
-  --color-surface-variant: #323533;
-  --color-surface-tint: #a2d801;
-  --color-on-background: #e1e3df;
-  --color-on-surface: #e1e3df;
-  --color-on-surface-variant: #c3c9ae;
-  --color-outline: #8d937b;
-  --color-outline-variant: #434934;
-  --color-primary: #ffffff;
-  --color-on-primary: #263500;
-  --color-primary-container: #bdf532;
-  --color-on-primary-container: #516e00;
-  --color-primary-fixed: #bdf532;
-  --color-primary-fixed-dim: #a2d801;
-  --color-on-primary-fixed: #141f00;
-  --color-on-primary-fixed-variant: #384e00;
-  --color-inverse-primary: #4c6700;
-  --color-secondary: #ffb1c1;
-  --color-on-secondary: #66002a;
-  --color-secondary-container: #c9015a;
-  --color-on-secondary-container: #ffdbe1;
-  --color-secondary-fixed: #ffd9df;
-  --color-secondary-fixed-dim: #ffb1c1;
-  --color-on-secondary-fixed: #3f0017;
-  --color-on-secondary-fixed-variant: #90003e;
-  --color-tertiary: #ffffff;
-  --color-on-tertiary: #432c00;
-  --color-tertiary-container: #ffdead;
-  --color-on-tertiary-container: #865c00;
-  --color-tertiary-fixed: #ffdead;
-  --color-tertiary-fixed-dim: #ffba3b;
-  --color-on-tertiary-fixed: #281900;
-  --color-on-tertiary-fixed-variant: #604100;
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-error-container: #93000a;
-  --color-on-error-container: #ffdad6;
-  --color-inverse-surface: #e1e3df;
-  --color-inverse-on-surface: #2e312f;
-  --color-card-dark: #161b18;
-  --color-border-dark: #242c27;
+  --color-ink: var(--c-ink);
+  --color-background: var(--c-background);
+  --color-surface-dim: var(--c-surface-dim);
+  --color-surface-bright: var(--c-surface-bright);
+  --color-surface-container-lowest: var(--c-surface-container-lowest);
+  --color-surface-container-low: var(--c-surface-container-low);
+  --color-surface-container: var(--c-surface-container);
+  --color-surface-container-high: var(--c-surface-container-high);
+  --color-surface-container-highest: var(--c-surface-container-highest);
+  --color-surface-variant: var(--c-surface-variant);
+  --color-surface-tint: var(--c-surface-tint);
+  --color-on-background: var(--c-on-background);
+  --color-on-surface: var(--c-on-surface);
+  --color-on-surface-variant: var(--c-on-surface-variant);
+  --color-outline: var(--c-outline);
+  --color-outline-variant: var(--c-outline-variant);
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-container: var(--c-primary-container);
+  --color-on-primary-container: var(--c-on-primary-container);
+  --color-primary-fixed: var(--c-primary-fixed);
+  --color-primary-fixed-dim: var(--c-primary-fixed-dim);
+  --color-on-primary-fixed: var(--c-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--c-on-primary-fixed-variant);
+  --color-inverse-primary: var(--c-inverse-primary);
+  --color-secondary: var(--c-secondary);
+  --color-on-secondary: var(--c-on-secondary);
+  --color-secondary-container: var(--c-secondary-container);
+  --color-on-secondary-container: var(--c-on-secondary-container);
+  --color-secondary-fixed: var(--c-secondary-fixed);
+  --color-secondary-fixed-dim: var(--c-secondary-fixed-dim);
+  --color-on-secondary-fixed: var(--c-on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--c-on-secondary-fixed-variant);
+  --color-tertiary: var(--c-tertiary);
+  --color-on-tertiary: var(--c-on-tertiary);
+  --color-tertiary-container: var(--c-tertiary-container);
+  --color-on-tertiary-container: var(--c-on-tertiary-container);
+  --color-tertiary-fixed: var(--c-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--c-tertiary-fixed-dim);
+  --color-on-tertiary-fixed: var(--c-on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--c-on-tertiary-fixed-variant);
+  --color-error: var(--c-error);
+  --color-on-error: var(--c-on-error);
+  --color-error-container: var(--c-error-container);
+  --color-on-error-container: var(--c-on-error-container);
+  --color-inverse-surface: var(--c-inverse-surface);
+  --color-inverse-on-surface: var(--c-inverse-on-surface);
+  --color-card-dark: var(--c-card-dark);
+  --color-border-dark: var(--c-border-dark);
   /* Landing + mock interview screens name the same colours differently */
-  --color-limeAccent: #c6ff3d;
-  --color-pinkAccent: #ff3e7f;
-  --color-goldAccent: #ffb627;
-  --color-violetAccent: #8a6bff;
-  --color-orangeAccent: #ff6b2c;
-  --color-skyAccent: #3db8ff;
-  --color-ink-deep: #080a09;
-  --color-ink-card: #161a17;
-  --color-ink-border: #222824;
+  --color-limeAccent: var(--c-limeAccent);
+  --color-pinkAccent: var(--c-pinkAccent);
+  --color-goldAccent: var(--c-goldAccent);
+  --color-violetAccent: var(--c-violetAccent);
+  --color-orangeAccent: var(--c-orangeAccent);
+  --color-skyAccent: var(--c-skyAccent);
+  --color-ink-deep: var(--c-ink-deep);
+  --color-ink-card: var(--c-ink-card);
+  --color-ink-border: var(--c-ink-border);
+  --color-doc: var(--c-doc);
+  /* One-off Filmi shades, score colours, text twins (-fg) and border twins (-edge) */
+  --color-ink-night: var(--c-ink-night);
+  --color-line-strong: var(--c-line-strong);
+  --color-line-soft: var(--c-line-soft);
+  --color-line-mid: var(--c-line-mid);
+  --color-muted-soft: var(--c-muted-soft);
+  --color-muted-dim: var(--c-muted-dim);
+  --color-red-ink: var(--c-red-ink);
+  --color-amber-ink: var(--c-amber-ink);
+  --color-panel-1: var(--c-panel-1);
+  --color-panel-2: var(--c-panel-2);
+  --color-panel-3: var(--c-panel-3);
+  --color-panel-4: var(--c-panel-4);
+  --color-panel-5: var(--c-panel-5);
+  --color-panel-6: var(--c-panel-6);
+  --color-panel-7: var(--c-panel-7);
+  --color-lime-press: var(--c-lime-press);
+  --color-paper-warm: var(--c-paper-warm);
+  --color-white: var(--c-white);
+  --color-black: var(--c-black);
+  --color-good: var(--c-good);
+  --color-ok: var(--c-ok);
+  --color-low: var(--c-low);
+  --color-low-ink: var(--c-low-ink);
+  --color-ink-fg: var(--c-ink-fg);
+  --color-paper-fg: var(--c-paper-fg);
+  --color-white-fg: var(--c-white-fg);
+  --color-black-fg: var(--c-black-fg);
+  --color-lime-fg: var(--c-lime-fg);
+  --color-pink-fg: var(--c-pink-fg);
+  --color-gold-fg: var(--c-gold-fg);
+  --color-sky-fg: var(--c-sky-fg);
+  --color-orange-fg: var(--c-orange-fg);
+  --color-violet-fg: var(--c-violet-fg);
+  --color-primary-fg: var(--c-primary-fg);
+  --color-limeAccent-fg: var(--c-limeAccent-fg);
+  --color-pinkAccent-fg: var(--c-pinkAccent-fg);
+  --color-goldAccent-fg: var(--c-goldAccent-fg);
+  --color-skyAccent-fg: var(--c-skyAccent-fg);
+  --color-pink-deep-fg: var(--c-pink-deep-fg);
+  --color-pink-ink-fg: var(--c-pink-ink-fg);
+  --color-pink-bright-fg: var(--c-pink-bright-fg);
+  --color-orange-deep-fg: var(--c-orange-deep-fg);
+  --color-violet-deep-fg: var(--c-violet-deep-fg);
+  --color-violet-bright-fg: var(--c-violet-bright-fg);
+  --color-sky-deep-fg: var(--c-sky-deep-fg);
+  --color-sky-bright-fg: var(--c-sky-bright-fg);
+  --color-lime-deep-fg: var(--c-lime-deep-fg);
+  --color-good-fg: var(--c-good-fg);
+  --color-ok-fg: var(--c-ok-fg);
+  --color-low-fg: var(--c-low-fg);
+  --color-low-ink-fg: var(--c-low-ink-fg);
+  --color-ink-edge: var(--c-ink-edge);
+  --color-black-edge: var(--c-black-edge);
+  --color-white-edge: var(--c-white-edge);
+  --color-paper-edge: var(--c-paper-edge);
+  --color-primary-edge: var(--c-primary-edge);
 
   /* Stitch type scale: font-X sets the family, text-X sets size/line-height/spacing/weight */
   --font-anton: var(--font-anton-face), "Impact", sans-serif;
@@ -294,8 +476,8 @@
   --radius-ticket: 1.25rem;
 
   /* Shadows */
-  --shadow-pop: 0 3px 0 0 #000000;
-  --shadow-pop-lg: 0 6px 0 0 #000000;
+  --shadow-pop: 0 3px 0 0 var(--c-shadow);
+  --shadow-pop-lg: 0 6px 0 0 var(--c-shadow);
   --shadow-glow: 0 0 24px rgba(198, 255, 61, 0.25);
   --shadow-ticket: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
 
@@ -426,4 +608,286 @@
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
   }
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+ * PRO LOOK. Same screens, layout and copy as Filmi; calm neutrals, one indigo
+ * accent, green/amber/red only for scores. Dark by default, light, or "match my
+ * device" (data-mode). light-dark(LIGHT, DARK) picks by color-scheme.
+ * ═════════════════════════════════════════════════════════════════════════════ */
+html[data-look="pro"] { color-scheme: dark; }
+html[data-look="pro"][data-mode="light"] { color-scheme: light; }
+html[data-look="pro"][data-mode="system"] { color-scheme: light dark; }
+
+html[data-look="pro"] {
+  /* Pro palette */
+  --p-bg: light-dark(#f5f6f8, #0e1014);
+  --p-sidebar: light-dark(#ffffff, #0b0c10);
+  --p-card: light-dark(#ffffff, #16181e);
+  --p-card-2: light-dark(#f1f2f5, #1c1f26);
+  --p-card-3: light-dark(#e6e8ec, #252932);
+  --p-card-4: light-dark(#dcdfe5, #2e333d);
+  --p-line: light-dark(#e3e5ea, #262a33);
+  --p-line-strong: light-dark(#cdd1d8, #353a45);
+  --p-fg: light-dark(#1b1e24, #e4e6eb);
+  --p-fg-2: light-dark(#3f4552, #c2c7d0);
+  --p-fg-strong: light-dark(#0d0f13, #ffffff);
+  --p-muted: light-dark(#5d6472, #9ba2ae);
+  --p-accent: light-dark(#c9cffb, #3d46b8);      /* every decorative fill */
+  --p-accent-press: light-dark(#b8bff8, #353dab);
+  --p-tint: light-dark(#eceefd, #1f2338);         /* quiet fill for the other Filmi pop colours */
+  --p-accent-fg: light-dark(#4048c9, #9aa3ff);   /* accent as text */
+  --p-on-accent: light-dark(#14183d, #ffffff);
+  --p-good: light-dark(#1f9d55, #3ccf7a);
+  --p-good-fg: light-dark(#157a41, #4fdc8a);
+  --p-ok: light-dark(#c98a00, #f2b636);
+  --p-ok-fg: light-dark(#8a5d00, #f5c04f);
+  --p-low: light-dark(#d0384b, #ff6b7d);
+  --p-low-fg: light-dark(#b42336, #ff8592);
+  --p-danger: light-dark(#c52a3a, #ff7b86);
+  --p-danger-bg: light-dark(#fdecee, #3a1519);
+  --p-shadow-c: light-dark(rgb(16 24 40 / 0.08), rgb(0 0 0 / 0.45));
+  --p-shadow: 0 1px 2px var(--p-shadow-c), 0 4px 14px -6px var(--p-shadow-c);
+
+  /* Surfaces and text */
+  --c-bg: var(--p-bg);
+  --c-sidebar: var(--p-sidebar);
+  --c-surface: var(--p-bg);
+  --c-card: var(--p-card);
+  --c-card-2: var(--p-card-2);
+  --c-card-3: var(--p-card-3);
+  --c-line: var(--p-line);
+  --c-fg: var(--p-fg);
+  --c-fg-strong: var(--p-fg-strong);
+  --c-muted: var(--p-muted);
+  --c-paper: light-dark(#ffffff, #1a1d24);
+  --c-paper-2: var(--p-card-2);
+  --c-on-paper: var(--p-fg);
+  --c-on-paper-muted: var(--p-muted);
+  --c-paper-line: var(--p-line);
+  --c-paper-warm: var(--c-paper);
+  --c-white: light-dark(#ffffff, #1a1d24);
+  --c-black: #000000;
+  --c-shadow: var(--p-shadow-c);
+  --c-ink: light-dark(#eef0f3, #0e1014);
+  --c-ink-deep: var(--p-sidebar);
+  --c-ink-night: var(--p-sidebar);
+  --c-ink-card: var(--p-card);
+  --c-ink-border: var(--p-line);
+  --c-panel-1: var(--p-sidebar);
+  --c-panel-2: var(--p-card);
+  --c-panel-3: var(--p-card);
+  --c-panel-4: var(--p-card-2);
+  --c-panel-5: var(--p-card-2);
+  --c-panel-6: var(--p-card-2);
+  --c-panel-7: var(--p-card-3);
+  --c-line-strong: var(--p-line-strong);
+  --c-line-soft: var(--p-line);
+  --c-line-mid: var(--p-line);
+  --c-muted-soft: var(--p-muted);
+  --c-muted-dim: var(--p-muted);
+  --c-red-ink: var(--p-danger);
+  --c-amber-ink: var(--p-ok-fg);
+
+  /* Accents: lime (the main action colour) becomes the indigo; the other pop colours a quiet tint */
+  --c-lime: var(--p-accent);
+  --c-pink: var(--p-tint);
+  --c-gold: var(--p-tint);
+  --c-violet: var(--p-tint);
+  --c-sky: var(--p-tint);
+  --c-orange: var(--p-tint);
+  --c-on-accent: var(--p-on-accent);
+  --c-pink-deep: var(--p-tint);
+  --c-pink-ink: var(--p-tint);
+  --c-pink-bright: var(--p-tint);
+  --c-orange-deep: var(--p-tint);
+  --c-violet-deep: var(--p-tint);
+  --c-violet-bright: var(--p-tint);
+  --c-sky-deep: var(--p-tint);
+  --c-sky-bright: var(--p-tint);
+  --c-lime-deep: var(--p-accent);
+  --c-lime-press: var(--p-accent-press);
+
+  /* Status */
+  --c-danger: var(--p-danger);
+  --c-danger-bg: var(--p-danger-bg);
+  --c-success: var(--p-good);
+  --c-focus: light-dark(#4f5bd5, #8b95ff);
+
+  /* Scores */
+  --c-good: var(--p-good);
+  --c-ok: var(--p-ok);
+  --c-low: var(--p-low);
+  --c-low-ink: var(--p-low);
+  --c-good-fg: var(--p-good-fg);
+  --c-ok-fg: var(--p-ok-fg);
+  --c-low-fg: var(--p-low-fg);
+  --c-low-ink-fg: var(--p-low-fg);
+
+  /* Stitch names */
+  --c-surface-bright: var(--p-card-4);
+  --c-surface-container-low: var(--p-card);
+  --c-surface-container-highest: var(--p-card-4);
+  --c-surface-variant: var(--p-card-3);
+  --c-surface-tint: var(--p-accent-fg);
+  --c-on-surface-variant: var(--p-fg-2);
+  --c-outline-variant: var(--p-line-strong);
+  --c-primary: var(--p-card);            /* Stitch uses bg-primary (white) as a card fill */
+  --c-on-primary: var(--p-fg);
+  --c-primary-container: var(--p-accent);
+  --c-on-primary-container: var(--p-on-accent);
+  --c-primary-fixed: var(--p-accent);
+  --c-primary-fixed-dim: var(--p-accent);
+  --c-on-primary-fixed: var(--p-on-accent);
+  --c-on-primary-fixed-variant: var(--p-on-accent);
+  --c-inverse-primary: var(--p-accent-fg);
+  --c-secondary: var(--p-accent-fg);
+  --c-on-secondary: var(--p-on-accent);
+  --c-secondary-container: var(--p-accent);
+  --c-on-secondary-container: var(--p-on-accent);
+  --c-secondary-fixed: var(--p-accent);
+  --c-secondary-fixed-dim: var(--p-accent);
+  --c-on-secondary-fixed: var(--p-on-accent);
+  --c-on-secondary-fixed-variant: var(--p-on-accent);
+  --c-tertiary: var(--p-fg-strong);
+  --c-on-tertiary: var(--p-on-accent);
+  --c-tertiary-container: var(--p-accent);
+  --c-on-tertiary-container: var(--p-on-accent);
+  --c-tertiary-fixed: var(--p-accent);
+  --c-tertiary-fixed-dim: var(--p-accent);
+  --c-on-tertiary-fixed: var(--p-on-accent);
+  --c-on-tertiary-fixed-variant: var(--p-on-accent);
+  --c-error: var(--p-danger);
+  --c-on-error: #ffffff;
+  --c-error-container: var(--p-danger-bg);
+  --c-on-error-container: var(--p-danger);
+  --c-inverse-on-surface: var(--p-bg);
+
+  /* Text twins: accent text is the readable indigo; ink/paper/white text follows the mode */
+  --c-ink-fg: var(--p-fg);
+  --c-paper-fg: var(--p-fg);
+  --c-white-fg: var(--p-fg-strong);
+  --c-black-fg: var(--p-fg);
+  --c-primary-fg: var(--p-fg-strong);
+  --c-lime-fg: var(--p-accent-fg);
+  --c-pink-fg: var(--p-accent-fg);
+  --c-gold-fg: var(--p-accent-fg);
+  --c-sky-fg: var(--p-accent-fg);
+  --c-orange-fg: var(--p-accent-fg);
+  --c-violet-fg: var(--p-accent-fg);
+  --c-limeAccent-fg: var(--p-accent-fg);
+  --c-pinkAccent-fg: var(--p-accent-fg);
+  --c-goldAccent-fg: var(--p-accent-fg);
+  --c-skyAccent-fg: var(--p-accent-fg);
+  --c-pink-deep-fg: var(--p-accent-fg);
+  --c-pink-ink-fg: var(--p-accent-fg);
+  --c-pink-bright-fg: var(--p-accent-fg);
+  --c-orange-deep-fg: var(--p-accent-fg);
+  --c-violet-deep-fg: var(--p-accent-fg);
+  --c-violet-bright-fg: var(--p-accent-fg);
+  --c-sky-deep-fg: var(--p-accent-fg);
+  --c-sky-bright-fg: var(--p-accent-fg);
+  --c-lime-deep-fg: var(--p-accent-fg);
+  /* Edge twins: hairlines */
+  --c-ink-edge: var(--p-line-strong);
+  --c-black-edge: var(--p-line-strong);
+  --c-white-edge: var(--p-line);
+  --c-paper-edge: var(--p-line);
+  --c-primary-edge: var(--p-line-strong);
+
+  /* Type: Unbounded replaces Anton; calmer sizes */
+  --font-anton-face: var(--font-unbounded-face);
+  --ts-display: 30px;  --lh-display: 36px;
+  --ts-h1: 24px;       --lh-h1: 30px;
+  --ts-h2: 20px;       --lh-h2: 26px;
+}
+@media (min-width: 768px) {
+  html[data-look="pro"] {
+    --ts-display: 40px;  --lh-display: 46px;
+    --ts-h1: 30px;       --lh-h1: 36px;
+    --ts-h2: 22px;       --lh-h2: 28px;
+  }
+}
+
+/* Headings: Unbounded semibold, slightly tight */
+html[data-look="pro"] :is(.font-display, .font-display-hero, .font-display-hero-mobile, .font-headline-lg,
+  .font-headline-lg-mobile, .font-headline-md, .font-display-number) {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+html[data-look="pro"] .font-sticker-label {
+  font-family: var(--font-sora-face), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* No tilts (chevrons that turn 90/180 degrees keep turning) */
+html[data-look="pro"] :is([class*="rotate-1"]:not([class*="rotate-180"]), [class*="rotate-2"],
+  [class*="rotate-3"], [class*="rotate-6"], [class*="rotate-[-"], [class*="rotate-[0"], [class*="rotate-[1"],
+  [class*="rotate-[2"], [class*="rotate-[3"], [class*="skew-"]) {
+  rotate: none !important;
+  --tw-rotate: 0deg !important;
+  --tw-skew-x: 0deg !important;
+  --tw-skew-y: 0deg !important;
+}
+html[data-look="pro"] :is(.dossier-card-tilt, .dossier-card-tilt-alt, .admit-badge),
+html[data-look="pro"] :is(.dossier-card-tilt, .dossier-card-tilt-alt, .admit-badge):hover {
+  transform: none !important;
+}
+
+/* Flat cards with soft shadows instead of hard offset ones */
+html[data-look="pro"] :is([class*="shadow-["], [class*="shadow-pop"], .glossy-white-glass,
+  .glossy-white-glass-active, .floating-glassmorphic-sidebar, .active-glow, .dossier-card-tilt,
+  .dossier-card-tilt-alt) {
+  box-shadow: var(--p-shadow) !important;
+}
+html[data-look="pro"] [class*="drop-shadow"] { filter: none !important; }
+html[data-look="pro"] * { text-shadow: none !important; }
+
+/* Glass, grain and halftone become plain surfaces */
+html[data-look="pro"] :is(.glossy-white-glass, .glossy-white-glass-active) {
+  background: var(--c-card-2) !important;
+  border: 1px solid var(--c-line) !important;
+  backdrop-filter: none !important;
+}
+html[data-look="pro"] .glossy-white-glass-active {
+  background: var(--c-card-3) !important;
+  border-color: var(--p-accent-fg) !important;
+}
+html[data-look="pro"] :is(.glossy-white-glass, .glossy-white-glass-active)::before,
+html[data-look="pro"] :is(.glossy-white-glass, .glossy-white-glass-active)::after,
+html[data-look="pro"] :is(.paper-grain-overlay, .filmi-grain)::after {
+  display: none !important;
+}
+html[data-look="pro"] :is(.hero-sunburst, .sunburst, .newspaper-texture, .film-grain, .halftone,
+  .filmi-grain, .dot-grid) {
+  background-image: none !important;
+}
+
+/* No pulsing or bouncing; loaders (animate-spin) keep spinning */
+html[data-look="pro"] :is(.animate-pulse, .animate-ping, .animate-bounce, .animate-pulse-subtle,
+  .camera-flash-overlay, .admit-badge) {
+  animation: none !important;
+}
+html[data-look="pro"] .animate-ping { opacity: 0 !important; }
+
+/* Company brief masthead: Filmi poster sunburst; Pro uses the single accent. */
+.gossip-hero { background: linear-gradient(90deg, rgb(255, 62, 127) 0%, rgb(224, 38, 103) 45%, rgb(155, 19, 72) 80%, rgb(91, 12, 43) 100%); }
+html[data-look="pro"] .gossip-hero { background: var(--p-accent); }
+
+/* Pro: faded text (50–75% of the text colour) is floored at 85% so it stays readable
+   (WCAG AA 4.5:1) on Pro's lighter cards and on the indigo accent. Filmi is unchanged. */
+html[data-look="pro"] :is(.text-ink-fg\/50, .text-ink-fg\/60, .text-ink-fg\/70, .text-ink-fg\/75) {
+  color: color-mix(in oklab, var(--color-ink-fg) 85%, transparent);
+}
+html[data-look="pro"] :is(.text-paper-fg\/50, .text-paper-fg\/60, .text-paper-fg\/70) {
+  color: color-mix(in oklab, var(--color-paper-fg) 85%, transparent);
+}
+/* Pro: upcoming-step pills are already muted, so they skip the extra fade. */
+html[data-look="pro"] .bg-surface-container-high.opacity-75 { opacity: 1; }
+/* Pro: text fields show the accent focus ring (their Filmi underline colour is too faint here). */
+html[data-look="pro"] :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
 }

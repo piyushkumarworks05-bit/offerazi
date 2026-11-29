@@ -63,20 +63,20 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
 
   return (
     <div className="w-full flex items-center justify-center py-space-lg">
-      <section aria-labelledby="tech-title" className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-8 relative overflow-hidden text-paper font-sora">
+      <section aria-labelledby="tech-title" className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-8 relative overflow-hidden text-paper-fg font-sora">
         <div aria-hidden className="absolute -top-24 -right-24 w-48 h-48 bg-lime/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
-            <span className="font-sora text-xs font-semibold tracking-caps text-lime uppercase">PRE-CALL TECH CHECK</span>
+            <span className="font-sora text-xs font-semibold tracking-caps text-lime-fg uppercase">PRE-CALL TECH CHECK</span>
           </div>
         </div>
 
-        <h1 id="tech-title" className="font-anton text-4xl tracking-wide uppercase text-paper mb-2">
-          LIGHTS. CAMERA. <span className="text-lime">HIRED?</span>
+        <h1 id="tech-title" className="font-anton text-4xl tracking-wide uppercase text-paper-fg mb-2">
+          LIGHTS. CAMERA. <span className="text-lime-fg">HIRED?</span>
         </h1>
-        <p className="text-xs text-paper/70 mb-6">Let&rsquo;s make sure Naisha can hear your metrics loud and clear before the cameras roll.</p>
+        <p className="text-xs text-paper-fg/70 mb-6">Let&rsquo;s make sure Naisha can hear your metrics loud and clear before the cameras roll.</p>
 
         {/* Round Tabs */}
         <div role="radiogroup" aria-label="Round" className="flex bg-ink p-1 rounded-xl border border-ink-border mb-6">
@@ -89,7 +89,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
                 role="radio"
                 aria-checked={round === r}
                 onClick={() => setRound(r)}
-                className={`flex-1 py-2 rounded-lg text-xs font-semibold font-sora transition ${round === r ? "bg-lime text-ink shadow-sm" : "text-paper/60 hover:text-paper"}`}
+                className={`flex-1 py-2 rounded-lg text-xs font-semibold font-sora transition ${round === r ? "bg-lime text-ink-fg shadow-sm" : "text-paper-fg/60 hover:text-paper-fg"}`}
               >
                 {r === 1 ? "Round 1: Role" : "Round 2: HR"}
                 {done && <span className="font-normal"> · Done</span>}
@@ -105,24 +105,24 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
             return (
               <div key={row.key} className="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
                 <div className="flex items-center space-x-3">
-                  <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper/80">
+                  <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper-fg/80">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={row.d} />
                     </svg>
                   </div>
                   <div>
-                    <div className="text-xs font-medium text-paper">{row.name}</div>
-                    <div className={`text-xs ${bad ? "text-pink" : "text-paper/60"}`}>{sub(row.state, row.ok)}</div>
+                    <div className="text-xs font-medium text-paper-fg">{row.name}</div>
+                    <div className={`text-xs ${bad ? "text-pink-fg" : "text-paper-fg/60"}`}>{sub(row.state, row.ok)}</div>
                   </div>
                 </div>
                 <button
                   type="button"
                   disabled={row.state === "asking"}
                   onClick={() => check(row.key)}
-                  className={`flex items-center space-x-2 text-xs font-medium font-sora ${ok ? "text-lime" : bad ? "text-pink hover:text-lime" : "text-paper/70 hover:text-lime"}`}
+                  className={`flex items-center space-x-2 text-xs font-medium font-sora ${ok ? "text-lime-fg" : bad ? "text-pink-fg hover:text-lime-fg" : "text-paper-fg/70 hover:text-lime-fg"}`}
                 >
                   <span>{ok ? "Ready" : row.state === "asking" ? "Checking…" : bad ? "Check again" : `Check ${row.key === "cam" ? "camera" : "mic"}`}</span>
-                  <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${ok ? "bg-lime/20 text-lime" : bad ? "bg-pink/20 text-pink" : "bg-ink-border text-paper/50"}`}>
+                  <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${ok ? "bg-lime/20 text-lime-fg" : bad ? "bg-pink/20 text-pink-fg" : "bg-ink-border text-paper-fg/50"}`}>
                     {ok ? "✓" : bad ? "!" : "?"}
                   </span>
                 </button>
@@ -132,27 +132,27 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
 
           <div className="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
             <div className="flex items-center space-x-3">
-              <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper/80">
+              <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper-fg/80">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
                 </svg>
               </div>
               <div>
-                <div className="text-xs font-medium text-paper">Connection Health</div>
-                <div className="text-xs text-paper/60">{online ? "You're online" : "You're offline · Check your connection"}</div>
+                <div className="text-xs font-medium text-paper-fg">Connection Health</div>
+                <div className="text-xs text-paper-fg/60">{online ? "You're online" : "You're offline · Check your connection"}</div>
               </div>
             </div>
-            <div className={`flex items-center space-x-2 text-xs font-medium font-sora ${online ? "text-lime" : "text-pink"}`}>
+            <div className={`flex items-center space-x-2 text-xs font-medium font-sora ${online ? "text-lime-fg" : "text-pink-fg"}`}>
               <span>{online ? "Network good" : "Offline"}</span>
-              <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${online ? "bg-lime/20 text-lime" : "bg-pink/20 text-pink"}`}>
+              <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${online ? "bg-lime/20 text-lime-fg" : "bg-pink/20 text-pink-fg"}`}>
                 {online ? "✓" : "!"}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="p-3 rounded-lg bg-ink border border-ink-border text-xs text-paper/60 mb-6 flex items-start space-x-3">
-          <svg aria-hidden="true" className="w-4 h-4 text-sky mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="p-3 rounded-lg bg-ink border border-ink-border text-xs text-paper-fg/60 mb-6 flex items-start space-x-3">
+          <svg aria-hidden="true" className="w-4 h-4 text-sky-fg mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span className="leading-relaxed">Slow internet? Naisha switches to voice-only automatically.</span>
@@ -161,7 +161,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
         <Link
           href={`/app/jobs/${jobId}/room?round=${round}`}
           onClick={stop}
-          className="w-full py-4 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2"
+          className="w-full py-4 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink-fg font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2"
         >
           <span>Enter the room</span>
           <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -169,7 +169,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
           </svg>
         </Link>
 
-        <div className="text-center mt-3 text-xs text-paper/60">Takes you straight into the live simulation room.</div>
+        <div className="text-center mt-3 text-xs text-paper-fg/60">Takes you straight into the live simulation room.</div>
       </section>
     </div>
   );

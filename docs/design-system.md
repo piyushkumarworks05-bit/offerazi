@@ -67,3 +67,17 @@ Each screen gets moved onto these sizes, in this order:
 5. The app screens.
 
 Before and after screenshots are taken at desktop (1440px) and phone (390px) width.
+
+## Two looks: Filmi and Pro (Milestone 5)
+- **Filmi** is the Stitch design, unchanged. Public pages (landing, upload, sign-up, log-in) always use it.
+- **Pro** uses the same screens, layout and copy, with a calmer style:
+  - Neutral greys and one indigo accent. Green, amber and red only for scores.
+  - Sora for text, Unbounded for headings and big numbers (no Anton).
+  - Flat cards with soft shadows; no tilts, hard offset shadows or pulsing.
+  - Dark by default, plus Light and "Match my device".
+- **Where to switch:** Settings → Look, or "Switch to Pro/Filmi look" in the avatar menu.
+- **How it works:** the choice is saved in two cookies on this device, and the server draws the
+  page in that look, so there is no flash. All Pro colours live in the `html[data-look="pro"]`
+  block at the end of `app/theme.css`.
+- **Tests:** the accessibility and worst-case checks run in all three looks (Filmi, Pro dark, Pro light);
+  `e2e/look.spec.ts` checks the choice survives a refresh and a logout/login.

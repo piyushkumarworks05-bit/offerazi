@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/Input";
 import { flashToast, useToast } from "@/components/ui/Toast";
 import { createClient } from "@/lib/supabase/client";
 import { clearDraft } from "@/lib/draft";
+import { LookPicker } from "@/components/app/LookPicker";
+import type { Look, Mode } from "@/lib/look";
 import { validateName, validatePassword, validatePhone } from "@/lib/validation";
 
 function Card({ title, children, danger }: { title: string; children: React.ReactNode; danger?: boolean }) {
@@ -19,7 +21,19 @@ function Card({ title, children, danger }: { title: string; children: React.Reac
   );
 }
 
-export function SettingsForms({ email, fullName, phone }: { email: string; fullName: string; phone: string }) {
+export function SettingsForms({
+  email,
+  fullName,
+  phone,
+  look,
+  mode,
+}: {
+  email: string;
+  fullName: string;
+  phone: string;
+  look: Look;
+  mode: Mode;
+}) {
   const router = useRouter();
   const toast = useToast();
 
@@ -142,6 +156,10 @@ export function SettingsForms({ email, fullName, phone }: { email: string; fullN
             Save details
           </Button>
         </form>
+      </Card>
+
+      <Card title="Look">
+        <LookPicker key={`${look}-${mode}`} initialLook={look} initialMode={mode} />
       </Card>
 
       <Card title="Password">

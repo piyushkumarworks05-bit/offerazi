@@ -8,7 +8,7 @@
 .s01 .hero-sunburst {
       background: repeating-conic-gradient(
         from 0deg at 50% 50%,
-        #FF3E7F 0deg 11.25deg,
+        var(--c-pink) 0deg 11.25deg,
         #e02667 11.25deg 22.5deg
       );
       opacity: 0.88;
@@ -39,7 +39,7 @@
       width: 28px;
       height: 28px;
       border-radius: 9999px;
-      background-color: #0F1210;
+      background-color: var(--c-ink);
       top: 50%;
       transform: translateY(-50%);
       z-index: 20;
@@ -56,7 +56,7 @@
       width: 32px;
       height: 32px;
       border-radius: 9999px;
-      background-color: #0F1210;
+      background-color: var(--c-ink);
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
@@ -70,12 +70,12 @@
 .s01 .barcode-strip {
       background: repeating-linear-gradient(
         90deg,
-        #0F1210,
-        #0F1210 2px,
+        var(--c-ink),
+        var(--c-ink) 2px,
         transparent 2px,
         transparent 5px,
-        #0F1210 5px,
-        #0F1210 9px,
+        var(--c-ink) 5px,
+        var(--c-ink) 9px,
         transparent 9px,
         transparent 11px
       );
@@ -83,18 +83,18 @@
 .s01 .barcode-strip-light {
       background: repeating-linear-gradient(
         90deg,
-        #F6EFE2,
-        #F6EFE2 2px,
+        var(--c-paper),
+        var(--c-paper) 2px,
         transparent 2px,
         transparent 4px,
-        #F6EFE2 4px,
-        #F6EFE2 7px,
+        var(--c-paper) 4px,
+        var(--c-paper) 7px,
         transparent 7px,
         transparent 10px
       );
     }
 .s01 .newspaper-texture {
-      background-color: #F6EFE2;
+      background-color: var(--c-paper);
       background-image: radial-gradient(#0f12100d 1px, transparent 1px);
       background-size: 8px 8px;
     }
@@ -187,11 +187,11 @@ html:has(.s04)::-webkit-scrollbar, .s04 ::-webkit-scrollbar {display:none;}
 }
 .s04 .glossy-white-glass-active {
   background: linear-gradient(135deg, rgba(198, 255, 61, 0.16) 0%, rgba(198, 255, 61, 0.04) 100%);
-  border: 1.5px solid #C6FF3D;
+  border: 1.5px solid var(--c-lime);
   box-shadow: inset 0 1px 2px 0 rgba(198, 255, 61, 0.3), 0 4px 14px 0 rgba(198, 255, 61, 0.25);
 }
 .s04 .receipt-serrated-edge {
-  background-image: radial-gradient(circle at 10px 0, transparent 0, transparent 6px, #0F1210 7px);
+  background-image: radial-gradient(circle at 10px 0, transparent 0, transparent 6px, var(--c-ink) 7px);
   background-size: 20px 10px;
   background-repeat: repeat-x;
 }
@@ -211,8 +211,8 @@ html:has(.s05)::-webkit-scrollbar, .s05 ::-webkit-scrollbar { display: none; }
   100% { transform: translateX(250%) skewX(-22deg); opacity: 0; }
 }
 .s06 .floating-glassmorphic-sidebar {
-  background: #0F1210 !important;
-  border: 2px solid #242C27 !important;
+  background: var(--c-ink) !important;
+  border: 2px solid var(--c-line) !important;
   box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.95), 0 14px 30px -6px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
 }
 .s06 .glossy-white-glass {
@@ -252,8 +252,8 @@ html:has(.s05)::-webkit-scrollbar, .s05 ::-webkit-scrollbar { display: none; }
 .s06 .glossy-white-glass:hover {
   background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 45%, #ffffff 100%) !important;
   transform: translateY(-2px) scale(1.01) !important;
-  border: 1.5px solid #0F1210 !important;
-  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.35), 0 0 0 1px #0F1210, 0 0 20px rgba(198, 255, 61, 0.6), inset 0 2.5px 1px #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+  border: 1.5px solid var(--c-ink) !important;
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--c-ink), 0 0 20px rgba(198, 255, 61, 0.6), inset 0 2.5px 1px #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
 }
 .s06 .glossy-white-glass:hover::after {
   animation: glassSheenSweep 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
@@ -268,7 +268,7 @@ html:has(.s05)::-webkit-scrollbar, .s05 ::-webkit-scrollbar { display: none; }
   background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 38%, rgba(240, 255, 205, 0.5) 70%, #ffffff 100%) !important;
   backdrop-filter: blur(28px) saturate(230%);
   -webkit-backdrop-filter: blur(28px) saturate(230%);
-  border: 2px solid #0F1210 !important;
+  border: 2px solid var(--c-ink) !important;
   box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.4), 0 0 0 1.5px rgba(198, 255, 61, 0.95), 0 0 24px rgba(198, 255, 61, 0.55), inset 0 3px 1px #ffffff, inset 0 -1.5px 2px rgba(15, 18, 16, 0.12) !important;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -298,8 +298,8 @@ html:has(.s05)::-webkit-scrollbar, .s05 ::-webkit-scrollbar { display: none; }
 }
 .s06 .glossy-white-glass-active:hover {
   transform: translateY(-2px) scale(1.01) !important;
-  border: 2px solid #0F1210 !important;
-  box-shadow: 0 14px 32px -4px rgba(0, 0, 0, 0.38), 0 0 0 2px #0F1210, 0 0 28px rgba(198, 255, 61, 0.85), inset 0 3px 1px #ffffff !important;
+  border: 2px solid var(--c-ink) !important;
+  box-shadow: 0 14px 32px -4px rgba(0, 0, 0, 0.38), 0 0 0 2px var(--c-ink), 0 0 28px rgba(198, 255, 61, 0.85), inset 0 3px 1px #ffffff !important;
 }
 .s06 .glossy-white-glass-active:hover::after {
   animation: glassSheenSweep 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
@@ -339,7 +339,7 @@ html:has(.s07)::-webkit-scrollbar, .s07 ::-webkit-scrollbar {display:none;}
 }
 .s07 .dossier-card-tilt:hover {
   transform: translateY(-5px) rotate(-0.6deg) !important;
-  box-shadow: 6px 9px 0px #000000 !important;
+  box-shadow: 6px 9px 0px var(--c-shadow) !important;
 }
 .s07 .dossier-card-tilt-alt {
   transform-origin: center center;
@@ -347,7 +347,7 @@ html:has(.s07)::-webkit-scrollbar, .s07 ::-webkit-scrollbar {display:none;}
 }
 .s07 .dossier-card-tilt-alt:hover {
   transform: translateY(-5px) rotate(0.6deg) !important;
-  box-shadow: -6px 9px 0px #000000 !important;
+  box-shadow: -6px 9px 0px var(--c-shadow) !important;
 }
 @media (prefers-reduced-motion: reduce) {
 .s07 .dossier-card-tilt:hover, .s07 .dossier-card-tilt-alt:hover {
@@ -357,8 +357,8 @@ html:has(.s07)::-webkit-scrollbar, .s07 ::-webkit-scrollbar {display:none;}
 
 /* ===== 08-mock-interview ===== */
 .s08 {
-      background-color: #0F1210;
-      color: #F6EFE2;
+      background-color: var(--c-ink);
+      color: var(--c-paper);
       font-family: var(--font-sora-face), sans-serif;
       overflow: hidden;
       user-select: none;
@@ -459,7 +459,7 @@ html:has(.s10)::-webkit-scrollbar, .s10 ::-webkit-scrollbar {display:none;}
   background-size: 24px 24px;
 }
 .s11 .halftone {
-  background-image: radial-gradient(#f6efe2 1.5px, transparent 1.5px);
+  background-image: radial-gradient(var(--c-paper) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
 }
 
@@ -469,10 +469,10 @@ html:has(.s10)::-webkit-scrollbar, .s10 ::-webkit-scrollbar {display:none;}
   font-family: var(--font-jetbrains), ui-monospace, monospace;
 }
 .s17 .title-shadow-retro {
-  text-shadow: 3px 3px 0 #c6ff3d, 6px 6px 0 #090c0a, 8px 8px 0 rgba(198, 255, 61, 0.4);
+  text-shadow: 3px 3px 0 var(--c-lime), 6px 6px 0 #090c0a, 8px 8px 0 rgba(198, 255, 61, 0.4);
 }
 .s17 .title-shadow-lime {
-  text-shadow: 3px 3px 0 #ff3e7f, 6px 6px 0 #090c0a;
+  text-shadow: 3px 3px 0 var(--c-pink), 6px 6px 0 #090c0a;
 }
 
 /* Hide scrollbars on sideways-scrolling strips (Stitch hides all scrollbars) */

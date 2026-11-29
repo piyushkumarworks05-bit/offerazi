@@ -49,33 +49,33 @@ export function QuestionsPanel({ jobId, status, error }: { jobId: string; status
   const stage = STAGES[Math.min(STAGES.length - 1, Math.floor(seconds / 10))];
 
   return (
-    <section aria-labelledby="questions-panel" data-testid="questions-panel" className="bg-surface-container-lowest text-primary rounded-2xl p-6 border-2 border-primary/30 shadow-[0_6px_0_0_#000000] relative overflow-hidden mb-space-xl">
-      <div aria-hidden className="absolute -left-3 top-[58px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary/30 z-20"></div>
-      <div aria-hidden className="absolute -right-3 top-[58px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary/30 z-20"></div>
-      <div className="pb-3 mb-4 border-b-2 border-dashed border-primary/20 flex items-center justify-between flex-wrap gap-2">
+    <section aria-labelledby="questions-panel" data-testid="questions-panel" className="bg-surface-container-lowest text-primary-fg rounded-2xl p-6 border-2 border-primary-edge/30 shadow-[0_6px_0_0_var(--c-shadow)] relative overflow-hidden mb-space-xl">
+      <div aria-hidden className="absolute -left-3 top-[58px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary-edge/30 z-20"></div>
+      <div aria-hidden className="absolute -right-3 top-[58px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary-edge/30 z-20"></div>
+      <div className="pb-3 mb-4 border-b-2 border-dashed border-primary-edge/20 flex items-center justify-between flex-wrap gap-2">
         <span className="font-label-caps text-xs uppercase tracking-caps text-outline font-mono">STUB #03 // WRITERS&apos; ROOM</span>
-        <span className="font-label-caps text-xs bg-lime text-ink px-2 py-1 rounded font-extrabold uppercase tracking-caps shadow-[0_1px_0_0_#000000]">
+        <span className="font-label-caps text-xs bg-lime text-ink-fg px-2 py-1 rounded font-extrabold uppercase tracking-caps shadow-[0_1px_0_0_var(--c-shadow)]">
           {running ? "ROLLING" : message ? "RETAKE" : "READY"}
         </span>
       </div>
 
       {running ? (
         <div role="status" aria-live="polite">
-          <h2 id="questions-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary">
-            <span aria-hidden className="material-symbols-outlined text-gold animate-spin motion-reduce:animate-none">progress_activity</span> Writing your script
+          <h2 id="questions-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary-fg">
+            <span aria-hidden className="material-symbols-outlined text-gold-fg animate-spin motion-reduce:animate-none">progress_activity</span> Writing your script
           </h2>
           <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
             {stage}… <span className="font-label-caps text-xs text-outline">{seconds}s</span>
           </p>
           <p className="mt-1 font-body-sm text-body-sm text-outline">Usually under a minute. These are likely questions, not leaked ones.</p>
           <div aria-hidden className="mt-6 w-full h-2 bg-surface-container-highest rounded-full overflow-hidden border border-border-dark/60 p-[1px]">
-            <div className="h-full bg-lime rounded-full shadow-[0_0_8px_#C6FF3D] transition-all duration-1000" style={{ width: `${Math.min(92, 8 + seconds * 1.4)}%` }}></div>
+            <div className="h-full bg-lime rounded-full shadow-[0_0_8px_var(--c-lime)] transition-all duration-1000" style={{ width: `${Math.min(92, 8 + seconds * 1.4)}%` }}></div>
           </div>
         </div>
       ) : (
         <div>
-          <h2 id="questions-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary">
-            {message && <span aria-hidden className="material-symbols-outlined text-pink">quiz</span>}
+          <h2 id="questions-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary-fg">
+            {message && <span aria-hidden className="material-symbols-outlined text-pink-fg">quiz</span>}
             {message ? "Cut! We couldn't write the questions" : "Ready to write your 40 questions"}
           </h2>
           {message ? (
@@ -91,7 +91,7 @@ export function QuestionsPanel({ jobId, status, error }: { jobId: string; status
             <button
               type="button"
               onClick={run}
-              className="flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink font-body-md text-body-md font-extrabold px-6 py-3 rounded-xl shadow-[0_4px_0_0_#000000] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+              className="flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink-fg font-body-md text-body-md font-extrabold px-6 py-3 rounded-xl shadow-[0_4px_0_0_var(--c-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
             >
               <span aria-hidden className="material-symbols-outlined text-xl font-bold">{message ? "refresh" : "edit_note"}</span>
               <span>{message ? "Try again" : "Write my questions"}</span>

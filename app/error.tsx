@@ -13,7 +13,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
     <main id="main" className="flex min-h-dvh flex-col items-center justify-center px-4 py-24 text-center">
       <Sticker tone="gold" rotate={3}>Technical difficulties</Sticker>
       <h1 className="mt-6 font-display text-6xl leading-none text-fg-strong uppercase sm:text-7xl">
-        The reel <span className="text-pink">snapped.</span>
+        The reel <span className="text-pink-fg">snapped.</span>
       </h1>
       <p className="mt-6 max-w-lg text-lg">Something went wrong on our side. Your prep is safe. Try again, or head back to the lobby.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

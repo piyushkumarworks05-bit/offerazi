@@ -16,9 +16,9 @@ type Errors = { cv?: string | null; jd?: string | null; url?: string | null };
 function Helper({ icon, tone, text, error }: { icon: string; tone: string; text: string; error?: string | null }) {
   return (
     <div className="pt-space-md mt-space-md flex items-center gap-space-xs text-on-surface-variant">
-      <span className={`material-symbols-outlined ${error ? "text-pink" : tone} icon-md`}>{error ? "error" : icon}</span>
+      <span className={`material-symbols-outlined ${error ? "text-pink-fg" : tone} icon-md`}>{error ? "error" : icon}</span>
       {error ? (
-        <p role="alert" className="font-body-sm text-body-sm text-pink">
+        <p role="alert" className="font-body-sm text-body-sm text-pink-fg">
           {error}
         </p>
       ) : (
@@ -152,16 +152,16 @@ export function StartForm({ userId }: { userId: string | null }) {
                   <span className="w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
                   <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-caps">STEP 1 OF 2 · YOUR JOB</span>
                   <span className="text-outline-variant font-label-caps text-label-caps">/</span>
-                  <span className="font-label-caps text-label-caps text-lime">PRE-PRODUCTION</span>
+                  <span className="font-label-caps text-label-caps text-lime-fg">PRE-PRODUCTION</span>
                 </div>
                 <div className="relative inline-block mb-space-sm">
-                  <h1 className="font-display-hero text-headline-lg md:text-display-hero text-primary tracking-tight uppercase leading-none select-none">
-                    CASTING CALL: <span className="text-lime">YOU.</span>
+                  <h1 className="font-display-hero text-headline-lg md:text-display-hero text-primary-fg tracking-tight uppercase leading-none select-none">
+                    CASTING CALL: <span className="text-lime-fg">YOU.</span>
                   </h1>
-                  <div className="absolute -top-4 -right-6 md:-right-24 rotate-[-4deg] hover:rotate-[-1deg] transition-transform duration-fast cursor-default bg-gold px-4 py-2 rounded shadow-[3px_3px_0px_#000000]">
+                  <div className="absolute -top-4 -right-6 md:-right-24 rotate-[-4deg] hover:rotate-[-1deg] transition-transform duration-fast cursor-default bg-gold px-4 py-2 rounded shadow-[3px_3px_0px_var(--c-shadow)]">
                     <div className="flex items-center gap-1">
-                      <span className="material-symbols-outlined text-ink icon-sm font-bold">photo_camera</span>
-                      <span className="font-headline-md text-sticker-label text-ink uppercase tracking-caps whitespace-nowrap">PAPARAZZI ON STANDBY</span>
+                      <span className="material-symbols-outlined text-ink-fg icon-sm font-bold">photo_camera</span>
+                      <span className="font-headline-md text-sticker-label text-ink-fg uppercase tracking-caps whitespace-nowrap">PAPARAZZI ON STANDBY</span>
                     </div>
                   </div>
                 </div>
@@ -173,12 +173,12 @@ export function StartForm({ userId }: { userId: string | null }) {
                 <div className="group relative flex flex-col justify-between bg-card-dark rounded-xl p-space-lg shadow-xl hover:-translate-y-1 transition-all duration-base">
                   <div>
                     <div className="flex items-center justify-between mb-space-md">
-                      <div className="w-10 h-10 rounded-lg bg-pink flex items-center justify-center shadow-[2px_2px_0px_#000000]">
-                        <span className="font-headline-md text-headline-md text-ink leading-none">01</span>
+                      <div className="w-10 h-10 rounded-lg bg-pink flex items-center justify-center shadow-[2px_2px_0px_var(--c-shadow)]">
+                        <span className="font-headline-md text-headline-md text-ink-fg leading-none">01</span>
                       </div>
-                      <span className="font-label-caps text-label-caps uppercase text-pink tracking-caps">ACTOR&apos;S PROFILE</span>
+                      <span className="font-label-caps text-label-caps uppercase text-pink-fg tracking-caps">ACTOR&apos;S PROFILE</span>
                     </div>
-                    <h2 className="font-title-lg text-title-lg text-primary uppercase mb-space-xs">Your CV</h2>
+                    <h2 className="font-title-lg text-title-lg text-primary-fg uppercase mb-space-xs">Your CV</h2>
                     <p className="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Upload the master script of your life.</p>
                     <div
                       className="relative rounded-lg bg-surface-container-lowest p-space-md flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-fast hover:bg-surface-container-low min-h-[170px]"
@@ -206,20 +206,20 @@ export function StartForm({ userId }: { userId: string | null }) {
                         }}
                       />
                       <div className="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center mb-space-sm group-hover:scale-105 transition-transform">
-                        <span className="material-symbols-outlined text-pink icon-lg">movie_filter</span>
+                        <span className="material-symbols-outlined text-pink-fg icon-lg">movie_filter</span>
                       </div>
                       {file ? (
-                        <p className="font-title-md text-title-md text-primary mb-1 text-lime" id="file-status" data-testid="cv-name">
+                        <p className="font-title-md text-title-md text-primary-fg mb-1 text-lime-fg" id="file-status" data-testid="cv-name">
                           {file.name}
                         </p>
                       ) : (
-                        <p className="font-title-md text-title-md text-primary mb-1" id="file-status">
+                        <p className="font-title-md text-title-md text-primary-fg mb-1" id="file-status">
                           PDF or DOCX, up to 5 MB
                         </p>
                       )}
                       <p className="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Drag and drop file here</p>
                       <button
-                        className="tap-target inline-flex h-control-sm items-center px-4 rounded-full bg-surface-bright hover:bg-surface-container-highest text-primary font-body-sm text-body-sm transition-colors"
+                        className="tap-target inline-flex h-control-sm items-center px-4 rounded-full bg-surface-bright hover:bg-surface-container-highest text-primary-fg font-body-sm text-body-sm transition-colors"
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
@@ -230,18 +230,18 @@ export function StartForm({ userId }: { userId: string | null }) {
                       </button>
                     </div>
                   </div>
-                  <Helper icon="verified" tone="text-pink" text="Upload it. We've seen worse. Probably." error={errors.cv} />
+                  <Helper icon="verified" tone="text-pink-fg" text="Upload it. We've seen worse. Probably." error={errors.cv} />
                 </div>
                 {/* CARD 02: JOB DESCRIPTION */}
                 <div className="group relative flex flex-col justify-between bg-card-dark rounded-xl p-space-lg shadow-xl hover:-translate-y-1 transition-all duration-base">
                   <div>
                     <div className="flex items-center justify-between mb-space-md">
-                      <div className="w-10 h-10 rounded-lg bg-sky flex items-center justify-center shadow-[2px_2px_0px_#000000]">
-                        <span className="font-headline-md text-headline-md text-ink leading-none">02</span>
+                      <div className="w-10 h-10 rounded-lg bg-sky flex items-center justify-center shadow-[2px_2px_0px_var(--c-shadow)]">
+                        <span className="font-headline-md text-headline-md text-ink-fg leading-none">02</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
-                          className="tap-target flex h-control-sm items-center gap-1 px-3 rounded-full bg-surface-container-highest hover:bg-surface-bright text-sky font-label-caps text-label-caps transition-colors"
+                          className="tap-target flex h-control-sm items-center gap-1 px-3 rounded-full bg-surface-container-highest hover:bg-surface-bright text-sky-fg font-label-caps text-label-caps transition-colors"
                           id="paste-btn"
                           type="button"
                           onClick={pasteJd}
@@ -251,7 +251,7 @@ export function StartForm({ userId }: { userId: string | null }) {
                         </button>
                       </div>
                     </div>
-                    <h2 className="font-title-lg text-title-lg text-primary uppercase mb-space-xs">Job description</h2>
+                    <h2 className="font-title-lg text-title-lg text-primary-fg uppercase mb-space-xs">Job description</h2>
                     <p className="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Paste what they claim they are looking for.</p>
                     <div className="relative rounded-lg bg-surface-container-lowest p-space-sm">
                       <textarea
@@ -272,31 +272,31 @@ export function StartForm({ userId }: { userId: string | null }) {
                         <label className="font-label-caps text-label-caps text-on-surface-variant/60 uppercase" htmlFor="jd-input">
                           RAW ROLE SPECS
                         </label>
-                        <span className={`font-label-caps text-label-caps ${jd.length >= JD_MIN_CHARS ? "text-lime" : "text-sky"}`} id="char-counter" aria-live="polite">
+                        <span className={`font-label-caps text-label-caps ${jd.length >= JD_MIN_CHARS ? "text-lime-fg" : "text-sky-fg"}`} id="char-counter" aria-live="polite">
                           {jd.length} CHARS
                         </span>
                       </div>
                     </div>
                   </div>
-                  <Helper icon="psychology_alt" tone="text-sky" text="Every requirement, buzzword, and unreasonable expectation." error={errors.jd} />
+                  <Helper icon="psychology_alt" tone="text-sky-fg" text="Every requirement, buzzword, and unreasonable expectation." error={errors.jd} />
                 </div>
                 {/* CARD 03: COMPANY WEBSITE */}
                 <div className="group relative flex flex-col justify-between bg-card-dark rounded-xl p-space-lg shadow-xl hover:-translate-y-1 transition-all duration-base">
                   <div>
                     <div className="flex items-center justify-between mb-space-md">
-                      <div className="w-10 h-10 rounded-lg bg-lime flex items-center justify-center shadow-[2px_2px_0px_#000000]">
-                        <span className="font-headline-md text-headline-md text-ink leading-none">03</span>
+                      <div className="w-10 h-10 rounded-lg bg-lime flex items-center justify-center shadow-[2px_2px_0px_var(--c-shadow)]">
+                        <span className="font-headline-md text-headline-md text-ink-fg leading-none">03</span>
                       </div>
-                      <span className="font-label-caps text-label-caps uppercase text-lime tracking-caps">INTELLIGENCE</span>
+                      <span className="font-label-caps text-label-caps uppercase text-lime-fg tracking-caps">INTELLIGENCE</span>
                     </div>
-                    <h2 className="font-title-lg text-title-lg text-primary uppercase mb-space-xs">Company website</h2>
+                    <h2 className="font-title-lg text-title-lg text-primary-fg uppercase mb-space-xs">Company website</h2>
                     <p className="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Where our sleuths go to gather insider dirt.</p>
                     <div className="rounded-lg bg-surface-container-lowest p-space-md flex flex-col justify-center min-h-[170px]">
                       <label className="font-label-caps text-label-caps text-on-surface-variant mb-2 block uppercase" htmlFor="company-url">
                         Target URL
                       </label>
                       <div className="flex h-field items-center rounded-field bg-surface-container-high px-4 focus-within:ring-2 focus-within:ring-lime">
-                        <span className="font-body-sm text-body-sm text-lime select-none font-bold mr-1">https://</span>
+                        <span className="font-body-sm text-body-sm text-lime-fg select-none font-bold mr-1">https://</span>
                         <input
                           className="bg-transparent flex-1 h-full outline-none font-body-sm text-base text-on-surface placeholder:text-on-surface-variant/40"
                           id="company-url"
@@ -320,37 +320,37 @@ export function StartForm({ userId }: { userId: string | null }) {
                       </div>
                     </div>
                   </div>
-                  <Helper icon="travel_explore" tone="text-lime" text="We'll dig up everything. Legally." error={errors.url} />
+                  <Helper icon="travel_explore" tone="text-lime-fg" text="We'll dig up everything. Legally." error={errors.url} />
                 </div>
               </section>
               {/* 3. DELIVERABLE PREVIEW STUBS */}
 <section className="relative z-10 w-full mb-space-xl">
 <div className="flex items-center justify-between mb-space-md">
 <div className="flex items-center gap-space-xs">
-<span className="material-symbols-outlined text-gold icon-md">receipt_long</span>
+<span className="material-symbols-outlined text-gold-fg icon-md">receipt_long</span>
 <h3 className="font-label-caps text-label-caps text-on-surface-variant tracking-caps uppercase">
           WHAT GETS PRINTED IN THE PAPARAZZI PRESS:
         </h3>
 </div>
-<span className="font-label-caps text-label-caps text-gold bg-gold/10 px-2 py-1 rounded">5 BOX OFFICE RELEASES</span>
+<span className="font-label-caps text-label-caps text-gold-fg bg-gold/10 px-2 py-1 rounded">5 BOX OFFICE RELEASES</span>
 </div>
 {/* 5 Horizontal Cinema Ticket Stubs */}
 <div className="grid grid-cols-2 md:grid-cols-5 gap-space-md">
 {/* STUB 1: Tailored Résumé */}
-<div className="relative bg-paper text-ink rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
+<div className="relative bg-paper text-ink-fg rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
 {/* Punch Hole Notch */}
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-pink-deep font-bold">STUB #01</span>
-<span className="material-symbols-outlined text-ink icon-sm">description</span>
+<span className="font-label-caps text-label-caps text-pink-deep-fg font-bold">STUB #01</span>
+<span className="material-symbols-outlined text-ink-fg icon-sm">description</span>
 </div>
-<p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">TAILORED RÉSUMÉ</p>
-<p className="font-body-sm text-body-sm text-ink/70">ATS-bulletproof &amp; punchy</p>
+<p className="font-headline-md text-headline-md text-ink-fg leading-tight uppercase mb-1">TAILORED RÉSUMÉ</p>
+<p className="font-body-sm text-body-sm text-ink-fg/70">ATS-bulletproof &amp; punchy</p>
 </div>
 {/* Barcode Graphic */}
 <div className="mt-space-md pt-space-xs flex items-center justify-between opacity-80">
-<svg className="h-6 w-24 text-ink" fill="currentColor" viewBox="0 0 100 24">
+<svg className="h-6 w-24 text-ink-fg" fill="currentColor" viewBox="0 0 100 24">
 <rect height="24" width="3" x="0" y="0"></rect>
 <rect height="24" width="2" x="5" y="0"></rect>
 <rect height="24" width="4" x="9" y="0"></rect>
@@ -372,22 +372,22 @@ export function StartForm({ userId }: { userId: string | null }) {
 <rect height="24" width="5" x="88" y="0"></rect>
 <rect height="24" width="2" x="95" y="0"></rect>
 </svg>
-<span className="font-label-caps text-xs font-bold text-ink">ADMIT 1</span>
+<span className="font-label-caps text-xs font-bold text-ink-fg">ADMIT 1</span>
 </div>
 </div>
 {/* STUB 2: Company Brief */}
-<div className="relative bg-paper text-ink rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
+<div className="relative bg-paper text-ink-fg rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-violet-deep font-bold">STUB #02</span>
-<span className="material-symbols-outlined text-ink icon-sm">domain</span>
+<span className="font-label-caps text-label-caps text-violet-deep-fg font-bold">STUB #02</span>
+<span className="material-symbols-outlined text-ink-fg icon-sm">domain</span>
 </div>
-<p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">COMPANY BRIEF</p>
-<p className="font-body-sm text-body-sm text-ink/70">Exec secrets &amp; real vibes</p>
+<p className="font-headline-md text-headline-md text-ink-fg leading-tight uppercase mb-1">COMPANY BRIEF</p>
+<p className="font-body-sm text-body-sm text-ink-fg/70">Exec secrets &amp; real vibes</p>
 </div>
 <div className="mt-space-md pt-space-xs flex items-center justify-between opacity-80">
-<svg className="h-6 w-24 text-ink" fill="currentColor" viewBox="0 0 100 24">
+<svg className="h-6 w-24 text-ink-fg" fill="currentColor" viewBox="0 0 100 24">
 <rect height="24" width="2" x="0" y="0"></rect>
 <rect height="24" width="4" x="4" y="0"></rect>
 <rect height="24" width="1" x="10" y="0"></rect>
@@ -408,22 +408,22 @@ export function StartForm({ userId }: { userId: string | null }) {
 <rect height="24" width="5" x="85" y="0"></rect>
 <rect height="24" width="2" x="92" y="0"></rect>
 </svg>
-<span className="font-label-caps text-xs font-bold text-ink">VIP PASS</span>
+<span className="font-label-caps text-xs font-bold text-ink-fg">VIP PASS</span>
 </div>
 </div>
 {/* STUB 3: Likely Questions */}
-<div className="relative bg-paper text-ink rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
+<div className="relative bg-paper text-ink-fg rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-sky-deep font-bold">STUB #03</span>
-<span className="material-symbols-outlined text-ink icon-sm">live_help</span>
+<span className="font-label-caps text-label-caps text-sky-deep-fg font-bold">STUB #03</span>
+<span className="material-symbols-outlined text-ink-fg icon-sm">live_help</span>
 </div>
-<p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">LIKELY QUESTIONS</p>
-<p className="font-body-sm text-body-sm text-ink/70">Curveballs mapped out</p>
+<p className="font-headline-md text-headline-md text-ink-fg leading-tight uppercase mb-1">LIKELY QUESTIONS</p>
+<p className="font-body-sm text-body-sm text-ink-fg/70">Curveballs mapped out</p>
 </div>
 <div className="mt-space-md pt-space-xs flex items-center justify-between opacity-80">
-<svg className="h-6 w-24 text-ink" fill="currentColor" viewBox="0 0 100 24">
+<svg className="h-6 w-24 text-ink-fg" fill="currentColor" viewBox="0 0 100 24">
 <rect height="24" width="5" x="0" y="0"></rect>
 <rect height="24" width="2" x="7" y="0"></rect>
 <rect height="24" width="3" x="11" y="0"></rect>
@@ -444,22 +444,22 @@ export function StartForm({ userId }: { userId: string | null }) {
 <rect height="24" width="1" x="86" y="0"></rect>
 <rect height="24" width="4" x="89" y="0"></rect>
 </svg>
-<span className="font-label-caps text-xs font-bold text-ink">Q&amp;A LEAK</span>
+<span className="font-label-caps text-xs font-bold text-ink-fg">Q&amp;A LEAK</span>
 </div>
 </div>
 {/* STUB 4: 2 Mock Interviews */}
-<div className="relative bg-paper text-ink rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
+<div className="relative bg-paper text-ink-fg rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-orange-deep font-bold">STUB #04</span>
-<span className="material-symbols-outlined text-ink icon-sm">record_voice_over</span>
+<span className="font-label-caps text-label-caps text-orange-deep-fg font-bold">STUB #04</span>
+<span className="material-symbols-outlined text-ink-fg icon-sm">record_voice_over</span>
 </div>
-<p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">2 MOCK ROUNDS</p>
-<p className="font-body-sm text-body-sm text-ink/70">Full rehearsal studio</p>
+<p className="font-headline-md text-headline-md text-ink-fg leading-tight uppercase mb-1">2 MOCK ROUNDS</p>
+<p className="font-body-sm text-body-sm text-ink-fg/70">Full rehearsal studio</p>
 </div>
 <div className="mt-space-md pt-space-xs flex items-center justify-between opacity-80">
-<svg className="h-6 w-24 text-ink" fill="currentColor" viewBox="0 0 100 24">
+<svg className="h-6 w-24 text-ink-fg" fill="currentColor" viewBox="0 0 100 24">
 <rect height="24" width="3" x="0" y="0"></rect>
 <rect height="24" width="2" x="5" y="0"></rect>
 <rect height="24" width="4" x="9" y="0"></rect>
@@ -479,22 +479,22 @@ export function StartForm({ userId }: { userId: string | null }) {
 <rect height="24" width="5" x="79" y="0"></rect>
 <rect height="24" width="2" x="86" y="0"></rect>
 </svg>
-<span className="font-label-caps text-xs font-bold text-ink">TAKE 1 &amp; 2</span>
+<span className="font-label-caps text-xs font-bold text-ink-fg">TAKE 1 &amp; 2</span>
 </div>
 </div>
 {/* STUB 5: Scorecard + Fixes */}
-<div className="relative bg-paper text-ink rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform col-span-2 md:col-span-1">
+<div className="relative bg-paper text-ink-fg rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform col-span-2 md:col-span-1">
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
 <div className="pt-2">
 <div className="flex items-center justify-between mb-2">
-<span className="font-label-caps text-label-caps text-lime-deep font-bold">STUB #05</span>
-<span className="material-symbols-outlined text-ink icon-sm">grade</span>
+<span className="font-label-caps text-label-caps text-lime-deep-fg font-bold">STUB #05</span>
+<span className="material-symbols-outlined text-ink-fg icon-sm">grade</span>
 </div>
-<p className="font-headline-md text-headline-md text-ink leading-tight uppercase mb-1">SCORECARD + FIXES</p>
-<p className="font-body-sm text-body-sm text-ink/70">Unvarnished critic review</p>
+<p className="font-headline-md text-headline-md text-ink-fg leading-tight uppercase mb-1">SCORECARD + FIXES</p>
+<p className="font-body-sm text-body-sm text-ink-fg/70">Unvarnished critic review</p>
 </div>
 <div className="mt-space-md pt-space-xs flex items-center justify-between opacity-80">
-<svg className="h-6 w-24 text-ink" fill="currentColor" viewBox="0 0 100 24">
+<svg className="h-6 w-24 text-ink-fg" fill="currentColor" viewBox="0 0 100 24">
 <rect height="24" width="4" x="0" y="0"></rect>
 <rect height="24" width="2" x="6" y="0"></rect>
 <rect height="24" width="5" x="10" y="0"></rect>
@@ -514,7 +514,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 <rect height="24" width="5" x="80" y="0"></rect>
 <rect height="24" width="2" x="87" y="0"></rect>
 </svg>
-<span className="font-label-caps text-xs font-bold text-ink">FINAL CUT</span>
+<span className="font-label-caps text-xs font-bold text-ink-fg">FINAL CUT</span>
 </div>
 </div>
 </div>
@@ -524,7 +524,7 @@ export function StartForm({ userId }: { userId: string | null }) {
                 <div className="relative w-full max-w-xl group">
                   <div className="absolute -inset-1 bg-lime rounded-full opacity-40 blur-xl group-hover:opacity-80 transition duration-base" id="btn-glow"></div>
                   <button
-                    className="relative w-full h-control-lg px-6 rounded-full bg-lime text-ink font-headline-md text-xl tracking-wide uppercase flex items-center justify-center gap-space-sm shadow-[0px_6px_0px_#000000] active:translate-y-1 active:shadow-[0px_2px_0px_#000000] hover:scale-[1.01] transition-all overflow-hidden select-none"
+                    className="relative w-full h-control-lg px-6 rounded-full bg-lime text-ink-fg font-headline-md text-xl tracking-wide uppercase flex items-center justify-center gap-space-sm shadow-[0px_6px_0px_var(--c-shadow)] active:translate-y-1 active:shadow-[0px_2px_0px_var(--c-shadow)] hover:scale-[1.01] transition-all overflow-hidden select-none"
                     id="cta-shoot"
                     type="submit"
                     disabled={!restored || submitting}
@@ -540,7 +540,7 @@ export function StartForm({ userId }: { userId: string | null }) {
                 </div>
                 <p className="font-body-md text-body-md text-on-surface-variant mt-space-md">Takes 2 minutes. Faster than your last notice period.</p>
                 <div className="mt-space-lg px-space-md py-2 rounded bg-card-dark flex items-center gap-2">
-                  <span className="font-label-caps text-label-caps bg-gold text-ink px-2 py-1 rounded font-bold uppercase">OFFICIAL CUT</span>
+                  <span className="font-label-caps text-label-caps bg-gold text-ink-fg px-2 py-1 rounded font-bold uppercase">OFFICIAL CUT</span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">No real recruiters harmed. 100% focused career arsenal.</span>
                 </div>
               </section>

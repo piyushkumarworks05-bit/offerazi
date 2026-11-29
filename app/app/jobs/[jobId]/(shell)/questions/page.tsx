@@ -49,9 +49,9 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
     <div className="flex flex-col w-full">
       {/* Hero Header Block */}
       <div className="relative flex flex-col pt-space-xl">
-        <div className="relative bg-surface-container-low border-2 border-primary rounded-2xl p-space-lg shadow-[4px_4px_0_#000000] transition-all hover:bg-card-dark mb-space-md overflow-hidden">
+        <div className="relative bg-surface-container-low border-2 border-primary-edge rounded-2xl p-space-lg shadow-[4px_4px_0_var(--c-shadow)] transition-all hover:bg-card-dark mb-space-md overflow-hidden">
           <div className="flex flex-col gap-space-sm">
-            <h1 className="font-headline-lg text-headline-lg text-primary tracking-wide uppercase leading-none">THE SCRIPT LEAKED.</h1>
+            <h1 className="font-headline-lg text-headline-lg text-primary-fg tracking-wide uppercase leading-none">THE SCRIPT LEAKED.</h1>
             <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl leading-relaxed">
               {total > 0
                 ? `${total} questions this interview is likely to throw at you, written from the job post, your CV and their website. Practise till they're boring and you sound like a co-founder.`
@@ -72,7 +72,7 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
       {/* PAGE FOOTER NAVIGATION */}
       <nav aria-label="Step navigation" className="w-full pt-space-xl pb-space-xl mt-space-md flex items-center justify-between flex-wrap gap-space-md">
         <Link
-          className="flex items-center gap-space-xs text-on-surface hover:text-lime font-title-md text-title-md transition-colors px-4 h-control-md rounded-full hover:bg-card-dark"
+          className="flex items-center gap-space-xs text-on-surface hover:text-lime-fg font-title-md text-title-md transition-colors px-4 h-control-md rounded-full hover:bg-card-dark"
           href={stepHref(jobId, "company")}
         >
           <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
@@ -84,7 +84,7 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
           </span>
           {total > 0 && <StitchMarkDone jobId={jobId} step="questions" done={done} label="I've practised" doneLabel="Questions done" />}
           <Link
-            className="flex items-center gap-space-xs bg-lime text-ink font-title-md text-title-md px-6 h-control-md rounded-full shadow-[2px_2px_0px_#000000] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]"
+            className="flex items-center gap-space-xs bg-lime text-ink-fg font-title-md text-title-md px-6 h-control-md rounded-full shadow-[2px_2px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]"
             href={stepHref(jobId, "interview")}
           >
             <span>Next: Mock interview</span>
