@@ -56,7 +56,6 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
   const [hintsLeft, setHintsLeft] = useState(1);
   const [showHint, setShowHint] = useState(false);
   const [mic, setMic] = useState<Device>("unknown");
-  const [cam, setCam] = useState<Device>("unknown");
   const [online, setOnline] = useState(true);
   const [planOpen, setPlanOpen] = useState(true);
   const [techOpen, setTechOpen] = useState(true);
@@ -65,7 +64,6 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
   const [savingStep, setSavingStep] = useState(0);
 
   const streamRef = useRef<MediaStream | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const techBtnRef = useRef<HTMLButtonElement>(null);
   const endBtnRef = useRef<HTMLButtonElement>(null);
   const typedRef = useRef<HTMLTextAreaElement>(null);
@@ -376,12 +374,12 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
     return () => window.removeEventListener("keydown", onKey);
   }, [techOpen, confirming, saving]);
 
-  async function ensureStream(video: boolean) {
+  /* Voice only: the call asks for the microphone, never the camera. */
+  async function ensureStream() {
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ audio: true, video });
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current?.getTracks().forEach((t) => t.stop());
       streamRef.current = s;
-      if (videoRef.current) videoRef.current.srcObject = video ? s : null;
       return s;
     } catch {
       return null;
@@ -408,26 +406,9 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
       setMic("on");
       return;
     }
-    const s = await ensureStream(cam === "on");
+    const s = await ensureStream();
     setMic(s ? "on" : "blocked");
     if (!s) toast("Mic is blocked. Allow it from the address bar, or type your answers.", "error");
-  }
-
-  async function toggleCam() {
-    if (cam === "on") {
-      streamRef.current?.getVideoTracks().forEach((t) => t.stop());
-      if (videoRef.current) videoRef.current.srcObject = null;
-      setCam("off");
-      return;
-    }
-    const s = await ensureStream(true);
-    if (s) {
-      setCam("on");
-      setMic("on");
-    } else {
-      setCam("blocked");
-      toast("Camera is blocked. Allow it from the address bar.", "error");
-    }
   }
 
   function useHint() {
@@ -533,7 +514,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
           <div className="hidden lg:flex items-center space-x-2 text-xs text-paper-fg/70">
             <span aria-hidden className="w-2 h-2 rounded-full bg-sky"></span>
             <span>Transcript only</span>
-            <span className="text-paper-fg/60 text-xs bg-ink-card px-2 py-1 rounded border border-ink-border">Zero Video Recording</span>
+            <span className="text-paper-fg/60 text-xs bg-ink-card px-2 py-1 rounded border border-ink-border">Voice only · No camera</span>
           </div>
         </div>
 
@@ -607,13 +588,13 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             </div>
           </div>
 
-          {/* CENTRE: 16:9 VIDEO TILE OF NAISHA */}
+          {/* CENTRE: 16:9 TILE OF NAISHA (voice call: a still illustration that pulses while she speaks) */}
           <div className="w-full max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center my-2 relative z-10">
-            {/* Video Box */}
+            {/* Naisha tile */}
             <div className="w-full aspect-video rounded-2xl overflow-hidden border border-ink-border bg-ink-card relative shadow-2xl flex items-center justify-center group">
               <NaishaFeed speaking={phase === "speaking"} />
 
-              {/* Subtle video call status overlays */}
+              {/* Subtle voice call status overlays */}
               <div className="absolute top-4 left-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-3 py-1 rounded-md border border-white-edge/10">
                 <span aria-hidden className="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span className="text-xs font-medium tracking-wide text-white-fg">Naisha (VP Product Clone)</span>
@@ -735,24 +716,6 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                 <span aria-hidden className="text-xs text-paper-fg/70 font-medium mt-2">Mic</span>
               </div>
 
-              {/* Camera Control */}
-              <div className="flex flex-col items-center">
-                <button
-                  id="cameraBtn"
-                  type="button"
-                  aria-pressed={cam === "on"}
-                  aria-label={cam === "on" ? "Camera on" : "Camera off"}
-                  onClick={toggleCam}
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-ink border border-ink-border hover:border-paper-edge/60 text-paper-fg flex items-center justify-center transition active:scale-95 shadow-sm"
-                >
-                  <svg aria-hidden="true" className={`w-5 h-5 ${cam === "on" ? "text-paper-fg/90" : "text-paper-fg/50"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    {cam !== "on" && <path strokeLinecap="round" strokeWidth="2" d="M4 4l16 16" />}
-                  </svg>
-                </button>
-                <span aria-hidden className="text-xs text-paper-fg/70 font-medium mt-2">Camera</span>
-              </div>
-
               <div aria-hidden className="h-8 w-px bg-ink-border my-auto"></div>
 
               {/* Repeat Question */}
@@ -805,19 +768,18 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               </div>
             </div>
 
-            {/* BOTTOM-RIGHT: SMALL SELF-VIEW WITH MIC LEVEL BAR */}
+            {/* BOTTOM-RIGHT: SMALL "YOU" TILE (initials, no camera) WITH MIC LEVEL BAR */}
             <div className="w-40 h-28 sm:w-56 sm:h-36 shrink-0 rounded-xl bg-ink-card border border-ink-border relative overflow-hidden shadow-2xl flex flex-col justify-between p-3 group">
               <div className="absolute inset-0 bg-gradient-to-tr from-ink to-panel-6 flex items-center justify-center">
                 <div aria-hidden className="w-16 h-16 rounded-full bg-ink-border/80 border border-white-edge/10 flex items-center justify-center text-paper-fg font-sora font-semibold text-lg shadow-inner">
                   {initials}
                 </div>
-                <video ref={videoRef} autoPlay muted playsInline aria-label="Your camera preview" className={`absolute inset-0 w-full h-full object-cover -scale-x-100 ${cam === "on" ? "" : "hidden"}`} />
               </div>
 
               {/* Candidate Name Tag */}
               <div className="z-10 flex items-center justify-between gap-2">
                 <span title={`${firstName} (You)`} className="min-w-0 truncate text-xs bg-ink/80 backdrop-blur-md px-2 py-1 rounded text-paper-fg/80 font-medium border border-white-edge/5">{firstName} (You)</span>
-                <span className="shrink-0 whitespace-nowrap text-xs text-lime-fg font-mono">{cam === "on" ? "LIVE" : "CAM OFF"}</span>
+                <span className="shrink-0 whitespace-nowrap text-xs text-lime-fg font-mono">{mic === "on" ? "VOICE" : "MUTED"}</span>
               </div>
 
               {/* MIC LEVEL BAR */}
@@ -982,14 +944,6 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             <div className="space-y-3 mb-6">
               {[
                 {
-                  name: "Camera",
-                  sub: cam === "blocked" ? "Blocked · Allow it from the address bar" : cam === "on" ? "Camera is on" : "Tap the button to test it",
-                  label: deviceLabel(cam, "Camera"),
-                  ok: deviceOk(cam),
-
-                  d: "M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z",
-                },
-                {
                   name: "Microphone",
                   sub: mic === "blocked" ? "Blocked · Allow it from the address bar" : mic === "on" ? "Mic is on" : "Tap the button to test it",
                   label: deviceLabel(mic, "Mic"),
@@ -1010,7 +964,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                       <div className="text-xs text-paper-fg/60">{row.sub}</div>
                     </div>
                   </div>
-                  <button type="button" onClick={() => (row.name === "Camera" ? toggleCam() : toggleMic())} className={`flex items-center space-x-2 text-xs font-medium font-sora ${row.ok ? "text-lime-fg" : "text-paper-fg/70 hover:text-lime-fg"}`}>
+                  <button type="button" onClick={toggleMic} className={`flex items-center space-x-2 text-xs font-medium font-sora ${row.ok ? "text-lime-fg" : "text-paper-fg/70 hover:text-lime-fg"}`}>
                     <span>{row.label}</span>
                     <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${row.ok ? "bg-lime/20 text-lime-fg" : "bg-ink-border text-paper-fg/50"}`}>
                       {row.ok ? "✓" : "?"}

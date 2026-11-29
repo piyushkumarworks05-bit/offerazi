@@ -7,7 +7,7 @@ export default function NaishaFeed({ speaking }: { speaking: boolean }) {
   return (
     <svg
       role="img"
-      aria-label="Naisha, the AI hiring manager, on camera"
+      aria-label="Naisha, the AI hiring manager, on a voice call"
       viewBox="0 0 1600 900"
       preserveAspectRatio="xMidYMid slice"
       className="w-full h-full block"

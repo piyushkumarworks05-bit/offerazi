@@ -176,7 +176,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 **Mock interview with Naisha (voice first, video later).**
 - **Pre-call check:** real camera and mic permission, a mic level meter, and clear help if blocked. Round tabs: Round 1 Role / Round 2 HR.
 - **In the room:** full screen, no sidebar.
-  - Naisha's video tile (use a calm placeholder avatar/visualiser for now; the Simli real-time avatar comes in a later milestone).
+  - Naisha's tile: a calm still illustration with a gentle "speaking" indicator. The interview is voice only: Naisha asks each question out loud and the user answers out loud (or types). No camera is used.
   - Live captions.
   - Timer (20:00 for Round 1, 15:00 for Round 2).
   - Plan panel: Intro → Résumé deep-dive → Projects → Role questions → Wrap-up (Round 2: Intro → Motivation → Behavioural → Culture fit → Salary/notice → Wrap-up).
@@ -241,6 +241,6 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 3. **Company brief + Questions + Practice:** website fetching with sources, the honest question bank, practice feedback, the weak-spot loop.
 4. **Mock interview (voice) + Scorecard:** Naisha's voice rounds 1 and 2, transcripts, scorecard maths + AI, the receipt, Overview using real numbers everywhere.
 5. **Polish:** the Pro look + Filmi/Pro switch + light/dark for Pro, mobile pass, final full test.
-6. *(Later, separate)* the Simli real-time avatar for Naisha, and Razorpay payments.
+6. *(Later, separate)* Razorpay payments. (The mock interview stays voice only; no video avatar is planned.)
 
 Start with Milestone 1. First, show me a short plan (pages, components, tables) and ask me for anything you need. Then wait for my "go".

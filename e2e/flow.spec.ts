@@ -62,6 +62,9 @@ test("prep steps: mark done updates readiness; scorecard is locked", async ({ pa
   await expect(page.getByTestId("scorecard-locked")).toBeVisible();
   await page.getByRole("link", { name: /Start a mock round/i }).click();
   await expect(page).toHaveURL(/\/interview$/);
+  // Voice only: the lobby checks the mic, never the camera.
+  await expect(page.getByRole("button", { name: "Check mic" })).toBeVisible();
+  await expect(page.getByText(/Check camera/i)).toHaveCount(0);
 });
 
 const ANSWER =
@@ -71,6 +74,10 @@ const ANSWER =
 async function playRound(page: Page, round: 1 | 2, opts: { checkConfirm?: boolean } = {}) {
   await page.goto(`${jobUrl}/room?round=${round}`);
   await page.getByRole("button", { name: /Enter the room/i }).click();
+  // Voice call: a Mic control, and no camera control or camera preview.
+  await expect(page.locator("#micBtn")).toBeVisible();
+  await expect(page.getByRole("button", { name: /camera/i })).toHaveCount(0);
+  await expect(page.locator("video")).toHaveCount(0);
   const typeBtn = page.getByRole("button", { name: "Type instead" });
   await expect(typeBtn.or(page.getByRole("button", { name: "Speak instead" }))).toBeVisible();
   if (await typeBtn.isVisible()) await typeBtn.click();

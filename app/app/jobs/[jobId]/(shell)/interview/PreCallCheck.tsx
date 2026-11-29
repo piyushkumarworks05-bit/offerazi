@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 type Device = "idle" | "asking" | "ready" | "blocked" | "missing" | "unsupported";
 
-const CAM_D = "M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z";
 const MIC_D = "M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z";
 
 function sub(d: Device, ready: string) {
@@ -17,10 +16,10 @@ function sub(d: Device, ready: string) {
   return "Not checked yet · Nothing is recorded";
 }
 
-/* The Stitch 08 pre-call card (LIGHTS. CAMERA. HIRED?) as the interview lobby. */
+/* The Stitch 08 pre-call card (LIGHTS. CAMERA. HIRED?) as the interview lobby. The mock
+   interview is voice only, so this checks the microphone and connection (no camera). */
 export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string; round1Done: boolean; round2Done: boolean }) {
   const [round, setRound] = useState<1 | 2>(round1Done && !round2Done ? 2 : 1);
-  const [cam, setCam] = useState<Device>("idle");
   const [mic, setMic] = useState<Device>("idle");
   const [online, setOnline] = useState(true);
   const streamRef = useRef<MediaStream | null>(null);
@@ -42,12 +41,12 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
     };
   }, []);
 
-  async function check(kind: "cam" | "mic") {
-    const set = kind === "cam" ? setCam : setMic;
+  async function check() {
+    const set = setMic;
     if (!navigator.mediaDevices?.getUserMedia) return set("unsupported");
     set("asking");
     try {
-      const s = await navigator.mediaDevices.getUserMedia(kind === "cam" ? { video: true } : { audio: true });
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
       s.getTracks().forEach((t) => t.stop());
       set("ready");
     } catch (err) {
@@ -57,7 +56,6 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
   }
 
   const rows = [
-    { key: "cam" as const, name: "Camera", state: cam, ok: "Camera works", d: CAM_D },
     { key: "mic" as const, name: "Microphone", state: mic, ok: "Mic works", d: MIC_D },
   ];
 
@@ -118,10 +116,10 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
                 <button
                   type="button"
                   disabled={row.state === "asking"}
-                  onClick={() => check(row.key)}
+                  onClick={check}
                   className={`flex items-center space-x-2 text-xs font-medium font-sora ${ok ? "text-lime-fg" : bad ? "text-pink-fg hover:text-lime-fg" : "text-paper-fg/70 hover:text-lime-fg"}`}
                 >
-                  <span>{ok ? "Ready" : row.state === "asking" ? "Checking…" : bad ? "Check again" : `Check ${row.key === "cam" ? "camera" : "mic"}`}</span>
+                  <span>{ok ? "Ready" : row.state === "asking" ? "Checking…" : bad ? "Check again" : "Check mic"}</span>
                   <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${ok ? "bg-lime/20 text-lime-fg" : bad ? "bg-pink/20 text-pink-fg" : "bg-ink-border text-paper-fg/50"}`}>
                     {ok ? "✓" : bad ? "!" : "?"}
                   </span>
@@ -155,7 +153,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
           <svg aria-hidden="true" className="w-4 h-4 text-sky-fg mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span className="leading-relaxed">Slow internet? Naisha switches to voice-only automatically.</span>
+          <span className="leading-relaxed">Voice only: Naisha asks each question out loud and you answer out loud. No camera needed.</span>
         </div>
 
         <Link
