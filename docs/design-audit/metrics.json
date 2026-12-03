@@ -1,0 +1,410 @@
+{
+  "01-landing-1440": {
+    "height": 9672,
+    "sideways": false,
+    "h1": "LIGHTS.CAMERA.HIRED.",
+    "title": null,
+    "buttonsInFold": 10,
+    "smallTargets": null
+  },
+  "01-landing-1280": {
+    "height": 9672,
+    "sideways": false,
+    "h1": "LIGHTS.CAMERA.HIRED.",
+    "title": null,
+    "buttonsInFold": 10,
+    "smallTargets": null
+  },
+  "01-landing-390": {
+    "height": 16134,
+    "sideways": false,
+    "h1": "LIGHTS.CAMERA.HIRED.",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": 1
+  },
+  "04-login-1440": {
+    "height": 1068,
+    "sideways": false,
+    "h1": "BACK FOR YOUR CLOSE-UP?",
+    "title": null,
+    "buttonsInFold": 6,
+    "smallTargets": null
+  },
+  "04-login-1280": {
+    "height": 1068,
+    "sideways": false,
+    "h1": "BACK FOR YOUR CLOSE-UP?",
+    "title": null,
+    "buttonsInFold": 6,
+    "smallTargets": null
+  },
+  "04-login-390": {
+    "height": 1112,
+    "sideways": false,
+    "h1": "BACK FOR YOUR CLOSE-UP?",
+    "title": null,
+    "buttonsInFold": 6,
+    "smallTargets": 1
+  },
+  "02-upload-1440": {
+    "height": 1377,
+    "sideways": false,
+    "h1": "CASTING CALL: YOU.",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": null
+  },
+  "02-upload-1280": {
+    "height": 1377,
+    "sideways": false,
+    "h1": "CASTING CALL: YOU.",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": null
+  },
+  "02-upload-390": {
+    "height": 2657,
+    "sideways": false,
+    "h1": "CASTING CALL: YOU.",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": 0
+  },
+  "03-signup-1440": {
+    "height": 1671,
+    "sideways": false,
+    "h1": "CLAIM YOUR CLOSE-UP",
+    "title": null,
+    "buttonsInFold": 3,
+    "smallTargets": null
+  },
+  "03-signup-1280": {
+    "height": 1671,
+    "sideways": false,
+    "h1": "CLAIM YOUR CLOSE-UP",
+    "title": null,
+    "buttonsInFold": 2,
+    "smallTargets": null
+  },
+  "03-signup-390": {
+    "height": 2590,
+    "sideways": false,
+    "h1": "CLAIM YOUR CLOSE-UP",
+    "title": null,
+    "buttonsInFold": 2,
+    "smallTargets": 6
+  },
+  "05-onboarding-1-1440": {
+    "height": 900,
+    "sideways": false,
+    "h1": "Confirm the cast",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": null
+  },
+  "05-onboarding-1-1280": {
+    "height": 800,
+    "sideways": false,
+    "h1": "Confirm the cast",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": null
+  },
+  "05-onboarding-1-390": {
+    "height": 844,
+    "sideways": false,
+    "h1": "Confirm the cast",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": 2
+  },
+  "06-onboarding-2-1440": {
+    "height": 900,
+    "sideways": false,
+    "h1": "WHEN'S THE PREMIERE?",
+    "title": null,
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "06-onboarding-2-1280": {
+    "height": 847,
+    "sideways": false,
+    "h1": "WHEN'S THE PREMIERE?",
+    "title": null,
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "06-onboarding-2-390": {
+    "height": 1402,
+    "sideways": false,
+    "h1": "WHEN'S THE PREMIERE?",
+    "title": null,
+    "buttonsInFold": 11,
+    "smallTargets": 0
+  },
+  "07-onboarding-3-1440": {
+    "height": 900,
+    "sideways": false,
+    "h1": "CUETHEAPPLAUSE.",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": null
+  },
+  "07-onboarding-3-1280": {
+    "height": 800,
+    "sideways": false,
+    "h1": "CUETHEAPPLAUSE.",
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": null
+  },
+  "07-onboarding-3-390": {
+    "height": 1416,
+    "sideways": false,
+    "h1": "CUETHEAPPLAUSE.",
+    "title": null,
+    "buttonsInFold": 1,
+    "smallTargets": 0
+  },
+  "08-overview-1440": {
+    "height": 1415,
+    "sideways": false,
+    "h1": "Morning, Asha. Cameras are on you.",
+    "title": "Overview",
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "08-overview-1280": {
+    "height": 1418,
+    "sideways": false,
+    "h1": "Morning, Asha. Cameras are on you.",
+    "title": "Overview",
+    "buttonsInFold": 14,
+    "smallTargets": null
+  },
+  "08-overview-390": {
+    "height": 2699,
+    "sideways": false,
+    "h1": "Morning, Asha. Cameras are on you.",
+    "title": "Overview",
+    "buttonsInFold": 14,
+    "smallTargets": 1
+  },
+  "09-resume-1440": {
+    "height": 3079,
+    "sideways": false,
+    "h1": "MAKEOVER, NOT A FAKE-OVER.",
+    "title": "Résumé",
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "09-resume-1280": {
+    "height": 3192,
+    "sideways": false,
+    "h1": "MAKEOVER, NOT A FAKE-OVER.",
+    "title": "Résumé",
+    "buttonsInFold": 14,
+    "smallTargets": null
+  },
+  "09-resume-390": {
+    "height": 6741,
+    "sideways": false,
+    "h1": "MAKEOVER, NOT A FAKE-OVER.",
+    "title": "Résumé",
+    "buttonsInFold": 16,
+    "smallTargets": 1
+  },
+  "10-company-1440": {
+    "height": 2689,
+    "sideways": false,
+    "h1": "EXCLUSIVE: Paisa Labs EXPOSED",
+    "title": "Company brief",
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "10-company-1280": {
+    "height": 2783,
+    "sideways": false,
+    "h1": "EXCLUSIVE: Paisa Labs EXPOSED",
+    "title": "Company brief",
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "10-company-390": {
+    "height": 4979,
+    "sideways": false,
+    "h1": "EXCLUSIVE: Paisa Labs EXPOSED",
+    "title": "Company brief",
+    "buttonsInFold": 17,
+    "smallTargets": 7
+  },
+  "11-questions-1440": {
+    "height": 7667,
+    "sideways": false,
+    "h1": "THE SCRIPT LEAKED.",
+    "title": "Questions",
+    "buttonsInFold": 19,
+    "smallTargets": null
+  },
+  "11-questions-1280": {
+    "height": 7831,
+    "sideways": false,
+    "h1": "THE SCRIPT LEAKED.",
+    "title": "Questions",
+    "buttonsInFold": 19,
+    "smallTargets": null
+  },
+  "11-questions-390": {
+    "height": 9853,
+    "sideways": false,
+    "h1": "THE SCRIPT LEAKED.",
+    "title": "Questions",
+    "buttonsInFold": 19,
+    "smallTargets": 2
+  },
+  "12-interview-1440": {
+    "height": 963,
+    "sideways": false,
+    "h1": "LIGHTS. CAMERA. HIRED?",
+    "title": "Mock interview",
+    "buttonsInFold": 16,
+    "smallTargets": null
+  },
+  "12-interview-1280": {
+    "height": 963,
+    "sideways": false,
+    "h1": "LIGHTS. CAMERA. HIRED?",
+    "title": "Mock interview",
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "12-interview-390": {
+    "height": 1055,
+    "sideways": false,
+    "h1": "LIGHTS. CAMERA. HIRED?",
+    "title": "Mock interview",
+    "buttonsInFold": 17,
+    "smallTargets": 1
+  },
+  "14-scorecard-locked-1440": {
+    "height": 900,
+    "sideways": false,
+    "h1": "NO REVIEWS YET.",
+    "title": "Scorecard",
+    "buttonsInFold": 13,
+    "smallTargets": null
+  },
+  "14-scorecard-locked-1280": {
+    "height": 800,
+    "sideways": false,
+    "h1": "NO REVIEWS YET.",
+    "title": "Scorecard",
+    "buttonsInFold": 13,
+    "smallTargets": null
+  },
+  "14-scorecard-locked-390": {
+    "height": 844,
+    "sideways": false,
+    "h1": "NO REVIEWS YET.",
+    "title": "Scorecard",
+    "buttonsInFold": 15,
+    "smallTargets": 1
+  },
+  "13a-room-precall-1440": {
+    "height": 900,
+    "sideways": false,
+    "h1": null,
+    "title": null,
+    "buttonsInFold": 12,
+    "smallTargets": null
+  },
+  "13a-room-precall-1280": {
+    "height": 800,
+    "sideways": false,
+    "h1": null,
+    "title": null,
+    "buttonsInFold": 8,
+    "smallTargets": null
+  },
+  "13a-room-precall-390": {
+    "height": 1579,
+    "sideways": false,
+    "h1": null,
+    "title": null,
+    "buttonsInFold": 12,
+    "smallTargets": 1
+  },
+  "13b-room-live-1440": {
+    "height": 900,
+    "sideways": false,
+    "h1": null,
+    "title": null,
+    "buttonsInFold": 5,
+    "smallTargets": null
+  },
+  "13b-room-live-1280": {
+    "height": 800,
+    "sideways": false,
+    "h1": null,
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": null
+  },
+  "13b-room-live-390": {
+    "height": 1765,
+    "sideways": false,
+    "h1": null,
+    "title": null,
+    "buttonsInFold": 4,
+    "smallTargets": 1
+  },
+  "15-scorecard-1440": {
+    "height": 3446,
+    "sideways": false,
+    "h1": "PROMISING, BUT TIGHTEN THE SCRIPT.",
+    "title": "Scorecard",
+    "buttonsInFold": 15,
+    "smallTargets": null
+  },
+  "15-scorecard-1280": {
+    "height": 3494,
+    "sideways": false,
+    "h1": "PROMISING, BUT TIGHTEN THE SCRIPT.",
+    "title": "Scorecard",
+    "buttonsInFold": 13,
+    "smallTargets": null
+  },
+  "15-scorecard-390": {
+    "height": 5670,
+    "sideways": false,
+    "h1": "PROMISING, BUT TIGHTEN THE SCRIPT.",
+    "title": "Scorecard",
+    "buttonsInFold": 15,
+    "smallTargets": 4
+  },
+  "16-settings-1440": {
+    "height": 1868,
+    "sideways": false,
+    "h1": "Settings",
+    "title": "Settings",
+    "buttonsInFold": 7,
+    "smallTargets": null
+  },
+  "16-settings-1280": {
+    "height": 1868,
+    "sideways": false,
+    "h1": "Settings",
+    "title": "Settings",
+    "buttonsInFold": 7,
+    "smallTargets": null
+  },
+  "16-settings-390": {
+    "height": 1964,
+    "sideways": false,
+    "h1": "Settings",
+    "title": "Settings",
+    "buttonsInFold": 9,
+    "smallTargets": 3
+  }
+}

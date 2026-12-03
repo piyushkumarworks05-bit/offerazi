@@ -11,6 +11,14 @@ export const STEP_META: Record<Step, { label: string; title: string; icon: strin
   scorecard: { label: "Scorecard", title: "Scorecard", icon: "receipt_long" },
 };
 
+/** The prep steps the user works through (Overview is the home, not a step). */
+export const PREP_STEPS = STEPS.slice(1) as readonly Exclude<Step, "overview">[];
+
+/** "Step n of 5" number for a prep step; 0 for Overview. One source for the sidebar and every page. */
+export function stepNumber(step: Step): number {
+  return STEPS.indexOf(step);
+}
+
 export function isStep(value: string): value is Step {
   return (STEPS as readonly string[]).includes(value);
 }

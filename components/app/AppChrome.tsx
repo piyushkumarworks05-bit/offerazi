@@ -90,7 +90,7 @@ export function AppChrome({ userName, jobs, current, children }: ChromeProps) {
       <TopBar
         title={pageTitle(pathname)}
         premiere={current ? premiereLabel(current.job.interviewDate) : null}
-        interviewHref={interviewJob ? stepHref(interviewJob.id, "interview") : "/app/new"}
+        interviewHref={pathname.split("/")[4] === "interview" ? null : interviewJob ? stepHref(interviewJob.id, "interview") : "/app/new"}
         userName={userName}
         onMenu={() => setOpen(true)}
         menuButtonRef={menuButton}
@@ -196,7 +196,7 @@ function Sidebar({
                 const isCurrent = pathname.startsWith(href);
                 const locked = s === "scorecard" && !current.scorecardUnlocked;
                 const done = current.progress[s] === "done";
-                const label = `${i + 1}. ${STEP_META[s].label}`;
+                const label = i === 0 ? STEP_META[s].label : `${i}. ${STEP_META[s].label}`;
                 if (locked) {
                   return (
                     <li key={s}>
@@ -270,7 +270,8 @@ function TopBar({
 }: {
   title: string;
   premiere: string | null;
-  interviewHref: string;
+  /** null on the interview page itself, where "Enter the room" is the one main button. */
+  interviewHref: string | null;
   userName: string;
   onMenu: () => void;
   menuButtonRef: React.RefObject<HTMLButtonElement | null>;
@@ -301,16 +302,21 @@ function TopBar({
           </span>
         )}
       </div>
-      <span className="hidden sm:contents">
-        <ButtonLink href={interviewHref} icon="play_arrow" size="sm">
-          Start mock interview
-        </ButtonLink>
-      </span>
-      <span className="contents sm:hidden">
-        <ButtonLink href={interviewHref} icon="play_arrow" size="sm" className="px-2" aria-label="Start mock interview">
-          <span className="sr-only">Start mock interview</span>
-        </ButtonLink>
-      </span>
+      {/* Secondary on purpose: each page's own lime button is the one main action. */}
+      {interviewHref && (
+        <>
+          <span className="hidden sm:contents">
+            <ButtonLink href={interviewHref} variant="dark" icon="play_arrow" size="sm">
+              Start mock interview
+            </ButtonLink>
+          </span>
+          <span className="contents sm:hidden">
+            <ButtonLink href={interviewHref} variant="dark" icon="play_arrow" size="sm" className="px-2" aria-label="Start mock interview">
+              <span className="sr-only">Start mock interview</span>
+            </ButtonLink>
+          </span>
+        </>
+      )}
       <AvatarMenu userName={userName} />
     </header>
   );

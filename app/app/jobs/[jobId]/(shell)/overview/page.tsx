@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadStep, stepTitle } from "@/lib/data";
-import { STEPS, STEP_META, nextUnfinished, premiereLabel, stepHref } from "@/lib/steps";
+import { PREP_STEPS, STEP_META, nextUnfinished, premiereLabel, stepHref, stepNumber } from "@/lib/steps";
 import { readChoices, type MissingSkill } from "@/lib/resume-core";
 import { createClient } from "@/lib/supabase/server";
 import { readScorecard } from "@/lib/interview-server";
@@ -69,7 +69,7 @@ export default async function OverviewPage({ params }: Props) {
       : readiness.percent >= 40
         ? { big: "SEMI-HIT", small: "CRITICALLY MIXED" }
         : { big: "IN PRODUCTION", small: "NOT YET RELEASED" };
-  const nextIndex = STEPS.indexOf(next) + 1;
+  const nextIndex = stepNumber(next);
 
   // Latest scored mock round: the same stored overall the scorecard and receipt show.
   const lastRound = ctx.completedInterviews[0] ?? null;
@@ -233,13 +233,13 @@ export default async function OverviewPage({ params }: Props) {
                 </Link>
                 <Link
                   href={stepHref(jobId, "interview")}
-                  className="w-full flex items-center justify-center gap-2 bg-ink hover:bg-black text-paper-fg font-body-sm text-xs font-bold h-control-sm tap-target px-3 rounded-full shadow-[1px_1px_0_0_var(--c-shadow)] hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer border border-black-edge"
+                  className="w-full flex items-center justify-center gap-2 bg-transparent hover:bg-ink/5 text-ink-fg font-body-sm text-xs font-bold h-control-sm tap-target px-3 rounded-full transition-all cursor-pointer border border-ink-edge/40"
                 >
-                  <span aria-hidden className="material-symbols-outlined text-gold-fg icon-sm">replay</span>
+                  <span aria-hidden className="material-symbols-outlined icon-sm">replay</span>
                   <span>Rehearse Scene</span>
                 </Link>
                 <span className="font-mono text-xs text-ink-fg/60 uppercase tracking-caps text-center font-semibold pt-1">
-                  Next: Step {nextIndex} of {STEPS.length} · {STEP_META[next].title}
+                  Next: Step {nextIndex} of {PREP_STEPS.length} · {STEP_META[next].title}
                 </span>
               </div>
             </div>

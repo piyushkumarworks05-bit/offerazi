@@ -137,7 +137,7 @@ export function StartForm({ userId }: { userId: string | null }) {
     <div className="s05 bg-ink font-body-md text-on-surface antialiased">
       <StitchTopBar signedIn={!!userId} />
       <main id="main" className="w-full pt-topbar bg-ink min-h-[calc(100vh-var(--spacing-topbar))] flex flex-col justify-between">
-        <div className="w-full flex-1 max-w-content mx-auto px-page py-12">
+        <div className="w-full flex-1 max-w-content mx-auto px-page py-8">
           <div className="flex flex-col w-full relative">
             <form className="contents" onSubmit={onSubmit} noValidate>
               {/* Ambient Spotlight & Paparazzi Flash Overlays */}
@@ -147,10 +147,10 @@ export function StartForm({ userId }: { userId: string | null }) {
                 <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-pink via-ink to-transparent blur-3xl"></div>
               </div>
               {/* 1. HEADER & HERO */}
-              <section className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto mb-space-xl">
+              <section className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto mb-space-lg">
                 <div className="inline-flex items-center gap-space-xs px-space-md py-2 rounded-full bg-card-dark border-0 shadow-md mb-space-md">
                   <span className="w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
-                  <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-caps">STEP 1 OF 2 · YOUR JOB</span>
+                  <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-caps">GET STARTED · YOUR JOB</span>
                   <span className="text-outline-variant font-label-caps text-label-caps">/</span>
                   <span className="font-label-caps text-label-caps text-lime-fg">PRE-PRODUCTION</span>
                 </div>
@@ -158,7 +158,7 @@ export function StartForm({ userId }: { userId: string | null }) {
                   <h1 className="font-display-hero text-headline-lg md:text-display-hero text-primary-fg tracking-tight uppercase leading-none select-none">
                     CASTING CALL: <span className="text-lime-fg">YOU.</span>
                   </h1>
-                  <div className="absolute -top-4 -right-6 md:-right-24 rotate-[-4deg] hover:rotate-[-1deg] transition-transform duration-fast cursor-default bg-gold px-4 py-2 rounded shadow-[3px_3px_0px_var(--c-shadow)]">
+                  <div className="relative mx-auto mt-3 w-fit lg:absolute lg:mt-0 lg:bottom-full lg:mb-1 lg:-right-28 rotate-[-4deg] cursor-default bg-gold px-4 py-2 rounded shadow-[3px_3px_0px_var(--c-shadow)]">
                     <div className="flex items-center gap-1">
                       <span className="material-symbols-outlined text-ink-fg icon-sm font-bold">photo_camera</span>
                       <span className="font-headline-md text-sticker-label text-ink-fg uppercase tracking-caps whitespace-nowrap">PAPARAZZI ON STANDBY</span>
@@ -168,7 +168,7 @@ export function StartForm({ userId }: { userId: string | null }) {
                 <p className="font-title-lg text-title-lg text-on-surface-variant max-w-xl">Three inputs. One job. We handle the drama.</p>
               </section>
               {/* 2. THREE INPUT TICKET CARDS (3-COLUMN BENTO) */}
-              <section className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-space-lg mb-space-xl">
+              <section className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-space-lg mb-space-lg">
                 {/* CARD 01: YOUR CV */}
                 <div className="group relative flex flex-col justify-between bg-card-dark rounded-xl p-space-lg shadow-xl hover:-translate-y-1 transition-all duration-base">
                   <div>
@@ -321,6 +321,31 @@ export function StartForm({ userId }: { userId: string | null }) {
                     </div>
                   </div>
                   <Helper icon="travel_explore" tone="text-lime-fg" text="We'll dig up everything. Legally." error={errors.url} />
+                </div>
+              </section>
+              {/* 4. PRIMARY CTA & CAMERA-FLASH BURST INTERACTION */}
+              <section className="relative z-10 flex flex-col items-center text-center mb-space-xl">
+                <div className="relative w-full max-w-xl group">
+                  <div className="absolute -inset-1 bg-lime rounded-full opacity-40 blur-xl group-hover:opacity-80 transition duration-base" id="btn-glow"></div>
+                  <button
+                    className="relative w-full h-control-lg px-6 rounded-full bg-lime text-ink-fg font-headline-md text-xl tracking-wide uppercase flex items-center justify-center gap-space-sm shadow-[0px_6px_0px_var(--c-shadow)] active:translate-y-1 active:shadow-[0px_2px_0px_var(--c-shadow)] hover:scale-[1.01] transition-all overflow-hidden select-none"
+                    id="cta-shoot"
+                    type="submit"
+                    disabled={!restored || submitting}
+                    aria-busy={submitting}
+                    onMouseEnter={() => flashBurst(false)}
+                  >
+                    <span className="material-symbols-outlined text-[28px] font-bold">flash_on</span>
+                    <span>START THE SHOOT</span>
+                    <span className={`material-symbols-outlined text-[28px] font-bold${submitting ? " animate-spin" : ""}`}>
+                      {submitting ? "progress_activity" : "arrow_forward"}
+                    </span>
+                  </button>
+                </div>
+                <p className="font-body-md text-body-md text-on-surface-variant mt-space-md">Takes 2 minutes. Faster than your last notice period.</p>
+                <div className="mt-space-lg px-space-md py-2 rounded bg-card-dark flex items-center gap-2">
+                  <span className="font-label-caps text-label-caps bg-gold text-ink-fg px-2 py-1 rounded font-bold uppercase">OFFICIAL CUT</span>
+                  <span className="font-body-sm text-body-sm text-on-surface-variant">No real recruiters harmed. 100% focused career arsenal.</span>
                 </div>
               </section>
               {/* 3. DELIVERABLE PREVIEW STUBS */}
@@ -519,31 +544,6 @@ export function StartForm({ userId }: { userId: string | null }) {
 </div>
 </div>
 </section>
-              {/* 4. PRIMARY CTA & CAMERA-FLASH BURST INTERACTION */}
-              <section className="relative z-10 flex flex-col items-center text-center mt-space-sm mb-space-lg">
-                <div className="relative w-full max-w-xl group">
-                  <div className="absolute -inset-1 bg-lime rounded-full opacity-40 blur-xl group-hover:opacity-80 transition duration-base" id="btn-glow"></div>
-                  <button
-                    className="relative w-full h-control-lg px-6 rounded-full bg-lime text-ink-fg font-headline-md text-xl tracking-wide uppercase flex items-center justify-center gap-space-sm shadow-[0px_6px_0px_var(--c-shadow)] active:translate-y-1 active:shadow-[0px_2px_0px_var(--c-shadow)] hover:scale-[1.01] transition-all overflow-hidden select-none"
-                    id="cta-shoot"
-                    type="submit"
-                    disabled={!restored || submitting}
-                    aria-busy={submitting}
-                    onMouseEnter={() => flashBurst(false)}
-                  >
-                    <span className="material-symbols-outlined text-[28px] font-bold">flash_on</span>
-                    <span>START THE SHOOT</span>
-                    <span className={`material-symbols-outlined text-[28px] font-bold${submitting ? " animate-spin" : ""}`}>
-                      {submitting ? "progress_activity" : "arrow_forward"}
-                    </span>
-                  </button>
-                </div>
-                <p className="font-body-md text-body-md text-on-surface-variant mt-space-md">Takes 2 minutes. Faster than your last notice period.</p>
-                <div className="mt-space-lg px-space-md py-2 rounded bg-card-dark flex items-center gap-2">
-                  <span className="font-label-caps text-label-caps bg-gold text-ink-fg px-2 py-1 rounded font-bold uppercase">OFFICIAL CUT</span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">No real recruiters harmed. 100% focused career arsenal.</span>
-                </div>
-              </section>
             </form>
           </div>
         </div>

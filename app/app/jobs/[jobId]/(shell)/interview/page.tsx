@@ -31,7 +31,7 @@ export default async function InterviewPage({ params }: Props) {
           <span>{rounds ? `${rounds} round${rounds === 1 ? "" : "s"} done` : "No rounds yet"}</span>
         </div>
         {ctx.scorecardUnlocked ? (
-          <Link className="flex items-center gap-space-xs bg-lime text-ink-fg font-title-md text-sm px-4 h-control-md rounded-full shadow-[2px_2px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]" href={stepHref(jobId, "scorecard")}>
+          <Link className="flex items-center gap-space-xs bg-surface-container-high text-on-surface border border-border-dark hover:bg-surface-bright font-title-md text-sm px-4 h-control-md rounded-full transition-all active:scale-[0.98]" href={stepHref(jobId, "scorecard")}>
             <span>Next: Scorecard</span>
             <span aria-hidden className="material-symbols-outlined icon-md font-bold">arrow_forward</span>
           </Link>

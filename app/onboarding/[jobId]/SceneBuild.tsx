@@ -226,6 +226,19 @@ export function SceneBuild(p: Props) {
               {p.allDone ? "Your prep kit is ready." : failed ? "Paused: one scene needs you." : "Estimated roll time: about a minute."}
             </p>
 
+            {p.allDone && (
+              <button
+                type="button"
+                onClick={p.onFinish}
+                disabled={p.finishing}
+                aria-busy={p.finishing}
+                className="group w-full max-w-lg mb-6 h-control-lg px-6 rounded-full bg-lime hover:bg-lime-press text-ink-fg font-headline-md text-xl uppercase tracking-wide flex items-center justify-center gap-2 border-2 border-ink-night shadow-[0_6px_0px_var(--c-shadow)] hover:shadow-[0_2px_0px_var(--c-shadow)] hover:translate-y-1 transition-all duration-fast active:scale-[0.98] cursor-pointer disabled:cursor-wait disabled:opacity-80"
+              >
+                <span>{p.finishing ? "Opening…" : "Go to my prep"}</span>
+                <Sym name={p.finishing ? "progress_activity" : "arrow_forward"} className={p.finishing ? "animate-spin" : "group-hover:translate-x-1.5 transition-transform"} />
+              </button>
+            )}
+
             {/* DIRECTOR'S CUT MONITOR */}
             <div className="w-full max-w-lg bg-panel-1 border-2 border-line-soft rounded-xl p-3 shadow-[5px_5px_0px_var(--c-shadow)] relative overflow-hidden mb-6">
               <div className="flex items-center justify-between border-b border-line-soft pb-2 mb-2 font-mono text-xs text-muted-dim">
@@ -290,7 +303,7 @@ export function SceneBuild(p: Props) {
                   ))}
                 </div>
 
-                <div aria-hidden className="absolute top-5 right-2 flex flex-col items-end gap-1 pointer-events-none z-30">
+                <div aria-hidden className="relative flex flex-wrap justify-end items-center gap-2 px-6 pt-5 pointer-events-none z-30">
                   <div className="bg-gold text-ink-fg font-sticker-label text-xs uppercase px-3 py-1 shadow-[2px_2px_0px_var(--c-shadow)] border-2 border-ink-night -rotate-6 tracking-caps">HOT OFF THE REEL</div>
                   <div className="bg-lime text-ink-fg font-mono font-black text-xs uppercase px-2 py-1 shadow-[1.5px_1.5px_0px_var(--c-shadow)] border border-ink-night rotate-3">100% AUDIT PROOF</div>
                 </div>
@@ -467,16 +480,10 @@ export function SceneBuild(p: Props) {
                     <span className={`font-mono text-xs font-bold tracking-wider hidden sm:inline ${failed ? "text-pink-fg" : "text-lime-fg"}`}>{failed ? "NEEDS YOU" : "ONLINE"}</span>
                   </div>
                   {p.allDone ? (
-                    <button
-                      type="button"
-                      onClick={p.onFinish}
-                      disabled={p.finishing}
-                      aria-busy={p.finishing}
-                      className="group relative bg-lime hover:bg-lime-press text-ink-fg font-mono text-xs font-black px-4 h-control-md rounded-full shadow-[3px_3px_0px_var(--c-shadow)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--c-shadow)] transition-all flex items-center gap-2 cursor-pointer disabled:cursor-wait disabled:opacity-80"
-                    >
-                      <Sym name={p.finishing ? "progress_activity" : "bolt"} className={`icon-sm ${p.finishing ? "animate-spin" : "group-hover:rotate-12 transition-transform"}`} />
-                      <span>{p.finishing ? "OPENING…" : "GO TO MY PREP"}</span>
-                    </button>
+                    <span className="relative bg-lime text-ink-fg font-mono text-xs font-black px-4 h-control-md rounded-full shadow-[3px_3px_0px_var(--c-shadow)] flex items-center gap-2">
+                      <Sym name="check_circle" className="icon-sm" />
+                      <span>PREP KIT PRINTED</span>
+                    </span>
                   ) : (
                     <button
                       type="button"

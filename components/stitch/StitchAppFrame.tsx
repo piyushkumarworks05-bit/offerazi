@@ -122,7 +122,7 @@ export function StitchAppFrame({ userName, jobs, current, children }: ChromeProp
         <Header
           variant={screen === "s09" || screen === "s10" ? "b" : "a"}
           title={pageTitle(pathname)}
-          interviewHref={interviewHref}
+          interviewHref={pathname.split("/")[4] === "interview" ? null : interviewHref}
           userName={userName}
           onMenu={() => setOpen(true)}
           menuButtonRef={menuButton}
@@ -243,7 +243,7 @@ function Sidebar({
                   const isCurrent = pathname.startsWith(href);
                   const locked = s === "scorecard" && !current.scorecardUnlocked;
                   const done = current.progress[s] === "done";
-                  const label = `${i + 1}. ${STEP_META[s].label}`;
+                  const label = i === 0 ? STEP_META[s].label : `${i}. ${STEP_META[s].label}`;
                   if (locked) {
                     return (
                       <div
@@ -322,7 +322,8 @@ function Header({
 }: {
   variant: "a" | "b";
   title: string;
-  interviewHref: string;
+  /** null on the interview page itself, where "Enter the room" is the one main button. */
+  interviewHref: string | null;
   userName: string;
   onMenu: () => void;
   menuButtonRef: React.RefObject<HTMLButtonElement | null>;
@@ -362,17 +363,17 @@ function Header({
         </span>
       </div>
       <div className="flex items-center gap-3">
-        <Link
-          href={interviewHref}
-          aria-label="Start mock interview"
-          className={
-            "flex items-center justify-center gap-2 h-control-md min-w-tap px-4 max-sm:px-0 rounded-full bg-lime text-ink-fg font-body-md text-sm font-bold transition-all duration-fast ease-standard active:scale-[0.98] " +
-            (a ? "shadow-[0_3px_0_0_var(--c-shadow)] hover:bg-lime/90" : "shadow-[2px_2px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim")
-          }
-        >
-          <span aria-hidden className="material-symbols-outlined icon-md">play_arrow</span>
-          <span className="max-sm:hidden">Start mock interview</span>
-        </Link>
+        {/* Secondary on purpose: each page's own lime button is the one main action. */}
+        {interviewHref && (
+          <Link
+            href={interviewHref}
+            aria-label="Start mock interview"
+            className="flex items-center justify-center gap-2 h-control-md min-w-tap px-4 max-sm:px-0 rounded-full bg-surface-container-high text-on-surface border border-border-dark hover:bg-surface-bright font-body-md text-sm font-bold transition-all duration-fast ease-standard active:scale-[0.98]"
+          >
+            <span aria-hidden className="material-symbols-outlined icon-md text-lime-fg">play_arrow</span>
+            <span className="max-sm:hidden">Start mock interview</span>
+          </Link>
+        )}
         <AccountMenu
           userName={userName}
           className="tap-target w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer hover:ring-2 hover:ring-lime transition-all duration-fast"

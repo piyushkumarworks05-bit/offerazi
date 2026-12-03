@@ -200,7 +200,7 @@ export function SceneCast(p: Props) {
                       <Sym name="domain" className="icon-sm text-lime-fg" />
                       PRODUCTION (COMPANY)
                     </label>
-                    <Badge error={!!p.errors.company} value={p.company} initial={p.initialCompany} parsedClass="text-lime-fg/90" parsedLabel="CONFIRMED" />
+                    <Badge error={!!p.errors.company} value={p.company} initial={p.initialCompany} parsedClass="text-lime-fg/90" parsedLabel="FROM YOUR LINK · CHECK IT" />
                   </div>
                   <div className="relative">
                     <input

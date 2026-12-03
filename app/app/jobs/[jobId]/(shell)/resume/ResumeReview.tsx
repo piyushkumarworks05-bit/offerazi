@@ -808,9 +808,9 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
                 href={`/app/jobs/${jobId}/resume-export/pdf`}
                 download
                 onClick={download}
-                className="flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink-fg font-body-md text-body-md font-extrabold px-6 py-3 rounded-xl shadow-[0_4px_0_0_var(--c-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-bright text-on-surface hover:text-primary-fg border border-border-dark font-body-sm text-body-sm font-bold px-4 py-3 rounded-xl transition-all shadow-[0_2px_0_0_var(--c-shadow)] cursor-pointer"
               >
-                <span aria-hidden className="material-symbols-outlined text-xl font-bold">download</span>
+                <span aria-hidden className="material-symbols-outlined icon-md text-lime-fg">download</span>
                 <span className="uppercase tracking-caps font-bold">EXPORT FINAL PDF</span>
               </a>
             </div>

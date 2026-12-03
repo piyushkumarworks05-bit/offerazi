@@ -126,7 +126,7 @@ export function Landing() {
 </div>
 <div className="flex justify-between text-ink-fg/80">
 <span>STAR Framework Adherence:</span>
-<span className="font-semibold text-green-700">94% Solid</span>
+<span className="font-semibold text-green-800">94% Solid</span>
 </div>
 <div className="flex justify-between text-ink-fg/80">
 <span>Filler words ("Basically"):</span>
@@ -151,7 +151,7 @@ export function Landing() {
 <div className="absolute -bottom-4 right-6 px-4 py-2 bg-limeAccent text-ink-fg font-anton text-xs sm:text-sm tracking-caps uppercase rounded-lg shadow-lg rotate-[6deg] border-2 border-ink-edge">
                 0 FAKE FACTS
               </div>
-<div className="absolute top-1/2 -right-6 px-3 py-1 bg-goldAccent text-ink-fg font-anton text-xs tracking-caps uppercase rounded-md shadow-md rotate-[-4deg] border-2 border-ink-edge hidden sm:block">
+<div className="absolute -top-5 right-6 px-3 py-1 bg-goldAccent text-ink-fg font-anton text-xs tracking-caps uppercase rounded-md shadow-md rotate-[-4deg] border-2 border-ink-edge hidden sm:block">
                 SHE NOTICES 👀
               </div>
 </div>

@@ -444,7 +444,7 @@ export function SignupForm() {
               <div className="hidden lg:flex z-20 w-3 h-3 rounded-full bg-stone-400"></div>
             </div>
             {/* RIGHT SECTION: DETACHABLE VIP PREMIERE TEAR STUB */}
-            <div className="w-full lg:w-[350px] bg-paper p-6 sm:p-8 flex flex-col justify-between rounded-b-2xl lg:rounded-bl-none lg:rounded-r-2xl relative overflow-hidden border-t lg:border-t-0">
+            <div className="w-full lg:w-[350px] bg-paper p-6 sm:p-8 flex flex-col justify-start rounded-b-2xl lg:rounded-bl-none lg:rounded-r-2xl relative overflow-hidden border-t lg:border-t-0">
               <div className="absolute -right-20 -top-20 w-52 h-52 rounded-full bg-gold/20 blur-2xl pointer-events-none"></div>
               <div className="relative z-10">
                 <div className="flex items-start justify-between">
