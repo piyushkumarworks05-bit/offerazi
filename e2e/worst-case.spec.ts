@@ -5,7 +5,7 @@ import { deleteTestAccount, fillStart, logIn } from "./helpers";
 
 /*
  * Worst-case data audit (break-ui). Real values a user could type, at the limits the app accepts
- * (name, role and company are capped at 80 characters). Every screen is checked at 320px, 390px,
+ * (name, role and company are capped at 80 characters). Every screen is checked at 320px, 390px, 1280px,
  * 1440px and 1440px with text at 200%, for sideways scroll and for text cut off by its box.
  */
 
@@ -21,6 +21,7 @@ const SCREENS = ["overview", "resume", "company", "questions", "interview", "sco
 const VIEWS = [
   { label: "320", width: 320, height: 800, zoom: false },
   { label: "390", width: 390, height: 844, zoom: false },
+  { label: "1280", width: 1280, height: 800, zoom: false },
   { label: "1440", width: 1440, height: 900, zoom: false },
   { label: "1440-text200", width: 1440, height: 900, zoom: true },
 ];
@@ -137,7 +138,7 @@ async function check(page: Page, screen: string, v: (typeof VIEWS)[number]) {
 }
 
 test("every screen holds up with worst-case data", async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   await logIn(page, email, password);
   await expect(page).toHaveURL(/\/overview$/);
   for (const screen of [...SCREENS, "../../settings", "../../new"]) {

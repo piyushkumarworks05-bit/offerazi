@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Groups 1–2 done (foundations, shell) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Groups 1–3 done (foundations, shell, overview + settings) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -174,6 +174,17 @@ export default function StyleguidePage() {
             <li>Every page opens with the same header: a plain step line (&ldquo;Step 3 of 5 · Questions&rdquo;, from lib/steps.ts), a Filmi H1 and one plain line.</li>
             <li>Removed: fake telemetry chips, the fake HD video chip, raw keys like VERSION, &ldquo;+0&rdquo; stats (now &ldquo;No change&rdquo;) and the old per-page footers and frames.</li>
             <li>Checked at 1440, 1280, 390 and 320, in Filmi and Pro dark and light. Long names wrap, and nothing scrolls sideways.</li>
+          </ul>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 3</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Overview + Settings</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>Overview: one &ldquo;Next up&rdquo; card (the only lime-edged card) with the one main button, a Readiness card with one number and one bar, and a quiet checklist of the 5 steps with real numbers and a plain status (Done, In progress, Not started, Locked).</li>
+            <li>Gone from Overview: the paper ticket, the verdict stamp, the director roast strip, the four coloured cards, the &ldquo;LIVE CALC&rdquo; chip and the fake seat numbers.</li>
+            <li>The clapperboard is the one theatrical moment, beside the text on wide screens and hidden on smaller ones so it never covers anything.</li>
+            <li>Settings: iOS-style grouped lists (Profile, Look, Account, Danger zone). Same fields, checks and messages as before.</li>
           </ul>
         </section>
 

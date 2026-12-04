@@ -47,7 +47,7 @@ test("onboarding runs all four scenes for real", async ({ page }) => {
   await page.getByRole("button", { name: /Go to my prep/i }).click({ timeout: 20_000 });
   await expect(page).toHaveURL(/\/overview$/, { timeout: 20_000 });
   jobPath = new URL(page.url()).pathname.replace(/\/overview$/, "");
-  await expect(page.getByTestId("questions-card")).toContainText(/40 QUESTIONS THEY COULD ASK/);
+  await expect(page.getByTestId("questions-card")).toContainText(/40 likely questions/);
 });
 
 test("company brief: cited facts only, invented ones dropped, quiz works", async ({ page }) => {
@@ -108,7 +108,7 @@ test("questions: 40 honest questions, feedback, weak-spot loop, hint, model answ
   // The overview sends you straight back to the weak spot.
   await page.goto(`${jobPath}/overview`);
   const card = page.getByTestId("questions-card");
-  await expect(card).toContainText(/1 WEAK SPOT TO RE-SHOOT/);
+  await expect(card).toContainText(/1 weak spot to redo/);
   await card.click();
   await expect(page).toHaveURL(/\/questions\?q=/);
   await expect(page.getByTestId("weak-sticker")).toBeVisible();

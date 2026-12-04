@@ -69,7 +69,7 @@ export function LookPicker({ initialLook, initialMode }: { initialLook: Look; in
 
   return (
     <>
-      <p className="mt-2 text-sm text-muted">How the app looks on this device. The website pages stay Filmi.</p>
+      <p className="text-sm text-muted">How the app looks on this device. The website pages stay Filmi.</p>
       <Segmented legend="Look" name="look" options={LOOKS} value={look} onChange={(v) => pick(v, mode)} />
       {look === "pro" && (
         <Segmented legend="Mode" name="mode" options={MODES} value={mode} onChange={(v) => pick(look, v)} />
