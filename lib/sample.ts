@@ -179,7 +179,7 @@ const sampleDims = [
   { name: "Clarity", score: 7, quote: "“The metric I'd watch first is repeat payments per shop.”", at: "09:05" },
   { name: "Delivery", score: 6, quote: "“Umm, actually, let me… basically restart.”", at: "11:30" },
   { name: "Confidence", score: 7, quote: "“I owned the SQL side end to end.”", at: "13:02" },
-  { name: "Résumé ownership", score: 5, quote: "“I think the team did most of the analysis?”", at: "07:48" },
+  { name: "Resume ownership", score: 5, quote: "“I think the team did most of the analysis?”", at: "07:48" },
   { name: "Company knowledge", score: 6, quote: "“They're in payments for shops, I believe.”", at: "15:20" },
 ];
 

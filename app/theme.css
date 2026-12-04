@@ -138,7 +138,7 @@
   --c-lime-press: #b5f028;
   --c-paper-warm: #f4eedf;
   --c-white: #ffffff;
-  --c-doc: #ffffff;          /* résumé preview page: always white, in every look */
+  --c-doc: #ffffff;          /* resume preview page: always white, in every look */
   --c-black: #000000;
   --c-shadow: #000000;
   --c-good: var(--c-lime);

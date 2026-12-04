@@ -25,7 +25,12 @@ function Badge({ error, value, initial, parsedClass, parsedLabel }: { error: boo
   if (error) return <span className="font-mono text-xs text-pink-fg font-bold animate-pulse">REQUIRED!</span>;
   if (value.trim() !== initial.trim()) return <span className="font-mono text-xs text-lime-fg font-bold">EDITED</span>;
   if (!initial.trim()) return null;
-  return <span className={`font-mono text-xs font-bold ${parsedClass}`}>{parsedLabel}</span>;
+  // Guessed data is never "confirmed": say where it came from and ask the user to check it.
+  return (
+    <span data-testid="guess-badge" className={`font-body-sm text-xs font-semibold text-right ${parsedClass}`}>
+      {parsedLabel}
+    </span>
+  );
 }
 
 function ChalkCircle() {
@@ -200,7 +205,7 @@ export function SceneCast(p: Props) {
                       <Sym name="domain" className="icon-sm text-lime-fg" />
                       PRODUCTION (COMPANY)
                     </label>
-                    <Badge error={!!p.errors.company} value={p.company} initial={p.initialCompany} parsedClass="text-lime-fg/90" parsedLabel="FROM YOUR LINK · CHECK IT" />
+                    <Badge error={!!p.errors.company} value={p.company} initial={p.initialCompany} parsedClass="text-lime-fg/90" parsedLabel="We read this from your link — check it" />
                   </div>
                   <div className="relative">
                     <input
@@ -229,7 +234,7 @@ export function SceneCast(p: Props) {
                       <Sym name="work" className="icon-sm text-pink-fg" />
                       ROLE TITLE (CHARACTER)
                     </label>
-                    <Badge error={!!p.errors.role} value={p.role} initial={p.initialRole} parsedClass="text-gold-fg" parsedLabel="PARSED" />
+                    <Badge error={!!p.errors.role} value={p.role} initial={p.initialRole} parsedClass="text-gold-fg" parsedLabel="We read this from the job post — check it" />
                   </div>
                   <div className="relative">
                     <input

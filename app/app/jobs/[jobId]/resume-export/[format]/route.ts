@@ -10,7 +10,7 @@ function fileSlug(s: string) {
   return s.normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").slice(0, 40) || "resume";
 }
 
-/** Downloads the final résumé (CV + accepted changes + confirmed skills) as PDF or DOCX. */
+/** Downloads the final resume (CV + accepted changes + confirmed skills) as PDF or DOCX. */
 export async function GET(_req: Request, { params }: { params: Promise<{ jobId: string; format: string }> }) {
   const { jobId, format } = await params;
   if (format !== "pdf" && format !== "docx") return new NextResponse("Not found", { status: 404 });
@@ -24,7 +24,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ jobId: 
     supabase.from("resume_results").select("*").eq("job_id", jobId).maybeSingle(),
   ]);
   if (!job || !row || row.status !== "done") {
-    return new NextResponse("Your tailored résumé isn't ready yet. Go back and tailor it first.", { status: 409 });
+    return new NextResponse("Your tailored resume isn't ready yet. Go back and tailor it first.", { status: 409 });
   }
   const r = readResult(row);
   const final = buildFinal(r.sections, r.changes, r.choices, r.missing);

@@ -82,7 +82,7 @@ export function BriefPanel({ jobId, company, url, status, error }: { jobId: stri
     "flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink-fg font-body-md text-body-md font-extrabold px-6 h-control-md rounded-full shadow-[0_4px_0_0_var(--c-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed";
   const shown = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-  /* Same dark ticket-card classes as the résumé edit-suite panel. */
+  /* Same dark ticket-card classes as the resume edit-suite panel. */
   return (
     <section aria-labelledby="brief-panel" data-testid="brief-panel" className="bg-surface-container-lowest text-primary-fg rounded-2xl p-6 border-2 border-primary-edge/30 shadow-[0_6px_0_0_var(--c-shadow)] relative overflow-hidden mb-space-xl">
       <div aria-hidden className="absolute -left-3 top-[58px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary-edge/30 z-20"></div>

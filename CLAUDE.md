@@ -18,7 +18,7 @@ I am not a developer. I can follow clear steps and paste things into the termina
 - Supabase JS client (`@supabase/ssr`) for auth, data and storage.
 - AI only on the server (route handlers or server actions). The key never reaches the browser.
 - Voice interview: browser Web Speech API (speech-to-text) + speechSynthesis (text-to-speech) first. The Simli avatar comes later.
-- Résumé export: PDF and DOCX generated on the server.
+- Resume export: PDF and DOCX generated on the server.
 - Tests: Playwright end-to-end.
 - Later: Vercel hosting, GitHub repo, Razorpay.
 
@@ -26,6 +26,7 @@ I am not a developer. I can follow clear steps and paste things into the termina
 - Match the Stitch screens closely: layout, colours, fonts (Anton, Unbounded, Sora), copy and personality. Turn them into clean React components; don't paste raw HTML.
 - Build shared components once: Sidebar, TopBar, PageFooter, Sticker, TicketCard, Receipt, ScoreBar, Button, Input, Chip, Toast.
 - Put all colours, fonts and radii in ONE theme file (Tailwind + CSS variables). The "Pro" look and the Filmi/Pro switch come later as a theme swap.
+- Spelling: always write "Resume" (plain English, no accents) everywhere: sidebar, titles, headings, buttons, onboarding, toasts, emails, export file names, tests, docs. Never "Résumé".
 - Fix Stitch's inconsistencies: top-bar titles match the page, and scores match everywhere.
 - Fictional company names only in sample content. No real logos, celebrity names or likenesses.
 - Desktop 1440px first. Works at 390px (the sidebar becomes a slide-out menu).

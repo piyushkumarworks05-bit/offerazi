@@ -21,7 +21,7 @@ test.afterAll(async () => {
 const realCv = process.env.REAL_CV;
 const realJd = process.env.REAL_JD;
 
-test("real model tailors a résumé without inventing anything", async ({ page }) => {
+test("real model tailors a resume without inventing anything", async ({ page }) => {
   test.setTimeout(420_000);
   await fillStart(page, {
     file: realCv

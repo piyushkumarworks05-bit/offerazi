@@ -574,7 +574,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-1">
                       <span className="font-mono text-xs text-ink-fg/70 tracking-caps font-bold uppercase">OFFR-{code}</span>
                       <Link className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-space-lg py-3 bg-lime text-ink-fg font-title-md text-xs rounded-full shadow-[3px_3px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim hover:-translate-y-0.5 transition-all active:scale-[0.98] border-2 border-ink-edge font-bold" href={stepHref(jobId, "resume")}>
-                        <span>Fix script alignment on your résumé</span>
+                        <span>Fix script alignment on your resume</span>
                         <span aria-hidden className="material-symbols-outlined icon-sm font-bold">arrow_forward</span>
                       </Link>
                     </div>

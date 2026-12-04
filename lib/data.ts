@@ -108,7 +108,7 @@ export async function loadStep(jobId: string, step: string) {
   return ctx;
 }
 
-/** "Résumé · Acme" style page title. */
+/** "Resume · Acme" style page title. */
 export async function stepTitle(jobId: string, label: string) {
   try {
     const ctx = await getJobContext(jobId);

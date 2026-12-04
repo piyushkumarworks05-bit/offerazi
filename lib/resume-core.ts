@@ -1,8 +1,8 @@
 /**
- * Résumé logic shared by the server and the browser (no secrets, no AI here).
+ * Resume logic shared by the server and the browser (no secrets, no AI here).
  * - Splits CV text into sections and blocks (bullets / lines), wording kept as-is.
  * - Guards AI suggestions so nothing is invented (see guardChanges).
- * - Computes every score in code, so the Résumé page, the exports and Overview always agree.
+ * - Computes every score in code, so the Resume page, the exports and Overview always agree.
  */
 
 export type Block = { id: string; text: string; bullet: boolean };
@@ -253,7 +253,7 @@ export function guardChanges(raw: RawChange[], sections: Section[], cvText: stri
   return { changes, discarded };
 }
 
-/* ───────────── choices, final résumé and scores ───────────── */
+/* ───────────── choices, final resume and scores ───────────── */
 
 export function validAnswer(v: string | undefined) {
   const t = (v ?? "").trim();
@@ -283,7 +283,7 @@ export function filledAfter(c: Change, choices: Choices) {
   return c.after.replace(NUMBER_BLANK, answer || "___");
 }
 
-/** The final résumé: CV wording, with accepted changes swapped in and confirmed skills added. */
+/** The final resume: CV wording, with accepted changes swapped in and confirmed skills added. */
 export function buildFinal(sections: Section[], changes: Change[], choices: Choices, missing: MissingSkill[]): Section[] {
   const accepted = effectiveAccepted(changes, choices);
   const out: Section[] = sections.map((s) => ({

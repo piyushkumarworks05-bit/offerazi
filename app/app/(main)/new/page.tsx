@@ -11,7 +11,7 @@ export default function NewJobPage() {
       <Chip tone="pink">New production</Chip>
       <h1 className="mt-4 font-display text-h1 leading-none text-fg-strong uppercase">Another premiere?</h1>
       <p className="mt-4 text-lg">
-        Every job gets its own prep: a tailored résumé, a company brief, likely questions and mock rounds. Bring your CV, the job
+        Every job gets its own prep: a tailored resume, a company brief, likely questions and mock rounds. Bring your CV, the job
         description and the company website.
       </p>
       <ul className="mx-auto mt-8 max-w-sm space-y-3 text-left">

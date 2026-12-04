@@ -35,7 +35,7 @@ async function signUp(page: Page, email: string) {
   await page.getByRole("button", { name: /Build my prep/i }).click();
 }
 
-test("onboarding reads the CV and tailors the résumé for real", async ({ page }) => {
+test("onboarding reads the CV and tailors the resume for real", async ({ page }) => {
   await fillStart(page, { file: await cvDocx() });
   await signUp(page, main);
   await expect(page.getByTestId("task-cv")).toHaveAttribute("data-state", "done", { timeout: 30_000 });
@@ -49,7 +49,7 @@ test("onboarding reads the CV and tailors the résumé for real", async ({ page 
   await expect(page.getByTestId("overview-card-warning")).toHaveText(/\d+/);
 });
 
-test("résumé: guards, number question, skill check, live scores, saved choices", async ({ page }) => {
+test("resume: guards, number question, skill check, live scores, saved choices", async ({ page }) => {
   await logIn(page, main, password, `${jobUrl.replace(/^https?:\/\/[^/]+/, "")}/resume`);
   await expect(page).toHaveURL(/\/resume$/);
 
@@ -115,7 +115,7 @@ test("résumé: guards, number question, skill check, live scores, saved choices
   await expect(page.getByTestId("overview-card-fact_check")).toHaveText(String(atsAfter));
 });
 
-test("résumé downloads as PDF and DOCX", async ({ page }) => {
+test("resume downloads as PDF and DOCX", async ({ page }) => {
   await logIn(page, main, password);
   await expect(page).toHaveURL(/\/overview$/);
   for (const [format, magic] of [

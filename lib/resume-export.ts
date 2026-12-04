@@ -4,7 +4,7 @@ import { AlignmentType, BorderStyle, Document, Packer, Paragraph, TextRun } from
 import type { Section } from "@/lib/resume-core";
 
 /**
- * Clean, single-column, ATS-friendly résumé files (deliberately NOT the filmi look):
+ * Clean, single-column, ATS-friendly resume files (deliberately NOT the filmi look):
  * standard fonts, real text, no tables, no columns, no images.
  */
 

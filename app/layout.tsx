@@ -16,7 +16,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   title: { default: "Offerazi · Lights. Camera. Hired.", template: "%s · Offerazi" },
   description:
-    "Your interview is a premiere. Offerazi preps you for one specific job: tailored résumé, company brief, likely questions and mock interviews with Naisha.",
+    "Your interview is a premiere. Offerazi preps you for one specific job: tailored resume, company brief, likely questions and mock interviews with Naisha.",
 };
 
 export const viewport: Viewport = {

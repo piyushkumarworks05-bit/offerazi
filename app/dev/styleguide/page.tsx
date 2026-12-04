@@ -1,66 +1,147 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import NaishaFeed from "@/app/app/jobs/[jobId]/room/NaishaFeed";
+import type { ReactNode } from "react";
+import { Frame, OverviewAfter, QuestionsAfter, ScorecardAfter, Wordmark } from "./Mockups";
 
 /**
- * Hidden design-system reference (polish pass, Step 2).
+ * STEP 2 redesign plan (proposal, waiting for "go").
  * Only available in development (`npm run dev` → /dev/styleguide). Not linked anywhere.
- * Everything here uses ONLY the design-system tokens from app/theme.css.
  */
 export const metadata: Metadata = {
-  title: "Styleguide",
+  title: "Styleguide · Step 2 plan",
   robots: { index: false, follow: false },
 };
 
+/* ---------- 1. Design system ---------- */
+
 const TYPE = [
-  { cls: "font-display text-display uppercase", name: "Display", spec: "Anton · 88/88 · mobile 52/52 · +0.01em", use: "One per marketing/hero screen" },
-  { cls: "font-display text-h1 uppercase", name: "H1", spec: "Anton · 48/52 · mobile 36/40 · +0.01em", use: "Page title, one per page" },
-  { cls: "font-display text-h2 uppercase", name: "H2", spec: "Anton · 32/36 · mobile 28/32 · +0.01em", use: "Section and card-group titles" },
-  { cls: "font-sans text-h3", name: "H3", spec: "Sora 700 · 20/28 · mobile 18/24 · −0.01em", use: "Card titles, panel titles" },
-  { cls: "font-sans text-body-l", name: "Body-L", spec: "Sora 400 · 16/24", use: "Lead text, inputs, button L" },
-  { cls: "font-sans text-body", name: "Body", spec: "Sora 400 · 14/20", use: "Default UI and card text, button M" },
-  { cls: "font-sans text-caption", name: "Caption", spec: "Sora 500 · 12/16 (+0.08em in caps)", use: "Meta, labels, stickers, button S" },
+  { name: "Display", font: "font-anton uppercase", px: 88, lh: 88, spec: "Anton · 88/88 · 52/52 on mobile", use: "Landing hero only. One per page." },
+  { name: "H1", font: "font-anton uppercase", px: 40, lh: 44, spec: "Anton · 40/44 · 32/36 on mobile", use: "Page title. The filmi line lives here." },
+  { name: "H2", font: "font-sora font-bold", px: 24, lh: 32, spec: "Sora 700 · 24/32", use: "Card and section titles. Plain words." },
+  { name: "H3", font: "font-sora font-semibold", px: 18, lh: 26, spec: "Sora 600 · 18/26", use: "Sub-sections, list titles." },
+  { name: "Body L", font: "font-sora", px: 16, lh: 24, spec: "Sora 400 · 16/24", use: "Lead text, inputs, large buttons." },
+  { name: "Body", font: "font-sora", px: 14, lh: 20, spec: "Sora 400 · 14/20", use: "Default UI text, buttons, labels." },
+  { name: "Caption", font: "font-sora font-medium", px: 12, lh: 16, spec: "Sora 500 · 12/16", use: "Meta, hints, eyebrows. Sentence case." },
+  { name: "Number", font: "font-unbounded font-bold tabular-nums", px: 48, lh: 52, spec: "Unbounded 700 · 64 / 48 / 24, tabular", use: "Scores and stats only, plus the logo." },
 ];
 
-const SPACE = [4, 8, 12, 16, 24, 32, 48, 64, 96];
-const SPACE_RULES: Record<number, string> = {
-  4: "icon ↔ text, tight caps",
-  8: "label ↔ field, chip gaps",
-  12: "inside small controls",
-  16: "inside cards (mobile), list rows",
-  24: "card padding, grid gutter",
-  32: "between groups in a section",
-  48: "between sections",
-  64: "page top / hero spacing",
-  96: "landing section rhythm",
-};
+const SPACE: [number, string][] = [
+  [4, "icon to its text"],
+  [8, "label to field, chip gaps"],
+  [12, "inside small controls, list row padding"],
+  [16, "between related items in a card"],
+  [24, "card padding, grid gutter"],
+  [32, "page padding, between header and content"],
+  [48, "between page sections"],
+  [64, "landing section rhythm"],
+];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+const COLOURS: { name: string; v: string; use: string; text?: boolean }[] = [
+  { name: "Ink", v: "--c-bg", use: "Page background." },
+  { name: "Card", v: "--c-card", use: "Every card, the top bar, the reading pane. Solid, never glass." },
+  { name: "Line", v: "--c-line", use: "1px borders and row dividers." },
+  { name: "Text", v: "--c-fg", use: "Body text." },
+  { name: "Muted", v: "--c-muted", use: "Hints, meta, inactive steps." },
+  { name: "Lime", v: "--c-lime", use: "The one main button per screen, done ticks, progress. Nothing else." },
+  { name: "Gold", v: "--c-gold", use: "\"Check this\": guessed data, warnings." },
+  { name: "Pink", v: "--c-pink", use: "The one theatrical moment (sticker, celebration). Never on text." },
+  { name: "Sky", v: "--c-sky", use: "Links, focus ring, chart series 3." },
+  { name: "Danger", v: "--c-danger", use: "Errors and delete only." },
+  { name: "Paper", v: "--c-paper", use: "The resume document and the receipt only." },
+];
+
+/* ---------- 2. Logo ---------- */
+
+function LogoA() {
+  return <Wordmark size={28} />;
+}
+function LogoB() {
+  return (
+    <span className="inline-flex items-center gap-1 font-anton text-[36px] uppercase leading-none text-fg-strong">
+      Offer<span className="text-lime">azi</span>
+      <span className="ml-1 size-3 rounded-full bg-pink" aria-hidden />
+    </span>
+  );
+}
+function LogoC() {
+  return (
+    <span className="inline-flex items-center gap-3">
+      <span className="grid size-11 place-items-center rounded-[12px] bg-lime font-anton text-[26px] leading-none text-on-accent">O</span>
+      <span className="font-sora text-[24px] font-bold tracking-tight text-fg-strong">Offerazi</span>
+    </span>
+  );
+}
+
+/* ---------- 3. Components ---------- */
+
+const COMPONENTS = [
+  { name: "Logo", spec: "Mark + wordmark. Sizes 20 / 28 / 40. Mark alone for favicon and tight spots.", replaces: "components/ui/Logo.tsx" },
+  { name: "Sidebar", spec: "One frosted-glass panel, 248px, floats 12px from the edges, 20px radius. Same shape on every app page: logo, job card, Overview, steps 1–5 (number → tick when done), Settings, account. Slide-out sheet under 1024px.", replaces: "Sidebars inside StitchAppFrame.tsx and AppChrome.tsx" },
+  { name: "PublicHeader", spec: "Solid, 64px. Logo left; Log in + Get started right. Landing, login, signup, terms.", replaces: "Per-page headers on public screens" },
+  { name: "OnboardingHeader", spec: "Solid, 56px. Logo mark, \"Step 2 of 3\" with a thin progress bar, Exit link.", replaces: "Onboarding scene headers" },
+  { name: "PageHeader", spec: "Eyebrow (\"Step 3 of 5 · Questions\") + H1 + one line. Step number comes from lib/steps.ts, the same as the sidebar.", replaces: "components/app/PageHeader.tsx (rebuilt)" },
+  { name: "BottomBar", spec: "Sticky at the bottom of step pages: Back (secondary) left, the one main button right. 72px, solid.", replaces: "StitchStepFooter.tsx, PageFooter.tsx" },
+  { name: "Button", spec: "Primary (lime) / Secondary (outline) / Ghost / Danger. 44px and 52px, pill. Press scale 0.97. One primary per screen.", replaces: "components/ui/Button.tsx" },
+  { name: "Card", spec: "Solid card, 1px line, 20px radius, 24px padding. Variants: default, highlight (2px lime border, for Next up), paper.", replaces: "Ad-hoc card markup, TicketCard where it is not a moment" },
+  { name: "Input", spec: "48px, 12px radius, label above in sentence case, hint and error 8px below, validate on blur.", replaces: "components/ui/Input.tsx" },
+  { name: "Toast", spec: "Bottom-centre, solid card, 4s, success / error, polite live region. Rises 8px in 200ms.", replaces: "components/ui/Toast.tsx" },
+];
+
+/* ---------- 5. Build order ---------- */
+
+const GROUPS: { title: string; items: string[]; done?: boolean }[] = [
+  { title: "Group 0 · Done in this step", done: true, items: ["Company name never read as \"Careers\"; no \"CONFIRMED\" on guessed data (\"We read this from your link — check it\").", "\"Resume\" spelled without accents everywhere, rule added to CLAUDE.md and SPEC.md."] },
+  { title: "Group 1 · Foundations", items: ["Type scale, spacing, colour roles and motion tokens in app/theme.css (Filmi and Pro both).", "Button, Card, Input, Toast rebuilt on the tokens."] },
+  { title: "Group 2 · Shell", items: ["Logo, glass Sidebar, PageHeader, BottomBar.", "Swap every app page onto the one shell. One step count from lib/steps.ts.", "Remove fake telemetry, fake video chips, raw keys, \"+0\" stats."] },
+  { title: "Group 3 · Overview + Settings", items: ["Overview: one Next up card + quiet checklist.", "Settings: iOS-style grouped lists (Profile, Look, Account, Danger zone)."] },
+  { title: "Group 4 · Questions + Resume", items: ["Questions: list + reading pane, search and filter chips.", "Resume: split view (suggested changes left, paper document right)."] },
+  { title: "Group 5 · Company + Scorecard", items: ["Company: article + side panel (key facts, people, talking points).", "Scorecard: rings summary, stat tiles, top 3 fixes, one Round 2 button."] },
+  { title: "Group 6 · Mock interview", items: ["One FaceTime-style join screen (merge lobby + pre-call): Naisha illustration, mic check, round picker, Join.", "Room keeps voice only."] },
+  { title: "Group 7 · Public + onboarding", items: ["PublicHeader and OnboardingHeader.", "Upload, Signup, Login, Onboarding 1–3 on the new Button / Input."] },
+  { title: "Group 8 · Landing", items: ["Keep the hero, cut to 5 sections: hero, how it works, Naisha (same illustration as the app), scorecard proof, final call to action."] },
+  { title: "Group 9 · Finish", items: ["Pro look pass, 390px pass, 1440×900 and 1280×800 screenshot checks.", "Full Playwright suite, build, lint, type check, then one commit."] },
+];
+
+/* ---------- page ---------- */
+
+function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <section className="border-t border-line pt-12">
-      <h2 className="font-display text-h2 uppercase text-fg-strong">{title}</h2>
+      <p className="text-caption font-semibold text-lime-fg">Part {n}</p>
+      <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">{title}</h2>
       <div className="mt-8">{children}</div>
     </section>
   );
 }
 
-function Btn({ size, children, variant = "primary" }: { size: "sm" | "md" | "lg"; children: React.ReactNode; variant?: "primary" | "secondary" }) {
-  const sizes = {
-    sm: "h-control-sm px-3 text-caption font-semibold tap-target",
-    md: "h-control-md px-6 text-body font-semibold",
-    lg: "h-control-lg px-8 text-body-l font-bold",
-  }[size];
-  const look =
-    variant === "primary"
-      ? "bg-lime text-on-accent shadow-pop hover:-translate-y-0.5 active:translate-y-0"
-      : "border border-line bg-card-2 text-fg-strong hover:bg-card-3";
+function Spec({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <button
-      type="button"
-      className={`inline-flex items-center justify-center gap-2 rounded-control transition duration-fast ease-standard ${sizes} ${look}`}
-    >
-      {children}
-    </button>
+    <div className="rounded-[20px] border border-line bg-card p-6">
+      <h3 className="text-[18px] font-semibold text-fg-strong">{title}</h3>
+      <div className="mt-3 text-body text-fg">{children}</div>
+    </div>
+  );
+}
+
+function BeforeAfter({ name, before, after, changes }: { name: string; before: string; after: ReactNode; changes: string[] }) {
+  return (
+    <div className="grid gap-6">
+      <h3 className="text-[22px] font-bold text-fg-strong">{name}</h3>
+      <div>
+        <p className="mb-2 text-caption font-semibold text-muted">Before · today at 1440×900</p>
+        {/* eslint-disable-next-line @next/next/no-img-element -- dev-only screenshot */}
+        <img src={`/dev/audit/${before}`} alt={`${name} today`} width={1080} className="h-auto w-[1080px] max-w-full rounded-card border border-line" />
+      </div>
+      <div>
+        <p className="mb-2 text-caption font-semibold text-muted">After · proposed, drawn at 1440×900</p>
+        <div className="max-w-full overflow-x-auto">{after}</div>
+      </div>
+      <ul className="grid gap-1 text-body text-fg">
+        {changes.map((c) => (
+          <li key={c}>· {c}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -68,160 +149,195 @@ export default function StyleguidePage() {
   if (process.env.NODE_ENV === "production") notFound();
 
   return (
-    <main className="mx-auto max-w-content px-page py-16">
-      <p className="text-caption uppercase tracking-caps text-lime-fg">Internal · not linked</p>
-      <h1 className="mt-2 font-display text-h1 uppercase text-fg-strong">Offerazi design system</h1>
-      <p className="mt-4 max-w-reading text-body-l text-muted">
-        One scale for type, spacing, layout, components and motion. Colours and fonts are unchanged from Stitch. Every new or
-        cleaned-up screen uses only what is on this page.
+    <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
+      <p className="text-caption font-semibold text-gold">Plan only · waiting for &quot;go&quot; · not linked</p>
+      <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
+      <p className="mt-4 max-w-[720px] text-body-l text-muted">
+        Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
+        plain. Everything important fits 1440×900 and 1280×800 with the main button visible.
       </p>
 
-      <div className="mt-12 flex flex-col gap-12">
-        <Section title="Interview room · Naisha feed">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="aspect-video overflow-hidden rounded-2xl border border-ink-border"><NaishaFeed speaking={false} /></div>
-            <div className="aspect-video overflow-hidden rounded-2xl border border-ink-border"><NaishaFeed speaking /></div>
-          </div>
-        </Section>
-        <Section title="Type · 7 sizes">
-          <div className="flex flex-col gap-6">
+      <div className="mt-12 flex flex-col gap-16">
+        <Section n={1} title="Design system">
+          <h3 className="text-[18px] font-semibold text-fg-strong">Type scale · 8 styles</h3>
+          <div className="mt-4 flex flex-col divide-y divide-line rounded-[20px] border border-line bg-card">
             {TYPE.map((t) => (
-              <div key={t.name} className="grid gap-2 md:grid-cols-[160px_1fr] md:gap-6">
+              <div key={t.name} className="grid items-center gap-6 px-6 py-4 md:grid-cols-[220px_1fr]">
                 <div>
-                  <p className="text-caption uppercase tracking-caps text-lime-fg">{t.name}</p>
-                  <p className="mt-1 text-caption text-muted">{t.spec}</p>
+                  <p className="text-body font-semibold text-fg-strong">{t.name}</p>
+                  <p className="text-caption text-muted">{t.spec}</p>
                   <p className="text-caption text-muted">{t.use}</p>
                 </div>
-                <p className={`${t.cls} text-fg-strong`}>Lights. Camera. Hired.</p>
+                <p className={`${t.font} truncate text-fg-strong`} style={{ fontSize: Math.min(t.px, 64), lineHeight: `${Math.min(t.lh, 68)}px` }}>
+                  {t.name === "Number" ? "7.4" : t.name === "Display" || t.name === "H1" ? "Lights. Camera. Hired." : "Tailor your resume for this job"}
+                </p>
               </div>
             ))}
           </div>
-        </Section>
 
-        <Section title="Spacing · 4/8 grid">
-          <div className="flex flex-col gap-3">
-            {SPACE.map((s) => (
-              <div key={s} className="grid grid-cols-[48px_96px_1fr] items-center gap-4">
-                <span className="text-caption text-fg-strong">{s}px</span>
-                <span className="h-4 rounded-tag bg-lime" style={{ width: s }} />
-                <span className="text-caption text-muted">{SPACE_RULES[s]}</span>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <Spec title="Spacing · 4px base">
+              <div className="grid gap-2">
+                {SPACE.map(([s, use]) => (
+                  <div key={s} className="grid grid-cols-[40px_72px_1fr] items-center gap-3">
+                    <span className="tabular-nums text-fg-strong">{s}</span>
+                    <span className="h-3 rounded-sm bg-lime" style={{ width: s }} />
+                    <span className="text-caption text-muted">{use}</span>
+                  </div>
+                ))}
+              </div>
+            </Spec>
+            <Spec title="Grid">
+              <ul className="grid gap-2">
+                <li><b className="text-fg-strong">App:</b> glass sidebar 248px floating 12px in, content starts at 272px, 32px page padding, 12 columns, 24px gutter.</li>
+                <li><b className="text-fg-strong">Top bar:</b> 56px, solid card colour, breadcrumb title that matches the sidebar item.</li>
+                <li><b className="text-fg-strong">Content width:</b> fluid up to 1136px; reading text max 720px.</li>
+                <li><b className="text-fg-strong">Height budget (800px):</b> top bar 56 + header 104 + main card, so the main button sits above ~520px.</li>
+                <li><b className="text-fg-strong">Public:</b> 1200px max, 64px header, 64px section rhythm.</li>
+                <li><b className="text-fg-strong">390px:</b> one column, 16px padding, sidebar becomes a sheet.</li>
+              </ul>
+            </Spec>
+          </div>
+
+          <h3 className="mt-10 text-[18px] font-semibold text-fg-strong">Colours · and when each is used</h3>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {COLOURS.map((c) => (
+              <div key={c.name} className="flex items-center gap-4 rounded-[16px] border border-line bg-card p-3">
+                <span className="size-12 shrink-0 rounded-[10px] border border-line" style={{ background: `var(${c.v})` }} />
+                <div>
+                  <p className="text-body font-semibold text-fg-strong">{c.name}</p>
+                  <p className="text-caption text-muted">{c.use}</p>
+                </div>
               </div>
             ))}
           </div>
-        </Section>
+          <p className="mt-3 text-caption text-muted">The Pro look keeps every role and swaps the values (dark and light), so screens never need to know which look is on.</p>
 
-        <Section title="Layout">
-          <ul className="grid gap-4 text-body text-fg md:grid-cols-2">
-            <li className="rounded-card border border-line bg-card p-6"><b className="text-fg-strong">Content max width</b> 1200px (max-w-content)</li>
-            <li className="rounded-card border border-line bg-card p-6"><b className="text-fg-strong">Reading width</b> 720px (max-w-reading) · forms 480px (max-w-form)</li>
-            <li className="rounded-card border border-line bg-card p-6"><b className="text-fg-strong">Page gutter</b> 24px desktop / 16px mobile (px-page)</li>
-            <li className="rounded-card border border-line bg-card p-6"><b className="text-fg-strong">Grid</b> 12 columns, 24px gutter (gap-6) · 16px on mobile (gap-4)</li>
-            <li className="rounded-card border border-line bg-card p-6"><b className="text-fg-strong">Sidebar</b> 256px (w-sidebar) · slide-out menu under 1024px</li>
-            <li className="rounded-card border border-line bg-card p-6"><b className="text-fg-strong">Top bar</b> 64px (h-topbar) · one left edge: sidebar + gutter</li>
-          </ul>
-        </Section>
-
-        <Section title="Buttons · S / M / L">
-          <div className="flex flex-wrap items-center gap-4">
-            <Btn size="sm">Small 36</Btn>
-            <Btn size="md">Medium 44</Btn>
-            <Btn size="lg">Large 56</Btn>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <Spec title="Card">
+              <p>Solid card colour, 1px line border, 20px radius, 24px padding, no shadow. Highlight variant: 2px lime border, used once (Next up). Cards in a row share a height.</p>
+            </Spec>
+            <Spec title="Button">
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex h-11 items-center rounded-full bg-lime px-5 text-body font-semibold text-on-accent">Primary</span>
+                <span className="inline-flex h-11 items-center rounded-full border border-line bg-card-2 px-5 text-body font-semibold text-fg-strong">Secondary</span>
+                <span className="inline-flex h-11 items-center px-2 text-body font-semibold text-sky">Ghost</span>
+              </div>
+              <p className="mt-3">Pill. 44px (default) or 52px (the hero action). Sentence case, verb first: &quot;Start step 1: Resume&quot;. One primary per screen.</p>
+            </Spec>
+            <Spec title="Input">
+              <label htmlFor="sg-company" className="text-body font-semibold text-fg-strong">Company name</label>
+              <input id="sg-company" defaultValue="Paisalabs" className="mt-2 h-12 w-full rounded-[12px] border border-gold bg-surface px-4 text-body-l text-fg-strong" />
+              <p className="mt-2 text-caption text-gold">We read this from your link — check it</p>
+            </Spec>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <Btn size="sm" variant="secondary">Small 36</Btn>
-            <Btn size="md" variant="secondary">Medium 44</Btn>
-            <Btn size="lg" variant="secondary">Large 56</Btn>
+
+          <div className="mt-6">
+            <Spec title="Motion · one press, one easing, three durations">
+              <ul className="grid gap-1">
+                <li><b className="text-fg-strong">Press:</b> scale(0.97) on :active for buttons and clickable cards.</li>
+                <li><b className="text-fg-strong">Easing:</b> cubic-bezier(0.23, 1, 0.32, 1), a strong ease-out, for everything.</li>
+                <li><b className="text-fg-strong">Durations:</b> 120ms press, hover and colour · 200ms toggles, popovers, toasts · 320ms sheets, the sidebar sheet, page reveals.</li>
+                <li><b className="text-fg-strong">Reduced motion:</b> no movement; opacity and colour changes only.</li>
+              </ul>
+              <div className="mt-4 flex gap-3">
+                <button type="button" className="h-11 rounded-full bg-lime px-5 text-body font-semibold text-on-accent transition-transform duration-[120ms] ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100">
+                  Press me
+                </button>
+              </div>
+            </Spec>
           </div>
-          <p className="mt-4 text-caption text-muted">Pill shape for every button. S keeps a 44px invisible hit area. One L per page.</p>
         </Section>
 
-        <Section title="Inputs">
-          <div className="grid max-w-form gap-6">
-            <div>
-              <label htmlFor="sg-email" className="text-caption uppercase tracking-caps text-fg">Work email</label>
-              <input
-                id="sg-email"
-                type="email"
-                placeholder="name@company.com"
-                className="mt-2 h-field w-full rounded-field border border-line bg-surface px-4 text-body-l text-fg-strong transition-colors duration-fast ease-standard focus:border-lime"
-              />
-            </div>
-            <div>
-              <label htmlFor="sg-jd" className="text-caption uppercase tracking-caps text-fg">Job description</label>
-              <textarea
-                id="sg-jd"
-                rows={4}
-                placeholder="Paste the full JD."
-                className="mt-2 w-full rounded-field border border-line bg-surface px-4 py-3 text-body-l text-fg-strong"
-              />
-              <p className="mt-2 text-caption text-danger">Kind error message sits here, 8px under the field.</p>
-            </div>
-          </div>
-          <p className="mt-4 text-caption text-muted">48px tall · 12px radius · 16px text (no iOS zoom) · label above, 8px gap.</p>
-        </Section>
-
-        <Section title="Chips & tags">
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="tap-target h-chip rounded-control bg-lime px-3 text-caption font-semibold text-on-accent">All 40</button>
-            <button type="button" className="tap-target h-chip rounded-control border border-line bg-card-2 px-3 text-caption font-semibold text-fg">Role 12</button>
-            <button type="button" className="tap-target h-chip rounded-control border border-line bg-card-2 px-3 text-caption font-semibold text-fg">Behavioural 10</button>
-            <span className="ml-4 inline-flex h-tag items-center rounded-tag bg-gold px-2 text-caption font-bold uppercase tracking-caps text-on-accent">Sticker</span>
-            <span className="inline-flex h-tag items-center rounded-tag bg-pink px-2 text-caption font-bold uppercase tracking-caps text-on-accent">Must-have</span>
-          </div>
-          <p className="mt-4 text-caption text-muted">Clickable chip: 32px pill, 44px hit area. Tag/sticker: 24px, 6px radius, not clickable.</p>
-        </Section>
-
-        <Section title="Cards">
+        <Section n={2} title="Logo options">
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-card border border-line bg-card p-4 md:p-6">
-              <p className="text-caption uppercase tracking-caps text-muted">Dark card</p>
-              <h3 className="mt-2 text-h3 text-fg-strong">Card title</h3>
-              <p className="mt-2 text-body text-fg">16px radius · 24px padding (16 on mobile) · 16px between parts.</p>
-            </div>
-            <div className="rounded-ticket bg-paper p-4 text-on-paper shadow-ticket md:p-6">
-              <p className="text-caption uppercase tracking-caps text-on-paper-muted">Paper ticket</p>
-              <h3 className="mt-2 text-h3">Ticket title</h3>
-              <p className="mt-2 text-body">20px radius · same padding · same gaps.</p>
-            </div>
-            <div className="rounded-card bg-violet p-4 text-on-accent shadow-pop-lg md:p-6">
-              <p className="text-caption uppercase tracking-caps">Pop card</p>
-              <h3 className="mt-2 text-h3">Accent title</h3>
-              <p className="mt-2 text-body">Cards in one row share one height.</p>
-            </div>
-          </div>
-        </Section>
-
-        <Section title="Icons · 16 / 20 / 24">
-          <div className="flex items-end gap-8 text-fg-strong">
-            {(["icon-sm", "icon-md", "icon-lg"] as const).map((c, i) => (
-              <div key={c} className="flex flex-col items-center gap-2">
-                <span className={`material-symbols-outlined ${c}`} aria-hidden="true">movie</span>
-                <span className="text-caption text-muted">{[16, 20, 24][i]}px</span>
+            {[
+              { k: "A · Aperture (recommended)", el: <LogoA />, note: "An \"O\" lens with a lime dot. Unbounded wordmark. Calm, works at 16px as a favicon, fits both looks." },
+              { k: "B · Poster", el: <LogoB />, note: "Anton wordmark with a lime \"azi\" and a pink spotlight dot. Loudest; closest to today." },
+              { k: "C · Tile", el: <LogoC />, note: "Lime app-icon tile with an Anton \"O\" + Sora wordmark. Very app-like, less filmi." },
+            ].map((o) => (
+              <div key={o.k} className="flex flex-col gap-4 rounded-[20px] border border-line bg-card p-6">
+                <p className="text-caption font-semibold text-muted">{o.k}</p>
+                <div className="grid h-24 place-items-center rounded-[12px] bg-bg">{o.el}</div>
+                <p className="text-body text-fg">{o.note}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-caption text-muted">16 inside S buttons and chips · 20 in M buttons and nav · 24 for standalone icon buttons (44px box).</p>
+          <Spec title="Where the logo appears">
+            <ul className="grid gap-1">
+              <li>Sidebar top (mark + wordmark, 20px) · PublicHeader (28px) · OnboardingHeader (mark only) · emails header · favicon and app icon (mark only).</li>
+              <li>Landing hero does not repeat it. Never on the exported resume PDF/DOCX: that goes to recruiters and must look like the candidate&apos;s own.</li>
+            </ul>
+          </Spec>
         </Section>
 
-        <Section title="Motion">
-          <div className="flex flex-wrap gap-4">
-            {[
-              ["duration-fast", "150ms · press, hover, colour"],
-              ["duration-base", "250ms · toggles, fades"],
-              ["duration-slow", "400ms · panels, reveals"],
-              ["motion-spring", "500ms spring · menus, sheets"],
-            ].map(([cls, label]) => (
-              <button
-                key={cls}
-                type="button"
-                className={`group h-control-md rounded-control border border-line bg-card-2 px-6 text-body text-fg transition ease-standard hover:bg-lime hover:text-on-accent ${cls}`}
-              >
-                <span className={`inline-block transition-transform ease-standard group-hover:translate-x-1 ${cls}`}>{label}</span>
-              </button>
+        <Section n={3} title="Shared components">
+          <div className="overflow-hidden rounded-[20px] border border-line bg-card">
+            {COMPONENTS.map((c, i) => (
+              <div key={c.name} className={`grid gap-2 px-6 py-4 md:grid-cols-[180px_1fr_260px] md:gap-6 ${i ? "border-t border-line" : ""}`}>
+                <p className="text-body font-semibold text-fg-strong">{c.name}</p>
+                <p className="text-body text-fg">{c.spec}</p>
+                <p className="text-caption text-muted">Replaces: {c.replaces}</p>
+              </div>
             ))}
           </div>
-          <p className="mt-4 text-caption text-muted">
-            One curve (ease-standard) · no bounce unless the user flicked something · reduced motion turns movement off and keeps colour feedback.
+          <p className="mt-4 text-body text-muted">
+            Glass rule: only the sidebar (and its mobile sheet) is frosted. The top bar, cards, dialogs and the bottom bar stay solid, so
+            there is never glass on glass.
+          </p>
+        </Section>
+
+        <Section n={4} title="Before / after">
+          <div className="flex flex-col gap-16">
+            <BeforeAfter
+              name="Overview"
+              before="08-overview-1440.png"
+              after={<Frame width={1080} label="Overview after: Next up card and checklist"><OverviewAfter /></Frame>}
+              changes={[
+                "One \"Next up\" card with the one main button; everything else is a quiet checklist.",
+                "Readiness is one number; no \"+0\" stats, no fake telemetry.",
+                "The clapperboard is the screen's one theatrical moment, beside the text, never over it.",
+              ]}
+            />
+            <BeforeAfter
+              name="Questions"
+              before="11-questions-1440.png"
+              after={<Frame width={1080} label="Questions after: list and reading pane"><QuestionsAfter /></Frame>}
+              changes={[
+                "Mail-style: list with search and filters on the left, the chosen question on the right.",
+                "Plain labels (\"Why they ask\", \"Your answer\"); raw keys removed.",
+                "\"Step 3 of 5\" matches the sidebar number.",
+              ]}
+            />
+            <BeforeAfter
+              name="Scorecard"
+              before="15-scorecard-1440.png"
+              after={<Frame width={1080} label="Scorecard after: rings summary"><ScorecardAfter /></Frame>}
+              changes={[
+                "Fitness-style rings for Content, Delivery, Structure; overall 7.4 is their average and is the same number on Overview.",
+                "Three plain stat tiles with goals, then top 3 fixes with Drill this.",
+                "One main button: Start Round 2: HR.",
+              ]}
+            />
+          </div>
+        </Section>
+
+        <Section n={5} title="Build order · small groups">
+          <div className="grid gap-4 md:grid-cols-2">
+            {GROUPS.map((g) => (
+              <div key={g.title} className={`rounded-[20px] border bg-card p-6 ${g.done ? "border-lime" : "border-line"}`}>
+                <p className="text-body font-semibold text-fg-strong">{g.title}</p>
+                <ul className="mt-2 grid gap-1 text-body text-fg">
+                  {g.items.map((it) => (
+                    <li key={it}>· {it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-body text-muted">
+            After each group: build, lint, type check, the Playwright tests for those screens, and screenshots at 1440×900 and 1280×800.
+            I stop after each group so you can look.
           </p>
         </Section>
       </div>

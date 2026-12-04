@@ -441,7 +441,7 @@ export default async function CompanyPage({ params }: Props) {
         <div className="bg-card-dark/95 backdrop-blur-md rounded-2xl p-4 shadow-[0_6px_0_0_var(--c-shadow)] flex flex-col sm:flex-row items-center justify-between gap-space-md">
           <Link className="flex items-center gap-space-xs text-on-surface hover:text-primary-fg font-body-md text-body-md font-bold px-4 h-control-md rounded-full bg-surface-container hover:bg-surface-container-high transition-colors" href={stepHref(jobId, "resume")}>
             <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
-            <span>Back: Résumé</span>
+            <span>Back: Resume</span>
           </Link>
           <div className="flex items-center gap-3 text-center flex-wrap justify-center">
             <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>

@@ -12,7 +12,7 @@ import { SceneCast } from "./SceneCast";
 import { ScenePremiere } from "./ScenePremiere";
 import { todayIso, type Failure, type TaskKey, type TaskState } from "./shared";
 
-// All four scenes run for real: read the CV, tailor the résumé, research the company, write the questions.
+// All four scenes run for real: read the CV, tailor the resume, research the company, write the questions.
 const ORDER: TaskKey[] = ["cv", "resume", "company", "questions"];
 const WAITING: Record<TaskKey, TaskState> = { cv: "waiting", resume: "waiting", company: "waiting", questions: "waiting" };
 const RUN = { cv: readCv, resume: tailorResume, company: (id: string) => briefCompany(id), questions: writeQuestions } as const;
@@ -67,7 +67,7 @@ export function Onboarding({
         mark(key, "running");
         const res = await RUN[key](jobId);
         if (!res.ok) {
-          // A résumé run can discover the CV is unreadable; show that on the CV row.
+          // A resume run can discover the CV is unreadable; show that on the CV row.
           const failedKey: TaskKey = res.reason === "cv" && key === "resume" ? "cv" : key;
           const message = res.reason === "site" ? `${res.message} Skip this scene and set their website on the Company page.` : res.message;
           mark(key, "waiting");
@@ -83,7 +83,7 @@ export function Onboarding({
     [jobId],
   );
 
-  /** Skip a failed step; the user can finish it any time on its own page. The CV feeds the résumé, so both skip. */
+  /** Skip a failed step; the user can finish it any time on its own page. The CV feeds the resume, so both skip. */
   function skip(key: TaskKey) {
     setTasks((t) => ({ ...t, [key]: "skipped", ...(key === "cv" ? { resume: "skipped" as const } : {}) }));
     setFailure(null);

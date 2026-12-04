@@ -714,7 +714,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
         </section>
       </div>
 
-      {/* Full screenplay: the live résumé preview (opened from the dock) */}
+      {/* Full screenplay: the live resume preview (opened from the dock) */}
       <section
         aria-labelledby="preview"
         hidden={!showPreview}
@@ -725,7 +725,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
           <h2 id="preview" className="font-headline-md text-headline-md uppercase text-ink-fg tracking-tight leading-none">FULL SCREENPLAY</h2>
           <span className="font-label-caps text-xs text-ink-fg/70 uppercase tracking-caps font-bold">Highlighted lines are your accepted changes</span>
         </div>
-        <article aria-label="Résumé preview" data-testid="resume-preview" className="max-h-[640px] overflow-y-auto rounded-xl bg-doc p-6 font-sans text-sm leading-relaxed text-neutral-900 sm:p-12">
+        <article aria-label="Resume preview" data-testid="resume-preview" className="max-h-[640px] overflow-y-auto rounded-xl bg-doc p-6 font-sans text-sm leading-relaxed text-neutral-900 sm:p-12">
           {final.map((s, si) => (
             <div key={si} className={s.heading === null ? "text-center" : "mt-6"}>
               {s.heading !== null && <h3 className="border-b border-neutral-400 pb-1 text-xs font-bold tracking-caps uppercase">{s.heading}</h3>}

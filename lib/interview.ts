@@ -11,7 +11,7 @@ export type Stage = { title: string; mins: number; desc: string; goal: string; q
 export const PLANS: Record<Round, Stage[]> = {
   1: [
     { title: "Intro", mins: 2, desc: "Warmup & background elevator pitch", goal: "a short self-introduction", q: "Tell me about yourself, in about a minute.", hint: "Present, past, future: what you do now, one proof point, why this role." },
-    { title: "Résumé deep-dive", mins: 6, desc: "The biggest claim on your CV", goal: "the biggest claim on their CV and exactly what they owned", q: "Walk me through a project on your CV you're proudest of. What exactly did you own?", hint: "Start with your part in one sentence. Then the result, with a number." },
+    { title: "Resume deep-dive", mins: 6, desc: "The biggest claim on your CV", goal: "the biggest claim on their CV and exactly what they owned", q: "Walk me through a project on your CV you're proudest of. What exactly did you own?", hint: "Start with your part in one sentence. Then the result, with a number." },
     { title: "Projects", mins: 5, desc: "How you measure what you ship", goal: "how they measure the impact of work they ship", q: "How would you measure whether a new feature is working?", hint: "Name one main metric, one guardrail metric, and how long you'd wait." },
     { title: "Role questions", mins: 5, desc: "Product execution, trade-offs, edge cases", goal: "a realistic trade-off from the job description", q: "Two teams need the same engineer this sprint. How do you decide?", hint: "Say what you'd compare (impact, deadline, risk), then make the call." },
     { title: "Wrap-up", mins: 2, desc: "Reverse questions for Naisha & debrief", goal: "the candidate's own questions about the role", q: "What would you like to ask me about the role?", hint: "Ask one question about how success is measured in the first 90 days." },
@@ -159,7 +159,7 @@ export const DIMENSIONS = [
   { key: "clarity", label: "Clarity" },
   { key: "delivery", label: "Delivery" },
   { key: "confidence", label: "Confidence" },
-  { key: "resume_ownership", label: "Résumé Ownership" },
+  { key: "resume_ownership", label: "Resume Ownership" },
   { key: "company_knowledge", label: "Company Knowledge" },
 ] as const;
 export type DimensionKey = (typeof DIMENSIONS)[number]["key"];

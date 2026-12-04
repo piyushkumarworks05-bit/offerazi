@@ -20,7 +20,7 @@ export async function readCv(jobId: string): Promise<StepResult> {
   return res.ok ? { ok: true } : res;
 }
 
-/** "Résumé tailored": runs the AI edit (reads the CV first if needed). */
+/** "Resume tailored": runs the AI edit (reads the CV first if needed). */
 export async function tailorResume(jobId: string, opts: { again?: boolean } = {}): Promise<StepResult> {
   const user = await getUser();
   if (!user || !isId(jobId)) return SESSION_ENDED;

@@ -13,7 +13,7 @@ type Review = { feedback: Feedback; answer: string };
 const FILTERS: { key: Filter; label: string }[] = [
   { key: "all", label: "All" },
   { key: "role", label: "Role" },
-  { key: "resume", label: "Résumé" },
+  { key: "resume", label: "Resume" },
   { key: "behavioural", label: "Behavioural" },
   { key: "company", label: "Company" },
   { key: "todo", label: "Not practised" },

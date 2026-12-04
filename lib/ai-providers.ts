@@ -88,7 +88,7 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
 /** One stop on a route: a provider and which of its models to use. */
 export type Step = { provider: ProviderId; tier: Tier };
 
-/** SMART = résumé, company brief, questions, scorecard. FAST = interview turns, practice feedback. */
+/** SMART = resume, company brief, questions, scorecard. FAST = interview turns, practice feedback. */
 export const ROUTES: Record<Tier, Step[]> = {
   smart: [
     { provider: "gemini", tier: "smart" },

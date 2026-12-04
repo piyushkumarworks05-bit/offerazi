@@ -39,7 +39,7 @@ export async function ensureCvText(supabase: Sb, job: JobRow): Promise<StepResul
 
 /* ───────────── step 2: tailor ───────────── */
 
-const SYSTEM = `You are the résumé editor inside Offerazi, an interview-prep app for job seekers in India.
+const SYSTEM = `You are the resume editor inside Offerazi, an interview-prep app for job seekers in India.
 You tailor a candidate's CV to one job description.
 
 HARD RULES (breaking any of them makes the whole answer useless):
@@ -109,7 +109,7 @@ type Saved = {
   audit: { linesChecked: number; discarded: number };
 };
 
-/** Reads a saved résumé result into typed data (jsonb columns). */
+/** Reads a saved resume result into typed data (jsonb columns). */
 export function readResult(row: Database["public"]["Tables"]["resume_results"]["Row"]) {
   const parsed = (row.parsed_resume ?? {}) as unknown as Partial<Pick<Saved, "sections" | "audit">>;
   const data = {
@@ -137,7 +137,7 @@ async function waitForOtherRun(supabase: Sb, jobId: string): Promise<StepResult 
   return null;
 }
 
-/** Reads the CV if needed, then tailors the résumé. Safe to call again (refresh, retry). */
+/** Reads the CV if needed, then tailors the resume. Safe to call again (refresh, retry). */
 export async function runTailoring(supabase: Sb, jobId: string, opts: { force?: boolean } = {}): Promise<StepResult> {
   const { data: job } = await supabase.from("jobs").select("*").eq("id", jobId).maybeSingle();
   if (!job) return { ok: false, message: "We couldn't find this job.", reason: "other" };
@@ -216,7 +216,7 @@ export async function runTailoring(supabase: Sb, jobId: string, opts: { force?: 
 /** Saves the user's accept/reject/answer/skill choices and the recomputed scores. */
 export async function saveChoices(supabase: Sb, jobId: string, input: Choices) {
   const { data: row } = await supabase.from("resume_results").select("*").eq("job_id", jobId).maybeSingle();
-  if (!row || row.status !== "done") return { ok: false as const, message: "Tailor your résumé first." };
+  if (!row || row.status !== "done") return { ok: false as const, message: "Tailor your resume first." };
   const r = readResult(row);
   const ids = new Set(r.changes.map((c) => c.id));
   const skillNames = new Set(r.missing.map((m) => m.skill));

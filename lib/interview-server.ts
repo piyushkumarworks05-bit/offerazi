@@ -110,7 +110,7 @@ export async function nextTurn(supabase: Sb, interviewId: string, transcript: Tu
       timeoutMs: 15_000,
       system: TURN_SYSTEM,
       user: `Role: ${job.role_title} at ${job.company_name}
-Round ${round}: ${round === 1 ? "role and résumé" : "HR and culture"}
+Round ${round}: ${round === 1 ? "role and resume" : "HR and culture"}
 Current stage: ${plan[stage].title} (goal: ${plan[stage].goal})
 ${isLast ? "This is the last stage." : `Next stage: ${nextStage.title}. Its opening question: "${nextStage.q}"`}
 ${mustMove ? "Time is up for this stage: you MUST move on now." : `Answers in this stage so far: ${answersHere}.`}

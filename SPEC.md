@@ -5,11 +5,13 @@ You are building **Offerazi** (Offer + Paparazzi), a real, working web app, not 
 It prepares ONE candidate for ONE specific job, end to end:
 - **Input:** their CV, the job description and the company's website.
 - **Output:**
-  - a tailored résumé
+  - a tailored resume
   - a company brief
   - likely interview questions with practice and feedback
   - two AI mock interviews with an AI interviewer named **Naisha** (Round 1 role, Round 2 HR)
   - a scorecard with fixes
+
+**Spelling:** always "Resume" (plain English, no accents) in every screen, email, export file name, test and doc. Never "Résumé".
 
 **Preparation only.** Nothing runs during a real interview.
 
@@ -61,7 +63,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
   - Retry once on failure, with a timeout.
   - A clear user-facing error if it still fails ("Naisha's stuck in traffic. Try again.").
   - Never call the AI from the browser. The key stays on the server.
-- **Model use:** SMART for résumé, company brief, questions and scorecard. FAST for live interview turns and practice feedback.
+- **Model use:** SMART for resume, company brief, questions and scorecard. FAST for live interview turns and practice feedback.
 
 ---
 
@@ -99,7 +101,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 - **Step 2, "When's the premiere?":** interview date (date picker or "Not scheduled yet"). This drives the "Premiere in X days" sticker.
 - **Step 3, "Building your prep":** a live progress screen that REALLY runs the jobs in the background:
   - CV read ✓
-  - Résumé tailored ✓
+  - Resume tailored ✓
   - Company researched ✓
   - Questions found ✓
   - Each tick appears when its job actually finishes. Show a friendly retry if one fails; the user can continue anyway.
@@ -110,7 +112,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 - **Sidebar:**
   - Logo · "+ Add a job" (→ `/app/new`)
   - MY JOBS: the user's real jobs, click to switch
-  - PREP STEPS: Overview, Résumé, Company, Questions, Mock interview, Scorecard, with the current step highlighted and done steps ticked
+  - PREP STEPS: Overview, Resume, Company, Questions, Mock interview, Scorecard, with the current step highlighted and done steps ticked
   - The user's name at the bottom
 - **TopBar:**
   - page title
@@ -120,7 +122,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 - **Footer:** "← Back: [previous step]" and "Next: [next step] →".
 - **Locking:** everything is open except the Scorecard, which is locked (tooltip "Finish a mock round first") until a round is completed.
 - **Progress:** opening a step marks it in_progress. The step's main action marks it done.
-- **Overview readiness %:** résumé done 20, company read 15, ≥10 questions practised 25, Round 1 done 20, Round 2 done 20. It always matches the sidebar.
+- **Overview readiness %:** resume done 20, company read 15, ≥10 questions practised 25, Round 1 done 20, Round 2 done 20. It always matches the sidebar.
 
 ---
 
@@ -137,7 +139,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
   - questions practised / total
 - "Continue" goes to the next unfinished step.
 
-**Résumé (tailoring).**
+**Resume (tailoring).**
 - **AI compares the CV text with the JD and returns:**
   - ATS match before → after
   - keyword coverage before → after
@@ -148,7 +150,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
   - If a change needs a number, show a question card ("By how much? Add the number.") with an input instead of making one up.
   - Missing skills come with "I have this → add it" and "I don't", and are only added when the user confirms.
 - Accept / Reject per change, plus Accept all. Counter: "12 of 15 accepted".
-- Preview the final résumé. **Export PDF and DOCX** (a clean, ATS-friendly single-column layout, not the filmi style).
+- Preview the final resume. **Export PDF and DOCX** (a clean, ATS-friendly single-column layout, not the filmi style).
 - "Mark done" = at least one change accepted, or "Looks good" clicked.
 
 **Company brief.**
@@ -164,7 +166,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 **Questions (bank + practice).**
 - **AI generates 40 questions:** 15 role, 10 from the CV, 8 behavioural, 7 company. Each has "Why they ask this".
 - **Source labels must be honest:** "From your CV", "Role-specific", "Behavioural", "Company-specific". Do NOT label anything "Reported" or "Asked here before" unless it comes from a real cited source. Today there is none, so don't use those labels. Update the Stitch copy accordingly.
-- Filters: All · Role · Résumé · Behavioural · Company · Not practised.
+- Filters: All · Role · Resume · Behavioural · Company · Not practised.
 - **Practice panel:** answer box (typing, or voice via the browser's speech-to-text) → "Get feedback".
   - **AI returns:**
     - Content /10, Structure /10 and Specifics /10
@@ -179,7 +181,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
   - Naisha's tile: a calm still illustration with a gentle "speaking" indicator. The interview is voice only: Naisha asks each question out loud and the user answers out loud (or types). No camera is used.
   - Live captions.
   - Timer (20:00 for Round 1, 15:00 for Round 2).
-  - Plan panel: Intro → Résumé deep-dive → Projects → Role questions → Wrap-up (Round 2: Intro → Motivation → Behavioural → Culture fit → Salary/notice → Wrap-up).
+  - Plan panel: Intro → Resume deep-dive → Projects → Role questions → Wrap-up (Round 2: Intro → Motivation → Behavioural → Culture fit → Salary/notice → Wrap-up).
   - Controls: Mic, Camera, Repeat question, Hint (1 left), End round.
 - **How a turn works:**
   1. Naisha speaks: text-to-speech with a warm Indian-English female voice if available.
@@ -203,7 +205,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
   - filler word counts ("basically", "like", "actually", "umm", "you know")
   - long pauses (> 4 s)
   - average answer length vs the 90 s target
-- **The AI scores 7 dimensions /10:** Content, Structure, Clarity, Delivery, Confidence, Résumé ownership, Company knowledge. Each comes with one real timestamped quote.
+- **The AI scores 7 dimensions /10:** Content, Structure, Clarity, Delivery, Confidence, Resume ownership, Company knowledge. Each comes with one real timestamped quote.
 - **Inconsistencies:** compare what was said with the CV text (e.g. "You said team of 5, your CV says 8").
 - **Top 3 fixes:** each with "Drill this", which creates practice questions.
 - **Director's Cut:** the weakest answer next to a better version with the same facts (max 2 shown).
@@ -227,7 +229,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 - No dead buttons or links. Everything goes somewhere real.
 - Loading skeletons, empty states and error states on every data screen. Long AI jobs show progress, never a frozen screen.
 - **Forms:** labels above fields, validation on blur, kind error messages, buttons disabled while submitting, no double submits.
-- Toasts for success and failure. Browser tab titles per page ("Résumé · Paisa Labs · Offerazi").
+- Toasts for success and failure. Browser tab titles per page ("Resume · Paisa Labs · Offerazi").
 - **Responsive:** 1440px desktop first, works at 390px (the sidebar becomes a slide-out menu). Nothing overflows.
 - Keyboard and focus rings work. Reduced-motion respected.
 - **Secrets only on the server.** RLS on every table. CVs are private.
@@ -237,7 +239,7 @@ The Supabase MCP is connected to Claude Code. Use it to create the tables, polic
 
 ## 5. Milestones (stop after each, report, wait for "go")
 1. **Shell + auth + flow:** all pages from Stitch, routing, Supabase auth, the upload → signup → onboarding (with simulated progress) → app flow, sidebar/topbar/footer, locking, progress, settings, 404. Sample data only inside the screens.
-2. **CV + Résumé:** CV text extraction, résumé tailoring with the no-invention rule, accept/reject, PDF/DOCX export. Onboarding step 3 now runs this for real.
+2. **CV + Resume:** CV text extraction, resume tailoring with the no-invention rule, accept/reject, PDF/DOCX export. Onboarding step 3 now runs this for real.
 3. **Company brief + Questions + Practice:** website fetching with sources, the honest question bank, practice feedback, the weak-spot loop.
 4. **Mock interview (voice) + Scorecard:** Naisha's voice rounds 1 and 2, transcripts, scorecard maths + AI, the receipt, Overview using real numbers everywhere.
 5. **Polish:** the Pro look + Filmi/Pro switch + light/dark for Pro, mobile pass, final full test.

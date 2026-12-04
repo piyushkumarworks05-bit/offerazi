@@ -5,7 +5,7 @@ import { Onboarding } from "./Onboarding";
 
 export const metadata: Metadata = { title: "Setting up your prep" };
 
-// Step 3 reads the CV and runs the AI résumé edit, which can take a minute or two.
+// Step 3 reads the CV and runs the AI resume edit, which can take a minute or two.
 export const maxDuration = 300;
 
 export default async function OnboardingPage({ params }: { params: Promise<{ jobId: string }> }) {

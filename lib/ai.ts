@@ -30,7 +30,7 @@ export type AiTask = "tailor_resume" | "company_brief" | "questions" | "practice
 type AiCall<T> = {
   /** Which job this is (used for logs and by the test-mode AI). */
   task: AiTask;
-  /** SMART for résumé, brief, questions, scorecard. FAST for live turns and practice feedback. */
+  /** SMART for resume, brief, questions, scorecard. FAST for live turns and practice feedback. */
   model: Tier;
   system: string;
   user: string;

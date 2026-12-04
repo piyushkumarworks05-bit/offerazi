@@ -17,6 +17,10 @@ test.afterAll(async () => {
 
 async function finishOnboarding(page: Page) {
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
+  // The company is guessed from careers.paisalabs.in: never "Careers", never "CONFIRMED".
+  await expect(page.getByLabel("Company name")).toHaveValue("Paisalabs");
+  await expect(page.getByText("We read this from your link — check it")).toBeVisible();
+  await expect(page.getByText(/CONFIRMED/)).toHaveCount(0);
   await page.getByLabel("Role title").fill("Product Analyst");
   await page.getByLabel("Company name").fill("Paisa Labs");
   await page.getByRole("button", { name: /wrap on casting/i }).click();
@@ -49,11 +53,11 @@ test("prep steps: mark done updates readiness; scorecard is locked", async ({ pa
   await expect(page).toHaveURL(/\/overview$/);
 
   await page.goto(`${jobUrl}/resume`);
-  await expect(page.getByTestId("topbar-title")).toHaveText(/Résumé/i);
+  await expect(page.getByTestId("topbar-title")).toHaveText(/Resume/i);
   await page.getByRole("button", { name: /^Accept Stub$/ }).first().click();
   await expect(page.getByTestId("accepted-count")).toHaveText(/1 of 3 accepted/i);
   await page.getByRole("button", { name: /Looks good/i }).click();
-  await expect(page.getByText("Résumé done")).toBeVisible();
+  await expect(page.getByText("Resume done")).toBeVisible();
 
   await page.goto(`${jobUrl}/overview`);
   await expect(page.getByTestId("overview-readiness")).toHaveText("20%");

@@ -296,7 +296,7 @@ export default async function OverviewPage({ params }: Props) {
             <div className="my-2 flex flex-col gap-1">
               <div className="font-headline-md text-headline-md sm:text-3xl leading-tight uppercase tracking-tight font-normal text-primary-fg" style={CARD_TEXT_STYLE}>
                 {weakSpots === null ? (
-                  "RÉSUMÉ NOT SCANNED YET."
+                  "RESUME NOT SCANNED YET."
                 ) : (
                   <>
                     <span data-testid="overview-card-warning">{weakSpots}</span> WEAK SPOT{weakSpots === 1 ? "" : "S"}. {weakSpots > 0 ? "STILL IGNORING?" : "CLEAN TAKE."}
@@ -305,7 +305,7 @@ export default async function OverviewPage({ params }: Props) {
               </div>
               <p className="font-body-md text-body-md text-ink-fg/90 font-medium leading-snug">
                 {weakSpots === null
-                  ? "Tailor your résumé to find the JD skills your CV doesn't show."
+                  ? "Tailor your resume to find the JD skills your CV doesn't show."
                   : weak.length > 0
                     ? `${weak.slice(0, 2).map((w) => w.skill).join(" & ")} flagged as shaky.`
                     : "Every JD skill shows up on your CV."}
@@ -313,7 +313,7 @@ export default async function OverviewPage({ params }: Props) {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
               <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 bg-ink text-primary-fg group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
-                <span>{weakSpots === null ? "Tailor my résumé" : "Drill them"}</span>
+                <span>{weakSpots === null ? "Tailor my resume" : "Drill them"}</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
               <span className="font-mono text-xs text-ink-fg font-semibold uppercase tracking-caps">
@@ -328,7 +328,7 @@ export default async function OverviewPage({ params }: Props) {
             className="group relative flex flex-col justify-between bg-gold text-ink-fg rounded-xl p-6 sm:p-space-md min-h-[175px] h-full shadow-[0_3px_0_0_var(--c-shadow)] hover:-translate-y-1 hover:shadow-[0_8px_0_0_var(--c-shadow)] hover:rotate-1 active:translate-y-0.5 active:shadow-[0_2px_0_0_var(--c-shadow)] transition-all cursor-pointer border border-black-edge overflow-hidden"
           >
             <div className="flex items-center justify-between border-b border-dashed border-ink-edge/20 pb-2">
-              <span className="font-label-caps text-label-caps uppercase tracking-caps text-ink-fg font-bold">RÉSUMÉ GLOW-UP</span>
+              <span className="font-label-caps text-label-caps uppercase tracking-caps text-ink-fg font-bold">RESUME GLOW-UP</span>
               <span className="font-sticker-label text-sticker-label bg-ink text-gold-fg px-2 py-1 rounded -rotate-2 group-hover:rotate-0 uppercase tracking-caps font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.3)] transition-transform">
                 {tailored ? "VERIFIED" : "PENDING"}
               </span>
@@ -349,12 +349,12 @@ export default async function OverviewPage({ params }: Props) {
                 </span>
               </div>
               <p className="font-body-md text-body-md text-ink-fg/90 font-semibold leading-snug">
-                {tailored ? `ATS score, after edits for ${company} keywords` : "ATS score appears once your résumé is tailored"}
+                {tailored ? `ATS score, after edits for ${company} keywords` : "ATS score appears once your resume is tailored"}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
               <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 bg-ink text-primary-fg group-hover:bg-black/90 px-4 py-2 rounded-lg font-body-sm text-body-sm font-bold shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all pointer-events-none">
-                <span>Open résumé</span>
+                <span>Open resume</span>
                 <span aria-hidden className="material-symbols-outlined icon-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
               </span>
               <span className="font-mono text-xs text-ink-fg/70 font-semibold uppercase tracking-caps">ATS MATCH: {tailored ? `${atsAfter}%` : "–"}</span>

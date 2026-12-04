@@ -4,7 +4,7 @@ export type StepStatus = "not_started" | "in_progress" | "done";
 
 export const STEP_META: Record<Step, { label: string; title: string; icon: string }> = {
   overview: { label: "Overview", title: "Overview", icon: "space_dashboard" },
-  resume: { label: "Résumé", title: "Résumé", icon: "description" },
+  resume: { label: "Resume", title: "Resume", icon: "description" },
   company: { label: "Company", title: "Company brief", icon: "apartment" },
   questions: { label: "Questions", title: "Questions", icon: "quiz" },
   interview: { label: "Mock interview", title: "Mock interview", icon: "videocam" },
@@ -46,12 +46,12 @@ export type ReadinessInput = {
 };
 
 /**
- * Readiness % (spec): résumé done 20, company read 15, questions 25, Round 1 20, Round 2 20.
+ * Readiness % (spec): resume done 20, company read 15, questions 25, Round 1 20, Round 2 20.
  * The sidebar and the Overview both use this, so they always match.
  */
 export function readiness({ progress, round1Done, round2Done }: ReadinessInput) {
   const parts = [
-    { key: "resume", label: "Résumé tailored", weight: 20, done: progress.resume === "done" },
+    { key: "resume", label: "Resume tailored", weight: 20, done: progress.resume === "done" },
     { key: "company", label: "Company brief read", weight: 15, done: progress.company === "done" },
     { key: "questions", label: "Questions practised", weight: 25, done: progress.questions === "done" },
     { key: "round1", label: "Mock Round 1", weight: 20, done: round1Done },

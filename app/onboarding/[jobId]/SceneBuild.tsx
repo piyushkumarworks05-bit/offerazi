@@ -94,14 +94,14 @@ export function SceneBuild(p: Props) {
 
   const rows: Row[] = [
     { key: "cv", label: "CV ANALYSIS", done: "VERIFIED" },
-    { key: "resume", label: "RÉSUMÉ REWRITE", done: "READY" },
+    { key: "resume", label: "RESUME REWRITE", done: "READY" },
     { key: "company", label: `${COMPANY} INTEL`, done: "FILED" },
     { key: "questions", label: "LIKELY QUESTIONS", done: "ARMED" },
   ];
 
   const phrases = [
     "Reading your CV. Inventing nothing. Mild candidate anxiety detected.",
-    `Rewriting your résumé for ${p.company}. Every line comes from your CV.`,
+    `Rewriting your resume for ${p.company}. Every line comes from your CV.`,
     `Reading ${p.company}'s own website. Every fact gets a source.`,
     "Writing 40 likely questions. Likely, not leaked.",
     "Polishing STAR pitch deck with Main-Character cinematic confidence.",

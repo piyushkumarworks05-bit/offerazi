@@ -14,7 +14,7 @@ type Props = { params: Promise<{ jobId: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { jobId } = await params;
-  return { title: await stepTitle(jobId, "Résumé") };
+  return { title: await stepTitle(jobId, "Resume") };
 }
 
 export default async function ResumePage({ params }: Props) {
@@ -35,7 +35,7 @@ export default async function ResumePage({ params }: Props) {
         <div className="flex items-center justify-between flex-wrap gap-space-sm">
           <div className="inline-flex items-center gap-2 bg-surface-container-high px-space-md py-2 rounded-full flex-wrap">
             <span aria-hidden className="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
-            <span className="font-label-caps text-label-caps uppercase text-lime-fg tracking-caps">STEP 1 OF 5 • RÉSUMÉ OPTIMIZER</span>
+            <span className="font-label-caps text-label-caps uppercase text-lime-fg tracking-caps">STEP 1 OF 5 • RESUME OPTIMIZER</span>
             <span aria-hidden className="text-outline text-xs">/</span>
             <span className="font-body-sm text-body-sm text-on-surface-variant font-semibold uppercase">
               {company} ({role})
@@ -50,7 +50,7 @@ export default async function ResumePage({ params }: Props) {
         <div className="relative bg-surface-container-low border-2 border-primary-edge/30 hover:border-primary-edge p-6 rounded-2xl shadow-[0_6px_0_0_var(--c-shadow)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.8)] transition-all duration-fast hover:-translate-y-1.5 flex flex-col gap-4 overflow-hidden group">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-sticker-label text-xs bg-pink text-ink-fg px-3 py-1 rounded shadow-[0_2px_0_0_var(--c-shadow)] uppercase font-bold tracking-caps -rotate-1 inline-block">UNFILTERED TRUTH ENGINE</span>
-            <span className="font-label-caps text-xs text-outline uppercase tracking-caps font-mono">• CINEMA-GRADE RÉSUMÉ OPTIMIZER</span>
+            <span className="font-label-caps text-xs text-outline uppercase tracking-caps font-mono">• CINEMA-GRADE RESUME OPTIMIZER</span>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex-1 min-w-0">
@@ -103,7 +103,7 @@ export default async function ResumePage({ params }: Props) {
       )}
 
       <StitchStepFooter jobId={jobId} step="resume" scorecardUnlocked={ctx.scorecardUnlocked}>
-        {ready && <StitchMarkDone jobId={jobId} step="resume" done={ctx.progress.resume === "done"} label="Looks good" doneLabel="Résumé done" />}
+        {ready && <StitchMarkDone jobId={jobId} step="resume" done={ctx.progress.resume === "done"} label="Looks good" doneLabel="Resume done" />}
       </StitchStepFooter>
     </div>
   );

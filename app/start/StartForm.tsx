@@ -361,7 +361,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 </div>
 {/* 5 Horizontal Cinema Ticket Stubs */}
 <div className="grid grid-cols-2 md:grid-cols-5 gap-space-md">
-{/* STUB 1: Tailored Résumé */}
+{/* STUB 1: Tailored Resume */}
 <div className="relative bg-paper text-ink-fg rounded-lg p-space-md flex flex-col justify-between overflow-hidden shadow-lg transform hover:-translate-y-1 transition-transform">
 {/* Punch Hole Notch */}
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink"></div>
@@ -370,7 +370,7 @@ export function StartForm({ userId }: { userId: string | null }) {
 <span className="font-label-caps text-label-caps text-pink-deep-fg font-bold">STUB #01</span>
 <span className="material-symbols-outlined text-ink-fg icon-sm">description</span>
 </div>
-<p className="font-headline-md text-headline-md text-ink-fg leading-tight uppercase mb-1">TAILORED RÉSUMÉ</p>
+<p className="font-headline-md text-headline-md text-ink-fg leading-tight uppercase mb-1">TAILORED RESUME</p>
 <p className="font-body-sm text-body-sm text-ink-fg/70">ATS-bulletproof &amp; punchy</p>
 </div>
 {/* Barcode Graphic */}

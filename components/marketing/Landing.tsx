@@ -261,7 +261,7 @@ export function Landing() {
               WE GO FULL PAPARAZZI
             </h3>
 <p className="font-sora text-ink-fg/90 text-base leading-relaxed mb-6">
-              Résumé rewrite mapped 1:1 to hiring manager KPIs. Dossier on the founders, tech stack, leaked questions, and dirty laundry.
+              Resume rewrite mapped 1:1 to hiring manager KPIs. Dossier on the founders, tech stack, leaked questions, and dirty laundry.
             </p>
 </div>
 <div>
@@ -724,7 +724,7 @@ export function Landing() {
 <span className="text-xs font-sora text-ink-fg/60">Forever free preview</span>
 </div>
 <ul className="space-y-3 font-sora text-xs text-ink-fg/90">
-<li className="flex items-center gap-2">✓ Résumé STAR alignment audit</li>
+<li className="flex items-center gap-2">✓ Resume STAR alignment audit</li>
 <li className="flex items-center gap-2">✓ 10 curated interview questions</li>
 <li className="flex items-center gap-2">✓ 1 short voice drill trial</li>
 <li className="flex items-center gap-2 text-ink-fg/40 line-through">Company intelligence brief</li>
@@ -752,7 +752,7 @@ export function Landing() {
 </div>
 <ul className="space-y-3 font-sora text-xs font-semibold text-ink-fg">
 <li className="flex items-center gap-2">✓ 1 Specific Role: 100% Tailored</li>
-<li className="flex items-center gap-2">✓ Complete Résumé Overhaul (STAR)</li>
+<li className="flex items-center gap-2">✓ Complete Resume Overhaul (STAR)</li>
 <li className="flex items-center gap-2">✓ 8-Page Confidential Company Dossier</li>
 <li className="flex items-center gap-2">✓ 2 Full Mock Rounds with Naisha</li>
 <li className="flex items-center gap-2">✓ Box Office Roast Receipt &amp; Verdict</li>
@@ -843,7 +843,7 @@ export function Landing() {
 {/* Question 2 */}
 <div className="bg-paper/5 border border-paper-edge/10 rounded-2xl p-6 transition hover:border-limeAccent/50">
 <h3 className="font-sora font-bold text-white-fg text-lg flex items-center justify-between">
-<span>Will you add fake stuff to my résumé?</span>
+<span>Will you add fake stuff to my resume?</span>
 <span className="text-pinkAccent-fg font-anton text-xl">✦</span>
 </h3>
 <p className="font-sora text-paper-fg/70 text-sm sm:text-base mt-2 leading-relaxed">

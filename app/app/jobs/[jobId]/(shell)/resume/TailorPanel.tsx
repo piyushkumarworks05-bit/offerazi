@@ -7,7 +7,7 @@ import { ReplaceCv } from "@/components/app/ReplaceCv";
 
 const STAGES = ["Reading your CV", "Pulling the job's keywords", "Rewriting your lines", "Checking nothing is invented"];
 
-/** Shown until the tailored résumé exists: start it, watch progress, or recover from an error. */
+/** Shown until the tailored resume exists: start it, watch progress, or recover from an error. */
 export function TailorPanel({
   jobId,
   status,
@@ -128,7 +128,7 @@ export function TailorPanel({
           <p className="mt-3 font-body-md text-body-md text-on-surface-variant">We&apos;ll match your CV to this job and suggest 10 to 15 changes. You approve every one.</p>
           <button type="button" onClick={run} className={`${lime} mt-6`}>
             <span aria-hidden className="material-symbols-outlined icon-md font-bold">auto_fix_high</span>
-            <span>Tailor my résumé</span>
+            <span>Tailor my resume</span>
           </button>
         </div>
       )}
