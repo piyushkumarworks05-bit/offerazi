@@ -23,11 +23,11 @@ export function FieldShell({ label, error, hint, tone = "dark", optional, classN
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <label
           htmlFor={id}
-          className={cn("font-label-caps text-label-caps uppercase", tone === "paper" ? "text-on-paper" : "text-on-surface")}
+          className={cn("font-sans text-sm font-semibold", tone === "paper" ? "text-on-paper" : "text-fg")}
         >
           {label}
           {optional && (
-            <span className={cn("ml-1 font-body-sm text-body-sm normal-case", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant")}>
+            <span className={cn("ml-1 font-normal", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant")}>
               (optional)
             </span>
           )}
@@ -36,12 +36,12 @@ export function FieldShell({ label, error, hint, tone = "dark", optional, classN
       </div>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className={cn("flex items-start gap-1 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-red-ink" : "text-pink-fg")}>
+        <p id={`${id}-error`} role="alert" className={cn("flex items-start gap-1.5 font-sans text-sm", tone === "paper" ? "text-red-ink" : "text-danger")}>
           <Icon name="error" className="mt-px icon-sm" />
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className={cn("font-body-sm text-body-sm", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant")}>
+        <p id={`${id}-hint`} className={cn("font-sans text-sm", tone === "paper" ? "text-on-paper-muted" : "text-on-surface-variant")}>
           {hint}
         </p>
       ) : null}
@@ -53,12 +53,12 @@ export function fieldClasses(tone: "dark" | "paper", invalid: boolean) {
   // Stitch fields: no border, filled surface, lighter fill on focus. The thin lime ring is only
   // for keyboard users (visible focus is a must-have).
   return cn(
-    "w-full rounded-field px-4 font-body-md text-body-lg outline-none transition-colors duration-fast",
-    "focus-visible:ring-2 focus-visible:ring-lime/60",
+    "w-full rounded-field border px-4 font-sans text-base outline-none transition-colors duration-fast ease-standard",
+    "focus-visible:ring-2 focus-visible:ring-action/60",
     tone === "paper"
-      ? "bg-white text-on-paper placeholder:text-on-paper-muted/70 border-2 border-paper-line"
-      : "bg-surface-container text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high",
-    invalid && (tone === "paper" ? "border-red-ink" : "ring-2 ring-pink/70"),
+      ? "border-paper-line bg-white text-on-paper placeholder:text-on-paper-muted/70 focus:border-on-paper-muted"
+      : "border-line bg-card-2 text-fg placeholder:text-muted/70 focus:border-muted",
+    invalid && (tone === "paper" ? "border-red-ink" : "border-danger"),
   );
 }
 
@@ -169,7 +169,7 @@ export function Checkbox({
   const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className={cn("flex cursor-pointer select-none items-start gap-3 font-body-sm text-body-sm", tone === "paper" ? "text-on-paper" : "text-on-surface-variant")}>
+      <label htmlFor={id} className={cn("flex cursor-pointer select-none items-start gap-3 font-sans text-sm", tone === "paper" ? "text-on-paper" : "text-muted")}>
         <input
           id={id}
           type="checkbox"
@@ -178,12 +178,12 @@ export function Checkbox({
           onBlur={onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-0.5 size-4 shrink-0 cursor-pointer rounded accent-lime"
+          className="mt-0.5 size-4 shrink-0 cursor-pointer rounded accent-[var(--color-action)]"
         />
         <span>{children}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} role="alert" className={cn("pl-8 font-body-sm text-body-sm font-semibold", tone === "paper" ? "text-red-ink" : "text-pink-fg")}>
+        <p id={`${id}-error`} role="alert" className={cn("pl-7 font-sans text-sm", tone === "paper" ? "text-red-ink" : "text-danger")}>
           {error}
         </p>
       )}

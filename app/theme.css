@@ -494,18 +494,29 @@
   --text-display--line-height: var(--lh-display);
   --text-display--letter-spacing: 0.01em;
   --text-display--font-weight: 400;
-  --text-h1: var(--ts-h1);
-  --text-h1--line-height: var(--lh-h1);
+  /* Step 2 scale: H1 is the filmi page title (Anton); H2/H3 are plain Sora. */
+  --text-h1: var(--ds-h1);
+  --text-h1--line-height: var(--ds-lh-h1);
   --text-h1--letter-spacing: 0.01em;
   --text-h1--font-weight: 400;
-  --text-h2: var(--ts-h2);
-  --text-h2--line-height: var(--lh-h2);
-  --text-h2--letter-spacing: 0.01em;
-  --text-h2--font-weight: 400;
-  --text-h3: var(--ts-h3);
-  --text-h3--line-height: var(--lh-h3);
+  --text-h2: 24px;
+  --text-h2--line-height: 32px;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 700;
+  --text-h3: 18px;
+  --text-h3--line-height: 26px;
   --text-h3--letter-spacing: -0.01em;
-  --text-h3--font-weight: 700;
+  --text-h3--font-weight: 600;
+  /* Numbers: scores and stats only (Unbounded 700, tabular). text-stat-xl / text-stat / text-stat-s */
+  --text-stat-xl: 64px;
+  --text-stat-xl--line-height: 68px;
+  --text-stat-xl--font-weight: 700;
+  --text-stat: 48px;
+  --text-stat--line-height: 52px;
+  --text-stat--font-weight: 700;
+  --text-stat-s: 24px;
+  --text-stat-s--line-height: 32px;
+  --text-stat-s--font-weight: 700;
   --text-body-l: 16px;
   --text-body-l--line-height: 24px;
   --text-body-l--letter-spacing: 0;
@@ -530,7 +541,7 @@
   --spacing-tap: 44px;                      /* min-h-tap / min-w-tap: smallest touch target */
   --spacing-control-sm: 36px;               /* h-control-sm (+ tap-target hit area) */
   --spacing-control-md: 44px;               /* h-control-md: default button + chip hit size */
-  --spacing-control-lg: 56px;               /* h-control-lg: the one hero CTA per page */
+  --spacing-control-lg: 52px;               /* h-control-lg: the one hero CTA per page */
   --spacing-field: 48px;                    /* h-field: every text input */
   --spacing-chip: 32px;                     /* h-chip (+ tap-target hit area) */
   --spacing-tag: 24px;                      /* h-tag: non-clickable sticker/tag */
@@ -543,13 +554,22 @@
   /* RADII (component shape) */
   --radius-control: 9999px;      /* buttons + interactive chips: pill */
   --radius-tag: 0.375rem;        /* 6px: stickers and tags */
+  --radius-panel: 1.25rem;       /* 20px: Step 2 cards, sidebar, dialogs (rounded-panel) */
   /* field 12px, card 16px, ticket 20px are defined above and kept */
 
-  /* MOTION: one curve, three durations, one spring (menus, sheets, popovers) */
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* COLOUR ROLES (Step 2). Name the job, not the hue; Pro re-points the --c-* values. */
+  --color-action: var(--c-lime);        /* the one main button, done ticks, progress */
+  --color-on-action: var(--c-on-accent);
+  --color-check: var(--c-gold);         /* "check this": guessed data, warnings */
+  --color-moment: var(--c-pink);        /* the one theatrical moment per screen */
+  --color-link: var(--c-sky);           /* links, focus ring */
+  --color-panel: var(--c-card);         /* solid cards, top bar, dialogs */
+
+  /* MOTION: one press (scale 0.97), one curve (strong ease-out), three durations. */
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
   /* Plain `transition` / `transition-*` classes default to the fast speed and the one curve. */
-  --default-transition-duration: 150ms;
-  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-spring: linear(0, 0.097, 0.282, 0.466, 0.619, 0.736, 0.821, 0.881, 0.921, 0.949, 0.967, 0.979, 0.986, 0.991, 0.995, 0.997, 0.998, 0.999, 0.999, 0.999, 1);
 }
 
@@ -560,10 +580,11 @@
   --ts-h2: 28px;       --lh-h2: 32px;
   --ts-h3: 18px;       --lh-h3: 24px;
   --page-gutter: 16px;
+  --ds-h1: 32px;       --ds-lh-h1: 36px;
 
-  --dur-fast: 150ms;   /* press, hover, colour changes */
-  --dur-base: 250ms;   /* toggles, fades, small moves */
-  --dur-slow: 400ms;   /* panels, page-level reveals */
+  --dur-fast: 120ms;   /* press, hover, colour changes */
+  --dur-base: 200ms;   /* toggles, popovers, toasts */
+  --dur-slow: 320ms;   /* sheets, sidebar sheet, page reveals */
   --dur-spring: 500ms; /* paired with --ease-spring */
 }
 @media (min-width: 768px) {
@@ -573,6 +594,7 @@
     --ts-h2: 32px;       --lh-h2: 36px;
     --ts-h3: 20px;       --lh-h3: 28px;
     --page-gutter: 24px;
+    --ds-h1: 40px;     --ds-lh-h1: 44px;
   }
 }
 /* Reduced motion: movement becomes an instant state change (globals.css also caps
@@ -585,6 +607,14 @@
 @utility duration-fast { transition-duration: var(--dur-fast); }
 @utility duration-base { transition-duration: var(--dur-base); }
 @utility duration-slow { transition-duration: var(--dur-slow); }
+/* The one press: buttons and clickable cards shrink a touch while held. */
+@utility press {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-standard);
+  &:active:not(:disabled):not([aria-disabled="true"]) { transform: scale(0.97); }
+  @media (prefers-reduced-motion: reduce) { &:active { transform: none; } }
+}
 @utility motion-spring {
   transition-duration: var(--dur-spring);
   transition-timing-function: var(--ease-spring);
@@ -891,3 +921,11 @@ html[data-look="pro"] :is(input, textarea, select):focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
+
+/* Toast entrance: a short rise from below (200ms, strong ease-out). Off for reduced motion. */
+@keyframes toast-rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.toast-rise { animation: toast-rise var(--dur-base) var(--ease-standard) both; }
+@media (prefers-reduced-motion: reduce) { .toast-rise { animation: none; } }

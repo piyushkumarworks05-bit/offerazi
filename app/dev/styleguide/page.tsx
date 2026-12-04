@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { LiveComponents } from "./LiveComponents";
 import { Frame, OverviewAfter, QuestionsAfter, ScorecardAfter, Wordmark } from "./Mockups";
 
 /**
@@ -150,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Plan only · waiting for &quot;go&quot; · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Group 1 done (foundations) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -158,6 +159,13 @@ export default function StyleguidePage() {
       </p>
 
       <div className="mt-12 flex flex-col gap-16">
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 1</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Live components</h2>
+          <p className="mt-2 max-w-[720px] text-body text-muted">These are the real components the app now uses, not drawings. Try the buttons, tab through, and blur the email field.</p>
+          <div className="mt-8"><LiveComponents /></div>
+        </section>
+
         <Section n={1} title="Design system">
           <h3 className="text-[18px] font-semibold text-fg-strong">Type scale · 8 styles</h3>
           <div className="mt-4 flex flex-col divide-y divide-line rounded-[20px] border border-line bg-card">
