@@ -4,9 +4,11 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { setStepStatus } from "@/app/actions/progress";
 import { useToast } from "@/components/ui/Toast";
+import { buttonClasses } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import type { Step } from "@/lib/steps";
 
-/** Marks a prep step done (and can undo it), drawn with the Stitch secondary-button classes. */
+/** Marks a prep step done (and can undo it). Lives in the BottomBar, so it is a secondary button. */
 export function StitchMarkDone({
   jobId,
   step,
@@ -46,27 +48,21 @@ export function StitchMarkDone({
 
   if (isDone) {
     return (
-      <span className="inline-flex items-center gap-3">
-        <span className="flex items-center gap-2 text-lime-fg border border-lime/40 font-body-sm text-body-sm font-bold px-4 py-3 rounded-xl bg-lime/10">
-          <span aria-hidden className="material-symbols-outlined icon-md">check_circle</span>
-          <span>{doneLabel}</span>
+      <span className="inline-flex items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-fg">
+          <Icon name="check_circle" fill className="icon-md text-action" />
+          {doneLabel}
         </span>
-        <button type="button" onClick={toggle} disabled={pending} className="font-body-sm text-xs text-on-surface-variant underline hover:text-primary-fg cursor-pointer">
+        <button type="button" onClick={toggle} disabled={pending} className="tap-target rounded-full px-2 text-sm text-muted underline underline-offset-2 hover:text-fg">
           Undo
         </button>
       </span>
     );
   }
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      disabled={pending}
-      aria-busy={pending || undefined}
-      className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-bright text-lime-fg border border-border-dark hover:border-lime/40 font-body-sm text-body-sm font-bold px-4 py-3 rounded-xl transition-all shadow-[0_2px_0_0_var(--c-shadow)] cursor-pointer disabled:opacity-60"
-    >
-      <span aria-hidden className="material-symbols-outlined icon-md">{pending ? "progress_activity" : "check"}</span>
-      <span>{label}</span>
+    <button type="button" onClick={toggle} disabled={pending} aria-busy={pending || undefined} className={buttonClasses("secondary", "sm")}>
+      <Icon name={pending ? "progress_activity" : "check"} className={pending ? "icon-sm animate-spin" : "icon-sm"} />
+      {label}
     </button>
   );
 }

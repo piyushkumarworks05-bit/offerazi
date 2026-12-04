@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BottomBar } from "@/components/app/BottomBar";
+import { stepEyebrow } from "@/components/app/PageHeader";
 import { StitchCopy } from "@/components/stitch/StitchCopy";
 import { Receipt, type ReceiptLine } from "@/components/ui/Receipt";
 import { markViewedDone, requireActiveJob, stepTitle } from "@/lib/data";
@@ -46,49 +48,21 @@ function Notches({ ink = false }: { ink?: boolean }) {
   );
 }
 
-function TrackerStrip({ company, role, extra, note }: { company: string; role: string; extra?: string; note?: string }) {
+/** Plain eyebrow above the scorecard: the one step count, plus the round being shown. */
+function TrackerStrip({ extra, note }: { company?: string; role?: string; extra?: string; note?: string }) {
   return (
-    <div className="w-full bg-surface-container-lowest py-space-sm px-space-md rounded-lg mb-space-lg flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-space-sm flex-wrap">
-        <span aria-hidden className={`inline-block w-2.5 h-2.5 rounded-full ${extra ? "bg-lime shadow-[0_0_8px_var(--c-lime)]" : "bg-outline"}`}></span>
-        <span className="font-label-caps text-label-caps text-lime-fg uppercase tracking-caps">STEP 5 OF 5</span>
-        <span aria-hidden className="text-outline text-xs">•</span>
-        <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-caps">
-          SCORECARD / {company.toUpperCase()} ({role.toUpperCase()})
-        </span>
-        {extra && (
-          <>
-            <span aria-hidden className="text-outline text-xs">•</span>
-            <span className="font-label-caps text-label-caps text-gold-fg uppercase tracking-caps">{extra}</span>
-          </>
-        )}
-      </div>
-      {note && (
-        <div className="flex items-center gap-space-xs text-on-surface-variant text-xs font-body-sm">
-          <span aria-hidden className="material-symbols-outlined icon-sm text-lime-fg">science</span>
-          <span>{note}</span>
-        </div>
-      )}
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+      <p className="text-sm font-semibold text-muted">
+        {stepEyebrow("scorecard")}
+        {extra && <span> · {extra}</span>}
+      </p>
+      {note && <p className="text-sm text-muted">{note}</p>}
     </div>
   );
 }
 
 function StepNav({ jobId, middle, next }: { jobId: string; middle: React.ReactNode; next?: { href: string; label: string } }) {
-  return (
-    <nav aria-label="Step navigation" className="w-full bg-ink py-space-md px-space-lg rounded-xl mb-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-[4px_4px_0px_var(--c-shadow)]">
-      <Link className="flex min-h-tap items-center gap-2 rounded-md text-on-surface-variant hover:text-on-surface transition-colors font-title-md text-sm" href={stepHref(jobId, "interview")}>
-        <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
-        <span>Back: Mock interview</span>
-      </Link>
-      <div className="flex flex-wrap items-center justify-center gap-space-xs text-on-surface-variant text-body-sm text-center">{middle}</div>
-      {next && (
-        <Link className="flex items-center gap-space-xs bg-lime text-ink-fg font-title-md text-sm px-space-md py-space-sm rounded-full shadow-[2px_2px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]" href={next.href}>
-          <span>{next.label}</span>
-          <span aria-hidden className="material-symbols-outlined icon-md font-bold">arrow_forward</span>
-        </Link>
-      )}
-    </nav>
-  );
+  return <BottomBar jobId={jobId} step="scorecard" next={next} middle={middle} />;
 }
 
 /* Exact port of Stitch 10-scorecard, filled from the saved scorecard for the chosen round. */
@@ -105,7 +79,6 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
         <TrackerStrip company={company} role={role} />
         <div data-testid="scorecard-locked" className="relative bg-card-dark p-space-lg rounded-2xl border-2 border-white-edge flex flex-col items-center text-center gap-space-md shadow-[4px_4px_0px_var(--c-shadow)] select-none overflow-hidden mb-space-xl">
           <Notches />
-          <span className="font-mono text-xs text-lime-fg font-bold uppercase tracking-caps bg-lime/10 px-2 py-1 rounded border border-lime/30">NO TELEMETRY YET</span>
           <span aria-hidden className="material-symbols-outlined text-[48px] text-outline">lock</span>
           <h1 className="font-headline-md text-h1 text-primary-fg tracking-wide uppercase leading-tight">NO REVIEWS YET.</h1>
           <p className="font-body-md text-body-md text-on-surface-variant m-0 leading-relaxed max-w-xl">Your scorecard appears after your first mock round. Do Round 1 and the critics will have something to say.</p>
@@ -158,7 +131,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
   if (!sc) {
     return (
       <div className="flex flex-col w-full">
-        <TrackerStrip company={company} role={role} extra={`ROUND ${round} • REVIEW PENDING`} />
+        <TrackerStrip company={company} role={role} extra={`Round ${round}: ${roundName} · review pending`} />
         {tabs}
         <div data-testid="scorecard-retry" className="relative bg-card-dark p-space-lg rounded-2xl border-2 border-white-edge flex flex-col items-center text-center gap-space-md shadow-[4px_4px_0px_var(--c-shadow)] select-none overflow-hidden mb-space-xl">
           <Notches />
@@ -239,7 +212,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
 
   return (
     <div className="flex flex-col w-full">
-      <TrackerStrip company={company} role={role} extra={`ROUND ${round} • ${sc.verdict}`} note="Scored from your saved transcript" />
+      <TrackerStrip company={company} role={role} extra={`Round ${round}: ${roundName} · ${VERDICT_CHIP[sc.verdict].label}`} note="Scored from your saved transcript" />
       {tabs}
       <div className="gap-space-lg mb-space-xl flex flex-col">
         {/* LEFT COLUMN: Box-Office Receipt Poster */}
@@ -260,7 +233,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
                 </div>
                 <h1 className="font-headline-md text-headline-md text-primary-fg tracking-wide uppercase leading-tight mt-0.5 mb-2 break-words">{sc.headline}</h1>
                 <p className="font-body-md text-body-md text-on-surface-variant m-0 leading-relaxed max-w-3xl">
-                  {durationLabel(d.durationSec)} parsed across {d.answers} {d.answers === 1 ? "answer" : "answers"}. Here is the unvarnished telemetry from Naisha&apos;s mock interrogation.
+                  {durationLabel(d.durationSec)} parsed across {d.answers} {d.answers === 1 ? "answer" : "answers"}.
                 </p>
               </div>
               <div className="shrink-0 flex items-center gap-3 self-stretch sm:self-auto justify-end">
@@ -649,7 +622,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
                   {sprockets}
                   <div className="flex items-center justify-center gap-2 px-2 overflow-hidden">
                     <span aria-hidden className="material-symbols-outlined text-ink-fg icon-sm font-bold shrink-0 hidden sm:inline">camera_roll</span>
-                    <span className="font-mono text-xs text-ink-fg uppercase tracking-caps font-black truncate text-center">EASTMAN 35MM SAFETY FILM • NAISHA DIRECTS • SOUND: SYNC 48KHZ</span>
+                    <span className="font-mono text-xs text-ink-fg uppercase tracking-caps font-black truncate text-center">Key moments · Round {round}</span>
                   </div>
                   {sprockets}
                 </div>
@@ -664,7 +637,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
                           <div className="flex items-center justify-between gap-2 pb-2 border-b border-border-dark">
                             <div className="flex items-center gap-2">
                               <span className={`font-label-caps text-xs ${c.tag} text-ink-fg px-2 py-1 rounded font-black uppercase tracking-caps border border-ink-edge shadow-[1px_1px_0px_var(--c-shadow)]`}>FRAME #{String(i + 1).padStart(2, "0")}</span>
-                              <span className="font-mono text-xs text-on-surface-variant font-bold">REC {at(f.at)}</span>
+                              <span className="font-mono text-xs text-on-surface-variant font-bold">{at(f.at)}</span>
                             </div>
                             <span className={`font-mono text-xs border px-2 py-1 rounded font-bold uppercase ${c.badge}`}>{f.badge}</span>
                           </div>

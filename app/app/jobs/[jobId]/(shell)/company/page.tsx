@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { StitchCopy } from "@/components/stitch/StitchCopy";
 import { StitchMarkDone } from "@/components/stitch/StitchMarkDone";
 import { readBrief, type Brief, type Fact, type Source } from "@/lib/company";
 import { loadStep, stepTitle } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
-import { stepHref } from "@/lib/steps";
+import { BottomBar, nextStepAction } from "@/components/app/BottomBar";
+import { PageHeader } from "@/components/app/PageHeader";
 import { BriefPanel } from "./BriefPanel";
 import { PopQuiz } from "./PopQuiz";
 
@@ -283,7 +283,7 @@ function CheatSheet({ jobId, brief, company, quizScore }: { jobId: string; brief
   const tones = ["text-gold-fg", "text-lime-fg", "text-sky-fg"];
   const icons = ["trending_up", "hub", "database"];
   return (
-    <div className="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-[calc(var(--spacing-topbar)+2rem)]">
+    <div className="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-[calc(var(--spacing-appbar)+2rem)]">
       <section className="bg-gold text-ink-fg rounded-2xl p-6 border-2 border-ink-edge shadow-[4px_4px_0_var(--c-shadow)] relative transition-all duration-fast hover:-translate-y-1 hover:shadow-[0_8px_0_0_var(--c-shadow)] paper-grain-overlay dossier-card-tilt">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
@@ -350,7 +350,6 @@ export default async function CompanyPage({ params }: Props) {
   const { jobId } = await params;
   const ctx = await loadStep(jobId, "company");
   const company = ctx.job.company_name;
-  const role = ctx.job.role_title;
   const supabase = await createClient();
   const { data: row } = await supabase.from("company_briefs").select("*").eq("job_id", jobId).maybeSingle();
   const brief = row ? readBrief(row) : null;
@@ -374,88 +373,33 @@ export default async function CompanyPage({ params }: Props) {
 
   return (
     <div className="flex flex-col w-full">
-      {/* BREADCRUMB / STEP INDICATOR */}
-      <div className="flex items-center justify-between pb-space-lg">
-        <div className="flex items-center gap-space-sm flex-wrap">
-          <span className="inline-flex items-center gap-2 px-space-sm py-1 rounded bg-surface-container-high text-lime-fg font-label-caps text-label-caps uppercase">
-            <span className="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
-            STEP 2 OF 5
-          </span>
-          <span className="text-outline text-body-sm font-body-sm font-bold">•</span>
-          <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-caps">
-            COMPANY BRIEF / {company.toUpperCase()} ({role.toUpperCase()})
-          </span>
-          <span className="text-outline text-body-sm font-body-sm font-bold">•</span>
-          <span className="inline-flex items-center gap-1 font-label-caps text-label-caps text-sky-fg bg-sky/10 px-2 py-1 rounded">
-            <span aria-hidden className="material-symbols-outlined icon-sm">public</span>
-            {brief ? "FROM THEIR WEBSITE" : "BRIEF NOT READY"}
-          </span>
-        </div>
-        {brief && (
-          <div className="hidden sm:flex items-center gap-space-xs text-outline font-label-caps text-label-caps">
-            <span aria-hidden className="material-symbols-outlined icon-sm">schedule</span>
-            <span>EST. READ TIME: {readMins} MIN</span>
-          </div>
-        )}
-      </div>
-
-      {/* MASTHEAD HERO CARD (FILMI POSTER SUNBURST) */}
-      <div
-        className="relative w-full rounded-2xl overflow-hidden mb-space-xl p-space-lg sm:p-space-xl bg-pink gossip-hero shadow-[0_4px_0_0_var(--c-shadow)]"
-      >
-        <div className="absolute -right-6 -bottom-8 pointer-events-none opacity-15 select-none text-ink-fg">
-          <span aria-hidden className="material-symbols-outlined text-[200px] leading-none">movie</span>
-        </div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-space-sm mb-space-xs">
-              <span className="inline-block bg-ink text-gold-fg font-sticker-label text-sticker-label px-3 py-1 rounded -rotate-3 shadow-[0_2px_0_0_var(--c-shadow)]">⚡ GOSSIP, BUT CITED</span>
-              {site && <span className="font-label-caps text-label-caps text-ink-fg/80 tracking-caps uppercase">{site}</span>}
+      <PageHeader
+        step="company"
+        title={<>Exclusive: {company} exposed</>}
+        sub={brief ? `About ${readMins} minutes of reading, every fact linked to their own website.` : "Ten minutes of reading, so you never ask what the company does."}
+        aside={
+          brief && (
+            <div className="rounded-panel border border-line bg-panel px-5 py-4">
+              <p className="font-display text-h3 text-fg-strong" data-testid="cited-count">
+                {brief.cited} cited facts
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                From {brief.sources.length} page{brief.sources.length === 1 ? "" : "s"}{site ? ` of ${site}` : ""} · {asOf}
+              </p>
             </div>
-            <h1 className="font-headline-lg text-headline-lg text-ink-fg uppercase tracking-wide leading-none drop-shadow-sm mb-space-xs">EXCLUSIVE: {company} EXPOSED</h1>
-            <p className="font-body-lg text-body-lg text-ink-fg/90 font-medium max-w-xl">Ten minutes of reading. Zero &quot;so, what does your company do?&quot; moments. Ever again.</p>
-          </div>
-          {brief && (
-            <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
-              <div className="bg-ink/90 backdrop-blur-sm p-3 rounded-xl text-paper-fg">
-                <div className="flex items-center gap-2">
-                  <span aria-hidden className="material-symbols-outlined text-lime-fg icon-md">bolt</span>
-                  <span className="font-label-caps text-label-caps text-lime-fg uppercase">Intel Sources</span>
-                </div>
-                <div className="font-title-lg text-title-lg text-primary-fg font-bold mt-0.5" data-testid="cited-count">
-                  {brief.cited} cited facts
-                </div>
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
-                  From {brief.sources.length} page{brief.sources.length === 1 ? "" : "s"} of their website · {asOf}
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+          )
+        }
+      />
 
       {body}
 
-      {/* PERSISTENT BOTTOM FOOTER BAR */}
-      <nav aria-label="Step navigation" className="sticky bottom-4 z-30 w-full mt-auto">
-        <div className="bg-card-dark/95 backdrop-blur-md rounded-2xl p-4 shadow-[0_6px_0_0_var(--c-shadow)] flex flex-col sm:flex-row items-center justify-between gap-space-md">
-          <Link className="flex items-center gap-space-xs text-on-surface hover:text-primary-fg font-body-md text-body-md font-bold px-4 h-control-md rounded-full bg-surface-container hover:bg-surface-container-high transition-colors" href={stepHref(jobId, "resume")}>
-            <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
-            <span>Back: Resume</span>
-          </Link>
-          <div className="flex items-center gap-3 text-center flex-wrap justify-center">
-            <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
-            <span className="font-label-caps text-label-caps text-on-surface uppercase tracking-caps">
-              Step 2 of 5 {ctx.progress.company === "done" ? "Complete" : "In progress"} • {brief ? `${brief.cited} Facts Cited` : "Brief Not Ready"}
-            </span>
-            {brief && <StitchMarkDone jobId={jobId} step="company" done={ctx.progress.company === "done"} label="I've read it" doneLabel="Brief read" />}
-          </div>
-          <Link className="flex items-center gap-space-xs bg-lime text-ink-fg font-body-md text-body-md font-bold px-6 py-3 rounded-xl shadow-[0_3px_0_0_var(--c-shadow)] hover:bg-lime/90 active:scale-[0.98] transition-all" href={stepHref(jobId, "questions")}>
-            <span>Next: Questions</span>
-            <span aria-hidden className="material-symbols-outlined icon-md">arrow_forward</span>
-          </Link>
-        </div>
-      </nav>
+      <BottomBar
+        jobId={jobId}
+        step="company"
+        next={nextStepAction(jobId, "company", ctx.scorecardUnlocked)}
+        nextVariant={brief ? "primary" : "secondary"}
+        middle={brief && <StitchMarkDone jobId={jobId} step="company" done={ctx.progress.company === "done"} label="I've read it" doneLabel="Brief read" />}
+      />
     </div>
   );
 }

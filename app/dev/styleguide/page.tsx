@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Group 1 done (foundations) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Groups 1–2 done (foundations, shell) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -164,6 +164,17 @@ export default function StyleguidePage() {
           <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Live components</h2>
           <p className="mt-2 max-w-[720px] text-body text-muted">These are the real components the app now uses, not drawings. Try the buttons, tab through, and blur the email field.</p>
           <div className="mt-8"><LiveComponents /></div>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 2</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">The one shell</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>Every app page now sits in one shell: the glass sidebar (jobs and the 5 steps), a top bar with the page title, and a 72px bottom bar with Back, the one main button and a status line.</li>
+            <li>Every page opens with the same header: a plain step line (&ldquo;Step 3 of 5 · Questions&rdquo;, from lib/steps.ts), a Filmi H1 and one plain line.</li>
+            <li>Removed: fake telemetry chips, the fake HD video chip, raw keys like VERSION, &ldquo;+0&rdquo; stats (now &ldquo;No change&rdquo;) and the old per-page footers and frames.</li>
+            <li>Checked at 1440, 1280, 390 and 320, in Filmi and Pro dark and light. Long names wrap, and nothing scrolls sideways.</li>
+          </ul>
         </section>
 
         <Section n={1} title="Design system">

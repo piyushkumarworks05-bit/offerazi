@@ -153,7 +153,7 @@ test("Round 2 adds round tabs to the scorecard", async ({ page }) => {
 test("log out, then log in with ?next= returns to that page", async ({ page }) => {
   await logIn(page, email, password);
   await expect(page).toHaveURL(/\/overview$/);
-  await page.getByRole("button", { name: "Account menu" }).click();
+  await page.getByTitle("Account menu").click();
   await page.getByRole("menuitem", { name: "Log out" }).click();
   await expect(page).toHaveURL(/\/login/);
 

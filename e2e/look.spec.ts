@@ -61,7 +61,7 @@ test("look and mode persist across refresh and logout/login; public pages stay F
   await expect(html(page)).toHaveAttribute("data-mode", "light");
 
   // Quick toggle in the avatar menu switches back to Filmi.
-  await page.getByRole("button", { name: "Account menu" }).click();
+  await page.getByTitle("Account menu").click();
   await page.getByRole("menuitem", { name: "Switch to Filmi look" }).click();
   await expect(html(page)).toHaveAttribute("data-look", "filmi");
   await page.reload();

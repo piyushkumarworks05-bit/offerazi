@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BottomBar, nextStepAction } from "@/components/app/BottomBar";
+import { PageHeader } from "@/components/app/PageHeader";
 import { StitchMarkDone } from "@/components/stitch/StitchMarkDone";
 import { loadStep, stepTitle } from "@/lib/data";
 import { isCategory, PRACTISE_GOAL, type BankQuestion } from "@/lib/question-meta";
 import { latestFeedback } from "@/lib/questions";
-import { stepHref } from "@/lib/steps";
 import { createClient } from "@/lib/supabase/server";
 import { QuestionBank } from "./QuestionBank";
 import { QuestionsPanel } from "./QuestionsPanel";
@@ -47,19 +47,11 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Hero Header Block */}
-      <div className="relative flex flex-col pt-space-xl">
-        <div className="relative bg-surface-container-low border-2 border-primary-edge rounded-2xl p-space-lg shadow-[4px_4px_0_var(--c-shadow)] transition-all hover:bg-card-dark mb-space-md overflow-hidden">
-          <div className="flex flex-col gap-space-sm">
-            <h1 className="font-headline-lg text-headline-lg text-primary-fg tracking-wide uppercase leading-none">THE SCRIPT LEAKED.</h1>
-            <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl leading-relaxed">
-              {total > 0
-                ? `${total} questions this interview is likely to throw at you, written from the job post, your CV and their website. Practise till they're boring and you sound like a co-founder.`
-                : "40 questions this interview is likely to throw at you, written from the job post, your CV and their website. Practise till they're boring and you sound like a co-founder."}
-            </p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        step="questions"
+        title="The script leaked."
+        sub={`${total > 0 ? total : 40} questions this interview is likely to ask, written from the job post, your CV and their website. Practise until they feel easy.`}
+      />
 
       {total > 0 ? (
         <QuestionBank jobId={jobId} company={ctx.job.company_name} questions={questions} reviews={reviews} initial={q} />
@@ -69,29 +61,22 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
         </div>
       )}
 
-      {/* PAGE FOOTER NAVIGATION */}
-      <nav aria-label="Step navigation" className="w-full pt-space-xl pb-space-xl mt-space-md flex items-center justify-between flex-wrap gap-space-md">
-        <Link
-          className="flex items-center gap-space-xs text-on-surface hover:text-lime-fg font-title-md text-title-md transition-colors px-4 h-control-md rounded-full hover:bg-card-dark"
-          href={stepHref(jobId, "company")}
-        >
-          <span aria-hidden className="material-symbols-outlined icon-md">arrow_back</span>
-          <span>Back: Company Prep</span>
-        </Link>
-        <div className="flex items-center gap-space-md flex-wrap justify-end">
-          <span className="font-body-sm text-body-sm text-outline hidden sm:inline-block" data-testid="practise-count">
-            Step 3 of 5 {done ? "Complete" : "In progress"} • {practised} of {PRACTISE_GOAL} practised • {remaining} question{remaining === 1 ? "" : "s"} remaining in bucket
-          </span>
-          {total > 0 && <StitchMarkDone jobId={jobId} step="questions" done={done} label="I've practised" doneLabel="Questions done" />}
-          <Link
-            className="flex items-center gap-space-xs bg-lime text-ink-fg font-title-md text-title-md px-6 h-control-md rounded-full shadow-[2px_2px_0px_var(--c-shadow)] hover:bg-primary-fixed-dim transition-all active:scale-[0.98]"
-            href={stepHref(jobId, "interview")}
-          >
-            <span>Next: Mock interview</span>
-            <span aria-hidden className="material-symbols-outlined icon-md">arrow_forward</span>
-          </Link>
-        </div>
-      </nav>
+      <BottomBar
+        jobId={jobId}
+        step="questions"
+        next={nextStepAction(jobId, "questions", ctx.scorecardUnlocked)}
+        nextVariant={total > 0 ? "primary" : "secondary"}
+        middle={
+          total > 0 && (
+            <>
+              <span data-testid="practise-count">
+                {practised} of {PRACTISE_GOAL} practised · {remaining} left in the bank
+              </span>
+              <StitchMarkDone jobId={jobId} step="questions" done={done} label="I've practised" doneLabel="Questions done" />
+            </>
+          )
+        }
+      />
     </div>
   );
 }

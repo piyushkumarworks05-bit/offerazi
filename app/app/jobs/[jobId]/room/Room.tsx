@@ -597,15 +597,9 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               {/* Subtle voice call status overlays */}
               <div className="absolute top-4 left-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-3 py-1 rounded-md border border-white-edge/10">
                 <span aria-hidden className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span className="text-xs font-medium tracking-wide text-white-fg">Naisha (VP Product Clone)</span>
+                <span className="text-xs font-medium tracking-wide text-white-fg">Naisha · Interviewer</span>
               </div>
 
-              <div className="absolute top-4 right-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-2 py-1 rounded-md border border-white-edge/10 text-xs text-white-fg/70">
-                <svg aria-hidden="true" className="w-3 h-3 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
-                </svg>
-                <span>HD 1080p</span>
-              </div>
 
               {/* Subtle audio visualizer aura around Naisha's feed */}
               <div aria-hidden className={`absolute inset-0 pointer-events-none rounded-2xl border-2 border-lime/20 ${phase === "speaking" ? "opacity-100" : "opacity-40"}`}></div>

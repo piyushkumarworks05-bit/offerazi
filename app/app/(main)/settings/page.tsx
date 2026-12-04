@@ -15,7 +15,7 @@ export default async function SettingsPage() {
   const phone = profile.phone?.replace(/^\+91/, "") ?? "";
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader kicker="Your account" title="Settings" sub="Your details, your look, your password, and your data." />
+      <PageHeader eyebrow="Your account" title="Settings" sub="Your details, your look, your password, and your data." />
       <SettingsForms email={user.email ?? ""} fullName={profile.full_name ?? ""} phone={phone} look={look} mode={mode} />
     </div>
   );

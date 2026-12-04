@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { stepEyebrow } from "@/components/app/PageHeader";
 
 type Device = "idle" | "asking" | "ready" | "blocked" | "missing" | "unsupported";
 
@@ -67,7 +68,7 @@ export function PreCallCheck({ jobId, round1Done, round2Done }: { jobId: string;
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
-            <span className="font-sora text-xs font-semibold tracking-caps text-lime-fg uppercase">PRE-CALL TECH CHECK</span>
+            <span className="font-sora text-sm font-semibold text-lime-fg">{stepEyebrow("interview")}</span>
           </div>
         </div>
 

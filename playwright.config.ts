@@ -42,7 +42,8 @@ export default defineConfig({
     { name: "pro-light", testMatch: PRO_SPECS, use: { ...desktop, storageState: lookCookies("light") } },
   ],
   webServer: {
-    command: `npm run build && npx next start -p ${PORT}`,
+    // PW_SKIP_BUILD=1 reuses the last build (run "npm run build" with LLM_MOCK=1 first) when this machine builds slowly.
+    command: `${process.env.PW_SKIP_BUILD ? "" : "npm run build && "}npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 600_000,

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader, stepEyebrow } from "@/components/app/PageHeader";
 import { loadStep, stepTitle } from "@/lib/data";
-import { PREP_STEPS, STEP_META, nextUnfinished, premiereLabel, stepHref, stepNumber } from "@/lib/steps";
+import { STEP_META, nextUnfinished, premiereLabel, stepHref } from "@/lib/steps";
 import { readChoices, type MissingSkill } from "@/lib/resume-core";
 import { createClient } from "@/lib/supabase/server";
 import { readScorecard } from "@/lib/interview-server";
@@ -39,7 +40,6 @@ export default async function OverviewPage({ params }: Props) {
   const company = job.company_name || "the company";
 
   const now = new Date();
-  const weekday = new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: IST }).format(now);
   const shortDay = new Intl.DateTimeFormat("en-IN", { weekday: "short", timeZone: IST }).format(now).toUpperCase();
   const clock = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: IST }).format(now);
 
@@ -69,7 +69,6 @@ export default async function OverviewPage({ params }: Props) {
       : readiness.percent >= 40
         ? { big: "SEMI-HIT", small: "CRITICALLY MIXED" }
         : { big: "IN PRODUCTION", small: "NOT YET RELEASED" };
-  const nextIndex = stepNumber(next);
 
   // Latest scored mock round: the same stored overall the scorecard and receipt show.
   const lastRound = ctx.completedInterviews[0] ?? null;
@@ -88,32 +87,12 @@ export default async function OverviewPage({ params }: Props) {
   return (
     <div className="flex flex-col w-full">
       <div className="w-full max-w-content mx-auto flex flex-col gap-space-lg pb-16">
-        {/* 1. GREETING & HEADER */}
-        <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 mb-2">
-          <div className="flex flex-col gap-2 max-w-reading">
-            <div className="flex items-center gap-2">
-              <span aria-hidden className="inline-block w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
-              <span className="font-label-caps text-label-caps uppercase text-outline tracking-caps">{sc ? "Your data" : "No mock round yet"} · {weekday} · Live Telemetry</span>
-            </div>
-            <h1 className="font-display-hero text-h1 text-primary-fg uppercase tracking-wide">
-              {greeting()}, {first}. Cameras are on you.
-            </h1>
-            <div className="flex flex-col items-start sm:flex-row sm:items-center gap-2 pt-1">
-              <span className="font-sticker-label text-sticker-label bg-surface-container-high border border-border-dark text-lime-fg px-3 py-1 rounded font-bold uppercase tracking-caps">{company}</span>
-              <span aria-hidden className="hidden sm:inline text-outline text-xs">•</span>
-              <p className="font-body-md text-body-md text-on-surface-variant font-medium">
-                {job.role_title || "Role"} track · Round {ctx.round1Done ? 2 : 1} Simulation
-              </p>
-            </div>
-          </div>
-          {/* Hero Filmi Tilted Badge */}
-          <div className="relative self-start sm:self-auto">
-            <div className="inline-flex items-center gap-2 bg-gold text-ink-fg font-sticker-label text-base px-4 py-2 rounded shadow-[3px_3px_0_0_var(--c-shadow)] rotate-2 hover:rotate-0 transition-transform cursor-pointer select-none border border-black-edge">
-              <span aria-hidden className="material-symbols-outlined icon-md">stars</span>
-              <span className="tracking-caps uppercase">{premiere ?? "Premiere date not set"}</span>
-            </div>
-          </div>
-        </div>
+        <PageHeader
+          step="overview"
+          className="mb-0"
+          title={<>{greeting()}, {first}. Cameras are on you.</>}
+          sub={`${job.role_title || "Your role"} at ${company} · ${premiere ?? "Interview date not set"}`}
+        />
 
         {/* 2. HERO CINEMA TICKET / BOX-OFFICE REPORT CARD */}
         <div className="relative bg-paper text-ink-fg rounded-xl border-2 border-black-edge shadow-[0_8px_24px_rgba(0,0,0,0.45)] overflow-hidden mb-6">
@@ -186,7 +165,7 @@ export default async function OverviewPage({ params }: Props) {
 
               {/* 5 Dimension Telemetry Bars (from the latest scored mock round) */}
               <div className="flex flex-col gap-2 pt-1">
-                <span className="font-label-caps text-xs text-ink-fg/70 font-bold uppercase tracking-caps">Telemetry Dimensions{sc ? "" : " · after your first mock round"}</span>
+                <span className="font-label-caps text-xs text-ink-fg/70 font-bold uppercase tracking-caps">Interview skills{sc ? "" : " · after your first mock round"}</span>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
                   {bars.map((bar, i) => (
                     <div key={bar.k} className={"flex flex-col gap-1 bg-ink/5 p-2 rounded border border-ink-edge/10" + (i === 4 ? " col-span-2 sm:col-span-1" : "")}>
@@ -239,7 +218,7 @@ export default async function OverviewPage({ params }: Props) {
                   <span>Rehearse Scene</span>
                 </Link>
                 <span className="font-mono text-xs text-ink-fg/60 uppercase tracking-caps text-center font-semibold pt-1">
-                  Next: Step {nextIndex} of {PREP_STEPS.length} · {STEP_META[next].title}
+                  Next: {stepEyebrow(next)}
                 </span>
               </div>
             </div>
@@ -345,7 +324,7 @@ export default async function OverviewPage({ params }: Props) {
                   )}
                 </span>
                 <span className="font-sticker-label text-sticker-label bg-ink text-lime-fg px-2 py-1 rounded font-bold uppercase tracking-caps shadow-[0_2px_0_0_rgba(0,0,0,0.2)] transition-transform group-hover:scale-105">
-                  {tailored ? `${atsAfter - atsBefore >= 0 ? "+" : ""}${atsAfter - atsBefore} PTS` : "NOT TAILORED"}
+                  {tailored ? (atsAfter - atsBefore === 0 ? "NO CHANGE" : `${atsAfter - atsBefore > 0 ? "+" : ""}${atsAfter - atsBefore} PTS`) : "NOT TAILORED"}
                 </span>
               </div>
               <p className="font-body-md text-body-md text-ink-fg/90 font-semibold leading-snug">

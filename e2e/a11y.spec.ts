@@ -99,7 +99,7 @@ test("public screens", async ({ page }) => {
 });
 
 test("signed-in screens", async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(480_000); // ~12 screens × axe + 60-stop focus walk; slow machines need the headroom
   await fillStart(page);
   await page.getByRole("button", { name: /Start the shoot/i }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
-import { Chip } from "@/components/ui/Chip";
 import { Icon } from "@/components/ui/Icon";
 
 export const metadata: Metadata = { title: "Add a job" };
@@ -8,9 +7,9 @@ export const metadata: Metadata = { title: "Add a job" };
 export default function NewJobPage() {
   return (
     <div className="mx-auto max-w-2xl py-8 text-center">
-      <Chip tone="pink">New production</Chip>
-      <h1 className="mt-4 font-display text-h1 leading-none text-fg-strong uppercase">Another premiere?</h1>
-      <p className="mt-4 text-lg">
+      <p className="text-sm font-semibold text-muted">Add a job</p>
+      <h1 className="mt-2 font-display text-h1 leading-none text-fg-strong uppercase">Another premiere?</h1>
+      <p className="mt-4 text-body-l text-pretty">
         Every job gets its own prep: a tailored resume, a company brief, likely questions and mock rounds. Bring your CV, the job
         description and the company website.
       </p>
@@ -20,8 +19,8 @@ export default function NewJobPage() {
           ["content_paste", "The full job description"],
           ["language", "The company's website"],
         ].map(([icon, text]) => (
-          <li key={text} className="flex items-center gap-3 rounded-field border border-line bg-card p-3">
-            <Icon name={icon} className="text-lime-fg" /> {text}
+          <li key={text} className="flex items-center gap-3 rounded-field border border-line bg-panel p-3 text-sm">
+            <Icon name={icon} className="text-muted" /> {text}
           </li>
         ))}
       </ul>

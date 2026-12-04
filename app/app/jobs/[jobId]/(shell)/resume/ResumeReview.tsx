@@ -274,7 +274,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
     {
       id: "ats",
       stub: "STUB #01 // ADMIT ONE",
-      pill: `${signed(atsBoost)} PTS`,
+      pill: atsBoost ? `${signed(atsBoost)} PTS` : null,
       pillCls: "bg-lime text-ink-fg shadow-[0_1px_0_0_var(--c-shadow)]",
       icon: "verified",
       title: "ATS MATCH RATING",
@@ -297,7 +297,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
     {
       id: "keywords",
       stub: "STUB #02 // CINEMA-KEY",
-      pill: `${signed(keywordBoost)}% BOOST`,
+      pill: keywordBoost ? `${signed(keywordBoost)}% BOOST` : null,
       pillCls: "bg-gold text-ink-fg shadow-[0_1px_0_0_var(--c-shadow)]",
       icon: "key",
       title: "KEYWORD HIT-RATE",
@@ -320,7 +320,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
     {
       id: "impact",
       stub: "STUB #03 // HARD-METRIC",
-      pill: `${signed(impactBoost)} PTS`,
+      pill: impactBoost ? `${signed(impactBoost)} PTS` : null,
       pillCls: "bg-violet/20 text-violet-bright-fg border border-violet/40",
       icon: "trending_up",
       title: "QUANTIFIED IMPACT",
@@ -355,7 +355,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
             <div className="pb-3 border-b-2 border-dashed border-primary-edge/20">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-label-caps text-xs uppercase tracking-caps text-outline group-hover:text-primary-fg transition-colors font-mono">{s.stub}</span>
-                <span className={`font-label-caps text-xs ${s.pillCls} px-2 py-1 rounded font-extrabold uppercase tracking-caps`}>{s.pill}</span>
+                {s.pill && <span className={`font-label-caps text-xs ${s.pillCls} px-2 py-1 rounded font-extrabold uppercase tracking-caps`}>{s.pill}</span>}
               </div>
               <div className="flex items-center gap-2">
                 <span aria-hidden className={`material-symbols-outlined text-primary-fg icon-md ${s.groupTone} transition-colors`}>{s.icon}</span>
@@ -771,7 +771,7 @@ export function ResumeReview({ jobId, company, role, sections, keywords, changes
               </div>
               <div className="flex items-center justify-between text-xs font-label-caps text-outline">
                 <span className="flex items-center gap-1">
-                  <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span> ATS SCORE BOOST: {signed(atsBoost)} PTS
+                  <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span> {atsBoost ? `ATS score boost: ${signed(atsBoost)} pts` : "ATS score unchanged so far"}
                 </span>
                 <span className="text-on-surface-variant font-semibold" aria-live="polite">
                   {saveState === "saving" ? "Saving…" : saveState === "saved" ? "All changes saved" : saveState === "error" ? "Not saved yet" : `${remaining} pending edits`}

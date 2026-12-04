@@ -23,6 +23,13 @@
   --c-fg-strong: #ffffff;
   --c-muted: #8d937b;       /* secondary text on dark */
 
+  /* Glass: the sidebar only (see the glass rule on /dev/styleguide) */
+  --c-glass: rgb(255 255 255 / 0.06);
+  --c-glass-line: rgb(255 255 255 / 0.10);
+  --c-glass-hover: rgb(255 255 255 / 0.06);
+  --c-glass-active: rgb(255 255 255 / 0.12);
+  --c-glass-solid: #171c19;  /* used when the device asks for less transparency */
+
   /* Paper (ticket / receipt cards) */
   --c-paper: #f6efe2;
   --c-paper-2: #ede4d3;
@@ -193,6 +200,11 @@
   --color-fg: var(--c-fg);
   --color-fg-strong: var(--c-fg-strong);
   --color-muted: var(--c-muted);
+  --color-glass: var(--c-glass);
+  --color-glass-line: var(--c-glass-line);
+  --color-glass-hover: var(--c-glass-hover);
+  --color-glass-active: var(--c-glass-active);
+  --color-glass-solid: var(--c-glass-solid);
 
   --color-paper: var(--c-paper);
   --color-paper-2: var(--c-paper-2);
@@ -536,8 +548,11 @@
      1=4  2=8  3=12  4=16  6=24  8=32  12=48  16=64  24=96   (p-4, gap-6, mt-12 ...)
      Never use 5, 7, 9, 10, 11, 14, 20 or arbitrary [px] values. */
   --spacing-page: var(--page-gutter);       /* px-page: side gutter of every page */
-  --spacing-sidebar: 256px;                 /* w-sidebar */
-  --spacing-topbar: 64px;                   /* h-topbar */
+  --spacing-rail: 248px;                    /* w-rail: the glass sidebar panel */
+  --spacing-sidebar: 272px;                 /* pl-sidebar / left-sidebar: rail + 12px inset each side */
+  --spacing-topbar: 64px;                   /* h-topbar: public pages */
+  --spacing-appbar: 56px;                   /* h-appbar: the app's solid top bar */
+  --spacing-bottombar: 72px;                /* h-bottombar: sticky Back / main button bar */
   --spacing-tap: 44px;                      /* min-h-tap / min-w-tap: smallest touch target */
   --spacing-control-sm: 36px;               /* h-control-sm (+ tap-target hit area) */
   --spacing-control-md: 44px;               /* h-control-md: default button + chip hit size */
@@ -690,6 +705,11 @@ html[data-look="pro"] {
   --c-fg: var(--p-fg);
   --c-fg-strong: var(--p-fg-strong);
   --c-muted: var(--p-muted);
+  --c-glass: light-dark(rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.05));
+  --c-glass-line: light-dark(rgb(15 23 42 / 0.08), rgb(255 255 255 / 0.09));
+  --c-glass-hover: light-dark(rgb(15 23 42 / 0.04), rgb(255 255 255 / 0.05));
+  --c-glass-active: light-dark(rgb(15 23 42 / 0.07), rgb(255 255 255 / 0.10));
+  --c-glass-solid: light-dark(#ffffff, #15171d);
   --c-paper: light-dark(#ffffff, #1a1d24);
   --c-paper-2: var(--p-card-2);
   --c-on-paper: var(--p-fg);
@@ -929,3 +949,30 @@ html[data-look="pro"] :is(input, textarea, select):focus-visible {
 }
 .toast-rise { animation: toast-rise var(--dur-base) var(--ease-standard) both; }
 @media (prefers-reduced-motion: reduce) { .toast-rise { animation: none; } }
+
+/* ── Glass: only the app sidebar is frosted. Solid when the device asks for less
+ *    transparency or more contrast, or when the browser can't blur. ── */
+@utility glass {
+  background: var(--c-glass-solid);
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background: var(--c-glass);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background: var(--c-glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass-fields { display: none; }
+}
+/* Phone sheet: the glass sits over page content, so it gets the solid surface. */
+@media (max-width: 1023.98px) {
+  #app-sidebar.glass { background: var(--c-glass-solid); }
+}
+
+/* Filmi: the lime/violet fields behind the glass sidebar darken muted grey below 4.5:1,
+ * so muted text inside the sidebar uses a lighter grey there. */
+html:not([data-look="pro"]) #app-sidebar { --c-muted: #c4c8ba; }
