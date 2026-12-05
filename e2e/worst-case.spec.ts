@@ -78,6 +78,25 @@ async function breaks(page: Page) {
   });
 }
 
+/** The main button: at most one in the first screen, and at least one there when the page has one. */
+async function mainButton(page: Page) {
+  return page.evaluate(() => {
+    const out: string[] = [];
+    const shown = [...document.querySelectorAll("a.bg-action, button.bg-action")].filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== "hidden";
+    });
+    const inView = shown.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= window.innerHeight;
+    });
+    const name = (el: Element) => `"${(el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 40)}"`;
+    if (shown.length && !inView.length) out.push(`main button below the fold: ${name(shown[0])}`);
+    if (inView.length > 1) out.push(`more than one main button on screen: ${inView.map(name).join(", ")}`);
+    return out;
+  });
+}
+
 /** Every view of the page as it stands now, then back to the default size and text. */
 async function shots(page: Page, screen: string) {
   for (const v of VIEWS) await check(page, screen, v);
@@ -151,6 +170,8 @@ async function check(page: Page, screen: string, v: (typeof VIEWS)[number]) {
   await page.waitForTimeout(300);
   const key = `${screen.replace(/[?=]/g, "_")} @ ${v.label}`;
   const b = await breaks(page);
+  // Desktop rule: one main (lime) button per screen, visible without scrolling.
+  if (!v.zoom && v.width >= 1280) b.push(...(await mainButton(page)));
   if (b.length) found[key] = b;
   fs.mkdirSync(outDir(), { recursive: true });
   await page.screenshot({ path: path.join(outDir(), `${key.replace(/ @ /, "--")}.png`), fullPage: true });

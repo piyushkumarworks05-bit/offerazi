@@ -201,8 +201,8 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
               {RINGS.map((ring) => (
                 <li key={ring.key} className="flex items-center gap-3 text-body-l text-fg">
                   <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: ring.color }} />
-                  <span className="w-28">{ring.label}</span>
-                  <span className="font-semibold text-fg-strong tabular-nums">{dimScore(ring.key).toFixed(1)}</span>
+                  <span className="w-28 min-w-0">{ring.label}</span>
+                  <span className="shrink-0 font-semibold text-fg-strong tabular-nums">{dimScore(ring.key).toFixed(1)}</span>
                 </li>
               ))}
             </ul>

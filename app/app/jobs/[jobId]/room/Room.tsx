@@ -813,11 +813,11 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
                     ▶
                   </div>
                   <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-lime-fg">
-                        {i + 1}. {p.title} (now)
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="min-w-0 text-xs font-semibold text-lime-fg">
+                        {i + 1}. {p.title}
                       </span>
-                      <span className="text-xs font-mono bg-lime/10 text-lime-fg px-2 py-1 rounded border border-lime/30">In Progress</span>
+                      <span className="shrink-0 whitespace-nowrap text-xs font-mono bg-lime/10 text-lime-fg px-2 py-1 rounded border border-lime/30">Now</span>
                     </div>
                     <p className="text-xs text-paper-fg/90 mt-1 leading-snug">{p.desc}.</p>
                     <div className="mt-2 pt-2 border-t border-ink-border flex items-center justify-between text-xs text-paper-fg/60">
@@ -844,11 +844,11 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
           {/* Right Panel Footer Telemetry */}
           <div className="p-4 border-t border-ink-border bg-ink-deep/50 text-xs text-paper-fg/60 space-y-2">
             <div className="flex justify-between items-center">
-              <span>Overall Pacing</span>
+              <span>Overall pacing</span>
               <span className="text-paper-fg/80 font-mono">{stats.answers === 0 ? "No answers yet" : stats.wpm === null ? "Typed" : `${stats.wpm} WPM · ${paceLabel(stats.wpm)}`}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>Filler Words Detected</span>
+              <span>Filler words</span>
               <span className="text-paper-fg/80 font-mono">{stats.answers === 0 ? "No answers yet" : stats.fillerTotal}</span>
             </div>
             <div className="flex justify-between items-center">

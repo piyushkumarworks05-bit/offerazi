@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Groups 1–8 done (foundations, shell, overview + settings, questions + resume, company + scorecard, mock interview, public + onboarding, landing) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Done · Groups 1–9 (foundations, shell, overview + settings, questions + resume, company + scorecard, mock interview, public + onboarding, landing, finish) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -205,7 +205,7 @@ export default function StyleguidePage() {
           <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Company + Scorecard</h2>
           <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
             <li>Company: the brief reads like an article. Plain section cards (What they do, Customers, money and scale, Recent news, Competitors, Culture), every fact with a small link to the page it came from, then Questions to ask them and the quiz.</li>
-            <li>The side panel holds Key facts, People and Talking points. Talking points is the screen&apos;s one lime-edged card, with Copy Ammo.</li>
+            <li>The side panel holds Key facts, People and Talking points. Talking points is the screen&apos;s one lime-edged card, with a Copy talking points button.</li>
             <li>Scorecard: three rings for Content, Delivery and Structure beside the overall score. The overall is still the average of all 7 scores, so it matches Overview and the receipt.</li>
             <li>Three plain tiles with goals: speaking pace (goal 130–150 wpm), filler words (goal under 5) and average answer length. Then the top 3 fixes, each with Drill this, and one main button: Start Round 2: HR.</li>
             <li>Below: all 7 scores with bars, what you said vs your CV, key moments with stronger takes, and the receipt to download or share.</li>
@@ -245,8 +245,19 @@ export default function StyleguidePage() {
             <li>Five sections: the hero, How it works, Meet Naisha, a sample scorecard and a final call to action. It uses the same public header and footer as the other public pages.</li>
             <li>Hero: &ldquo;Lights. Camera. Hired.&rdquo; in the Display style (the only time it is used), one plain sentence, and one main button, Upload your CV. A paper card lists what your prep includes.</li>
             <li>Naisha uses the same drawing as the join screen in the app. The sample scorecard uses the same rings and numbers style as the real one, and its overall score (7.4) is the average of the three scores shown.</li>
-            <li>Get started in the header is a secondary button on this page, so the hero keeps the one main button.</li>
+            <li>Get started in the header is a secondary button on every public page, so each page keeps its own one main button.</li>
             <li>Gone: the question ticker, the one-liner banner, the six feature posters, the newspaper page, the tier list, pricing, the FAQ, the fake call controls, REC and timecodes, barcodes and the credits footer.</li>
+          </ul>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 9</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Finish</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>Every screen checked at 320, 390, 1280×800, 1440×900 and 1440 with text at 200%, in Filmi, Pro dark and Pro light, with worst-case names and answers.</li>
+            <li>The screen audit now also checks that each screen shows one main button, visible without scrolling at 1280×800 and 1440×900.</li>
+            <li>Fixed: two main buttons on Forgot password (Get started is now secondary on every public page) and the lime chosen day on onboarding step 2 (now a quiet outlined tile).</li>
+            <li>Fixed: the scorecard score list no longer pushes numbers out at large text, the room&apos;s &ldquo;In Progress&rdquo; badge no longer wraps (now &ldquo;Now&rdquo;), Title Case room labels, and &ldquo;Copy Ammo&rdquo; is now &ldquo;Copy talking points&rdquo;.</li>
           </ul>
         </section>
 

@@ -258,9 +258,9 @@ function SidePanel({ brief, company, site, asOf }: { brief: Brief; company: stri
           ))}
         </ol>
         {brief.talkingPoints.length > 0 && (
-          <StitchCopy className={buttonClasses("secondary", "sm", "mt-5 w-full")} text={brief.talkingPoints.map((p) => `${p.title}: ${p.text}`).join("\n")} label="Copy Ammo: all talking points">
+          <StitchCopy className={buttonClasses("secondary", "sm", "mt-5 w-full")} text={brief.talkingPoints.map((p) => `${p.title}: ${p.text}`).join("\n")} label="Copy talking points">
             <Icon name="content_copy" className="icon-sm" />
-            <span>Copy Ammo</span>
+            <span>Copy talking points</span>
           </StitchCopy>
         )}
       </Card>

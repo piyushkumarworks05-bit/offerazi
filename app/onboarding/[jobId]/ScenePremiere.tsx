@@ -85,10 +85,10 @@ export function ScenePremiere(p: Props) {
                     onClick={() => p.onDate(iso)}
                     className={cn(
                       "press flex min-h-16 flex-col items-center justify-center rounded-field border px-1 py-2 transition-colors",
-                      on ? "border-action bg-action text-on-action" : "border-line bg-card-2 text-fg hover:border-muted",
+                      on ? "border-fg-strong bg-card-3 text-fg-strong ring-1 ring-fg-strong" : "border-line bg-card-2 text-fg hover:border-muted",
                     )}
                   >
-                    <span className={cn("text-xs font-semibold", on ? "text-on-action" : "text-muted")}>{DAY_SHORT[d.getDay()]}</span>
+                    <span className={cn("text-xs font-semibold", on ? "text-fg" : "text-muted")}>{DAY_SHORT[d.getDay()]}</span>
                     <span className="text-lg font-bold tabular-nums">{d.getDate()}</span>
                   </button>
                 );
