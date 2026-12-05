@@ -45,6 +45,10 @@
   --c-sky: #3db8ff;
   --c-orange: #ff6b2c;
   --c-on-accent: #0f1210;   /* text on any accent colour */
+  /* Scorecard rings: Content, Delivery, Structure */
+  --c-ring-1: var(--c-lime);
+  --c-ring-2: var(--c-pink);
+  --c-ring-3: var(--c-sky);
 
   /* Readable accent text (WCAG AA 4.5:1). Same hues, only as much darker/lighter as needed.
      "-deep" = accent text on paper/cream/white; "-ink" = on a pale pink tint; "-bright" = on a dark tint. */
@@ -747,6 +751,9 @@ html[data-look="pro"] {
   --c-sky: var(--p-tint);
   --c-orange: var(--p-tint);
   --c-on-accent: var(--p-on-accent);
+  --c-ring-1: var(--p-accent-fg);
+  --c-ring-2: light-dark(#c2417a, #ff7aa8);
+  --c-ring-3: light-dark(#1f7fb8, #5cc4ff);
   --c-pink-deep: var(--p-tint);
   --c-pink-ink: var(--p-tint);
   --c-pink-bright: var(--p-tint);

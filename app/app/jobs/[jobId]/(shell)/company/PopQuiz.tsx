@@ -2,10 +2,13 @@
 
 import { useRef, useState } from "react";
 import { saveQuizScore } from "@/app/actions/company";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/Toast";
+import { cn } from "@/lib/cn";
 import type { QuizItem } from "@/lib/company";
 
-/** Stitch 07 lime "Quiz me" card: five questions from the brief, one at a time. */
+/** "Quiz me": five questions from the brief, one at a time. */
 export function PopQuiz({ jobId, quiz, savedScore }: { jobId: string; quiz: QuizItem[]; savedScore: number | null }) {
   const toast = useToast();
   const [step, setStep] = useState<number | null>(null);
@@ -43,30 +46,25 @@ export function PopQuiz({ jobId, quiz, savedScore }: { jobId: string; quiz: Quiz
     }
   }
 
-  const card = "bg-lime text-ink-fg rounded-2xl p-6 border-2 border-ink-edge shadow-[4px_4px_0_var(--c-shadow)] relative transition-all duration-fast hover:-translate-y-1 hover:shadow-[0_8px_0_0_var(--c-shadow)] paper-grain-overlay dossier-card-tilt";
-  const dark =
-    "w-full flex items-center justify-center gap-2 bg-ink text-lime-fg font-body-md text-body-md font-bold h-control-md px-4 rounded-full shadow-[0_3px_0_0_var(--c-shadow)] hover:bg-card-dark active:scale-[0.98] transition-all cursor-pointer border-2 border-ink-edge group";
-
   return (
-    <section className={card} aria-labelledby="quiz-title" data-testid="pop-quiz">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span aria-hidden className="material-symbols-outlined text-ink-fg icon-lg">electric_bolt</span>
-          <h2 id="quiz-title" ref={heading} tabIndex={-1} className="font-headline-md text-headline-md uppercase tracking-wide leading-none text-ink-fg focus:outline-none">
-            QUIZ ME ON THIS INTEL
-          </h2>
-        </div>
-        <span className="font-sticker-label text-xs bg-ink text-lime-fg px-3 py-1 rounded -rotate-2 font-bold uppercase shadow-[0_2px_0_0_var(--c-shadow)] shrink-0">
-          {current ? `${step! + 1} / ${total}` : "SPEED DRILL"}
-        </span>
+    <Card as="section" aria-labelledby="quiz-title" data-testid="pop-quiz">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="quiz-title" ref={heading} tabIndex={-1} className="text-h3 font-semibold text-fg-strong focus:outline-none">
+          Quiz yourself
+        </h2>
+        {current && (
+          <span className="text-caption text-muted tabular-nums">
+            {step! + 1} of {total}
+          </span>
+        )}
       </div>
 
       {total === 0 ? (
-        <p className="font-body-sm text-body-sm font-bold text-ink-fg/85 leading-relaxed">Their website didn&apos;t give us enough facts for a quiz. Read the brief and you&apos;re set.</p>
+        <p className="mt-2 text-body text-fg">Their website didn&apos;t give us enough facts for a quiz. Read the brief and you&apos;re set.</p>
       ) : current ? (
-        <div>
-          <p className="font-body-md text-body-md font-bold text-ink-fg mb-3 leading-snug">{current.q}</p>
-          <div className="flex flex-col gap-2" role="group" aria-label="Choices">
+        <div className="mt-3">
+          <p className="text-body-l font-semibold text-fg-strong">{current.q}</p>
+          <div className="mt-3 flex flex-col gap-2" role="group" aria-label="Choices">
             {current.options.map((o, i) => {
               const right = picked !== null && i === current.answer;
               const wrong = picked === i && i !== current.answer;
@@ -76,7 +74,11 @@ export function PopQuiz({ jobId, quiz, savedScore }: { jobId: string; quiz: Quiz
                   type="button"
                   onClick={() => choose(i)}
                   aria-disabled={picked !== null}
-                  className={`text-left p-3 rounded-xl border-2 border-ink-edge font-body-sm text-body-sm font-medium shadow-[0_2px_0_0_var(--c-shadow)] transition-all cursor-pointer ${right ? "bg-ink text-lime-fg" : wrong ? "bg-pink-deep text-paper-fg" : "bg-paper text-ink-fg hover:bg-primary"}`}
+                  className={cn(
+                    "min-h-tap rounded-field border px-4 py-3 text-left text-body transition-colors",
+                    right ? "border-good bg-good/15 font-semibold text-fg-strong" : wrong ? "border-danger bg-danger/10 text-fg-strong" : "border-line bg-card-2 text-fg",
+                    picked === null && "hover:border-muted",
+                  )}
                 >
                   {o}
                   {right && <span className="sr-only"> (correct answer)</span>}
@@ -86,31 +88,30 @@ export function PopQuiz({ jobId, quiz, savedScore }: { jobId: string; quiz: Quiz
             })}
           </div>
           {picked !== null && (
-            <div className="mt-3" aria-live="polite">
-              <p className="font-body-sm text-body-sm font-bold text-ink-fg">
-                {picked === current.answer ? "Nailed it." : "Not quite."} {current.explain}
+            <div className="mt-4" aria-live="polite">
+              <p className="text-body text-fg">
+                <strong className="font-semibold text-fg-strong">{picked === current.answer ? "Right." : "Not quite."}</strong> {current.explain}
               </p>
-              <button type="button" onClick={next} className={`${dark} mt-3`}>
-                <span className="text-primary-fg font-bold">{step! + 1 < total ? "Next question →" : "See my score →"}</span>
-              </button>
+              <Button variant="secondary" size="md" iconRight="arrow_forward" onClick={next} className="mt-3 w-full">
+                {step! + 1 < total ? "Next question" : "See my score"}
+              </Button>
             </div>
           )}
         </div>
       ) : (
-        <div>
-          <p className="font-body-sm text-body-sm font-bold text-ink-fg/85 mb-4 leading-relaxed text-left" aria-live="polite">
+        <div className="mt-2">
+          <p className="text-body text-fg" aria-live="polite">
             {finished
               ? `You got ${score} of ${total}. ${score === total ? "Full marks. You know this company." : "Re-read the brief and go again."}`
               : best !== null
                 ? `Last score: ${best} of ${total}. Go again before interview day.`
-                : `${total} rapid-fire questions to check you remember their numbers, people and plans before interview day.`}
+                : `${total} quick questions to check you remember their numbers, people and plans.`}
           </p>
-          <button type="button" onClick={start} className={dark}>
-            <span aria-hidden className="material-symbols-outlined icon-md text-lime-fg group-hover:animate-pulse motion-reduce:animate-none">play_circle</span>
-            <span className="text-primary-fg font-bold">{finished || best !== null ? "Retake The Pop Quiz →" : "Take The Pop Quiz →"}</span>
-          </button>
+          <Button variant="secondary" size="md" icon="play_circle" onClick={start} className="mt-4 w-full">
+            {finished || best !== null ? "Retake the pop quiz" : "Take the pop quiz"}
+          </Button>
         </div>
       )}
-    </section>
+    </Card>
   );
 }

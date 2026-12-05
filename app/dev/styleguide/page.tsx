@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Groups 1–4 done (foundations, shell, overview + settings, questions + resume) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Groups 1–5 done (foundations, shell, overview + settings, questions + resume, company + scorecard) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -197,6 +197,19 @@ export default function StyleguidePage() {
             <li>Resume: four plain numbers (before → after), then a split view. Suggested changes on the left, each with your line, the suggestion, Reject and Accept. Your tailored resume on the right as a white page that stays in view on wide screens.</li>
             <li>Gone: the four ticket stubs, Ghost Check, the audit receipt and barcode, the floating dock, the Full Screenplay toggle, &ldquo;Inject metric&rdquo;, &ldquo;Accept Stub&rdquo; and the made-up &ldquo;clears the cutoff&rdquo; and &ldquo;0 hallucinated claims&rdquo; lines.</li>
             <li>The waiting panels for both screens are now plain cards with a progress bar and one button.</li>
+          </ul>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 5</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Company + Scorecard</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>Company: the brief reads like an article. Plain section cards (What they do, Customers, money and scale, Recent news, Competitors, Culture), every fact with a small link to the page it came from, then Questions to ask them and the quiz.</li>
+            <li>The side panel holds Key facts, People and Talking points. Talking points is the screen&apos;s one lime-edged card, with Copy Ammo.</li>
+            <li>Scorecard: three rings for Content, Delivery and Structure beside the overall score. The overall is still the average of all 7 scores, so it matches Overview and the receipt.</li>
+            <li>Three plain tiles with goals: speaking pace (goal 130–150 wpm), filler words (goal under 5) and average answer length. Then the top 3 fixes, each with Drill this, and one main button: Start Round 2: HR.</li>
+            <li>Below: all 7 scores with bars, what you said vs your CV, key moments with stronger takes, and the receipt to download or share.</li>
+            <li>Gone: the tilted dossier cards, stickers, scissors line, fake barcode on the brief, &ldquo;ZERO GUESSWORK&rdquo; and the coloured ticket cards.</li>
           </ul>
         </section>
 

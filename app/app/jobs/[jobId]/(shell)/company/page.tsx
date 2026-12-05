@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { BottomBar, nextStepAction } from "@/components/app/BottomBar";
+import { PageHeader } from "@/components/app/PageHeader";
 import { StitchCopy } from "@/components/stitch/StitchCopy";
 import { StitchMarkDone } from "@/components/stitch/StitchMarkDone";
+import { buttonClasses } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
 import { readBrief, type Brief, type Fact, type Source } from "@/lib/company";
 import { loadStep, stepTitle } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
-import { BottomBar, nextStepAction } from "@/components/app/BottomBar";
-import { PageHeader } from "@/components/app/PageHeader";
 import { BriefPanel } from "./BriefPanel";
 import { PopQuiz } from "./PopQuiz";
 
@@ -26,326 +29,246 @@ const initials = (name: string) =>
     .slice(0, 2)
     .map((w) => w[0]!.toUpperCase())
     .join("");
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
-/* ── Stitch 07 building blocks ── */
+const H2 = "text-h3 font-sans font-semibold text-fg-strong";
 
-const ARTICLE = "text-ink-fg rounded-2xl p-6 sm:p-8 border-2 border-ink-edge shadow-[4px_4px_0_var(--c-shadow)] relative transition-all duration-fast hover:-translate-y-1 hover:shadow-[0_8px_0_0_var(--c-shadow)] bg-primary paper-grain-overlay";
-const ITEM = "p-4 bg-ink/5 rounded-xl border border-ink-edge/10";
-
-function CardHead({ n, sticker, tone, title, right }: { n: string; sticker: string; tone: string; title: string; right: string }) {
-  return (
-    <div className="flex items-center justify-between mb-4 border-b border-ink-edge/10 pb-3">
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className={`font-headline-md text-headline-md ${tone} px-3 py-1 rounded shadow-[0_2px_0_0_var(--c-shadow)] leading-none inline-flex items-center justify-center font-bold`}>{n}</span>
-        <span className={`font-sticker-label text-sticker-label ${tone} px-3 py-1 rounded -rotate-1 uppercase shadow-[0_2px_0_0_var(--c-shadow)]`}>{sticker}</span>
-        <span className="font-title-md text-title-md font-bold text-ink-fg ml-1">{title}</span>
-      </div>
-      <span className="font-label-caps text-label-caps text-ink-fg/70 uppercase font-bold tracking-caps">{right}</span>
-    </div>
-  );
-}
-
-function Missing({ text, icon = "warning" }: { text: string; icon?: string }) {
-  return (
-    <div className="p-3 bg-orange/15 rounded-xl border border-orange/30 flex items-center gap-3 text-ink-fg font-body-sm text-body-sm leading-relaxed mb-4">
-      <span aria-hidden className="material-symbols-outlined text-orange-fg icon-md shrink-0">{icon}</span>
-      <span className="font-medium">⚠️ {text}</span>
-    </div>
-  );
-}
-
+/** The page a fact came from, opened in a new tab. */
 function SourceLink({ source, sources }: { source: string; sources: Source[] }) {
   const s = sources.find((x) => x.id === source);
   if (!s) return null;
+  const path = shortUrl(s.url).split("/").slice(1).join("/") || "home page";
   return (
-    <a href={s.url} target="_blank" rel="noopener noreferrer" className="tap-target font-label-caps text-xs text-ink-fg/60 hover:text-ink-fg underline-offset-2 hover:underline font-bold truncate max-w-[50%]" title={s.url}>
-      SOURCE: {shortUrl(s.url).split("/").slice(1).join("/") || "HOME"}
+    <a
+      href={s.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={s.url}
+      className="tap-target inline-flex max-w-full items-center gap-1 self-start text-caption text-muted underline-offset-2 hover:text-fg hover:underline"
+    >
+      <Icon name="link" className="icon-sm shrink-0" />
+      <span className="truncate">{path}</span>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }
 
-function FactBox({ f, sources, icon, iconTone, label }: { f: Fact; sources: Source[]; icon: string; iconTone: string; label?: string }) {
+function Missing({ text }: { text: string }) {
   return (
-    <div className={ITEM}>
-      <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="font-label-caps text-xs uppercase font-bold text-ink-fg/60">{label ?? "FROM THEIR WEBSITE"}</span>
-        <SourceLink source={f.source} sources={sources} />
-      </div>
-      <div className="flex items-start gap-3 font-body-md text-body-md text-ink-fg leading-relaxed">
-        <span aria-hidden className={`material-symbols-outlined ${iconTone} icon-md shrink-0 mt-0.5`}>{icon}</span>
-        <span>{f.text}</span>
-      </div>
-    </div>
-  );
-}
-
-function CardFoot({ site, asOf, right }: { site: string; asOf: string; right: string }) {
-  return (
-    <div className="pt-2 border-t border-ink-edge/10 flex items-center justify-between gap-2 text-ink-fg/70 font-body-sm text-body-sm">
-      <span className="flex items-center gap-1">
-        <span aria-hidden className="material-symbols-outlined icon-sm">link</span>
-        {site} · as of {asOf}
+    <p className="mt-4 flex items-start gap-2 rounded-field bg-card-2 px-4 py-3 text-body text-fg">
+      <Icon name="info" className="icon-md mt-px shrink-0 text-muted" />
+      <span>
+        <span className="font-semibold text-fg-strong">Not on their site: </span>
+        {text}
       </span>
-      <span className="font-label-caps text-label-caps text-ink-fg/60 uppercase font-bold">{right}</span>
-    </div>
+    </p>
   );
 }
 
-function Dossier({ brief, company, site, asOf }: { brief: Brief; company: string; site: string; asOf: string }) {
-  const { sections: s, sources } = brief;
-  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+function Facts({ facts, sources }: { facts: Fact[]; sources: Source[] }) {
+  if (facts.length === 0) return null;
   return (
-    <div className="lg:col-span-8 flex flex-col gap-space-lg">
-      {/* 1. THE PLOT */}
-      <article
-        className="bg-paper text-ink-fg rounded-2xl p-6 sm:p-8 relative border-2 border-ink-edge shadow-[4px_4px_0_var(--c-shadow)] overflow-hidden transition-all duration-fast hover:-translate-y-1 hover:shadow-[0_8px_0_0_var(--c-shadow)] paper-grain-overlay dossier-card-tilt"
-        style={{ backgroundImage: "radial-gradient(circle at 0px 50%, var(--c-surface) 14px, transparent 15px), radial-gradient(circle at 100% 50%, var(--c-surface) 14px, transparent 15px)" }}
-      >
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b-2 border-dashed border-ink-edge/20 pb-4 mb-4">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="font-headline-md text-headline-md bg-pink-deep text-primary-fg px-3 py-1 rounded shadow-[0_2px_0_0_var(--c-shadow)] leading-none inline-flex items-center justify-center font-bold">01</span>
-              <span className="font-sticker-label text-sticker-label bg-pink-deep text-paper-fg px-3 py-1 rounded -rotate-2 uppercase shadow-[0_2px_0_0_var(--c-shadow)]">THE PLOT</span>
-              <span className="font-title-md text-title-md font-bold text-ink-fg">SCENE 01 // WHAT THEY DO</span>
-            </div>
-            <div className="font-label-caps text-xs text-ink-fg/70 flex items-center gap-2 flex-wrap">
-              <span>{plural(sources.length, "PAGE")} READ</span>
-              <span>•</span>
-              <span>PRODUCER: {company.toUpperCase()}</span>
-            </div>
-          </div>
-          <div className="self-start sm:self-auto shrink-0">
-            <div className="inline-flex items-center gap-1 border-2 border-pink text-pink-fg font-sticker-label text-sm tracking-caps uppercase px-3 py-1 rounded rotate-[4deg] bg-pink/10 shadow-[0_1px_0_0_var(--c-pink)]">
-              <span aria-hidden className="material-symbols-outlined icon-sm">verified</span>
-              <span>EVERY LINE CITED</span>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col gap-4 my-2">
-          {s.plot.facts.map((f, i) => (
-            <FactBox key={i} f={f} sources={sources} icon={i === 0 ? "receipt_long" : "bolt"} iconTone={i === 0 ? "text-pink-fg" : "text-orange-fg"} label={`ITEM 0${i + 1} // ${i === 0 ? "THE HOOK" : "THE PLOT THICKENS"}`} />
-          ))}
-          {s.plot.metric && (
-            <div className="p-4 bg-ink text-paper-fg rounded-xl shadow-[0_2px_0_0_var(--c-shadow)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <span aria-hidden className="material-symbols-outlined text-lime-fg icon-lg shrink-0 mt-0.5">speed</span>
-                <div>
-                  <div className="font-label-caps text-xs uppercase text-lime-fg font-bold tracking-caps">{s.plot.metric.label}</div>
-                  <div className="font-body-md text-body-md text-paper-fg/90 mt-0.5 leading-relaxed">As stated on their website.</div>
-                </div>
-              </div>
-              <div className="sm:text-right shrink-0 bg-card-dark px-4 py-2 rounded-lg border border-border-dark">
-                <div className="font-headline-md text-headline-md text-lime-fg leading-none">{s.plot.metric.value}</div>
-              </div>
-            </div>
-          )}
-          {s.plot.missing && <Missing text={s.plot.missing} />}
-        </div>
-        <div className="relative my-6">
-          <div className="border-t-2 border-dashed border-ink-edge/30 w-full"></div>
-          <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-paper px-3 font-label-caps text-xs uppercase tracking-caps text-ink-fg/60 select-none">✂ TEAR ALONG DOTTED LINE ✂</span>
-        </div>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-          <div className="flex flex-col gap-1">
-            <div aria-hidden className="flex items-center gap-[2px] h-7 text-ink-fg overflow-hidden">
-              {[3, 1, 4, 2, 1, 3, 5, 2, 1, 3, 2, 4, 1, 3, 2, 4, 1, 3, 2, 5, 1, 3, 2, 4].map((w, i) => (
-                <span key={i} className="h-full bg-ink inline-block" style={{ width: w }}></span>
-              ))}
-            </div>
-            <span className="font-label-caps text-xs tracking-caps text-ink-fg/60 uppercase">SYNOPSIS AUDITED // {brief.cited} FACTS CITED</span>
-          </div>
-          <div className="text-right sm:text-right">
-            <span className="flex items-center gap-1 font-body-sm text-xs text-ink-fg/70">
-              <span aria-hidden className="material-symbols-outlined icon-sm">link</span>
-              <span>
-                {site} · {asOf}
-              </span>
-            </span>
-            <span className="font-label-caps text-xs text-ink-fg/50 uppercase block mt-0.5">FROM THEIR OWN WEBSITE · ZERO GUESSWORK</span>
-          </div>
-        </div>
-      </article>
+    <ul className="mt-4 grid">
+      {facts.map((f, i) => (
+        <li key={i} className="flex flex-col gap-1 border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
+          <span className="text-body-l text-fg">{f.text}</span>
+          <SourceLink source={f.source} sources={sources} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-      {/* 2. THE CAST */}
-      <article className={`${ARTICLE} dossier-card-tilt-alt`}>
-        <CardHead n="02" sticker="THE CAST" tone="bg-violet text-primary-fg" title="Founders & Leadership" right="WHO'S WHO" />
-        {s.cast.people.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            {s.cast.people.map((p, i) => (
-              <div key={p.name} className={`${ITEM} flex items-center gap-3`}>
-                <div className={`w-11 h-11 rounded-full ${i % 2 ? "bg-pink" : "bg-violet"} text-paper-fg font-headline-md text-xl flex items-center justify-center shrink-0 shadow-[0_2px_0_0_var(--c-shadow)]`}>{initials(p.name)}</div>
-                <div className="min-w-0">
-                  <div className="font-body-md text-body-md font-bold text-ink-fg leading-tight">{p.name}</div>
-                  <div className="font-body-sm text-body-sm text-ink-fg/80 truncate mt-0.5" title={p.title}>{p.title}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-        {s.cast.facts.length > 0 && (
-          <div className="flex flex-col gap-3 mb-4">
-            {s.cast.facts.map((f, i) => (
-              <FactBox key={i} f={f} sources={sources} icon="groups" iconTone="text-violet-fg" />
-            ))}
-          </div>
-        )}
-        {s.cast.missing && <Missing text={s.cast.missing} />}
-        <CardFoot site={site} asOf={asOf} right={plural(s.cast.people.length, "NAME")} />
-      </article>
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <Card as="section" aria-labelledby={id}>
+      <h2 id={id} className={H2}>
+        {title}
+      </h2>
+      {children}
+    </Card>
+  );
+}
 
-      {/* 3. BOX OFFICE */}
-      <article className={`${ARTICLE} dossier-card-tilt`}>
-        <CardHead n="03" sticker="BOX OFFICE" tone="bg-gold text-ink-fg" title="Funding, Customers & Scale" right="FINANCIAL HEALTH" />
-        {s.box_office.facts.length > 0 && (
-          <div className="flex flex-col gap-3 mb-4">
-            {s.box_office.facts.map((f, i) => (
-              <FactBox key={i} f={f} sources={sources} icon="account_balance" iconTone="text-gold-fg" />
-            ))}
-          </div>
-        )}
+/** The article: what the brief found, section by section, every line linked to its page. */
+function Article({ jobId, brief, company, quizScore }: { jobId: string; brief: Brief; company: string; quizScore: number | null }) {
+  const { sections: s, sources } = brief;
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      <Section id="plot-h" title="What they do">
+        <Facts facts={s.plot.facts} sources={sources} />
+        {s.plot.missing && <Missing text={s.plot.missing} />}
+      </Section>
+
+      <Section id="money-h" title="Customers, money and scale">
+        <Facts facts={s.box_office.facts} sources={sources} />
         {s.box_office.missing && <Missing text={s.box_office.missing} />}
-        <CardFoot site={site} asOf={asOf} right={plural(s.box_office.facts.length, "FACT")} />
-      </article>
+      </Section>
 
-      {/* 4. BREAKING */}
-      <article className={`${ARTICLE} dossier-card-tilt-alt`}>
-        <CardHead n="04" sticker="BREAKING" tone="bg-pink-deep text-primary-fg" title="Dated News Dispatch" right="TABLOID RADAR" />
+      <Section id="news-h" title="Recent news">
         {s.breaking.items.length > 0 && (
-          <div className="flex flex-col gap-3 mb-4">
+          <ul className="mt-4 grid">
             {s.breaking.items.map((d, i) => (
-              <div key={i} className={`${ITEM} flex items-start gap-4`}>
-                <span className="font-label-caps text-xs bg-ink text-paper-fg px-3 py-1 rounded shrink-0 uppercase font-bold shadow-[0_1px_0_0_var(--c-shadow)] mt-0.5">{d.date}</span>
-                <div className="flex-1 min-w-0">
-                  <div className="font-body-md text-body-md text-ink-fg leading-relaxed">{d.text}</div>
+              <li key={i} className="grid gap-1 border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-4">
+                <span className="text-caption font-semibold text-muted tabular-nums sm:pt-1">{d.date}</span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="text-body-l text-fg">{d.text}</span>
                   <SourceLink source={d.source} sources={sources} />
-                </div>
-              </div>
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
         {s.breaking.missing && <Missing text={s.breaking.missing} />}
-        <CardFoot site={site} asOf={asOf} right={plural(s.breaking.items.length, "DISPATCH")} />
-      </article>
+      </Section>
 
-      {/* 5. THE RIVALS */}
-      <article className={`${ARTICLE} dossier-card-tilt`}>
-        <CardHead n="05" sticker="THE RIVALS" tone="bg-sky text-ink-fg" title="Competitors & Moats" right="MARKET MAP" />
+      <Section id="rivals-h" title="Competitors">
         {s.rivals.names.length > 0 && (
-          <div className="flex flex-wrap gap-3 mb-4">
-            {s.rivals.names.map((n, i) => (
-              <span key={n} className="bg-ink text-paper-fg font-label-caps text-label-caps px-4 py-2 rounded-full flex items-center gap-2 shadow-[0_1px_0_0_var(--c-shadow)]">
-                <span className={`w-2 h-2 rounded-full ${["bg-pink", "bg-sky", "bg-gold", "bg-lime"][i % 4]}`}></span>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {s.rivals.names.map((n) => (
+              <li key={n} className="rounded-full border border-line bg-card-2 px-3 py-1 text-body text-fg">
                 {n}
-              </span>
+              </li>
             ))}
+          </ul>
+        )}
+        {s.rivals.edge && (
+          <div className="mt-4 flex flex-col gap-1">
+            <p className="text-body-l text-fg">
+              <span className="font-semibold text-fg-strong">Where {company} stands out: </span>
+              {s.rivals.edge.text}
+            </p>
+            <SourceLink source={s.rivals.edge.source} sources={sources} />
           </div>
         )}
-        <div className="flex flex-col gap-3 mb-4">
-          {s.rivals.edge && (
-            <div className={`${ITEM} flex items-start gap-3`}>
-              <span aria-hidden className="material-symbols-outlined text-sky-fg icon-md shrink-0 mt-0.5">verified</span>
-              <div className="font-body-md text-body-md text-ink-fg leading-relaxed flex-1">
-                <strong className="font-bold text-ink-fg">{company} Edge:</strong> {s.rivals.edge.text} <SourceLink source={s.rivals.edge.source} sources={sources} />
-              </div>
-            </div>
-          )}
-          {s.rivals.missing && (
-            <div className="p-4 bg-orange/15 rounded-xl border border-orange/30 flex items-start gap-3">
-              <span aria-hidden className="material-symbols-outlined text-orange-fg icon-md shrink-0 mt-0.5">crisis_alert</span>
-              <div className="font-body-md text-body-md text-ink-fg leading-relaxed">
-                <strong className="font-bold text-ink-fg">Not on their site:</strong> {s.rivals.missing}
-              </div>
-            </div>
-          )}
-        </div>
-        <CardFoot site={site} asOf={asOf} right={plural(s.rivals.names.length, "RIVAL")} />
-      </article>
+        {s.rivals.missing && <Missing text={s.rivals.missing} />}
+      </Section>
 
-      {/* 6. OFF-CAMERA */}
-      <article className={`${ARTICLE} dossier-card-tilt-alt`}>
-        <CardHead n="06" sticker="OFF-CAMERA" tone="bg-orange text-primary-fg" title="Culture & Interview Vibe" right="BEHIND THE SCENES" />
-        {s.off_camera.facts.length > 0 && (
-          <div className="flex flex-col gap-3 mb-4">
-            {s.off_camera.facts.map((f, i) => (
-              <FactBox key={i} f={f} sources={sources} icon={["forum", "speed", "psychology"][i % 3]} iconTone="text-orange-fg" />
-            ))}
-          </div>
-        )}
+      <Section id="culture-h" title="Culture and how they hire">
+        <Facts facts={s.off_camera.facts} sources={sources} />
         {s.off_camera.missing && <Missing text={s.off_camera.missing} />}
-        <CardFoot site={site} asOf={asOf} right={plural(s.off_camera.facts.length, "FACT")} />
-      </article>
-    </div>
-  );
-}
+      </Section>
 
-function CheatSheet({ jobId, brief, company, quizScore }: { jobId: string; brief: Brief; company: string; quizScore: number | null }) {
-  const tones = ["text-gold-fg", "text-lime-fg", "text-sky-fg"];
-  const icons = ["trending_up", "hub", "database"];
-  return (
-    <div className="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-[calc(var(--spacing-appbar)+2rem)]">
-      <section className="bg-gold text-ink-fg rounded-2xl p-6 border-2 border-ink-edge shadow-[4px_4px_0_var(--c-shadow)] relative transition-all duration-fast hover:-translate-y-1 hover:shadow-[0_8px_0_0_var(--c-shadow)] paper-grain-overlay dossier-card-tilt">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-2">
-            <span aria-hidden className="material-symbols-outlined text-ink-fg icon-lg">smart_toy</span>
-            <h2 className="font-headline-md text-headline-md uppercase tracking-wide leading-none text-ink-fg">SAY THIS, LOOK SMART</h2>
-          </div>
-          <span className="font-sticker-label text-xs bg-ink text-gold-fg px-3 py-1 rounded -rotate-3 font-bold uppercase shadow-[0_2px_0_0_var(--c-shadow)] shrink-0">GOLD AMMO</span>
-        </div>
-        <p className="font-body-sm text-body-sm font-bold text-ink-fg/85 mb-4">
-          {brief.talkingPoints.length} talking points linking your CV to {company}:
-        </p>
-        <div className="flex flex-col gap-3">
-          {brief.talkingPoints.map((p, i) => (
-            <div key={i} className="p-4 bg-paper rounded-xl border-2 border-ink-edge shadow-[0_2px_0_0_var(--c-shadow)] transition-all hover:bg-primary">
-              <div className="flex items-center justify-between mb-2">
-                <span className={`font-label-caps text-xs bg-ink ${tones[i % 3]} px-2 py-1 rounded font-bold uppercase tracking-caps`}>
-                  POINT 0{i + 1} • {p.title}
-                </span>
-                <span aria-hidden className="material-symbols-outlined icon-sm text-ink-fg/60">{icons[i % 3]}</span>
-              </div>
-              <p className="font-body-sm text-body-sm text-ink-fg leading-relaxed font-medium">{p.text}</p>
-            </div>
-          ))}
-        </div>
-        <StitchCopy
-          className="mt-4 w-full flex items-center justify-center gap-2 bg-ink text-lime-fg font-body-md text-body-md font-bold py-3 px-4 rounded-xl shadow-[0_3px_0_0_var(--c-shadow)] hover:bg-card-dark active:scale-[0.98] transition-all cursor-pointer border-2 border-ink-edge"
-          text={brief.talkingPoints.map((p) => `${p.title}: ${p.text}`).join("\n")}
-        >
-          <span aria-hidden className="material-symbols-outlined icon-md text-lime-fg">content_copy</span>
-          <span className="text-paper-fg">Copy Ammo</span>
-        </StitchCopy>
-      </section>
-
-      <section className="bg-violet text-primary-fg rounded-2xl p-6 border-2 border-ink-edge shadow-[4px_4px_0_var(--c-shadow)] relative transition-all duration-fast hover:-translate-y-1 hover:shadow-[0_8px_0_0_var(--c-shadow)] paper-grain-overlay dossier-card-tilt-alt">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-2">
-            <span aria-hidden className="material-symbols-outlined text-lime-fg icon-lg">contact_support</span>
-            <h2 className="font-headline-md text-headline-md uppercase tracking-wide leading-none text-paper-fg">ASK THE INTERVIEWER</h2>
-          </div>
-          <span className="font-sticker-label text-xs bg-lime text-ink-fg px-3 py-1 rounded rotate-2 font-bold uppercase shadow-[0_2px_0_0_var(--c-shadow)] shrink-0">{brief.questionsToAsk.length} INSIDER Qs</span>
-        </div>
-        <p className="font-body-sm text-body-sm text-paper-fg/90 mb-4 font-bold">{brief.questionsToAsk.length} questions that make you sound like an insider:</p>
-        <div className="flex flex-col gap-3">
+      <Card as="section" aria-labelledby="ask-h">
+        <h2 id="ask-h" className={H2}>
+          Questions to ask them
+        </h2>
+        <p className="mt-1 text-body text-muted">Use one or two at the end of the interview.</p>
+        <ol className="mt-4 grid">
           {brief.questionsToAsk.map((q, i) => (
-            <div key={i} className="p-3 bg-paper rounded-xl flex items-center justify-between gap-3 border-2 border-ink-edge shadow-[0_2px_0_0_var(--c-shadow)] group transition-all hover:bg-primary">
-              <span className="font-body-sm text-body-sm text-ink-fg leading-snug flex-1 font-medium">
-                {i + 1}. &quot;{q}&quot;
+            <li key={i} className="flex items-start gap-3 border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
+              <span aria-hidden className="w-4 shrink-0 pt-0.5 text-body font-semibold text-muted tabular-nums">
+                {i + 1}
               </span>
-              <StitchCopy className="copy-q-btn p-2 text-ink-fg/70 hover:text-ink-fg rounded-lg hover:bg-ink/10 transition-colors shrink-0 bg-ink/5 border border-ink-edge/20 cursor-pointer" text={q} title="Copy Question" label={`Copy question: ${q}`}>
-                <span aria-hidden className="material-symbols-outlined icon-sm">content_copy</span>
+              <span className="min-w-0 flex-1 text-body-l text-fg">{q}</span>
+              <StitchCopy
+                className="-my-2 grid size-tap shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-card-2 hover:text-fg"
+                text={q}
+                title="Copy question"
+                label={`Copy question: ${q}`}
+              >
+                <Icon name="content_copy" className="icon-sm" />
               </StitchCopy>
-            </div>
+            </li>
           ))}
-        </div>
-      </section>
+        </ol>
+      </Card>
 
       <PopQuiz jobId={jobId} quiz={brief.quiz} savedScore={quizScore} />
     </div>
   );
 }
 
-/* Port of Stitch 07-company-brief, filled from the company's own website. */
+/** The side panel: key facts, the people, and what to say. */
+function SidePanel({ brief, company, site, asOf }: { brief: Brief; company: string; site: string; asOf: string }) {
+  const { sections: s, sources } = brief;
+  return (
+    <aside aria-label={`${company} at a glance`} className="flex min-w-0 flex-col gap-6">
+      <Card as="section" aria-labelledby="facts-h">
+        <h2 id="facts-h" className={H2}>
+          Key facts
+        </h2>
+        <dl className="mt-4 grid gap-3">
+          {s.plot.metric && (
+            <div className="border-b border-line pb-3">
+              <dt className="text-caption text-muted">{s.plot.metric.label}</dt>
+              <dd className="mt-0.5 font-unbounded text-[24px] font-bold leading-8 text-fg-strong">{s.plot.metric.value}</dd>
+            </div>
+          )}
+          <div className="flex items-baseline justify-between gap-3">
+            <dt className="shrink-0 text-body text-muted">Website</dt>
+            <dd className="min-w-0 truncate text-body font-semibold text-fg-strong" title={site}>
+              {site || "Not given"}
+            </dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-3">
+            <dt className="text-body text-muted">Pages read</dt>
+            <dd className="text-body font-semibold text-fg-strong tabular-nums">{sources.length}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-3">
+            <dt className="text-body text-muted">Researched</dt>
+            <dd className="text-body font-semibold text-fg-strong">{asOf}</dd>
+          </div>
+        </dl>
+      </Card>
+
+      <Card as="section" aria-labelledby="people-h">
+        <h2 id="people-h" className={H2}>
+          People
+        </h2>
+        {s.cast.people.length > 0 ? (
+          <ul className="mt-4 grid gap-3">
+            {s.cast.people.map((p) => (
+              <li key={p.name} className="flex items-center gap-3">
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-card-3 text-caption font-semibold text-fg-strong">
+                  {initials(p.name)}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-body font-semibold text-fg-strong">{p.name}</span>
+                  <span className="block text-caption text-muted">{p.title}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          !s.cast.missing && <p className="mt-2 text-body text-fg">Their site doesn&apos;t name the team.</p>
+        )}
+        {s.cast.facts.length > 0 && (
+          <div className="mt-4 border-t border-line pt-4">
+            <Facts facts={s.cast.facts} sources={sources} />
+          </div>
+        )}
+        {s.cast.missing && <Missing text={s.cast.missing} />}
+      </Card>
+
+      <Card as="section" tone="highlight" aria-labelledby="say-h">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="say-h" className={H2}>
+            Talking points
+          </h2>
+          <span className="text-caption text-muted">{plural(brief.talkingPoints.length, "point")}</span>
+        </div>
+        <p className="mt-1 text-body text-muted">Your CV, linked to what {company} cares about.</p>
+        <ol className="mt-4 grid gap-4">
+          {brief.talkingPoints.map((p, i) => (
+            <li key={i}>
+              <p className="text-body font-semibold text-fg-strong">{p.title}</p>
+              <p className="mt-0.5 text-body text-fg">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+        {brief.talkingPoints.length > 0 && (
+          <StitchCopy className={buttonClasses("secondary", "sm", "mt-5 w-full")} text={brief.talkingPoints.map((p) => `${p.title}: ${p.text}`).join("\n")} label="Copy Ammo: all talking points">
+            <Icon name="content_copy" className="icon-sm" />
+            <span>Copy Ammo</span>
+          </StitchCopy>
+        )}
+      </Card>
+    </aside>
+  );
+}
+
+/* Step 2 Company: the brief as an article, with a side panel of key facts, people and talking points. */
 export default async function CompanyPage({ params }: Props) {
   const { jobId } = await params;
   const ctx = await loadStep(jobId, "company");
@@ -359,39 +282,35 @@ export default async function CompanyPage({ params }: Props) {
   const readMins = Math.max(1, Math.round(words / 200));
   const status = (brief ? "done" : row?.status === "running" ? "running" : row?.status === "failed" ? "failed" : "pending") as "done" | "running" | "failed" | "pending";
 
-  let body: ReactNode;
-  if (brief) {
-    body = (
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start mb-space-xl">
-        <Dossier brief={brief} company={company} site={site} asOf={asOf} />
-        <CheatSheet jobId={jobId} brief={brief} company={company} quizScore={row?.quiz_score ?? null} />
-      </div>
-    );
-  } else {
-    body = <BriefPanel jobId={jobId} company={company} url={ctx.job.company_url} status={status === "done" ? "pending" : status} error={row?.error ?? null} />;
-  }
-
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex w-full flex-col">
       <PageHeader
         step="company"
         title={<>Exclusive: {company} exposed</>}
-        sub={brief ? `About ${readMins} minutes of reading, every fact linked to their own website.` : "Ten minutes of reading, so you never ask what the company does."}
+        sub={brief ? `About ${readMins} ${readMins === 1 ? "minute" : "minutes"} of reading. Every fact links to their own website.` : "Ten minutes of reading, so you never ask what the company does."}
         aside={
           brief && (
             <div className="rounded-panel border border-line bg-panel px-5 py-4">
-              <p className="font-display text-h3 text-fg-strong" data-testid="cited-count">
+              <p className="text-h3 font-semibold text-fg-strong" data-testid="cited-count">
                 {brief.cited} cited facts
               </p>
-              <p className="mt-1 text-sm text-muted">
-                From {brief.sources.length} page{brief.sources.length === 1 ? "" : "s"}{site ? ` of ${site}` : ""} · {asOf}
+              <p className="mt-1 text-caption text-muted">
+                From {plural(brief.sources.length, "page")}
+                {site ? ` of ${site}` : ""} · {asOf}
               </p>
             </div>
           )
         }
       />
 
-      {body}
+      {brief ? (
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <Article jobId={jobId} brief={brief} company={company} quizScore={row?.quiz_score ?? null} />
+          <SidePanel brief={brief} company={company} site={site} asOf={asOf} />
+        </div>
+      ) : (
+        <BriefPanel jobId={jobId} company={company} url={ctx.job.company_url} status={status === "done" ? "pending" : status} error={row?.error ?? null} />
+      )}
 
       <BottomBar
         jobId={jobId}
