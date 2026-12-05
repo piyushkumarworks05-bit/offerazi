@@ -265,7 +265,7 @@ export function blockedReason(c: Change, choices: Choices): string | null {
   const refused = c.needsSkills.filter((s) => choices.skills[s] === "dont");
   if (refused.length) return `Left out: you said you don't have ${refused.join(", ")}.`;
   const unconfirmed = c.needsSkills.filter((s) => choices.skills[s] !== "have");
-  if (unconfirmed.length) return `Uses ${unconfirmed.join(", ")}. Confirm you have it in the Ghost check first.`;
+  if (unconfirmed.length) return `Uses ${unconfirmed.join(", ")}. Confirm you have it under "Skills the job asks for" first.`;
   if (c.needsNumber && !validAnswer(choices.answers[c.id])) return "Add the number first.";
   return null;
 }

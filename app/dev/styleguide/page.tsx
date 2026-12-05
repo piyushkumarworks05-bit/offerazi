@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Groups 1–3 done (foundations, shell, overview + settings) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Groups 1–4 done (foundations, shell, overview + settings, questions + resume) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -185,6 +185,18 @@ export default function StyleguidePage() {
             <li>Gone from Overview: the paper ticket, the verdict stamp, the director roast strip, the four coloured cards, the &ldquo;LIVE CALC&rdquo; chip and the fake seat numbers.</li>
             <li>The clapperboard is the one theatrical moment, beside the text on wide screens and hidden on smaller ones so it never covers anything.</li>
             <li>Settings: iOS-style grouped lists (Profile, Look, Account, Danger zone). Same fields, checks and messages as before.</li>
+          </ul>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 4</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Questions + Resume</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>Questions: a list on the left with a search box and plain filter chips (All, Weak spots, Not practised, and one per source), and the question you&apos;re practising on the right. The selected row is the screen&apos;s one lime mark.</li>
+            <li>The reading pane holds Why they ask, your answer with a live word count, one main button (Get feedback), Hint and Model answer, then Naisha&apos;s feedback with the score and what to fix. The locked model answer says why in plain text, not in a hover tip.</li>
+            <li>Resume: four plain numbers (before → after), then a split view. Suggested changes on the left, each with your line, the suggestion, Reject and Accept. Your tailored resume on the right as a white page that stays in view on wide screens.</li>
+            <li>Gone: the four ticket stubs, Ghost Check, the audit receipt and barcode, the floating dock, the Full Screenplay toggle, &ldquo;Inject metric&rdquo;, &ldquo;Accept Stub&rdquo; and the made-up &ldquo;clears the cutoff&rdquo; and &ldquo;0 hallucinated claims&rdquo; lines.</li>
+            <li>The waiting panels for both screens are now plain cards with a progress bar and one button.</li>
           </ul>
         </section>
 

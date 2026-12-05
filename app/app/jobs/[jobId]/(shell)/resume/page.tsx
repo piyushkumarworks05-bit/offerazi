@@ -29,11 +29,11 @@ export default async function ResumePage({ params }: Props) {
   const role = ctx.job.role_title;
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="mx-auto flex w-full max-w-content flex-col">
       <PageHeader
         step="resume"
         title="Makeover, not a fake-over."
-        sub={`We rewrite for ${role || "this role"} at ${company || "this company"}. We don't invent: every line stays true to your own CV.`}
+        sub={`Changes for ${role || "this role"} at ${company || "this company"}. Every line stays true to your own CV.`}
       />
 
       {result && row ? (

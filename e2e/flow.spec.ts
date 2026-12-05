@@ -54,7 +54,7 @@ test("prep steps: mark done updates readiness; scorecard is locked", async ({ pa
 
   await page.goto(`${jobUrl}/resume`);
   await expect(page.getByTestId("topbar-title")).toHaveText(/Resume/i);
-  await page.getByRole("button", { name: /^Accept Stub$/ }).first().click();
+  await page.getByRole("button", { name: /^Accept$/ }).first().click();
   await expect(page.getByTestId("accepted-count")).toHaveText(/1 of 3 accepted/i);
   await page.getByRole("button", { name: /Looks good/i }).click();
   await expect(page.getByText("Resume done")).toBeVisible();

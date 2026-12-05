@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: await stepTitle(jobId, "Questions") };
 }
 
-/* Exact port of Stitch 09-questions, filled with this job's real question bank. */
+/* Questions: a list with search and filters on the left, the question you are practising on the right. */
 export default async function QuestionsPage({ params, searchParams }: Props) {
   const { jobId } = await params;
   const { q } = await searchParams;
@@ -46,17 +46,21 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
   const status = ctx.job.questions_status;
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="mx-auto flex w-full max-w-content flex-col">
       <PageHeader
         step="questions"
         title="The script leaked."
-        sub={`${total > 0 ? total : 40} questions this interview is likely to ask, written from the job post, your CV and their website. Practise until they feel easy.`}
+        sub={
+          total > 0
+            ? `${total} likely questions from the job post, your CV and their website · ${practised} practised`
+            : "Likely questions from the job post, your CV and their website."
+        }
       />
 
       {total > 0 ? (
         <QuestionBank jobId={jobId} company={ctx.job.company_name} questions={questions} reviews={reviews} initial={q} />
       ) : (
-        <div className="mt-space-lg">
+        <div>
           <QuestionsPanel jobId={jobId} status={status === "done" ? "pending" : status} error={ctx.job.questions_error} />
         </div>
       )}
@@ -65,7 +69,7 @@ export default async function QuestionsPage({ params, searchParams }: Props) {
         jobId={jobId}
         step="questions"
         next={nextStepAction(jobId, "questions", ctx.scorecardUnlocked)}
-        nextVariant={total > 0 ? "primary" : "secondary"}
+        nextVariant="secondary"
         middle={
           total > 0 && (
             <>

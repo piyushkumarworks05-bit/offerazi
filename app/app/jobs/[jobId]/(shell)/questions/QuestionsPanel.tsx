@@ -3,10 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { writeQuestions } from "@/app/actions/questions";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
 
 const STAGES = ["Reading the job post", "Matching it to your CV", "Adding what their website says", "Writing why they ask each one"];
 
-/** Shown until the bank exists: start it, watch progress, or try again. Same ticket card as the brief panel. */
+/** Shown until the bank exists: start it, watch progress, or try again. */
 export function QuestionsPanel({ jobId, status, error }: { jobId: string; status: "pending" | "running" | "failed"; error: string | null }) {
   const router = useRouter();
   const [running, setRunning] = useState(status === "running");
@@ -49,56 +52,41 @@ export function QuestionsPanel({ jobId, status, error }: { jobId: string; status
   const stage = STAGES[Math.min(STAGES.length - 1, Math.floor(seconds / 10))];
 
   return (
-    <section aria-labelledby="questions-panel" data-testid="questions-panel" className="bg-surface-container-lowest text-primary-fg rounded-2xl p-6 border-2 border-primary-edge/30 shadow-[0_6px_0_0_var(--c-shadow)] relative overflow-hidden mb-space-xl">
-      <div aria-hidden className="absolute -left-3 top-[58px] w-6 h-6 rounded-full bg-ink border-r-2 border-primary-edge/30 z-20"></div>
-      <div aria-hidden className="absolute -right-3 top-[58px] w-6 h-6 rounded-full bg-ink border-l-2 border-primary-edge/30 z-20"></div>
-      <div className="pb-3 mb-4 border-b-2 border-dashed border-primary-edge/20 flex items-center justify-between flex-wrap gap-2">
-        <span className="font-label-caps text-xs uppercase tracking-caps text-outline font-mono">STUB #03 // WRITERS&apos; ROOM</span>
-        <span className="font-label-caps text-xs bg-lime text-ink-fg px-2 py-1 rounded font-extrabold uppercase tracking-caps shadow-[0_1px_0_0_var(--c-shadow)]">
-          {running ? "ROLLING" : message ? "RETAKE" : "READY"}
-        </span>
-      </div>
-
+    <Card as="section" aria-labelledby="questions-panel" data-testid="questions-panel" pad="lg" className="max-w-[720px]">
       {running ? (
         <div role="status" aria-live="polite">
-          <h2 id="questions-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary-fg">
-            <span aria-hidden className="material-symbols-outlined text-gold-fg animate-spin motion-reduce:animate-none">progress_activity</span> Writing your script
+          <h2 id="questions-panel" className="flex items-center gap-2 text-h2 text-fg-strong">
+            <Icon name="progress_activity" className="icon-md animate-spin text-muted motion-reduce:animate-none" /> Writing your questions
           </h2>
-          <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
-            {stage}… <span className="font-label-caps text-xs text-outline">{seconds}s</span>
+          <p className="mt-3 text-body-l text-fg">
+            {stage}… <span className="text-caption text-muted tabular-nums">{seconds}s</span>
           </p>
-          <p className="mt-1 font-body-sm text-body-sm text-outline">Usually under a minute. These are likely questions, not leaked ones.</p>
-          <div aria-hidden className="mt-6 w-full h-2 bg-surface-container-highest rounded-full overflow-hidden border border-border-dark/60 p-[1px]">
-            <div className="h-full bg-lime rounded-full shadow-[0_0_8px_var(--c-lime)] transition-all duration-1000" style={{ width: `${Math.min(92, 8 + seconds * 1.4)}%` }}></div>
+          <p className="mt-1 text-body text-muted">Usually under a minute. These are likely questions, not leaked ones.</p>
+          <div aria-hidden className="mt-6 h-2 w-full overflow-hidden rounded-full bg-card-3">
+            <div className="h-full rounded-full bg-action transition-[width] duration-1000 ease-linear" style={{ width: `${Math.min(92, 8 + seconds * 1.4)}%` }} />
           </div>
         </div>
       ) : (
         <div>
-          <h2 id="questions-panel" className="flex items-center gap-2 font-headline-md text-headline-md tracking-tight uppercase leading-none text-primary-fg">
-            {message && <span aria-hidden className="material-symbols-outlined text-pink-fg">quiz</span>}
-            {message ? "Cut! We couldn't write the questions" : "Ready to write your 40 questions"}
+          <h2 id="questions-panel" className="text-h2 text-fg-strong">
+            {message ? "We couldn't write the questions" : "Ready to write your 40 questions"}
           </h2>
           {message ? (
-            <p className="mt-3 font-body-md text-body-md text-on-surface-variant" role="alert">
+            <p className="mt-3 text-body-l text-danger" role="alert">
               {message}
             </p>
           ) : (
-            <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
+            <p className="mt-3 max-w-[560px] text-body-l text-fg">
               12 about the role, 10 about your CV, 10 behavioural and 8 about the company. Each one says why interviewers ask it.
             </p>
           )}
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={run}
-              className="flex items-center gap-2 bg-lime hover:bg-lime/90 text-ink-fg font-body-md text-body-md font-extrabold px-6 py-3 rounded-xl shadow-[0_4px_0_0_var(--c-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
-            >
-              <span aria-hidden className="material-symbols-outlined text-xl font-bold">{message ? "refresh" : "edit_note"}</span>
-              <span>{message ? "Try again" : "Write my questions"}</span>
-            </button>
+          <div className="mt-6">
+            <Button size="lg" onClick={run} icon={message ? "refresh" : "edit_note"}>
+              {message ? "Try again" : "Write my questions"}
+            </Button>
           </div>
         </div>
       )}
-    </section>
+    </Card>
   );
 }

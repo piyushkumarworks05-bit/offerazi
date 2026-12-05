@@ -81,7 +81,7 @@ test("questions: 40 honest questions, feedback, weak-spot loop, hint, model answ
   await logIn(page, main, password, `${jobPath}/questions`);
   await expect(page).toHaveURL(/\/questions$/);
   await expect(page.getByRole("button", { name: "All 40" })).toBeVisible();
-  await expect(page.getByTestId("question-sources")).toContainText("10 From your CV");
+  await expect(page.getByTestId("question-sources")).toContainText("10 from your CV");
   await expect(page.getByText(/Reported|Similar Co/)).toHaveCount(0);
 
   const draft = page.locator("#draft");
@@ -97,7 +97,7 @@ test("questions: 40 honest questions, feedback, weak-spot loop, hint, model answ
   await go.click();
   await expect(page.getByTestId("critic-score")).toHaveText(/^4/, { timeout: 30_000 });
   await expect(page.getByTestId("weak-sticker")).toBeVisible();
-  await expect(page.getByTestId("studio-badge")).toContainText(/Weak Spot • 1 attempt/i);
+  await expect(page.getByTestId("studio-badge")).toContainText(/Weak spot · 1 attempt/i);
   await expect(page.getByRole("button", { name: /Model answer/ })).toBeDisabled();
 
   // Hint: one per question.

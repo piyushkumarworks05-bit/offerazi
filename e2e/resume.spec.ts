@@ -69,12 +69,12 @@ test("resume: guards, number question, skill check, live scores, saved choices",
   await expect(numberCard).toContainText("cutting report time by your number%");
   await expect(numberCard.getByRole("button", { name: "Accept" })).toBeDisabled();
   await numberCard.getByLabel("Your number").fill("abc");
-  await numberCard.getByRole("button", { name: "Inject metric" }).click();
+  await numberCard.getByRole("button", { name: "Add number" }).click();
   await expect(numberCard.getByText(/Add a number, like 15%/)).toBeVisible();
   await expect(numberCard.getByRole("button", { name: "Accept" })).toBeDisabled();
   await numberCard.getByLabel("Your number").fill("15");
-  await numberCard.getByRole("button", { name: "Inject metric" }).click();
-  await expect(numberCard.getByRole("button", { name: "Injected" })).toBeVisible();
+  await numberCard.getByRole("button", { name: "Add number" }).click();
+  await expect(numberCard.getByRole("button", { name: "Number added" })).toBeVisible();
   await expect(numberCard).toContainText("15%");
   await expect(numberCard.getByRole("button", { name: "Accept" })).toBeEnabled();
 
@@ -132,7 +132,7 @@ test("resume downloads as PDF and DOCX", async ({ page }) => {
   // The real buttons start a download too.
   await page.goto(`${jobUrl}/resume`);
   const download = page.waitForEvent("download");
-  await page.getByRole("link", { name: /Export final PDF/i }).click();
+  await page.getByRole("link", { name: /Download PDF/i }).click();
   expect((await download).suggestedFilename()).toMatch(/^Resume-.+\.pdf$/);
 });
 
