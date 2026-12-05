@@ -78,22 +78,39 @@ async function breaks(page: Page) {
   });
 }
 
+/** Every view of the page as it stands now, then back to the default size and text. */
+async function shots(page: Page, screen: string) {
+  for (const v of VIEWS) await check(page, screen, v);
+  await page.evaluate(() => (document.documentElement.style.fontSize = ""));
+  await page.setViewportSize({ width: 1280, height: 800 });
+}
+
 test("set up a worst-case account and one scored round", async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
+  for (const p of ["login", "forgot-password"]) {
+    await page.goto(`/${p}`);
+    await shots(page, p);
+  }
   await fillStart(page);
-  await page.getByRole("button", { name: /Start the shoot/i }).click();
+  await shots(page, "start");
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
-  await page.getByLabel("ITEM 01 Name").fill(NAME);
-  await page.getByLabel("ITEM 02 Email").fill(email);
-  await page.getByLabel("ITEM 03 Password").fill(password);
+  await page.getByLabel("Name", { exact: true }).fill(NAME);
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: /Claim ticket/i }).click();
+  await shots(page, "signup");
+  await page.getByRole("button", { name: /^Create account/ }).click();
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
   await page.getByLabel("Role title").fill(ROLE);
   await page.getByLabel("Company name").fill(COMPANY);
-  await page.getByRole("button", { name: /wrap on casting/i }).click();
-  await page.getByRole("checkbox", { name: /Not scheduled yet/i }).check();
+  await shots(page, "onboarding-1");
+  await page.getByRole("button", { name: /^Continue/ }).click();
+  await page.getByRole("button", { name: "In 5 days (recommended)" }).click();
+  await shots(page, "onboarding-2");
   await page.getByRole("button", { name: /Build my prep/i }).click();
+  await expect(page.getByRole("button", { name: /Go to my prep/i })).toBeEnabled({ timeout: 60_000 });
+  await shots(page, "onboarding-3");
   await page.getByRole("button", { name: /Go to my prep/i }).click({ timeout: 20_000 });
   await expect(page).toHaveURL(/\/overview$/, { timeout: 20_000 });
   jobUrl = page.url().replace(/\/overview$/, "");

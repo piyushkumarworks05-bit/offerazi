@@ -101,18 +101,18 @@ test("public screens", async ({ page }) => {
 test("signed-in screens", async ({ page }) => {
   test.setTimeout(480_000); // ~12 screens × axe + 60-stop focus walk; slow machines need the headroom
   await fillStart(page);
-  await page.getByRole("button", { name: /Start the shoot/i }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
-  await page.getByLabel("ITEM 01 Name").fill("Asha Test");
-  await page.getByLabel("ITEM 02 Email").fill(email);
-  await page.getByLabel("ITEM 03 Password").fill(password);
+  await page.getByLabel("Name", { exact: true }).fill("Asha Test");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: /Claim ticket/i }).click();
+  await page.getByRole("button", { name: /^Create account/ }).click();
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
   note("onboarding", await audit(page, "onboarding"));
   await page.getByLabel("Role title").fill("Product Analyst");
   await page.getByLabel("Company name").fill("Paisa Labs");
-  await page.getByRole("button", { name: /wrap on casting/i }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await page.getByRole("checkbox", { name: /Not scheduled yet/i }).check();
   await page.getByRole("button", { name: /Build my prep/i }).click();
   await page.getByRole("button", { name: /Go to my prep/i }).click({ timeout: 20_000 });

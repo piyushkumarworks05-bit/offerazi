@@ -11,7 +11,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { next, error } = await searchParams;
   if (await getUser()) redirect(safeNext(next) ?? "/app");
   return (
-      <AuthCard>
+      <AuthCard current="login">
         <LoginForm next={safeNext(next)} linkError={error === "link"} />
       </AuthCard>
   );

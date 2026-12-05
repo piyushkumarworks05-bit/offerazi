@@ -16,32 +16,22 @@ export default async function OnboardingPage({ params }: { params: Promise<{ job
   const supabase = await createClient();
   const { data: job } = await supabase
     .from("jobs")
-    .select("id, role_title, company_name, interview_date, status, cv_path, cv_status")
+    .select("id, role_title, company_name, interview_date, status, cv_status")
     .eq("id", jobId)
     .maybeSingle();
   if (!job) notFound();
   if (job.status !== "onboarding") redirect(`/app/jobs/${jobId}/overview`);
-  const [{ data: resume }, { data: profile }] = await Promise.all([
-    supabase.from("resume_results").select("status").eq("job_id", jobId).maybeSingle(),
-    supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
-  ]);
+  const { data: resume } = await supabase.from("resume_results").select("status").eq("job_id", jobId).maybeSingle();
   // Came back after a refresh mid-build: go straight to step 3 and carry on.
   const buildStarted = job.cv_status !== "pending" || (resume?.status ?? "pending") !== "pending";
 
-  const fullName: string =
-    profile?.full_name?.trim() || (user.user_metadata?.full_name as string | undefined)?.trim() || user.email?.split("@")[0] || "Star";
-  const cvName = job.cv_path ? (job.cv_path.endsWith(".docx") ? "Your CV (DOCX)" : "Your CV (PDF)") : "Your CV";
   return (
-    <div className="s11">
-      <Onboarding
-        jobId={job.id}
-        name={fullName}
-        initialRole={job.role_title}
-        initialCompany={job.company_name}
-        initialDate={job.interview_date}
-        cvLabel={cvName}
-        resumeAtBuild={buildStarted}
-      />
-    </div>
+    <Onboarding
+      jobId={job.id}
+      initialRole={job.role_title}
+      initialCompany={job.company_name}
+      initialDate={job.interview_date}
+      resumeAtBuild={buildStarted}
+    />
   );
 }

@@ -2,14 +2,14 @@
 
 import { useId, useRef, useState } from "react";
 import { replaceCv } from "@/app/actions/resume";
-import { buttonClasses } from "@/components/ui/Button";
+import { buttonClasses, type ButtonVariant } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import { createClient } from "@/lib/supabase/client";
 import { validateCv } from "@/lib/validation";
 
 /** Upload a different CV for this job (private bucket, the user's own folder), then start over. */
-export function ReplaceCv({ jobId, onReplaced, variant = "lime" }: { jobId: string; onReplaced: () => void; variant?: "lime" | "dark" }) {
+export function ReplaceCv({ jobId, onReplaced, variant = "lime" }: { jobId: string; onReplaced: () => void; variant?: ButtonVariant }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);

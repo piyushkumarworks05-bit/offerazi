@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Groups 1–6 done (foundations, shell, overview + settings, questions + resume, company + scorecard, mock interview) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Groups 1–7 done (foundations, shell, overview + settings, questions + resume, company + scorecard, mock interview, public + onboarding) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -222,6 +222,19 @@ export default function StyleguidePage() {
             <li>Join opens the room and Naisha starts straight away. Opening the room link cold sends you back to the join screen, because the browser only lets her speak after a click.</li>
             <li>The room keeps voice only: plain round title, timer, captions, your mic state, Plan and End round. If the round can&apos;t start you see Try again and a way back.</li>
             <li>Gone: the second lobby modal, Tech Check, fake wave bars, pulsing dots, &ldquo;Voice only&rdquo; chips and the blur in the room.</li>
+          </ul>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 7</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Public + onboarding</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>Public header: solid, 64px, the logo on the left and Log in and Get started on the right. Upload, Sign up, Log in, Forgot and Reset password all sit under it.</li>
+            <li>Upload: three plain cards (your CV, the company website, the job description with Paste and a character count) and one Continue button.</li>
+            <li>Sign up, Log in, Forgot and Reset password: one plain card each, plain labels above 48px fields, errors shown when you leave a field, and one main button.</li>
+            <li>Onboarding header: solid, 56px, the logo mark, &ldquo;Step N of 3&rdquo; with a thin progress bar, and Exit back to your preps.</li>
+            <li>Step 1 checks the company and role (&ldquo;We read this from your job post. Check it.&rdquo;). Step 2 picks the day from the next 7 days, quick picks or any date, or Not scheduled yet. Step 3 shows the four build steps with plain states, Try again or Skip this step, then Go to my prep.</li>
+            <li>Gone: ticket stubs, &ldquo;ITEM 01&rdquo; labels, Claim ticket, Start the shoot, the scene-by-scene clapper copy and the forced pause after step 1.</li>
           </ul>
         </section>
 

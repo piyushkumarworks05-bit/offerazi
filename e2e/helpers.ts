@@ -110,15 +110,15 @@ type UploadFile = { name: string; mimeType: string; buffer: Buffer };
 export async function fillStart(page: Page, opts: { url?: string; jd?: string; file?: UploadFile } = {}) {
   await page.goto("/start");
   await page.getByLabel("Upload your CV (PDF or DOCX, up to 5 MB)").setInputFiles(opts.file ?? (await cvPdf()));
-  await page.getByLabel("Raw role specs").fill(opts.jd ?? VALID_JD);
-  await page.getByLabel("Target URL").fill(opts.url ?? "careers.paisalabs.in/jobs/analyst");
+  await page.getByLabel("Job description").fill(opts.jd ?? VALID_JD);
+  await page.getByLabel("Company website").fill(opts.url ?? "careers.paisalabs.in/jobs/analyst");
 }
 
 export async function logIn(page: Page, email: string, password: string, next?: string) {
   await page.goto(next ? `/login?next=${encodeURIComponent(next)}` : "/login");
-  await page.getByLabel("REGISTERED WORK EMAIL").fill(email);
-  await page.getByLabel("SECURITY SCRIPT (PASSWORD)", { exact: true }).fill(password);
-  await page.getByRole("button", { name: /Enter prep rehearsal/i }).click();
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
 }
 
 /** Elements that make the page scroll sideways (ignores content clipped by an overflow-hidden parent). */

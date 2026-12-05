@@ -19,19 +19,15 @@ const RUN = { cv: readCv, resume: tailorResume, company: (id: string) => briefCo
 
 export function Onboarding({
   jobId,
-  name,
   initialRole,
   initialCompany,
   initialDate,
-  cvLabel,
   resumeAtBuild = false,
 }: {
   jobId: string;
-  name: string;
   initialRole: string;
   initialCompany: string;
   initialDate: string | null;
-  cvLabel: string;
   resumeAtBuild?: boolean;
 }) {
   const router = useRouter();
@@ -42,7 +38,6 @@ export function Onboarding({
   const [date, setDate] = useState(initialDate ?? "");
   const [notScheduled, setNotScheduled] = useState(false);
   const [errors, setErrors] = useState<{ role?: string | null; company?: string | null; date?: string | null }>({});
-  const [locked, setLocked] = useState(false);
   const [saving, setSaving] = useState(false);
   const [tasks, setTasks] = useState<Record<TaskKey, TaskState>>(WAITING);
   const [failure, setFailure] = useState<Failure>(null);
@@ -69,7 +64,7 @@ export function Onboarding({
         if (!res.ok) {
           // A resume run can discover the CV is unreadable; show that on the CV row.
           const failedKey: TaskKey = res.reason === "cv" && key === "resume" ? "cv" : key;
-          const message = res.reason === "site" ? `${res.message} Skip this scene and set their website on the Company page.` : res.message;
+          const message = res.reason === "site" ? `${res.message} Skip this step and add their website on the Company page.` : res.message;
           mark(key, "waiting");
           mark(failedKey, "failed");
           setFailure({ key: failedKey, message });
@@ -102,21 +97,16 @@ export function Onboarding({
   const companyErr = (v: string) => (v.trim().length < 2 ? "Add the company name." : null);
   const dateErr = () => {
     if (notScheduled) return null;
-    if (!date) return "Pick a day, or switch on “Release date TBA”.";
+    if (!date) return "Pick a day, or tick “Not scheduled yet”.";
     if (date < todayIso()) return "That date has passed. Pick an upcoming one.";
     return null;
   };
 
   function nextFromCast() {
-    if (locked) return;
     const e = { role: roleErr(role), company: companyErr(company) };
     setErrors(e);
     if (e.role || e.company) return;
-    setLocked(true);
-    setTimeout(() => {
-      setLocked(false);
-      setStep(2);
-    }, 700);
+    setStep(2);
   }
 
   async function nextFromDate() {
@@ -143,7 +133,7 @@ export function Onboarding({
       toast(res.message, "error");
       return;
     }
-    flashToast("Your prep kit is ready. Lights, camera…");
+    flashToast("Your prep is ready.");
     router.replace(`/app/jobs/${jobId}/overview`);
   }
 
@@ -155,14 +145,11 @@ export function Onboarding({
   if (step === 1) {
     return (
       <SceneCast
-        jobId={jobId}
-        name={name}
         role={role}
         company={company}
         initialRole={initialRole}
         initialCompany={initialCompany}
         errors={errors}
-        locked={locked}
         headingRef={heading}
         onRole={(v) => {
           setRole(v);
@@ -182,8 +169,6 @@ export function Onboarding({
   if (step === 2) {
     return (
       <ScenePremiere
-        name={name}
-        company={company}
         date={date}
         notScheduled={notScheduled}
         error={errors.date}
@@ -207,11 +192,8 @@ export function Onboarding({
   return (
     <SceneBuild
       jobId={jobId}
-      name={name}
-      role={role}
       company={company}
       date={notScheduled ? null : date || null}
-      cvLabel={cvLabel}
       tasks={tasks}
       failure={failure}
       pct={pct}

@@ -29,12 +29,12 @@ test.describe("Public pages", () => {
     await upload.setInputFiles(pdfFile());
     await expect(page.getByTestId("cv-name")).toHaveText("my-cv.pdf");
 
-    const jd = page.getByLabel("Raw role specs");
+    const jd = page.getByLabel("Job description");
     await jd.fill("Too short");
     await jd.blur();
     await expect(page.getByRole("alert").filter({ hasText: /A bit short/ })).toBeVisible();
 
-    const url = page.getByLabel("Target URL");
+    const url = page.getByLabel("Company website");
     await url.fill("not a url");
     await url.blur();
     await expect(page.getByRole("alert").filter({ hasText: /link|URL|address|website/i })).toBeVisible();
@@ -42,7 +42,7 @@ test.describe("Public pages", () => {
     await jd.fill(VALID_JD);
     await url.fill("paisalabs.in");
     await url.blur();
-    await page.getByRole("button", { name: /Start the shoot/i }).click();
+    await page.getByRole("button", { name: /^Continue/ }).click();
     await expect(page).toHaveURL(/\/signup/);
   });
 

@@ -1,24 +1,49 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { Sunburst } from "@/components/ui/Sunburst";
+import { ButtonLink } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
 
-/** Stitch public header: 72px ink bar, wordmark left, "Log in" + avatar circle right. */
-export function PublicHeader({ right }: { right?: React.ReactNode }) {
+const navLink =
+  "inline-flex min-h-tap items-center rounded-md px-2 text-sm font-semibold text-muted transition-colors hover:text-fg-strong";
+
+/**
+ * Public header: solid, 64px. Logo left; "Log in" + "Get started" right
+ * (or "My prep" when signed in). Used on landing, upload, sign-up, log-in and legal pages.
+ * `current` hides the link to the page you're already on.
+ */
+export function PublicHeader({
+  signedIn = false,
+  current,
+  right,
+}: {
+  signedIn?: boolean;
+  current?: "login" | "start" | "signup";
+  right?: React.ReactNode;
+}) {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border-dark bg-ink">
-      <div className="mx-auto flex h-topbar max-w-content items-center justify-between gap-4 px-page">
-        <Logo />
+    <header className="sticky top-0 z-50 w-full border-b border-line bg-bg">
+      <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-2 px-page sm:gap-4">
+        <Logo size="sm" />
         {right ?? (
-          <nav aria-label="Account" className="flex items-center gap-space-md">
-            <Link
-              href="/login"
-              className="inline-flex min-h-tap items-center rounded-md font-body-md text-body-md text-on-surface-variant transition-colors hover:text-on-surface"
-            >
-              Log in
-            </Link>
-            <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-primary">
-              <span className="material-symbols-outlined icon-md text-on-primary">person</span>
-            </span>
+          <nav aria-label="Account" className="flex items-center gap-1 sm:gap-4">
+            {signedIn ? (
+              <ButtonLink href="/app" variant="secondary" size="sm">
+                My prep
+              </ButtonLink>
+            ) : (
+              <>
+                {current !== "login" && (
+                  <Link href="/login" className={navLink}>
+                    Log in
+                  </Link>
+                )}
+                {current !== "start" && current !== "signup" && (
+                  <ButtonLink href="/start" variant={current === "login" ? "secondary" : "primary"} size="sm">
+                    Get started
+                  </ButtonLink>
+                )}
+              </>
+            )}
           </nav>
         )}
       </div>
@@ -26,22 +51,20 @@ export function PublicHeader({ right }: { right?: React.ReactNode }) {
   );
 }
 
-/** Stitch public footer (from the upload screen). */
-export function PublicFooter() {
+/** Plain public footer: name, then Privacy and Terms. */
+export function PublicFooter({ className }: { className?: string }) {
   return (
-    <footer className="relative w-full border-t border-border-dark bg-ink py-3">
-      <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-2 px-page md:flex-row">
-        <p className="text-center font-label-caps text-label-caps uppercase tracking-caps text-on-surface-variant md:text-left">
-          OFFERAZI • NO CANDIDATES WERE HARMED IN THE MAKING OF THIS PREP
-        </p>
-        <div className="flex items-center gap-space-md">
-          <Link href="/privacy" className="inline-flex min-h-tap items-center font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
+    <footer className={cn("w-full border-t border-line bg-bg", className)}>
+      <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-6 gap-y-1 px-page py-3">
+        <p className="text-sm text-muted">© Offerazi. Interview prep for one job at a time.</p>
+        <nav aria-label="Legal" className="flex items-center gap-2">
+          <Link href="/privacy" className={navLink}>
             Privacy
           </Link>
-          <Link href="/terms" className="inline-flex min-h-tap items-center font-body-sm text-body-sm text-on-surface-variant transition-colors hover:text-on-surface">
+          <Link href="/terms" className={navLink}>
             Terms
           </Link>
-        </div>
+        </nav>
       </div>
     </footer>
   );
@@ -51,17 +74,20 @@ export function PublicPage({
   children,
   right,
   footer = true,
+  signedIn,
+  current,
 }: {
   children: React.ReactNode;
   right?: React.ReactNode;
   footer?: boolean;
+  signedIn?: boolean;
+  current?: "login" | "start" | "signup";
 }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-ink font-body-md text-body-md text-on-surface">
-      <PublicHeader right={right} />
-      <main id="main" className="relative flex flex-1 flex-col overflow-hidden">
-        <Sunburst />
-        <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+    <div className="flex min-h-dvh flex-col bg-bg font-sans text-fg">
+      <PublicHeader right={right} signedIn={signedIn} current={current} />
+      <main id="main" className="flex flex-1 flex-col">
+        {children}
       </main>
       {footer && <PublicFooter />}
     </div>

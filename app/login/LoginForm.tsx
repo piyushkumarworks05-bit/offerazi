@@ -4,19 +4,21 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { flashToast, useToast } from "@/components/ui/Toast";
-import { StitchFieldError } from "@/components/stitch/StitchFieldError";
+import { AuthTitle } from "@/components/marketing/AuthCard";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { Checkbox, Input } from "@/components/ui/Input";
 import { routeAfterAuth } from "@/lib/after-auth";
 import { createClient } from "@/lib/supabase/client";
 import { setRemember as saveRemember } from "@/lib/remember";
 import { validateEmail } from "@/lib/validation";
 
-/** Copied exactly from Stitch 03-login ("STANDARD / ERROR LOGIN" state), wired to Supabase. */
+/** Log in with email + password. Errors show on blur; a wrong password shows one plain alert. */
 export function LoginForm({ next, linkError }: { next: string | null; linkError: boolean }) {
   const router = useRouter();
   const toast = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{ email?: string | null; password?: string | null }>({});
   const [failed, setFailed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -48,25 +50,16 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
   }
 
   return (
-    <div className="flex flex-col" id="view-login">
-      <div className="mb-2">
-        <h1 className="font-headline-lg text-headline-lg text-paper-fg uppercase tracking-tight leading-none">
-          BACK FOR YOUR <span className="text-lime-fg">CLOSE-UP?</span>
-        </h1>
-      </div>
-      <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-        Pick up right where you left off. Your tailored prep, role scripts, and Naisha debriefs are waiting.
-      </p>
+    <div id="view-login">
+      <AuthTitle title="Back for your close-up?" sub="Log in to pick up your prep where you left off." />
       {(failed || linkError) && (
-        <div role="alert" className="mb-6 p-4 rounded-lg bg-surface-container-highest shadow-md flex items-start gap-3" id="error-alert-box">
-          <span className="material-symbols-outlined text-pink-fg icon-lg flex-shrink-0 mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
-            error
-          </span>
-          <div className="flex-1">
-            <p className="font-title-md text-title-md text-pink-fg">{failed ? "Email or password doesn't match" : "That link has expired"}</p>
-            <p className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-field border border-danger bg-danger-bg p-4">
+          <Icon name="error" className="mt-0.5 icon-md text-danger" />
+          <div className="min-w-0 text-sm">
+            <p className="font-semibold text-fg-strong">{failed ? "Email or password doesn't match" : "That link has expired"}</p>
+            <p className="mt-1 text-fg">
               {failed ? "Check for typos, or " : "It was already used or is too old. Log in, or "}
-              <Link className="text-lime-fg font-title-md hover:underline inline" href="/forgot-password">
+              <Link className="font-semibold text-link underline underline-offset-2" href="/forgot-password">
                 {failed ? "reset your password" : "request a new reset link"}
               </Link>
               .
@@ -74,105 +67,51 @@ export function LoginForm({ next, linkError }: { next: string | null; linkError:
           </div>
         </div>
       )}
-      <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
-        <div className="flex flex-col gap-2">
-          <label className="font-label-caps text-label-caps text-on-surface flex items-center justify-between" htmlFor="input-email">
-            <span>REGISTERED WORK EMAIL</span>
-            <span className="text-on-surface-variant font-body-sm text-body-sm">e.g. name@company.com</span>
-          </label>
-          <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">alternate_email</span>
-            <input
-              className="w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high transition-colors"
-              id="input-email"
-              placeholder="your.email@domain.com"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              value={email}
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? "input-email-error" : undefined}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (errors.email) setErrors((x) => ({ ...x, email: null }));
-              }}
-              onBlur={() => setErrors((x) => ({ ...x, email: validateEmail(email) }))}
-            />
-          </div>
-          <StitchFieldError id="input-email-error" msg={errors.email} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-password">
-              SECURITY SCRIPT (PASSWORD)
-            </label>
-            <Link className="tap-target font-label-caps text-label-caps text-gold-fg hover:text-lime-fg transition-colors" href="/forgot-password">
-              FORGOT PASSWORD?
+      <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
+        <Input
+          label="Email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@example.com"
+          value={email}
+          error={errors.email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (errors.email) setErrors((x) => ({ ...x, email: null }));
+          }}
+          onBlur={() => setErrors((x) => ({ ...x, email: validateEmail(email) }))}
+        />
+        <Input
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          error={errors.password}
+          labelRight={
+            <Link className="inline-flex min-h-tap items-center text-sm font-semibold text-link hover:underline" href="/forgot-password">
+              Forgot password?
             </Link>
-          </div>
-          <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">lock</span>
-            <input
-              className="w-full bg-surface-container rounded-field pl-12 pr-12 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high transition-colors"
-              id="input-password"
-              placeholder="••••••••••••"
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              value={password}
-              aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? "input-password-error" : undefined}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                if (errors.password) setErrors((x) => ({ ...x, password: null }));
-              }}
-              onBlur={() => setErrors((x) => ({ ...x, password: password ? null : "Enter your password." }))}
-            />
-            <button
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              aria-pressed={showPassword}
-              className="absolute right-1 size-tap rounded-full text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center"
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-            >
-              <span className="material-symbols-outlined icon-md" id="eye-icon">
-                {showPassword ? "visibility_off" : "visibility"}
-              </span>
-            </button>
-          </div>
-          <StitchFieldError id="input-password-error" msg={errors.password} />
-        </div>
-        <div className="flex items-center justify-between pt-1">
-          <label className="flex items-center gap-3 cursor-pointer select-none">
-            <input
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-              className="w-4 h-4 rounded bg-surface-container accent-lime cursor-pointer"
-              type="checkbox"
-            />
-            <span className="font-body-sm text-body-sm text-on-surface-variant">Stay logged in on this box-office machine</span>
-          </label>
-        </div>
-        <div className="pt-2">
-          <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink-fg font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_var(--c-ink)]"
-            type="submit"
-            disabled={submitting}
-            aria-busy={submitting}
-          >
-            <span>ENTER PREP REHEARSAL</span>
-            <span className={`material-symbols-outlined text-[20px]${submitting ? " animate-spin" : ""}`}>
-              {submitting ? "progress_activity" : "arrow_forward"}
-            </span>
-          </button>
-        </div>
+          }
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (errors.password) setErrors((x) => ({ ...x, password: null }));
+          }}
+          onBlur={() => setErrors((x) => ({ ...x, password: password ? null : "Enter your password." }))}
+        />
+        <Checkbox checked={remember} onChange={setRemember}>
+          Keep me logged in on this device
+        </Checkbox>
+        <Button type="submit" size="lg" loading={submitting} className="w-full">
+          Log in
+        </Button>
       </form>
-      <div className="mt-6 pt-6 text-center bg-surface-container/50 rounded-lg p-3">
-        <span className="font-body-sm text-body-sm text-on-surface-variant">New protagonist in town? </span>
-        <Link className="font-title-md text-title-md text-lime-fg hover:underline inline-flex items-center gap-1 ml-1" href="/start">
-          Upload your CV to start
-          <span className="material-symbols-outlined icon-sm">north_east</span>
+      <p className="mt-6 border-t border-line pt-5 text-center text-sm text-muted">
+        New here?{" "}
+        <Link className="font-semibold text-link hover:underline" href="/start">
+          Start with your CV
         </Link>
-      </div>
+      </p>
     </div>
   );
 }

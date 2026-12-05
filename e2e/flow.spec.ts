@@ -19,11 +19,11 @@ async function finishOnboarding(page: Page) {
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
   // The company is guessed from careers.paisalabs.in: never "Careers", never "CONFIRMED".
   await expect(page.getByLabel("Company name")).toHaveValue("Paisalabs");
-  await expect(page.getByText("We read this from your link — check it")).toBeVisible();
+  await expect(page.getByText("We read this from your job post. Check it.").first()).toBeVisible();
   await expect(page.getByText(/CONFIRMED/)).toHaveCount(0);
   await page.getByLabel("Role title").fill("Product Analyst");
   await page.getByLabel("Company name").fill("Paisa Labs");
-  await page.getByRole("button", { name: /wrap on casting/i }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await page.getByRole("checkbox", { name: /Not scheduled yet/i }).check();
   await page.getByRole("button", { name: /Build my prep/i }).click();
   await page.getByRole("button", { name: /Go to my prep/i }).click({ timeout: 20_000 });
@@ -32,14 +32,14 @@ async function finishOnboarding(page: Page) {
 
 test("upload → signup → onboarding → overview", async ({ page }) => {
   await fillStart(page);
-  await page.getByRole("button", { name: /Start the shoot/i }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
 
-  await page.getByLabel("ITEM 01 Name").fill("Asha Test");
-  await page.getByLabel("ITEM 02 Email").fill(email);
-  await page.getByLabel("ITEM 03 Password").fill(password);
+  await page.getByLabel("Name", { exact: true }).fill("Asha Test");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: /Claim ticket/i }).click();
+  await page.getByRole("button", { name: /^Create account/ }).click();
 
   await finishOnboarding(page);
   jobUrl = page.url().replace(/\/overview$/, "");
@@ -162,24 +162,24 @@ test("log out, then log in with ?next= returns to that page", async ({ page }) =
 
   await page.goto(`${jobUrl}/company`);
   await expect(page).toHaveURL(/\/login\?next=/);
-  await page.getByLabel("REGISTERED WORK EMAIL").fill(email);
-  await page.getByLabel("SECURITY SCRIPT (PASSWORD)", { exact: true }).fill("wrong-password");
-  await page.getByRole("button", { name: /Enter prep rehearsal/i }).click();
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("wrong-password");
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
   await expect(page.getByText(/Email or password doesn.t match/i)).toBeVisible();
-  await page.getByLabel("SECURITY SCRIPT (PASSWORD)", { exact: true }).fill(password);
-  await page.getByRole("button", { name: /Enter prep rehearsal/i }).click();
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
   await expect(page).toHaveURL(/\/company$/);
 });
 
 test("signing up again with the same email offers to log in", async ({ page }) => {
   await fillStart(page);
-  await page.getByRole("button", { name: /Start the shoot/i }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
-  await page.getByLabel("ITEM 01 Name").fill("Asha Again");
-  await page.getByLabel("ITEM 02 Email").fill(email);
-  await page.getByLabel("ITEM 03 Password").fill(password);
+  await page.getByLabel("Name", { exact: true }).fill("Asha Again");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: /Claim ticket/i }).click();
+  await page.getByRole("button", { name: /^Create account/ }).click();
   await expect(page.getByText(/That email already has an account/i)).toBeVisible({ timeout: 15_000 });
 });
 

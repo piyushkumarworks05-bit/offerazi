@@ -21,17 +21,17 @@ test.afterAll(async () => {
 
 async function signUpAndBuild(page: Page, email: string, url: string) {
   await fillStart(page, { url, file: await cvPdf() });
-  await page.getByRole("button", { name: /Start the shoot/i }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await expect(page).toHaveURL(/\/signup/, { timeout: 30_000 });
-  await page.getByLabel("ITEM 01 Name").fill("Asha Test");
-  await page.getByLabel("ITEM 02 Email").fill(email);
-  await page.getByLabel("ITEM 03 Password").fill(password);
+  await page.getByLabel("Name", { exact: true }).fill("Asha Test");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: /Claim ticket/i }).click();
+  await page.getByRole("button", { name: /^Create account/ }).click();
   await expect(page).toHaveURL(/\/onboarding\//, { timeout: 30_000 });
   await page.getByLabel("Role title").fill("Product Analyst");
   await page.getByLabel("Company name").fill("Paisa Labs");
-  await page.getByRole("button", { name: /wrap on casting/i }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await page.getByRole("checkbox", { name: /Not scheduled yet/i }).check();
   await page.getByRole("button", { name: /Build my prep/i }).click();
 }
@@ -127,7 +127,7 @@ test("a job-board link gets a kind error and a way to fix the website", async ({
   await signUpAndBuild(page, board, "naukri.com/job-listings/product-analyst-123");
   await expect(page.getByTestId("task-company")).toHaveAttribute("data-state", "failed", { timeout: 60_000 });
   await expect(page.getByRole("alert").filter({ hasText: /job site \(naukri\.com\)/i })).toBeVisible();
-  await page.getByRole("button", { name: /Skip this scene/i }).click();
+  await page.getByRole("button", { name: /Skip this step/i }).click();
   await expect(page.getByTestId("task-company")).toHaveAttribute("data-state", "skipped");
   await expect(page.getByTestId("task-questions")).toHaveAttribute("data-state", "done", { timeout: 60_000 });
   await page.getByRole("button", { name: /Go to my prep/i }).click({ timeout: 20_000 });

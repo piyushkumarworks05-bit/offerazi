@@ -3,14 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { flashToast, useToast } from "@/components/ui/Toast";
-import { StitchFieldError } from "@/components/stitch/StitchFieldError";
+import { AuthTitle } from "@/components/marketing/AuthCard";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import { createClient } from "@/lib/supabase/client";
 import { validatePassword } from "@/lib/validation";
 
-/**
- * No Stitch screen exists for this step. It reuses the Stitch 03-login "forgot password"
- * markup exactly (same heading, field and button classes), with two password fields.
- */
+/** Choose a new password after following the email link. */
 export function ResetForm() {
   const router = useRouter();
   const toast = useToast();
@@ -40,75 +39,38 @@ export function ResetForm() {
     router.refresh();
   }
 
-  const inputClass =
-    "w-full bg-surface-container rounded-field pl-12 pr-4 h-field font-body-md text-body-lg text-on-surface placeholder:text-on-surface-variant/40 focus:bg-surface-container-high transition-colors";
-
   return (
-    <div className="flex flex-col">
-      <div className="mb-2">
-        <h1 className="font-headline-lg text-headline-lg text-paper-fg uppercase tracking-tight leading-none">
-          NEW SCRIPT, <span className="text-lime-fg">SAME STAR.</span>
-        </h1>
-      </div>
-      <p className="font-body-md text-body-md text-on-surface-variant mb-6">Choose a new password for your account. At least 8 characters.</p>
-      <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
-        <div className="flex flex-col gap-2">
-          <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-new-password">
-            NEW PASSWORD
-          </label>
-          <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">lock</span>
-            <input
-              className={inputClass}
-              id="input-new-password"
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? "input-new-password-error" : undefined}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                if (errors.password) setErrors((x) => ({ ...x, password: null }));
-              }}
-              onBlur={() => setErrors((x) => ({ ...x, password: validatePassword(password) }))}
-            />
-          </div>
-          <StitchFieldError id="input-new-password-error" msg={errors.password} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="font-label-caps text-label-caps text-on-surface" htmlFor="input-confirm-password">
-            CONFIRM NEW PASSWORD
-          </label>
-          <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none icon-md">lock</span>
-            <input
-              className={inputClass}
-              id="input-confirm-password"
-              type="password"
-              autoComplete="new-password"
-              value={confirm}
-              aria-invalid={!!errors.confirm}
-              aria-describedby={errors.confirm ? "input-confirm-password-error" : undefined}
-              onChange={(e) => {
-                setConfirm(e.target.value);
-                if (errors.confirm) setErrors((x) => ({ ...x, confirm: null }));
-              }}
-              onBlur={() => confirm && setErrors((x) => ({ ...x, confirm: confirmError() }))}
-            />
-          </div>
-          <StitchFieldError id="input-confirm-password-error" msg={errors.confirm} />
-        </div>
-        <div className="pt-2">
-          <button
-            className="w-full bg-lime hover:brightness-110 active:scale-[0.99] text-ink-fg font-sticker-label text-sticker-label uppercase h-control-lg rounded-full transition-all duration-fast flex items-center justify-center gap-2 shadow-[0_4px_0_0_var(--c-ink)]"
-            type="submit"
-            disabled={submitting}
-            aria-busy={submitting}
-          >
-            <span>SAVE NEW PASSWORD</span>
-            <span className={`material-symbols-outlined text-[20px]${submitting ? " animate-spin" : ""}`}>{submitting ? "progress_activity" : "key"}</span>
-          </button>
-        </div>
+    <div>
+      <AuthTitle title="New password, same star." sub="Choose a new password for your account." />
+      <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
+        <Input
+          label="New password"
+          type="password"
+          autoComplete="new-password"
+          hint="At least 8 characters."
+          value={password}
+          error={errors.password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (errors.password) setErrors((x) => ({ ...x, password: null }));
+          }}
+          onBlur={() => setErrors((x) => ({ ...x, password: validatePassword(password) }))}
+        />
+        <Input
+          label="Confirm new password"
+          type="password"
+          autoComplete="new-password"
+          value={confirm}
+          error={errors.confirm}
+          onChange={(e) => {
+            setConfirm(e.target.value);
+            if (errors.confirm) setErrors((x) => ({ ...x, confirm: null }));
+          }}
+          onBlur={() => confirm && setErrors((x) => ({ ...x, confirm: confirmError() }))}
+        />
+        <Button type="submit" size="lg" loading={submitting} className="w-full">
+          Save new password
+        </Button>
       </form>
     </div>
   );
