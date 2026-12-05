@@ -124,7 +124,7 @@ export default async function ScorecardPage({ params, searchParams }: Props) {
   const { data: row } = await supabase.from("scorecards").select("*").eq("interview_id", interview.id).maybeSingle();
   const sc = row ? readScorecard(row) : null;
   const roundName = ROUND_NAME[round as 1 | 2] ?? "Role";
-  const roomHref = (r: number) => `/app/jobs/${jobId}/room?round=${r}`;
+  const roomHref = (r: number) => `${stepHref(jobId, "interview")}?round=${r}`;
   const next = round === 1 ? { href: roomHref(2), label: "Start Round 2: HR" } : { href: stepHref(jobId, "overview"), label: "Back to Overview" };
   const tabs = doneRounds.length > 1 ? <RoundTabs jobId={jobId} rounds={doneRounds} current={round} /> : null;
 

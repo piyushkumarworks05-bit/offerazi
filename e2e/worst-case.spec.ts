@@ -103,8 +103,8 @@ test("set up a worst-case account and one scored round", async ({ page }) => {
     await page.goto(`${jobUrl}/${s}`);
     await page.waitForLoadState("networkidle");
   }
-  await page.goto(`${jobUrl}/room?round=1`);
-  await page.getByRole("button", { name: /Enter the room/i }).click();
+  await page.goto(`${jobUrl}/interview?round=1`);
+  await page.getByRole("link", { name: /^Join Round/ }).click();
   const typeBtn = page.getByRole("button", { name: "Type instead" });
   await expect(typeBtn.or(page.getByRole("button", { name: "Speak instead" }))).toBeVisible();
   if (await typeBtn.isVisible()) await typeBtn.click();

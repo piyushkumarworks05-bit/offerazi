@@ -69,6 +69,7 @@ test("prep steps: mark done updates readiness; scorecard is locked", async ({ pa
   // Voice only: the lobby checks the mic, never the camera.
   await expect(page.getByRole("button", { name: "Check mic" })).toBeVisible();
   await expect(page.getByText(/Check camera/i)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^Join Round 1/ })).toBeVisible();
 });
 
 const ANSWER =
@@ -76,8 +77,10 @@ const ANSWER =
 
 /** Plays a typed mock round: enter, switch to typing, answer twice, then end it and land on the scorecard. */
 async function playRound(page: Page, round: 1 | 2, opts: { checkConfirm?: boolean } = {}) {
-  await page.goto(`${jobUrl}/room?round=${round}`);
-  await page.getByRole("button", { name: /Enter the room/i }).click();
+  // One join screen: pick the round, Join, and the room starts straight away.
+  await page.goto(`${jobUrl}/interview?round=${round}`);
+  await expect(page.getByRole("radio", { name: new RegExp(`Round ${round}`) })).toBeChecked();
+  await page.getByRole("link", { name: /^Join Round/ }).click();
   // Voice call: a Mic control, and no camera control or camera preview.
   await expect(page.locator("#micBtn")).toBeVisible();
   await expect(page.getByRole("button", { name: /camera/i })).toHaveCount(0);

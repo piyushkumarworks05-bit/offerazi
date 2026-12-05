@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Groups 1–5 done (foundations, shell, overview + settings, questions + resume, company + scorecard) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Groups 1–6 done (foundations, shell, overview + settings, questions + resume, company + scorecard, mock interview) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -210,6 +210,18 @@ export default function StyleguidePage() {
             <li>Three plain tiles with goals: speaking pace (goal 130–150 wpm), filler words (goal under 5) and average answer length. Then the top 3 fixes, each with Drill this, and one main button: Start Round 2: HR.</li>
             <li>Below: all 7 scores with bars, what you said vs your CV, key moments with stronger takes, and the receipt to download or share.</li>
             <li>Gone: the tilted dossier cards, stickers, scissors line, fake barcode on the brief, &ldquo;ZERO GUESSWORK&rdquo; and the coloured ticket cards.</li>
+          </ul>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 6</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Mock interview</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>One join screen instead of two steps: Naisha&apos;s tile on the left, a Ready to join? card on the right with the round picker, a real mic check and one Join button.</li>
+            <li>The mic check shows a level bar from your real microphone. It never asks for the camera, and the connection line shows only whether you are online.</li>
+            <li>Join opens the room and Naisha starts straight away. Opening the room link cold sends you back to the join screen, because the browser only lets her speak after a click.</li>
+            <li>The room keeps voice only: plain round title, timer, captions, your mic state, Plan and End round. If the round can&apos;t start you see Try again and a way back.</li>
+            <li>Gone: the second lobby modal, Tech Check, fake wave bars, pulsing dots, &ldquo;Voice only&rdquo; chips and the blur in the room.</li>
           </ul>
         </section>
 

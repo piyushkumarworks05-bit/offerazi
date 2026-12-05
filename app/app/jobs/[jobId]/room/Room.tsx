@@ -6,10 +6,11 @@ import { useRouter } from "next/navigation";
 import { endInterview, startInterview, takeTurn } from "@/app/actions/interviews";
 import { flashToast, useToast } from "@/components/ui/Toast";
 import { LIMIT_SEC, LONG_PAUSE_SEC, PLANS, deliveryStats, mmss, paceLabel, type Turn } from "@/lib/interview";
-import NaishaFeed from "./NaishaFeed";
+import NaishaFeed from "@/components/app/NaishaFeed";
+import { Button, buttonClasses } from "@/components/ui/Button";
 
 type Device = "unknown" | "on" | "off" | "blocked";
-/** waiting = before "Enter the room"; speaking = Naisha talking; listening = your turn; thinking = Naisha deciding; done = round over. */
+/** waiting = joining (the round starts on arrival); speaking = Naisha talking; listening = your turn; thinking = Naisha deciding; done = round over. */
 type Phase = "waiting" | "speaking" | "listening" | "thinking" | "done";
 
 /* Minimal Web Speech API types (not in the TS DOM lib). */
@@ -36,7 +37,8 @@ function recognitionCtor(): RecCtor | null {
 /** Seconds of silence after you've spoken that end your answer. */
 const SILENCE_END_SEC = 6;
 
-/* Exact port of Stitch 08-mock-interview. Naisha asks out loud, you answer by voice (or typing), she follows up. */
+/* The live voice call. You arrive from the join screen (/interview) and the round starts at once:
+   Naisha asks out loud, you answer by voice (or typing), she follows up. */
 export function Room({ jobId, round, company, role, firstName }: { jobId: string; round: 1 | 2; company: string; role: string; firstName: string }) {
   const router = useRouter();
   const toast = useToast();
@@ -56,15 +58,13 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
   const [hintsLeft, setHintsLeft] = useState(1);
   const [showHint, setShowHint] = useState(false);
   const [mic, setMic] = useState<Device>("unknown");
-  const [online, setOnline] = useState(true);
   const [planOpen, setPlanOpen] = useState(true);
-  const [techOpen, setTechOpen] = useState(true);
+  const [startError, setStartError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [saving, setSaving] = useState(false);
   const [savingStep, setSavingStep] = useState(0);
 
   const streamRef = useRef<MediaStream | null>(null);
-  const techBtnRef = useRef<HTMLButtonElement>(null);
   const endBtnRef = useRef<HTMLButtonElement>(null);
   const typedRef = useRef<HTMLTextAreaElement>(null);
   const idRef = useRef<string | null>(null);
@@ -291,21 +291,36 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
   /* ───── starting the round ───── */
 
   async function enterRoom() {
-    setTechOpen(false);
     if (phaseRef.current !== "waiting" || startingRef.current) return;
     startingRef.current = true;
+    setStartError(null);
     if (!recognitionCtor()) setModeBoth("text");
     const res = await startInterview(jobId, round);
     if (!res.ok) {
       startingRef.current = false;
-      toast(res.message, "error");
-      setTechOpen(true);
+      setStartError(res.message);
       return;
     }
     idRef.current = res.id;
     t0Ref.current = performance.now();
     say(opener, 0, false);
   }
+  const enterRef = useRef(enterRoom);
+  useEffect(() => {
+    enterRef.current = enterRoom;
+  });
+
+  // Join starts the round. Browsers only let Naisha speak after a click on this page, so a cold
+  // visit (a reload or a typed URL) goes back to the join screen, where Join is that click.
+  useEffect(() => {
+    const activation = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    if (activation && !activation.hasBeenActive) {
+      router.replace(`/app/jobs/${jobId}/interview?round=${round}`);
+      return;
+    }
+    const t = setTimeout(() => void enterRef.current(), 0);
+    return () => clearTimeout(t);
+  }, [jobId, round, router]);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -328,17 +343,6 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
     return () => clearTimeout(t);
   }, [elapsed, limit, stopRecognition]);
 
-  useEffect(() => {
-    const update = () => setOnline(navigator.onLine);
-    update();
-    window.addEventListener("online", update);
-    window.addEventListener("offline", update);
-    return () => {
-      window.removeEventListener("online", update);
-      window.removeEventListener("offline", update);
-    };
-  }, []);
-
   // Warn before leaving mid-round with answers that aren't scored yet.
   const answered = transcript.some((t) => t.who === "you");
   useEffect(() => {
@@ -358,21 +362,18 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
     [stopRecognition],
   );
 
-  // Esc closes whichever dialog is open (the first tech check needs "Enter the room").
+  // Esc closes the End round dialog.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      if (techOpen && phaseRef.current !== "waiting") {
-        setTechOpen(false);
-        techBtnRef.current?.focus();
-      } else if (confirming && !saving && phaseRef.current !== "done") {
+      if (confirming && !saving && phaseRef.current !== "done") {
         setConfirming(false);
         endBtnRef.current?.focus();
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [techOpen, confirming, saving]);
+  }, [confirming, saving]);
 
   /* Voice only: the call asks for the microphone, never the camera. */
   async function ensureStream() {
@@ -465,8 +466,6 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
 
   const shown = Math.min(elapsed, limit);
   const stats = deliveryStats(transcript);
-  const deviceLabel = (d: Device, on: string) => (d === "on" ? on : d === "blocked" ? "Blocked" : d === "off" ? "Off" : "Not checked");
-  const deviceOk = (d: Device) => d === "on";
   const listening = phase === "listening";
   const statusText =
     phase === "speaking"
@@ -476,7 +475,9 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
         : phase === "done"
           ? "Round over"
           : phase === "waiting"
-            ? "Naisha is ready"
+            ? startError
+              ? "Couldn't start the round"
+              : "Joining the call…"
             : mode === "voice"
               ? "Naisha is listening…"
               : "Your turn · type your answer";
@@ -485,56 +486,29 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
   return (
     <div className="s08 w-full min-h-dvh lg:h-screen flex flex-col bg-ink text-paper-fg antialiased relative">
       {/* TOP ROOM BAR (one line, evenly spaced, calm and focused) */}
-      <header className="min-h-16 lg:h-16 border-b border-ink-border bg-ink-deep/90 px-4 py-2 lg:px-6 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2 z-30 select-none backdrop-blur-sm">
-        {/* Left: Round Tag & Session Details */}
-        <div className="flex items-center space-x-4 min-w-0">
-          <div className="flex items-center space-x-3 bg-ink-card px-3 py-2 rounded-lg border border-ink-border">
-            <span aria-hidden className="w-2.5 h-2.5 rounded-full bg-lime animate-pulse"></span>
-            <span className="font-sora font-semibold text-xs tracking-caps uppercase text-paper-fg">{round === 1 ? "ROUND 1 · ROLE INTERVIEW" : "ROUND 2 · HR INTERVIEW"}</span>
-          </div>
-          <div aria-hidden className="h-4 w-px bg-ink-border"></div>
-          <div className="flex items-center space-x-2">
-            <span className="text-sm font-medium text-paper-fg">Naisha</span>
-            <span className="hidden sm:inline text-xs text-paper-fg/50">· Hiring Manager (Simulated)</span>
-          </div>
+      <header className="min-h-16 lg:h-16 border-b border-ink-border bg-ink-deep px-4 py-2 lg:px-6 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2 z-30 select-none">
+        {/* Left: round and interviewer */}
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="font-sora font-semibold text-sm text-paper-fg">{round === 1 ? "Round 1: Role" : "Round 2: HR"}</span>
+          <span aria-hidden className="h-4 w-px bg-ink-border"></span>
+          <span className="text-sm text-paper-fg/70">
+            Naisha <span className="hidden sm:inline">· AI interviewer · voice only</span>
+          </span>
         </div>
 
-        {/* Center: Timer & Mode */}
-        <div className="flex items-center space-x-6">
-          <div className="flex items-center space-x-2 bg-ink-card/80 border border-ink-border px-4 py-2 rounded-lg">
-            <svg aria-hidden="true" className="w-3.5 h-3.5 text-paper-fg/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" strokeWidth="2" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6l4 2" />
-            </svg>
-            <span role="timer" aria-label={`${mmss(shown)} of ${mmss(limit)}`} className={`font-unbounded text-xs tracking-wider font-semibold ${limit - elapsed < 60 ? "text-pink-fg" : "text-paper-fg"}`}>
-              {mmss(shown)} <span className="text-paper-fg/60 font-normal">/ {mmss(limit)}</span>
-            </span>
-          </div>
-
-          <div className="hidden lg:flex items-center space-x-2 text-xs text-paper-fg/70">
-            <span aria-hidden className="w-2 h-2 rounded-full bg-sky"></span>
-            <span>Transcript only</span>
-            <span className="text-paper-fg/60 text-xs bg-ink-card px-2 py-1 rounded border border-ink-border">Voice only · No camera</span>
-          </div>
+        {/* Center: timer */}
+        <div className="flex items-center gap-2 bg-ink-card border border-ink-border px-4 py-2 rounded-lg">
+          <svg aria-hidden="true" className="w-3.5 h-3.5 text-paper-fg/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" strokeWidth="2" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6l4 2" />
+          </svg>
+          <span role="timer" aria-label={`${mmss(shown)} of ${mmss(limit)}`} className={`font-unbounded text-xs tracking-wider font-semibold tabular-nums ${limit - elapsed < 60 ? "text-pink-fg" : "text-paper-fg"}`}>
+            {mmss(shown)} <span className="text-paper-fg/60 font-normal">/ {mmss(limit)}</span>
+          </span>
         </div>
 
-        {/* Right: Controls & End Round */}
-        <div className="flex items-center space-x-3">
-          <button
-            ref={techBtnRef}
-            type="button"
-            aria-haspopup="dialog"
-            aria-label="Tech Check"
-            onClick={() => setTechOpen(true)}
-            className="px-3 py-2 rounded-lg bg-ink-card border border-ink-border text-xs text-paper-fg/80 hover:text-lime-fg hover:border-lime/40 transition flex items-center space-x-2"
-          >
-            <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span className="hidden sm:inline">Tech Check</span>
-          </button>
-
+        {/* Right: plan and End round */}
+        <div className="flex items-center gap-3">
           <button
             type="button"
             aria-expanded={planOpen}
@@ -570,15 +544,14 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
         <div className="flex-1 min-w-0 flex flex-col justify-between gap-4 lg:gap-0 p-4 lg:p-6 relative">
           {/* TOP STATUS INDICATOR */}
           <div className="flex flex-wrap justify-between items-center gap-2 z-10">
-            <div className="inline-flex items-center space-x-2 bg-ink-card/90 border border-ink-border px-4 py-2 rounded-full backdrop-blur-md">
-              <span aria-hidden className="w-2 h-2 rounded-full bg-lime animate-ping"></span>
-              <span aria-hidden className="w-2 h-2 rounded-full bg-lime -ml-4"></span>
+            <div className="inline-flex items-center gap-2 bg-ink-card border border-ink-border px-4 py-2 rounded-full">
+              <span aria-hidden className={`w-2 h-2 rounded-full ${startError ? "bg-pink" : "bg-lime"}`}></span>
               <span className="text-xs font-medium text-paper-fg tracking-wide" data-testid="room-status">{statusText}</span>
-              <span className="text-xs text-paper-fg/60 ml-1">· Answers save as you go</span>
+              <span className="text-xs text-paper-fg/60">· Answers save as you go</span>
             </div>
 
-            {/* Role Context Badge (Discreet) */}
-            <div className="text-xs text-paper-fg/50 bg-ink-card/80 border border-ink-border px-3 py-2 rounded-lg flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0 max-w-full">
+            {/* Role context */}
+            <div className="text-xs text-paper-fg/60 bg-ink-card border border-ink-border px-3 py-2 rounded-lg flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0 max-w-full">
               <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-gold"></span>
               <span>
                 Target: <strong>{company}</strong>
@@ -595,8 +568,8 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               <NaishaFeed speaking={phase === "speaking"} />
 
               {/* Subtle voice call status overlays */}
-              <div className="absolute top-4 left-4 flex items-center space-x-2 bg-ink/75 backdrop-blur-md px-3 py-1 rounded-md border border-white-edge/10">
-                <span aria-hidden className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <div className="absolute top-4 left-4 flex items-center space-x-2 bg-ink/85 px-3 py-1 rounded-md border border-white-edge/10">
+                <span aria-hidden className="w-2 h-2 rounded-full bg-good"></span>
                 <span className="text-xs font-medium tracking-wide text-white-fg">Naisha · Interviewer</span>
               </div>
 
@@ -606,17 +579,31 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             </div>
 
             {/* LIVE CAPTIONS UNDER HER (Clear, readable, high contrast) */}
-            <div aria-live="polite" className="w-full max-w-3xl mt-4 px-4 sm:px-6 py-4 bg-ink-card/95 border border-ink-border rounded-xl shadow-lg backdrop-blur-md flex items-start space-x-3">
+            <div aria-live="polite" className="w-full max-w-3xl mt-4 px-4 sm:px-6 py-4 bg-ink-card border border-ink-border rounded-xl shadow-lg flex items-start space-x-3">
               <div aria-hidden className="mt-0.5 p-1 rounded bg-ink-border text-paper-fg/60">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-xs font-semibold tracking-caps text-lime-fg uppercase mb-0.5">Live Closed Captions</div>
-                <p className="text-base text-paper-fg font-medium tracking-tight leading-relaxed" data-testid="room-caption">
-                  &ldquo;{caption}&rdquo;
-                </p>
+                <div className="text-xs font-semibold text-lime-fg mb-0.5">Captions</div>
+                {startError ? (
+                  <div role="alert">
+                    <p className="text-base text-paper-fg font-medium leading-relaxed">We couldn&apos;t start the round. {startError}</p>
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      <Button size="sm" icon="refresh" onClick={() => void enterRoom()}>
+                        Try again
+                      </Button>
+                      <Link href={`/app/jobs/${jobId}/interview?round=${round}`} className={buttonClasses("secondary", "sm")}>
+                        Back to the join screen
+                      </Link>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-base text-paper-fg font-medium tracking-tight leading-relaxed" data-testid="room-caption">
+                    {phase === "waiting" ? "Connecting you to Naisha…" : <>&ldquo;{caption}&rdquo;</>}
+                  </p>
+                )}
                 {showHint && (
                   <p className="mt-2 text-xs text-gold-fg leading-relaxed">
                     <span className="font-semibold uppercase tracking-caps">Hint: </span>
@@ -691,7 +678,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
             </div>
 
             {/* CENTRE: ROUND CONTROL BUTTONS WITH LABELS */}
-            <div className="flex items-center gap-2 sm:gap-6 bg-ink-card/90 border border-ink-border px-3 sm:px-6 py-3 rounded-2xl max-w-full shadow-xl backdrop-blur-md">
+            <div className="flex items-center gap-2 sm:gap-6 bg-ink-card border border-ink-border px-3 sm:px-6 py-3 rounded-2xl max-w-full shadow-xl">
               {/* Mic Control */}
               <div className="flex flex-col items-center">
                 <button
@@ -762,7 +749,7 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
               </div>
             </div>
 
-            {/* BOTTOM-RIGHT: SMALL "YOU" TILE (initials, no camera) WITH MIC LEVEL BAR */}
+            {/* BOTTOM-RIGHT: SMALL "YOU" TILE (initials, no camera) */}
             <div className="w-40 h-28 sm:w-56 sm:h-36 shrink-0 rounded-xl bg-ink-card border border-ink-border relative overflow-hidden shadow-2xl flex flex-col justify-between p-3 group">
               <div className="absolute inset-0 bg-gradient-to-tr from-ink to-panel-6 flex items-center justify-center">
                 <div aria-hidden className="w-16 h-16 rounded-full bg-ink-border/80 border border-white-edge/10 flex items-center justify-center text-paper-fg font-sora font-semibold text-lg shadow-inner">
@@ -772,33 +759,15 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
 
               {/* Candidate Name Tag */}
               <div className="z-10 flex items-center justify-between gap-2">
-                <span title={`${firstName} (You)`} className="min-w-0 truncate text-xs bg-ink/80 backdrop-blur-md px-2 py-1 rounded text-paper-fg/80 font-medium border border-white-edge/5">{firstName} (You)</span>
-                <span className="shrink-0 whitespace-nowrap text-xs text-lime-fg font-mono">{mic === "on" ? "VOICE" : "MUTED"}</span>
+                <span title={`${firstName} (You)`} className="min-w-0 truncate text-xs bg-ink/80 px-2 py-1 rounded text-paper-fg/80 font-medium border border-white-edge/5">{firstName} (You)</span>
               </div>
 
-              {/* MIC LEVEL BAR */}
-              <div className="z-10 bg-ink/85 backdrop-blur-md px-3 py-2 rounded-lg border border-white-edge/5 flex items-center space-x-2">
+              {/* Mic state (plain words: no pretend sound waves) */}
+              <div className="z-10 bg-ink/85 px-3 py-2 rounded-lg border border-white-edge/5 flex items-center gap-2 text-xs">
                 <svg aria-hidden="true" className={`w-3 h-3 ${mic === "on" ? "text-lime-fg" : "text-paper-fg/60"}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clipRule="evenodd" />
                 </svg>
-                <div aria-hidden className="flex-1 flex items-center space-x-1 h-2">
-                  {mic === "on" ? (
-                    <>
-                      <div className="w-1 bg-lime rounded-full wave-bar-1"></div>
-                      <div className="w-1 bg-lime rounded-full wave-bar-2"></div>
-                      <div className="w-1 bg-lime rounded-full wave-bar-3"></div>
-                      <div className="w-1 bg-lime rounded-full wave-bar-4"></div>
-                      <div className="w-1 bg-lime rounded-full h-2"></div>
-                      <div className="w-1 bg-lime/60 rounded-full h-1.5"></div>
-                      <div className="w-1 bg-lime/30 rounded-full h-1"></div>
-                    </>
-                  ) : (
-                    Array.from({ length: 7 }, (_, i) => <div key={i} className="w-1 bg-ink-border rounded-full h-1"></div>)
-                  )}
-                  <div className="w-1 bg-ink-border rounded-full h-1"></div>
-                  <div className="w-1 bg-ink-border rounded-full h-1"></div>
-                </div>
-                <span className="text-xs text-paper-fg/50 font-mono">{mic === "on" ? "ON" : "OFF"}</span>
+                <span className="text-paper-fg/80">{mode === "text" ? "Typing" : listening ? "Listening to you" : "Waiting for your turn"}</span>
               </div>
             </div>
           </div>
@@ -890,131 +859,9 @@ export function Room({ jobId, round, company, role, firstName }: { jobId: string
         </aside>
       </main>
 
-      {/* PRE-CALL CARD MODAL (LIGHTS. CAMERA. HIRED?) */}
-      {techOpen && (
-        <div className="fixed inset-0 bg-ink-deep/85 backdrop-blur-md z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tech-title">
-          <div className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-8 relative overflow-hidden">
-            <div aria-hidden className="absolute -top-24 -right-24 w-48 h-48 bg-lime/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <span aria-hidden className="w-2 h-2 rounded-full bg-lime"></span>
-                <span className="font-sora text-xs font-semibold tracking-caps text-lime-fg uppercase">PRE-CALL TECH CHECK</span>
-              </div>
-              {phase !== "waiting" && (
-              <button
-                type="button"
-                aria-label="Close tech check"
-                onClick={() => {
-                  setTechOpen(false);
-                  techBtnRef.current?.focus();
-                }}
-                className="text-paper-fg/60 hover:text-paper-fg p-1 rounded transition text-xs"
-              >
-                ✕ Esc
-              </button>
-              )}
-            </div>
-
-            <h2 id="tech-title" className="font-anton text-4xl tracking-wide uppercase text-paper-fg mb-2">
-              LIGHTS. CAMERA. <span className="text-lime-fg">HIRED?</span>
-            </h2>
-            <p className="text-xs text-paper-fg/70 mb-6">Let&rsquo;s make sure Naisha can hear your metrics loud and clear before the cameras roll.</p>
-
-            {/* Round Tabs */}
-            <nav aria-label="Choose round" className="flex bg-ink p-1 rounded-xl border border-ink-border mb-6">
-              {([1, 2] as const).map((r) => (
-                <Link
-                  key={r}
-                  href={`/app/jobs/${jobId}/room?round=${r}`}
-                  aria-current={r === round ? "page" : undefined}
-                  className={`flex-1 py-2 rounded-lg text-xs font-semibold font-sora text-center transition ${r === round ? "bg-lime text-ink-fg shadow-sm" : "text-paper-fg/60 hover:text-paper-fg"}`}
-                >
-                  {r === 1 ? "Round 1: Role" : "Round 2: HR"}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="space-y-3 mb-6">
-              {[
-                {
-                  name: "Microphone",
-                  sub: mic === "blocked" ? "Blocked · Allow it from the address bar" : mic === "on" ? "Mic is on" : "Tap the button to test it",
-                  label: deviceLabel(mic, "Mic"),
-                  ok: deviceOk(mic),
-
-                  d: "M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z",
-                },
-              ].map((row) => (
-                <div key={row.name} className="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
-                  <div className="flex items-center space-x-3">
-                    <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper-fg/80">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={row.d} />
-                      </svg>
-                    </div>
-                    <div>
-                      <div className="text-xs font-medium text-paper-fg">{row.name}</div>
-                      <div className="text-xs text-paper-fg/60">{row.sub}</div>
-                    </div>
-                  </div>
-                  <button type="button" onClick={toggleMic} className={`flex items-center space-x-2 text-xs font-medium font-sora ${row.ok ? "text-lime-fg" : "text-paper-fg/70 hover:text-lime-fg"}`}>
-                    <span>{row.label}</span>
-                    <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${row.ok ? "bg-lime/20 text-lime-fg" : "bg-ink-border text-paper-fg/50"}`}>
-                      {row.ok ? "✓" : "?"}
-                    </span>
-                  </button>
-                </div>
-              ))}
-
-              <div className="flex items-center justify-between p-3 rounded-xl bg-ink/70 border border-ink-border">
-                <div className="flex items-center space-x-3">
-                  <div aria-hidden className="w-8 h-8 rounded-lg bg-ink-border flex items-center justify-center text-paper-fg/80">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="text-xs font-medium text-paper-fg">Connection Health</div>
-                    <div className="text-xs text-paper-fg/60">{online ? "You're online" : "You're offline · Check your connection"}</div>
-                  </div>
-                </div>
-                <div className={`flex items-center space-x-2 text-xs font-medium font-sora ${online ? "text-lime-fg" : "text-pink-fg"}`}>
-                  <span>{online ? "Network good" : "Offline"}</span>
-                  <span aria-hidden className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${online ? "bg-lime/20 text-lime-fg" : "bg-pink/20 text-pink-fg"}`}>
-                    {online ? "✓" : "!"}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-3 rounded-lg bg-ink border border-ink-border text-xs text-paper-fg/60 mb-6 flex items-start space-x-3">
-              <svg aria-hidden="true" className="w-4 h-4 text-sky-fg mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="leading-relaxed">Slow internet? Naisha switches to voice-only automatically.</span>
-            </div>
-
-            <button
-              type="button"
-              autoFocus
-              onClick={enterRoom}
-              className="w-full py-4 bg-lime hover:bg-lime/90 active:scale-[0.99] text-ink-fg font-sora font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center space-x-2"
-            >
-              <span>{phase === "waiting" ? "Enter the room" : "Back to the room"}</span>
-              <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
-
-            <div className="text-center mt-3 text-xs text-paper-fg/60">{phase === "waiting" ? "Naisha starts talking as soon as you enter." : "Your round keeps going in the background."}</div>
-          </div>
-        </div>
-      )}
-
-      {/* END ROUND CONFIRM (same card as the pre-call modal) */}
+      {/* END ROUND CONFIRM */}
       {confirming && (
-        <div className="fixed inset-0 bg-ink-deep/85 backdrop-blur-md z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div className="fixed inset-0 bg-ink-deep/85 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="end-title">
           <div className="w-full max-w-lg bg-ink-card border-2 border-ink-border rounded-2xl shadow-2xl p-8 relative overflow-hidden">
             <div className="flex items-center space-x-2 mb-4">
               <span aria-hidden className="w-2 h-2 rounded-full bg-pink"></span>

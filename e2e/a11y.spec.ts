@@ -124,9 +124,8 @@ test("signed-in screens", async ({ page }) => {
     note(s, await audit(page, s));
   }
 
-  await page.goto(`${jobUrl}/room?round=1`);
-  note("room (lobby)", await audit(page, "room (lobby)"));
-  await page.getByRole("button", { name: /Enter the room/i }).click();
+  await page.goto(`${jobUrl}/interview?round=1`);
+  await page.getByRole("link", { name: /^Join Round/ }).click();
   const typeBtn = page.getByRole("button", { name: "Type instead" });
   await expect(typeBtn.or(page.getByRole("button", { name: "Speak instead" }))).toBeVisible();
   if (await typeBtn.isVisible()) await typeBtn.click();
