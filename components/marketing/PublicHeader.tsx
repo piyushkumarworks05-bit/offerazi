@@ -9,7 +9,8 @@ const navLink =
 /**
  * Public header: solid, 64px. Logo left; "Log in" + "Get started" right
  * (or "My prep" when signed in). Used on landing, upload, sign-up, log-in and legal pages.
- * `current` hides the link to the page you're already on.
+ * `current` hides the link to the page you're already on. On the landing page "Get started"
+ * is secondary, so the hero's "Upload your CV" stays the one primary button.
  */
 export function PublicHeader({
   signedIn = false,
@@ -17,7 +18,7 @@ export function PublicHeader({
   right,
 }: {
   signedIn?: boolean;
-  current?: "login" | "start" | "signup";
+  current?: "login" | "start" | "signup" | "landing";
   right?: React.ReactNode;
 }) {
   return (
@@ -38,7 +39,7 @@ export function PublicHeader({
                   </Link>
                 )}
                 {current !== "start" && current !== "signup" && (
-                  <ButtonLink href="/start" variant={current === "login" ? "secondary" : "primary"} size="sm">
+                  <ButtonLink href="/start" variant={current === "login" || current === "landing" ? "secondary" : "primary"} size="sm">
                     Get started
                   </ButtonLink>
                 )}
@@ -81,7 +82,7 @@ export function PublicPage({
   right?: React.ReactNode;
   footer?: boolean;
   signedIn?: boolean;
-  current?: "login" | "start" | "signup";
+  current?: "login" | "start" | "signup" | "landing";
 }) {
   return (
     <div className="flex min-h-dvh flex-col bg-bg font-sans text-fg">

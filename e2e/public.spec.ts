@@ -7,7 +7,7 @@ test.describe("Public pages", () => {
   test("landing CTAs and nav go somewhere real", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Offerazi/i);
-    for (const id of ["how-it-works", "pricing", "faq"]) {
+    for (const id of ["how-it-works", "meet-naisha", "scorecard"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     const hrefs = await page.locator("a[href]").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));

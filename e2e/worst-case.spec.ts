@@ -87,6 +87,8 @@ async function shots(page: Page, screen: string) {
 
 test("set up a worst-case account and one scored round", async ({ page }) => {
   test.setTimeout(420_000);
+  await page.goto("/");
+  await shots(page, "landing");
   for (const p of ["login", "forgot-password"]) {
     await page.goto(`/${p}`);
     await shots(page, p);

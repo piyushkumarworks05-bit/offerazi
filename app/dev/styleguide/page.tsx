@@ -151,7 +151,7 @@ export default function StyleguidePage() {
 
   return (
     <main className="mx-auto max-w-[1144px] px-8 py-16 font-sora">
-      <p className="text-caption font-semibold text-gold">Building · Groups 1–7 done (foundations, shell, overview + settings, questions + resume, company + scorecard, mock interview, public + onboarding) · not linked</p>
+      <p className="text-caption font-semibold text-gold">Building · Groups 1–8 done (foundations, shell, overview + settings, questions + resume, company + scorecard, mock interview, public + onboarding, landing) · not linked</p>
       <h1 className="mt-2 font-anton text-[56px] uppercase leading-[60px] text-fg-strong">Offerazi · Step 2 redesign</h1>
       <p className="mt-4 max-w-[720px] text-body-l text-muted">
         Premium and calm, with the filmi voice in headlines and one theatrical moment per screen. Labels, buttons and numbers are
@@ -235,6 +235,18 @@ export default function StyleguidePage() {
             <li>Onboarding header: solid, 56px, the logo mark, &ldquo;Step N of 3&rdquo; with a thin progress bar, and Exit back to your preps.</li>
             <li>Step 1 checks the company and role (&ldquo;We read this from your job post. Check it.&rdquo;). Step 2 picks the day from the next 7 days, quick picks or any date, or Not scheduled yet. Step 3 shows the four build steps with plain states, Try again or Skip this step, then Go to my prep.</li>
             <li>Gone: ticket stubs, &ldquo;ITEM 01&rdquo; labels, Claim ticket, Start the shoot, the scene-by-scene clapper copy and the forced pause after step 1.</li>
+          </ul>
+        </section>
+
+        <section className="border-t border-line pt-12">
+          <p className="text-caption font-semibold text-lime-fg">Built · Group 8</p>
+          <h2 className="mt-1 font-sora text-[28px] font-bold leading-9 text-fg-strong">Landing</h2>
+          <ul className="mt-4 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-body text-muted">
+            <li>Five sections: the hero, How it works, Meet Naisha, a sample scorecard and a final call to action. It uses the same public header and footer as the other public pages.</li>
+            <li>Hero: &ldquo;Lights. Camera. Hired.&rdquo; in the Display style (the only time it is used), one plain sentence, and one main button, Upload your CV. A paper card lists what your prep includes.</li>
+            <li>Naisha uses the same drawing as the join screen in the app. The sample scorecard uses the same rings and numbers style as the real one, and its overall score (7.4) is the average of the three scores shown.</li>
+            <li>Get started in the header is a secondary button on this page, so the hero keeps the one main button.</li>
+            <li>Gone: the question ticker, the one-liner banner, the six feature posters, the newspaper page, the tier list, pricing, the FAQ, the fake call controls, REC and timecodes, barcodes and the credits footer.</li>
           </ul>
         </section>
 
